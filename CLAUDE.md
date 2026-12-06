@@ -1,0 +1,28 @@
+# Portfolio Web
+
+This workspace is for the web integration phase of the Blender portfolio. The approved static scene is R05C, which includes the extended workspace wall and right return, the desk frames, and the wall-mounted Sukuna tapestry.
+
+## Scene files
+
+- `blender/MASTER_Workspace.blend` is the approved baseline copied from `R05C-tapestry.blend`. Use it for comparisons and recovery. Save authorized changes to `blender/WEB_Workspace.blend` or a new working checkpoint.
+- `blender/WEB_Workspace.blend` is the working copy for later Three.js and GSAP integration.
+- `references/R05C-hero-preview.png` is the approved hero composition reference.
+- The approved scene has 89 packed file-backed images, including both screen wallpapers and the supplied Sukuna artwork. Its generated image, viewer buffers and built-in font require no sidecar files.
+- The Blender copies retain the original render-output paths. Set a path under `.tmp/` when you need to write new previews from a working copy.
+
+## Scene and camera invariants
+
+- The main scene is named `R04A | Final Composition Refinement` in Blender. At frame 0 it uses `Camera_R04C_A | Reference Match` at 1920 × 1080, 100% scale, square pixels, with render border and crop disabled. The other Blender scenes are historical references.
+- Preserve the hero camera's world transform, focal length, sensor fit and size, lens shift, depth of field, focus target, perspective and approved framing. Allow the tapestry to crop naturally. Keep the blank wall above the monitor clear for website typography.
+- Preserve object names, hierarchy, origins, rest transforms, pivots, parenting, materials, render visibility, scene scale and existing lighting. Keep the window-shadow setup and its existing visibility settings.
+- Keep the desk at the far left of the 2.9718 m main wall. Keep the main wall coplanar through the tapestry area, the right return perpendicular, and the room floor and ceiling in place.
+- Preserve the wooden desktop, its accessories and display images, and the two floor-supported U-frames. Maintain the relationship to `CTRL_DeskSurface`.
+- Keep the Sukuna tapestry on the main wall above the intended bed area. Preserve `CTRL_Tapestry`, the independent cloth mesh and material, the original artwork proportions, the UV maps, and the top-corner pin group.
+- Keep the embedded Blender notes `03F | Wallpaper source and replacement` and `R02 | Asset sources and licence` available for later asset work.
+
+## Web integration handoff
+
+- Once implementation is authorized, use Three.js for the scene and GSAP for animation. Treat the approved frame as the reference rest state and keep mappings to Blender object and controller names traceable.
+- Reserve `src/` for application code, `public/models/` and `public/textures/` for deployable runtime assets, and `docs/` for integration notes.
+- Track exported runtime models and textures used in production. Use `blender/_exports/`, `.artifacts/` or `.tmp/` for disposable export candidates and other generated intermediates. Establish how oversized runtime files will be fetched as part of deployment before changing their tracking rules.
+- Workspace preparation ends with the two Blender copies, the reference image and these instructions. Geometry optimization, animation, GLB export and website implementation require a subsequent task.

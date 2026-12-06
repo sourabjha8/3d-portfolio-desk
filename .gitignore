@@ -1,0 +1,27 @@
+# Local Blender authoring files and backups
+/blender/*.blend
+*.blend[0-9]*
+*.blend@
+
+# Package dependencies, build output and tooling
+/node_modules/
+/dist/
+/.vite/
+/coverage/
+*.tsbuildinfo
+
+# Local environment overrides
+.env*
+!.env.example
+
+# Temporary renders and generated intermediate assets
+/.tmp/
+/.artifacts/
+/Renders/
+/blender/_exports/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+
+# Deployable files in public/models/ and public/textures/ are tracked.
