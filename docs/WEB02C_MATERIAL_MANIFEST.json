@@ -3,11 +3,360 @@
   "blend_file": "blender/WEB02C_Web_Materials.blend",
   "total_active_materials": 214,
   "compatibility_summary": {
-    "gltf_2_0_ready": 212,
-    "cycles_utility_excluded_from_gltf": 1,
-    "gltf_transmission_threejs_physical_recommended": 1
+    "gltf_2_0_ready": 205,
+    "gltf_transmission_threejs_physical_recommended": 8,
+    "cycles_utility_excluded_from_gltf": 1
   },
   "transparent_materials_recreation_specs": {
+    "Display case | Optically clear PMMA": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.984,
+          0.993,
+          0.996
+        ],
+        "roughness": 0.016,
+        "ior": 1.49,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 0.968
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.984,
+          0.993,
+          0.996
+        ],
+        "transmission": 1.0,
+        "ior": 1.49,
+        "roughness": 0.016,
+        "thickness": 0.004,
+        "clearcoat": 0.25,
+        "clearcoatRoughness": 0.02,
+        "attenuationColor": "#f8feff",
+        "attenuationDistance": 0.5,
+        "opacity": 0.968,
+        "castShadow": false,
+        "notes": "Acrylic display hood over Cased sports car. Use MeshPhysicalMaterial with transmission=1.0, ior=1.49, thickness=0.004, roughness=0.016, castShadow=false (replaces Cycles LightPath shadow bypass)."
+      }
+    },
+    "Display case | Polished clear seams": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.87,
+          0.942,
+          0.96
+        ],
+        "roughness": 0.039,
+        "ior": 1.49,
+        "transmission_weight": 0.87,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 1.0
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.87,
+          0.942,
+          0.96
+        ],
+        "transmission": 0.87,
+        "ior": 1.49,
+        "roughness": 0.039,
+        "thickness": 0.006,
+        "clearcoat": 0.35,
+        "clearcoatRoughness": 0.03,
+        "attenuationColor": "#ddf0f5",
+        "attenuationDistance": 0.2,
+        "opacity": 1.0,
+        "castShadow": false,
+        "notes": "Polished cemented acrylic seams with slight blue-green edge tint. Use MeshPhysicalMaterial with transmission=0.87, ior=1.49, roughness=0.039, castShadow=false."
+      }
+    },
+    "Forest Guardian | Anti-reflective glazing": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.8963,
+          0.9047,
+          0.8796
+        ],
+        "roughness": 0.31,
+        "ior": 1.46,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 0.005
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.8963,
+          0.9047,
+          0.8796
+        ],
+        "transmission": 1.0,
+        "ior": 1.46,
+        "roughness": 0.31,
+        "thickness": 0.002,
+        "clearcoat": 0.15,
+        "clearcoatRoughness": 0.1,
+        "attenuationColor": "#e5e7e0",
+        "attenuationDistance": 0.4,
+        "opacity": 0.005,
+        "castShadow": false,
+        "notes": "Low-reflection picture-frame glass over Forest Guardian artwork. In Three.js either MeshPhysicalMaterial(transmission=0.95, roughness=0.18, ior=1.46, thickness=0.002, castShadow=false) or low-opacity specular overlay (opacity=0.18, transparent=true, depthWrite=false) to keep artwork crisp without extra transmission pass cost."
+      }
+    },
+    "Shelf bottle | Honey brown glass": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.5333,
+          0.2623,
+          0.0648
+        ],
+        "roughness": 0.11,
+        "ior": 1.46,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 0.65
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.5333,
+          0.2623,
+          0.0648
+        ],
+        "transmission": 1.0,
+        "ior": 1.46,
+        "roughness": 0.11,
+        "thickness": 0.008,
+        "clearcoat": 0.4,
+        "clearcoatRoughness": 0.06,
+        "attenuationColor": "#884311",
+        "attenuationDistance": 0.04,
+        "opacity": 0.65,
+        "castShadow": false,
+        "notes": "Thick-walled amber apothecary bottle. Use MeshPhysicalMaterial with transmission=1.0, ior=1.46, roughness=0.11, thickness=0.008, attenuationColor=#884311, attenuationDistance=0.04, castShadow=false."
+      }
+    },
+    "Shelf bottle | Amber liquid tint": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.2961,
+          0.1195,
+          0.0176
+        ],
+        "roughness": 0.25,
+        "ior": 1.5,
+        "transmission_weight": 0.28,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": false,
+        "transparent_bsdf_color": null,
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ]
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.2961,
+          0.1195,
+          0.0176
+        ],
+        "transmission": 0.28,
+        "ior": 1.5,
+        "roughness": 0.25,
+        "thickness": 0.025,
+        "clearcoat": 0.0,
+        "clearcoatRoughness": 0.2,
+        "attenuationColor": "#4b1f05",
+        "attenuationDistance": 0.03,
+        "opacity": 0.85,
+        "castShadow": false,
+        "notes": "Inner amber liquid column. Already pure Principled BSDF (transmission=0.28, ior=1.50, roughness=0.25). Keep castShadow=false in Three.js."
+      }
+    },
+    "TWS | Clear molded polycarbonate": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.9473,
+          0.9734,
+          1.0
+        ],
+        "roughness": 0.095,
+        "ior": 1.49,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 1.0
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.9473,
+          0.9734,
+          1.0
+        ],
+        "transmission": 1.0,
+        "ior": 1.49,
+        "roughness": 0.095,
+        "thickness": 0.003,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.05,
+        "attenuationColor": "#f2f8ff",
+        "attenuationDistance": 0.25,
+        "opacity": 1.0,
+        "castShadow": false,
+        "notes": "Nothing-style transparent TWS lower charging case shell. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.095, thickness=0.003, castShadow=false."
+      }
+    },
+    "TWS | Neutral smoked cap resin": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.7758,
+          0.855,
+          0.8879
+        ],
+        "roughness": 0.112,
+        "ior": 1.49,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 1.0
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.7758,
+          0.855,
+          0.8879
+        ],
+        "transmission": 1.0,
+        "ior": 1.49,
+        "roughness": 0.112,
+        "thickness": 0.003,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.06,
+        "attenuationColor": "#c6dae2",
+        "attenuationDistance": 0.12,
+        "opacity": 1.0,
+        "castShadow": false,
+        "notes": "Smoked transparent TWS hinged lid. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.112, thickness=0.003, castShadow=false."
+      }
+    },
     "TWS | Transparent stem polymer": {
       "cycles_original": {
         "base_color_linear": [
@@ -939,7 +1288,7 @@
     },
     {
       "name": "Display case | Optically clear PMMA",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "OptMesh_DisplayCaseCover | Batched Optically clear PMMA"
@@ -956,11 +1305,62 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.984,
+            0.993,
+            0.996
+          ],
+          "roughness": 0.016,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.968
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.984,
+            0.993,
+            0.996
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.016,
+          "thickness": 0.004,
+          "clearcoat": 0.25,
+          "clearcoatRoughness": 0.02,
+          "attenuationColor": "#f8feff",
+          "attenuationDistance": 0.5,
+          "opacity": 0.968,
+          "castShadow": false,
+          "notes": "Acrylic display hood over Cased sports car. Use MeshPhysicalMaterial with transmission=1.0, ior=1.49, thickness=0.004, roughness=0.016, castShadow=false (replaces Cycles LightPath shadow bypass)."
+        }
       }
     },
     {
       "name": "Display case | Polished clear seams",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "OptMesh_DisplayCaseCover | Batched Polished clear seams"
@@ -977,6 +1377,57 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.87,
+            0.942,
+            0.96
+          ],
+          "roughness": 0.039,
+          "ior": 1.49,
+          "transmission_weight": 0.87,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.87,
+            0.942,
+            0.96
+          ],
+          "transmission": 0.87,
+          "ior": 1.49,
+          "roughness": 0.039,
+          "thickness": 0.006,
+          "clearcoat": 0.35,
+          "clearcoatRoughness": 0.03,
+          "attenuationColor": "#ddf0f5",
+          "attenuationDistance": 0.2,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Polished cemented acrylic seams with slight blue-green edge tint. Use MeshPhysicalMaterial with transmission=0.87, ior=1.49, roughness=0.039, castShadow=false."
+        }
       }
     },
     {
@@ -1052,7 +1503,7 @@
     },
     {
       "name": "Forest Guardian | Anti-reflective glazing",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "Forest Guardian | Low-reflection glazing"
@@ -1069,6 +1520,57 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.8963,
+            0.9047,
+            0.8796
+          ],
+          "roughness": 0.31,
+          "ior": 1.46,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.005
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.8963,
+            0.9047,
+            0.8796
+          ],
+          "transmission": 1.0,
+          "ior": 1.46,
+          "roughness": 0.31,
+          "thickness": 0.002,
+          "clearcoat": 0.15,
+          "clearcoatRoughness": 0.1,
+          "attenuationColor": "#e5e7e0",
+          "attenuationDistance": 0.4,
+          "opacity": 0.005,
+          "castShadow": false,
+          "notes": "Low-reflection picture-frame glass over Forest Guardian artwork. In Three.js either MeshPhysicalMaterial(transmission=0.95, roughness=0.18, ior=1.46, thickness=0.002, castShadow=false) or low-opacity specular overlay (opacity=0.18, transparent=true, depthWrite=false) to keep artwork crisp without extra transmission pass cost."
+        }
       }
     },
     {
@@ -3460,7 +3962,7 @@
     },
     {
       "name": "Shelf bottle | Amber liquid tint",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "Amber bottle | Subtle inner amber column"
@@ -3477,6 +3979,49 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.2961,
+            0.1195,
+            0.0176
+          ],
+          "roughness": 0.25,
+          "ior": 1.5,
+          "transmission_weight": 0.28,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": false,
+          "transparent_bsdf_color": null,
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ]
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.2961,
+            0.1195,
+            0.0176
+          ],
+          "transmission": 0.28,
+          "ior": 1.5,
+          "roughness": 0.25,
+          "thickness": 0.025,
+          "clearcoat": 0.0,
+          "clearcoatRoughness": 0.2,
+          "attenuationColor": "#4b1f05",
+          "attenuationDistance": 0.03,
+          "opacity": 0.85,
+          "castShadow": false,
+          "notes": "Inner amber liquid column. Already pure Principled BSDF (transmission=0.28, ior=1.50, roughness=0.25). Keep castShadow=false in Three.js."
+        }
       }
     },
     {
@@ -3523,7 +4068,7 @@
     },
     {
       "name": "Shelf bottle | Honey brown glass",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "Amber bottle | Thick-walled molded glass"
@@ -3540,6 +4085,57 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.5333,
+            0.2623,
+            0.0648
+          ],
+          "roughness": 0.11,
+          "ior": 1.46,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.65
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.5333,
+            0.2623,
+            0.0648
+          ],
+          "transmission": 1.0,
+          "ior": 1.46,
+          "roughness": 0.11,
+          "thickness": 0.008,
+          "clearcoat": 0.4,
+          "clearcoatRoughness": 0.06,
+          "attenuationColor": "#884311",
+          "attenuationDistance": 0.04,
+          "opacity": 0.65,
+          "castShadow": false,
+          "notes": "Thick-walled amber apothecary bottle. Use MeshPhysicalMaterial with transmission=1.0, ior=1.46, roughness=0.11, thickness=0.008, attenuationColor=#884311, attenuationDistance=0.04, castShadow=false."
+        }
       }
     },
     {
@@ -3953,7 +4549,7 @@
     },
     {
       "name": "TWS | Clear molded polycarbonate",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 2,
       "users_sample": [
         "TWS case | Clear double-wall lower shell",
@@ -3971,6 +4567,57 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.9473,
+            0.9734,
+            1.0
+          ],
+          "roughness": 0.095,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.9473,
+            0.9734,
+            1.0
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.095,
+          "thickness": 0.003,
+          "clearcoat": 0.3,
+          "clearcoatRoughness": 0.05,
+          "attenuationColor": "#f2f8ff",
+          "attenuationDistance": 0.25,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Nothing-style transparent TWS lower charging case shell. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.095, thickness=0.003, castShadow=false."
+        }
       }
     },
     {
@@ -4044,7 +4691,7 @@
     },
     {
       "name": "TWS | Neutral smoked cap resin",
-      "status": "gltf_2_0_ready",
+      "status": "gltf_transmission_threejs_physical_recommended",
       "user_count": 1,
       "users_sample": [
         "TWS lid | Optical molded cover"
@@ -4061,6 +4708,57 @@
         "KHR_materials_clearcoat": false,
         "KHR_materials_sheen": false,
         "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.7758,
+            0.855,
+            0.8879
+          ],
+          "roughness": 0.112,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.7758,
+            0.855,
+            0.8879
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.112,
+          "thickness": 0.003,
+          "clearcoat": 0.3,
+          "clearcoatRoughness": 0.06,
+          "attenuationColor": "#c6dae2",
+          "attenuationDistance": 0.12,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Smoked transparent TWS hinged lid. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.112, thickness=0.003, castShadow=false."
+        }
       }
     },
     {
