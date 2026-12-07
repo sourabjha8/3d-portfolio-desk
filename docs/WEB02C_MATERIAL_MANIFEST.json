@@ -1,0 +1,5266 @@
+{
+  "phase": "WEB02C",
+  "blend_file": "blender/WEB02C_Web_Materials.blend",
+  "total_active_materials": 214,
+  "compatibility_summary": {
+    "gltf_2_0_ready": 212,
+    "cycles_utility_excluded_from_gltf": 1,
+    "gltf_transmission_threejs_physical_recommended": 1
+  },
+  "transparent_materials_recreation_specs": {
+    "TWS | Transparent stem polymer": {
+      "cycles_original": {
+        "base_color_linear": [
+          0.8796,
+          0.9216,
+          0.9387
+        ],
+        "roughness": 0.082,
+        "ior": 1.49,
+        "transmission_weight": 1.0,
+        "specular_ior_level": 0.5,
+        "alpha": 1.0,
+        "had_light_path_shadow_bypass": true,
+        "transparent_bsdf_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "original_node_types": [
+          "BSDF_PRINCIPLED",
+          "BSDF_TRANSPARENT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "mix_shader_opacity_factor": 1.0
+      },
+      "gltf_exported_extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ],
+      "threejs_spec": {
+        "material_class": "THREE.MeshPhysicalMaterial",
+        "color_linear": [
+          0.8796,
+          0.9216,
+          0.9387
+        ],
+        "transmission": 1.0,
+        "ior": 1.49,
+        "roughness": 0.082,
+        "thickness": 0.002,
+        "clearcoat": 0.25,
+        "clearcoatRoughness": 0.05,
+        "attenuationColor": "#e0ebf0",
+        "attenuationDistance": 0.18,
+        "opacity": 1.0,
+        "castShadow": false,
+        "notes": "Transparent earbud stem jacket. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.082, thickness=0.002, castShadow=false."
+      }
+    }
+  },
+  "car_consolidation_summary": {
+    "Yellow supercar": {
+      "primitives_before": 77,
+      "primitives_after": 16,
+      "body_slots_after": [
+        "Yellow supercar | Paint_Silver",
+        "Yellow supercar | Opaque_Atlas",
+        "Yellow supercar | Glass",
+        "Yellow supercar | Lens",
+        "Yellow supercar | Lens_Red",
+        "Yellow supercar | Mesh_Hex",
+        "Yellow supercar | Carbon"
+      ],
+      "wheel_fr_slots_after": [
+        "Yellow supercar | Wheel_Metal_Atlas",
+        "Yellow supercar | Wheel_FR_Tire_Atlas"
+      ],
+      "wheel_rr_slots_after": [
+        "Yellow supercar | Wheel_Metal_Atlas",
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ],
+      "wheel_fl_fr_shared": true,
+      "wheel_rl_rr_shared": true
+    },
+    "Cased sports car": {
+      "primitives_before": 81,
+      "primitives_after": 16,
+      "body_slots_after": [
+        "Cased sports car | Opaque_Atlas",
+        "Cased sports car | Glass",
+        "Cased sports car | Lens",
+        "Cased sports car | Lens_Red",
+        "Cased sports car | Mesh_Hex",
+        "Cased sports car | Carbon",
+        "Cased sports car | Paint_Racing_Blue"
+      ],
+      "wheel_fr_slots_after": [
+        "Cased sports car | Wheel_Metal_Atlas",
+        "Cased sports car | Wheel_FR_Tire_Atlas"
+      ],
+      "wheel_rr_slots_after": [
+        "Cased sports car | Wheel_Metal_Atlas",
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ],
+      "wheel_fl_fr_shared": true,
+      "wheel_rl_rr_shared": true
+    }
+  },
+  "materials": [
+    {
+      "name": "Astronaut | Elastomer fitting and alloy hinge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardAstronautHelmet | Elastomer fitting and alloy hinge"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Astronaut | Polished gold visor",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Astronaut | Gold mirrored visor"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Astronaut | Safety orange trim",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardAstronautHelmet | Safety orange trim"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Astronaut | Warm white painted pressure suit",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Astronaut miniature | Imported pressure suit",
+        "OptMesh_PegboardAstronautHelmet | Warm white painted pressure suit"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Carbon",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": false,
+      "textures": [
+        "carbon",
+        "carbon_normal"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Glass",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Lens",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Lens_Red",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Mesh_Hex",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": true,
+      "textures": [
+        "car_mesh_hex_rgba.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Opaque_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": true,
+      "textures": [
+        "cased_car_body_opaque_basecolor.png",
+        "cased_car_body_opaque_emissive.png",
+        "cased_car_body_opaque_normal.png",
+        "cased_car_body_opaque_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Paint_Racing_Blue",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Steering_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cased sports car | Steering_Wheel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "cased_car_steering_basecolor.png",
+        "cased_car_steering_normal.png",
+        "cased_car_steering_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Wheel_FR_Tire_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Cased sports car | Wheel_FL",
+        "Cased sports car | Wheel_FR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "cased_car_wheel_fr_tire_basecolor.png",
+        "cased_car_wheel_fr_tire_normal.png",
+        "cased_car_wheel_fr_tire_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Wheel_Metal_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "Cased sports car | Wheel_FL",
+        "Cased sports car | Wheel_FR",
+        "Cased sports car | Wheel_RL",
+        "Cased sports car | Wheel_RR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "cased_car_wheel_metal_basecolor.png",
+        "cased_car_wheel_metal_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Cased sports car | Wheel_RR_Tire_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Cased sports car | Wheel_RL",
+        "Cased sports car | Wheel_RR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "cased_car_wheel_rr_tire_basecolor.png",
+        "cased_car_wheel_rr_tire_normal.png",
+        "cased_car_wheel_rr_tire_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Date block | Matte charcoal face",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Date block | Matte replaceable face"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Date block | Off-white date lettering",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Date block | Editable day",
+        "Date block | Editable month"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk Mat | Black recycled core",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cutting mat"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk Mat | Dark green PVC edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cutting mat"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk Mat | Matte self-healing green surface",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Cutting mat"
+      ],
+      "double_sided": true,
+      "textures": [
+        "desk_cutting_mat_basecolor.png",
+        "desk_cutting_mat_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk frame | Black oxide mounting screws",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DeskSurface | Black oxide mounting screws"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk frame | Matte black powder-coated steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DeskSurface | Matte black powder-coated steel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "powder_coated_steel_normal.png",
+        "powder_coated_steel_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk lamp | Elastomer base",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Desk lamp base",
+        "OptMesh_DeskLamp | Elastomer base"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk lamp | Graphite stem and fittings",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DeskLamp | Graphite stem and fittings"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk lamp | Matte black coated aluminum",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "Desk lamp base",
+        "Desk lamp shade",
+        "OptMesh_DeskLamp | Matte black coated aluminum"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_beadblast_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk lamp | Satin charcoal trim",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Desk lamp shade",
+        "OptMesh_DeskLamp | Satin charcoal trim"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk pen | Black satin lacquer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DiaryPen | Batched Black satin lacquer"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_beadblast_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk pen | Blackened stainless clip",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DiaryPen | Batched Blackened stainless clip"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk pen | Brushed gunmetal cap ring",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DiaryPen | Batched Brushed gunmetal cap ring"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk pen | Recessed charcoal joints",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DiaryPen | Batched Recessed charcoal joints"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Desk | Natural oiled oak",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Desktop slab"
+      ],
+      "double_sided": true,
+      "textures": [
+        "desk_oiled_oak_basecolor.png",
+        "desk_oiled_oak_normal.png",
+        "desk_oiled_oak_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Diary | Fine page edge interruptions",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DeskDiary | Batched Fine page edge interruptions"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Diary | Natural cream page edges",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DeskDiary | Batched Natural cream page edges"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_paper_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display case | Charcoal satin plinth",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Display case | Bevelled plinth"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display case | Fine charcoal flocking",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Display case | Flocked insert"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display case | Optically clear PMMA",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DisplayCaseCover | Batched Optically clear PMMA"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display case | Polished clear seams",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_DisplayCaseCover | Batched Polished clear seams"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display | Laptop Content",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Laptop display panel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Wallpaper | Night Transit"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Display | Ultrawide Monitor Content",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Ultrawide display panel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Wallpaper | Observatory Terrace"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Forest Guardian | Acid-free grey backing",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ForestGuardianFrame | Acid-free grey backing"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Forest Guardian | Anti-reflective glazing",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Forest Guardian | Low-reflection glazing"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Forest Guardian | Blackened walnut",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ForestGuardianFrame | Blackened walnut"
+      ],
+      "double_sided": true,
+      "textures": [
+        "forest_guardian_walnut_basecolor.png",
+        "forest_guardian_walnut_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Forest Guardian | Replaceable printed image",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Forest Guardian | Independent artwork panel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "forest_guardian_print_graded_basecolor.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Glaucous succulent leaves",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardSucculent | Glaucous succulent leaves"
+      ],
+      "double_sided": true,
+      "textures": [
+        "c0f0cdc88e79ddda"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Goku | Black round display base",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Goku | Round molded display base"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Goku | Satin charcoal base edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Goku | Fine satin molding rim"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Hardware | Satin-black coated aluminum",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_MonitorLightBar | Satin-black coated aluminum",
+        "OptMesh_MonitorLightBar | Satin-black coated aluminum 2",
+        "OptMesh_UltrawideMonitor | Satin-black coated aluminum"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Hardware | Soft black silicone",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MonitorLightBar | Soft black silicone"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Anodized switch plate",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Anodized switch plate"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Deep-violet PBT",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Deep-violet PBT"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Grippy rubber feet",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Grippy rubber feet"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Lavender PBT",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Lavender PBT"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Plum chassis seam",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Plum chassis seam"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Plum legends",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Plum legends"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Satin violet chassis",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Satin violet chassis"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Warm off-white PBT",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Warm off-white PBT"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Keyboard | Warm white legends",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_MechanicalKeyboard | Warm white legends"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Bead-blasted graphite aluminum",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "Laptop base",
+        "Laptop lid",
+        "OptMesh_Laptop | Bead-blasted graphite aluminum"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_beadblast_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Black glass bezel and port liner",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "Laptop base",
+        "Laptop display panel",
+        "OptMesh_Laptop | Black glass bezel and port liner",
+        "OptMesh_LaptopHinge | Black glass bezel and port liner"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Black rubber feet",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Laptop | Black rubber feet"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Low-profile charcoal keycaps",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Laptop | Low-profile charcoal keycaps"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Machined aluminum edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "Laptop base",
+        "Laptop lid",
+        "OptMesh_Laptop | Machined aluminum edge"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Pale key legends",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Laptop | Pale key legends"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Recessed keyboard well",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Laptop | Recessed keyboard well"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Satin glass trackpad",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Laptop | Satin glass trackpad"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Laptop | Webcam optical glass",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_LaptopHinge | Webcam optical glass"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Light bar | Brushed warm aluminum",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Monitor light bar",
+        "OptMesh_MonitorLightBar | Brushed warm aluminum"
+      ],
+      "double_sided": true,
+      "textures": [
+        "lightbar_brushed_alu_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TANGENT",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": true
+      }
+    },
+    {
+      "name": "Light bar | Frosted warm-neutral lens",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Light bar diffuser"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Lighting | Feathered neutral density",
+      "status": "cycles_utility_excluded_from_gltf",
+      "user_count": 1,
+      "users_sample": [
+        "Lighting | Upper gallery soft sun flag"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_DIFFUSE",
+        "BSDF_TRANSPARENT",
+        "MAP_RANGE",
+        "MATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL",
+        "SEPXYZ",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [
+        "BSDF_DIFFUSE",
+        "BSDF_TRANSPARENT",
+        "MAP_RANGE",
+        "MATH",
+        "MIX_SHADER",
+        "SEPXYZ"
+      ],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_0",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_0"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_1.001"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_1",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_1"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_2.001"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_10",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_10"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_11"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_11",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_11"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_12"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_12",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_12"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_3.001"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_2",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_2"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_3.001"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_3",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_3"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_4"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_4",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_4"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_5.001"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_5",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_5"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_6"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_6",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_6"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_7"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_7",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_7"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_8"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_8",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_8"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_9"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mat_9",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | Mat_9"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Image_10"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Miniature lamp | Warm opal diffuser",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Mini lamp | Rounded opal diffuser"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Monitor | Casing seams and panel edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_UltrawideMonitor | Casing seams and panel edge",
+        "Ultrawide display panel",
+        "Ultrawide monitor shell"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Monitor | Matte black polycarbonate",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_UltrawideMonitor | Matte black polycarbonate",
+        "Ultrawide monitor shell"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Monitor | Satin black bezel",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_UltrawideMonitor | Satin black bezel"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Monitor | Soft-touch controls",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_UltrawideMonitor | Soft-touch controls"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mouse | Low-friction feet",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Mouse | Low-friction feet"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mouse | Lower graphite frame",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Mouse | Lower graphite frame"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mouse | Matte charcoal polymer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Mouse | Matte charcoal polymer"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mouse | Satin graphite controls",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Mouse | Satin graphite controls"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Mouse | Tactile wheel rubber",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_Mouse | Tactile wheel rubber"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Notebook | Graphite coated binding wire",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Notebook | Continuous spiral binding"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Notebook | Printed cream paperboard",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Diary | Hinged upper paperboard cover"
+      ],
+      "double_sided": true,
+      "textures": [
+        "notebook_printed_cover_basecolor.png",
+        "notebook_printed_cover_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Notebook | Unprinted cream paperboard",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Diary | Rounded lower paperboard cover"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_paper_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Brushed aluminium slider",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSlider | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_LeftSwivel | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_RightSlider | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_RightSwivel | Brushed aluminium slider"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_el101_brushed_normal_512.png",
+        "hp_el101_metal_tinted_512.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": true
+      }
+    },
+    {
+      "name": "Over-ear | Button rubber",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_RightSwivel | Button rubber"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_port_feb9_128.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Dark slider latch and rails",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSlider | Dark slider latch and rails",
+        "OptMesh_WallHeadphones_RightSlider | Dark slider latch and rails",
+        "Over-ear | Left hinge shell",
+        "Over-ear | Right hinge shell"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Fabric scrim, left (L)",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSwivel | Fabric scrim, left (L)"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_el101_scrim_left_512.png",
+        "hp_el101_scrim_normal_512.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Fabric scrim, right (R)",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_RightSwivel | Fabric scrim, right (R)"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_el101_scrim_normal_512.png",
+        "hp_el101_scrim_right_512.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Hinge gunmetal accent",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSlider | Hinge gunmetal accent",
+        "OptMesh_WallHeadphones_RightSlider | Hinge gunmetal accent",
+        "Over-ear | Left machined pivot pin",
+        "Over-ear | Right machined pivot pin"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Matte polycarbonate (slate grey)",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSwivel | Matte polycarbonate (slate grey)",
+        "OptMesh_WallHeadphones_RightSwivel | Matte polycarbonate (slate grey)",
+        "Over-ear | Headband"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_el101_plastic_tinted_512.png",
+        "hp_el101_soft_normal_512.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Nickel-plated steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_RightSwivel | Nickel-plated steel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_port_1643_128.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Port interior",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_RightSwivel | Port interior"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_port_3627_128.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Protein leather over memory foam",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSwivel | Protein leather over memory foam",
+        "OptMesh_WallHeadphones_RightSwivel | Protein leather over memory foam",
+        "Over-ear | Headband cushion"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_el101_leather_normal_512.png",
+        "hp_el101_leather_tinted_512.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": true,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Status LED (lit)",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_WallHeadphones_RightSwivel | Status LED (lit)"
+      ],
+      "double_sided": true,
+      "textures": [
+        "hp_port_2ff4_128.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Over-ear | Subtle slider gauge etch",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_WallHeadphones_LeftSlider | Subtle slider gauge etch",
+        "OptMesh_WallHeadphones_RightSlider | Subtle slider gauge etch"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard accessories | Dark coated steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 12,
+      "users_sample": [
+        "Date block | Soft-touch black housing",
+        "OptMesh_PegboardAstronautHelmet | Dark coated steel",
+        "OptMesh_PegboardDisplayShelfLeftBracket | Dark coated steel",
+        "OptMesh_PegboardDisplayShelfRightBracket | Dark coated steel",
+        "OptMesh_PegboardMiniLamp | Dark coated steel",
+        "OptMesh_PegboardPlantShelfLeftBracket | Dark coated steel"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard mounting details | Satin antique brass",
+      "status": "gltf_2_0_ready",
+      "user_count": 10,
+      "users_sample": [
+        "Date block | Satin smoked-bronze bezel",
+        "OptMesh_PegboardDisplayShelfLeftBracket | Satin antique brass",
+        "OptMesh_PegboardDisplayShelfRightBracket | Satin antique brass",
+        "OptMesh_PegboardMiniLamp | Satin antique brass",
+        "OptMesh_PegboardPlantShelfLeftBracket | Satin antique brass",
+        "OptMesh_PegboardPlantShelfRightBracket | Satin antique brass"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardNote02 artwork",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardNote02 paper"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_paper_normal.png",
+        "pegboard_note02_composed_basecolor.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardNote02 cut fibre edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardNote02 paper"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardNote03 artwork",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardNote03 paper"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Personal drawing | Blank natural note",
+        "micrograin_paper_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardNote03 cut fibre edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardNote03 paper"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardSketch01 artwork",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardSketch01 paper"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Personal drawing | Sketch 01 (original)",
+        "micrograin_paper_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard paper | PegboardSketch01 cut fibre edge",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | PegboardSketch01 paper"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard pins | Blued steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_PegboardSketch01 | Blued steel",
+        "Pegboard | PegboardNote02 pin shaft",
+        "Pegboard | PegboardNote02 spring loop",
+        "Pegboard | PegboardNote03 low-profile pin cap"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard pins | Dark mahogany polymer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardSketch01 | Dark mahogany polymer"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard pins | Muted nickel spring",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Pegboard | PegboardNote02 spring clip clasp",
+        "Pegboard | PegboardNote03 pin shaft"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard plants | Potting soil",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Trailing vine | Inset potting soil"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard | Blackened steel mounting hardware",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_PegboardHeadphoneMount | Blackened steel mounting hardware",
+        "OptMesh_WallPegboard | Blackened steel mounting hardware"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard | Exposed birch core",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | Drilled through-hole birch board"
+      ],
+      "double_sided": true,
+      "textures": [
+        "pegboard_birch_core_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard | Molded charcoal rubber",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardHeadphoneMount | Molded charcoal rubber"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard | Recess and fastener slots",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_PegboardHeadphoneMount | Recess and fastener slots",
+        "OptMesh_WallPegboard | Recess and fastener slots"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Pegboard | Warm laminated birch",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Pegboard | Drilled through-hole birch board"
+      ],
+      "double_sided": true,
+      "textures": [
+        "pegboard_laminated_birch_basecolor.png",
+        "pegboard_laminated_birch_normal.png",
+        "pegboard_laminated_birch_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Phase 2 | Lamp diffuser glow",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Desk lamp underside"
+      ],
+      "double_sided": true,
+      "textures": [
+        "desk_lamp_diffuser_emissive.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Potting soil",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardSucculentPot | Potting soil"
+      ],
+      "double_sided": true,
+      "textures": [
+        "266c56ccd56737d6"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | Black ABS",
+      "status": "gltf_2_0_ready",
+      "user_count": 27,
+      "users_sample": [
+        "Puzzle cube | Cubie +0 +0 +0",
+        "Puzzle cube | Cubie +0 +0 +1",
+        "Puzzle cube | Cubie +0 +0 -1",
+        "Puzzle cube | Cubie +0 +1 +0",
+        "Puzzle cube | Cubie +0 +1 +1",
+        "Puzzle cube | Cubie +0 +1 -1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | blue",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 +0 -1 2 -1",
+        "Puzzle cube | Tile +1 +0 -1 2 -1",
+        "Puzzle cube | Tile +1 -1 +1 1 -1",
+        "Puzzle cube | Tile -1 +0 -1 2 -1",
+        "Puzzle cube | Tile -1 +1 +0 0 -1",
+        "Puzzle cube | Tile -1 +1 -1 0 -1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | green",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 +0 +1 2 1",
+        "Puzzle cube | Tile +0 +1 +1 2 1",
+        "Puzzle cube | Tile +0 -1 +1 2 1",
+        "Puzzle cube | Tile +1 +1 +0 0 1",
+        "Puzzle cube | Tile +1 +1 +1 1 1",
+        "Puzzle cube | Tile +1 +1 -1 0 1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | orange",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 -1 +1 1 -1",
+        "Puzzle cube | Tile +1 +0 +1 2 1",
+        "Puzzle cube | Tile +1 +1 +1 2 1",
+        "Puzzle cube | Tile +1 -1 +1 2 1",
+        "Puzzle cube | Tile -1 +0 +0 0 -1",
+        "Puzzle cube | Tile -1 +0 +1 2 1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | red",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 +1 +1 1 1",
+        "Puzzle cube | Tile +0 +1 -1 2 -1",
+        "Puzzle cube | Tile +0 -1 -1 2 -1",
+        "Puzzle cube | Tile +1 +0 +0 0 1",
+        "Puzzle cube | Tile +1 +0 -1 0 1",
+        "Puzzle cube | Tile +1 +1 -1 2 -1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | white",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 +1 +0 1 1",
+        "Puzzle cube | Tile +0 +1 -1 1 1",
+        "Puzzle cube | Tile +1 +1 +0 1 1",
+        "Puzzle cube | Tile +1 +1 -1 1 1",
+        "Puzzle cube | Tile -1 +0 +1 0 -1",
+        "Puzzle cube | Tile -1 +1 +0 1 1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Puzzle cube | yellow",
+      "status": "gltf_2_0_ready",
+      "user_count": 9,
+      "users_sample": [
+        "Puzzle cube | Tile +0 -1 +0 1 -1",
+        "Puzzle cube | Tile +0 -1 -1 1 -1",
+        "Puzzle cube | Tile +1 +0 +1 0 1",
+        "Puzzle cube | Tile +1 +1 +1 0 1",
+        "Puzzle cube | Tile +1 -1 +0 1 -1",
+        "Puzzle cube | Tile +1 -1 +1 0 1"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Right shelf | Black edge banding",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_RightWallShelf | Batched Black edge banding"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Right shelf | Black powder-coated steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_RightWallShelf | Batched Black powder-coated steel",
+        "Right shelf | Charm mounting arm"
+      ],
+      "double_sided": true,
+      "textures": [
+        "right_shelf_steel_basecolor.png",
+        "right_shelf_steel_normal.png",
+        "right_shelf_steel_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Right shelf | Dark nickel hardware",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_RightWallShelf | Batched Dark nickel hardware"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Right shelf | Smoked walnut veneer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_RightWallShelf | Batched Smoked walnut veneer"
+      ],
+      "double_sided": true,
+      "textures": [
+        "right_shelf_smoked_walnut_basecolor.png",
+        "right_shelf_smoked_walnut_normal.png",
+        "right_shelf_smoked_walnut_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Riser | Honey oak, satin oil",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Pegboard lower shelf | Honey-oak slab",
+        "Pegboard upper shelf | Honey-oak slab"
+      ],
+      "double_sided": true,
+      "textures": [
+        "pegboard_honey_oak_basecolor.png",
+        "pegboard_honey_oak_normal.png",
+        "pegboard_honey_oak_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Room | Matte unfinished floor",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Room | Floor slab"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "RootNode",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | RootNode"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "RootNode0",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | RootNode0"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Amber liquid tint",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Amber bottle | Subtle inner amber column"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Black label ink",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ShelfAmberBottle | Batched Black label ink"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Charcoal rubber seal",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Amber bottle | Rubber collar"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Honey brown glass",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Amber bottle | Thick-walled molded glass"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Knurled bronze cap",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Amber bottle | Knurled stopper core",
+        "OptMesh_ShelfBottleCap | Batched Knurled bronze cap"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_beadblast_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf bottle | Weathered kraft paper",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Amber bottle | Curved paper label"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_paper_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf charm | Dark face gasket",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Shelf charm | Lower jaw seam",
+        "Shelf charm | Short leather hanger"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf charm | Deep red lacquer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf charm | Small helmet body"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf charm | Oxidised bronze link",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf charm | Split ring"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf charm | Warm brass highlight",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf charm | Brass face inset"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Brushed nickel pivot",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ShelfDisplayHelmet | Batched Brushed nickel pivot"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Charcoal EPDM edging",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_ShelfDisplayHelmet | Batched Charcoal EPDM edging",
+        "OptMesh_ShelfHelmetVisor | Batched Charcoal EPDM edging"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Dark foam liner",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf helmet | Padded chin opening"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Recess and rivet slot",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ShelfDisplayHelmet | Batched Recess and rivet slot"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Rust-red enamel stripe",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ShelfDisplayHelmet | Batched Rust-red enamel stripe"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Smoke-tinted visor",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf helmet | Independent curved visor"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Shelf helmet | Smoky olive enamel",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Shelf helmet | Vented curved shell"
+      ],
+      "double_sided": true,
+      "textures": [
+        "shelf_helmet_enamel_basecolor.png",
+        "shelf_helmet_enamel_normal.png",
+        "shelf_helmet_enamel_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Succulent | Neutral ivory ceramic",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardSucculentPot | Neutral ivory ceramic"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Black flexible gasket",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_TWSCaseBody | Batched Black flexible gasket",
+        "OptMesh_TWSLeftEarbud | Batched Black flexible gasket",
+        "OptMesh_TWSRightEarbud | Batched Black flexible gasket",
+        "TWS case | Upper IP seal line"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Brushed graphite hinge",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_TWSCaseBody | Batched Brushed graphite hinge",
+        "OptMesh_TWSCaseLid | Batched Brushed graphite hinge",
+        "OptMesh_TWSLeftEarbud | Batched Brushed graphite hinge",
+        "OptMesh_TWSRightEarbud | Batched Brushed graphite hinge"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Case status indicator",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "TWS case | Front status indicator"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Charge pin gold",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_TWSCaseBody | Batched Charge pin gold",
+        "OptMesh_TWSLeftEarbud | Batched Charge pin gold",
+        "OptMesh_TWSRightEarbud | Batched Charge pin gold"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Clear molded polycarbonate",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "TWS case | Clear double-wall lower shell",
+        "TWS lid | Polished edge bead"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Exposed dark circuit board",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_TWSLeftEarbud | Batched Exposed dark circuit board",
+        "OptMesh_TWSRightEarbud | Batched Exposed dark circuit board",
+        "TWS case | Recessed USB-C tongue"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Graphite charging insert",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_TWSCaseBody | Batched Graphite charging insert"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Left porcelain marker",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "TWS left earbud | Side identifier dot"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Neutral smoked cap resin",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "TWS lid | Optical molded cover"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Nickel pin and microphone rim",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "OptMesh_TWSLeftEarbud | Batched Nickel pin and microphone rim",
+        "OptMesh_TWSRightEarbud | Batched Nickel pin and microphone rim",
+        "TWS case | Captive stainless hinge shaft"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Right red marker",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "TWS right earbud | Side identifier dot"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Soft-touch earbud body",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_TWSLeftEarbud | Batched Soft-touch earbud body",
+        "OptMesh_TWSRightEarbud | Batched Soft-touch earbud body"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_pbt_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "TWS | Transparent stem polymer",
+      "status": "gltf_transmission_threejs_physical_recommended",
+      "user_count": 2,
+      "users_sample": [
+        "TWS left earbud | Clear rounded stem jacket",
+        "TWS right earbud | Clear rounded stem jacket"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": true,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "transparency_spec": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.8796,
+            0.9216,
+            0.9387
+          ],
+          "roughness": 0.082,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.8796,
+            0.9216,
+            0.9387
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.082,
+          "thickness": 0.002,
+          "clearcoat": 0.25,
+          "clearcoatRoughness": 0.05,
+          "attenuationColor": "#e0ebf0",
+          "attenuationDistance": 0.18,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Transparent earbud stem jacket. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.082, thickness=0.002, castShadow=false."
+        }
+      }
+    },
+    {
+      "name": "Tapestry | Concealed pin steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Tapestry | Concealed left top pin",
+        "Tapestry | Concealed right top pin"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Tapestry | Cotton edge binding",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Tapestry | Sukuna \u2014 The King"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Tapestry | Printed matte cotton",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Tapestry | Sukuna \u2014 The King"
+      ],
+      "double_sided": true,
+      "textures": [
+        "Sukuna \u00b7 The King | Original supplied artwork",
+        "tapestry_cotton_weave_normal.png",
+        "tapestry_cotton_weave_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": true,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Trailing plant | Dark waxy green",
+      "status": "gltf_2_0_ready",
+      "user_count": 5,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine1 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine2 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine5 | Leaves (Dark waxy green)",
+        "Trailing plant | Heart-shaped leaf 27"
+      ],
+      "double_sided": true,
+      "textures": [
+        "leaf_dark_waxy_green_basecolor.png",
+        "leaf_dark_waxy_green_normal.png",
+        "leaf_dark_waxy_green_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "foliage_translucency_spec": {
+        "cycles_mix_fac": 0.2,
+        "has_translucent_bsdf": true,
+        "threejs_recommendation": "MeshPhysicalMaterial with doubleSided=true, sheen or transmission/thickness subtle backlight approximation, clearcoat=0.10"
+      }
+    },
+    {
+      "name": "Trailing plant | Deep mature green",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine1 | Leaves (Deep mature green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Deep mature green)",
+        "OptMesh_TrailingPlantVine5 | Leaves (Deep mature green)",
+        "Trailing plant | Heart-shaped leaf 31"
+      ],
+      "double_sided": true,
+      "textures": [
+        "leaf_deep_mature_green_basecolor.png",
+        "leaf_deep_mature_green_normal.png",
+        "leaf_deep_mature_green_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "foliage_translucency_spec": {
+        "cycles_mix_fac": 0.2,
+        "has_translucent_bsdf": true,
+        "threejs_recommendation": "MeshPhysicalMaterial with doubleSided=true, sheen or transmission/thickness subtle backlight approximation, clearcoat=0.10"
+      }
+    },
+    {
+      "name": "Trailing plant | Desaturated chartreuse midrib",
+      "status": "gltf_2_0_ready",
+      "user_count": 5,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine1 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine2 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine3 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine4 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine5 | Stems & veins (Desaturated chartreuse midrib)"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Trailing plant | Green-brown vine",
+      "status": "gltf_2_0_ready",
+      "user_count": 6,
+      "users_sample": [
+        "OptMesh_TrailingPlant | Stems & veins (Green-brown vine)",
+        "OptMesh_TrailingPlantVine1 | Stems & veins (Green-brown vine)",
+        "OptMesh_TrailingPlantVine2 | Stems & veins (Green-brown vine)",
+        "OptMesh_TrailingPlantVine3 | Stems & veins (Green-brown vine)",
+        "OptMesh_TrailingPlantVine4 | Stems & veins (Green-brown vine)",
+        "OptMesh_TrailingPlantVine5 | Stems & veins (Green-brown vine)"
+      ],
+      "double_sided": true,
+      "textures": [
+        "micrograin_vine_normal.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Trailing plant | Pale golden-green",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine1 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine2 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine5 | Leaves (Pale golden-green)"
+      ],
+      "double_sided": true,
+      "textures": [
+        "leaf_pale_golden_green_basecolor.png",
+        "leaf_pale_golden_green_normal.png",
+        "leaf_pale_golden_green_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "foliage_translucency_spec": {
+        "cycles_mix_fac": 0.2,
+        "has_translucent_bsdf": true,
+        "threejs_recommendation": "MeshPhysicalMaterial with doubleSided=true, sheen or transmission/thickness subtle backlight approximation, clearcoat=0.10"
+      }
+    },
+    {
+      "name": "Trailing plant | Tender lime growth",
+      "status": "gltf_2_0_ready",
+      "user_count": 13,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine2 | Leaves (Tender lime growth)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Tender lime growth)",
+        "Trailing plant | Heart-shaped leaf 01",
+        "Trailing plant | Heart-shaped leaf 37",
+        "Trailing vine | Crown leaf 01",
+        "Trailing vine | Crown leaf 02"
+      ],
+      "double_sided": true,
+      "textures": [
+        "leaf_tender_lime_growth_basecolor.png",
+        "leaf_tender_lime_growth_normal.png",
+        "leaf_tender_lime_growth_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "foliage_translucency_spec": {
+        "cycles_mix_fac": 0.2,
+        "has_translucent_bsdf": true,
+        "threejs_recommendation": "MeshPhysicalMaterial with doubleSided=true, sheen or transmission/thickness subtle backlight approximation, clearcoat=0.10"
+      }
+    },
+    {
+      "name": "Trailing plant | Warm olive",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "OptMesh_TrailingPlantVine4 | Leaves (Warm olive)",
+        "Trailing plant | Heart-shaped leaf 04",
+        "Trailing plant | Heart-shaped leaf 16",
+        "Trailing plant | Heart-shaped leaf 34"
+      ],
+      "double_sided": true,
+      "textures": [
+        "leaf_warm_olive_basecolor.png",
+        "leaf_warm_olive_normal.png",
+        "leaf_warm_olive_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      },
+      "foliage_translucency_spec": {
+        "cycles_mix_fac": 0.2,
+        "has_translucent_bsdf": true,
+        "threejs_recommendation": "MeshPhysicalMaterial with doubleSided=true, sheen or transmission/thickness subtle backlight approximation, clearcoat=0.10"
+      }
+    },
+    {
+      "name": "Vine | Warm ivory stoneware glaze",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Trailing vine | Glazed ceramic pot"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | Warm white bonnet stripes",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | Warm white bonnet stripes"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | accent",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | accent"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | alloy",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | alloy"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | glass",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | glass"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | paint",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | paint"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | rubber",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | rubber"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | steel",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | steel"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | trim",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | trim"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Vintage racer | white",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | white"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "VintageRacingCar | Carbon black number ink",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | Carbon black number ink"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "VintageRacingCar | Ivory racing ink",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_VintageRacingCar | Ivory racing ink"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Wall frames | Black archival paper mat",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ForestGuardianFrame | Black archival paper mat"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Wall frames | Dark hanger cleat",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_ForestGuardianFrame | Dark hanger cleat"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Wall | Warm neutral mineral paint",
+      "status": "gltf_2_0_ready",
+      "user_count": 3,
+      "users_sample": [
+        "Room | Ceiling slab",
+        "Room | Continuous main wall",
+        "Room | Right return wall"
+      ],
+      "double_sided": true,
+      "textures": [
+        "wall_mineral_paint_basecolor.png",
+        "wall_mineral_paint_normal.png",
+        "wall_mineral_paint_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Writing tools | Cut cedar",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "OptMesh_PegboardWritingTool02 | Cut cedar",
+        "Pencil 1 | Sharpened wood cone"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Writing tools | Ochre lacquer",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Writing tool 1 | Barrel"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Writing tools | Slate resin",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_PegboardWritingTool04 | Slate resin"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Carbon",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": false,
+      "textures": [
+        "carbon",
+        "carbon_normal"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Glass",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Lens",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Lens_Red",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Mesh_Hex",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": true,
+      "textures": [
+        "car_mesh_hex_rgba.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Opaque_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": true,
+      "textures": [
+        "yellow_car_body_opaque_basecolor.png",
+        "yellow_car_body_opaque_emissive.png",
+        "yellow_car_body_opaque_normal.png",
+        "yellow_car_body_opaque_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Paint_Silver",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Body"
+      ],
+      "double_sided": false,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": true,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Steering_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "Yellow supercar | Steering_Wheel"
+      ],
+      "double_sided": true,
+      "textures": [
+        "yellow_car_steering_basecolor.png",
+        "yellow_car_steering_normal.png",
+        "yellow_car_steering_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Wheel_FR_Tire_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Yellow supercar | Wheel_FL",
+        "Yellow supercar | Wheel_FR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "yellow_car_wheel_fr_tire_basecolor.png",
+        "yellow_car_wheel_fr_tire_normal.png",
+        "yellow_car_wheel_fr_tire_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Wheel_Metal_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 4,
+      "users_sample": [
+        "Yellow supercar | Wheel_FL",
+        "Yellow supercar | Wheel_FR",
+        "Yellow supercar | Wheel_RL",
+        "Yellow supercar | Wheel_RR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "yellow_car_wheel_metal_basecolor.png",
+        "yellow_car_wheel_metal_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "Yellow supercar | Wheel_RR_Tire_Atlas",
+      "status": "gltf_2_0_ready",
+      "user_count": 2,
+      "users_sample": [
+        "Yellow supercar | Wheel_RL",
+        "Yellow supercar | Wheel_RR"
+      ],
+      "double_sided": true,
+      "textures": [
+        "yellow_car_wheel_rr_tire_basecolor.png",
+        "yellow_car_wheel_rr_tire_normal.png",
+        "yellow_car_wheel_rr_tire_orm.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "NORMAL_MAP",
+        "OUTPUT_MATERIAL",
+        "SEPARATE_COLOR",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "YellowSportsCar | Carbon black number ink",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "YellowSportsCar | Side race number 28"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "YellowSportsCar | Ivory racing ink",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "YellowSportsCar | Side racing roundel"
+      ],
+      "double_sided": true,
+      "textures": [],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    },
+    {
+      "name": "material.001",
+      "status": "gltf_2_0_ready",
+      "user_count": 1,
+      "users_sample": [
+        "OptMesh_GokuRigPlacement | material.001"
+      ],
+      "double_sided": true,
+      "textures": [
+        "goku_hair_albedo.png"
+      ],
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "OUTPUT_MATERIAL",
+        "TEX_IMAGE",
+        "UVMAP"
+      ],
+      "unsupported_nodes": [],
+      "extensions": {
+        "KHR_materials_transmission": false,
+        "KHR_materials_clearcoat": false,
+        "KHR_materials_sheen": false,
+        "KHR_materials_anisotropy": false
+      }
+    }
+  ]
+}

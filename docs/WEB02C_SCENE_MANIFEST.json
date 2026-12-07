@@ -1,0 +1,315 @@
+{
+  "phase": "WEB02C",
+  "blend_file": "blender/WEB02C_Web_Materials.blend",
+  "scene": "R04A | Final Composition Refinement",
+  "frame": 0,
+  "camera_locked_verified": true,
+  "hero_camera": {
+    "matrix": [
+      [
+        0.867966,
+        -0.08511,
+        -0.489276,
+        -0.525422
+      ],
+      [
+        -0.496624,
+        -0.148749,
+        -0.855125,
+        -1.20041
+      ],
+      [
+        0.0,
+        0.985206,
+        -0.171377,
+        0.835136
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 26.877253,
+    "shift": [
+      0.0,
+      0.0
+    ],
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "sensor_fit": "HORIZONTAL",
+    "clip_start": 0.025,
+    "clip_end": 30.0,
+    "dof_use": true,
+    "dof_fstop": 4.0,
+    "dof_focus_object": "Focus_R04C_Monitor_Left_Center",
+    "res_x": 1920,
+    "res_y": 1080
+  },
+  "totals": {
+    "objects": 471,
+    "object_types": {
+      "MESH": 372,
+      "EMPTY": 83,
+      "CURVE": 7,
+      "FONT": 2,
+      "CAMERA": 1,
+      "LIGHT": 6
+    },
+    "unique_mesh_datablocks": 295,
+    "evaluated_triangles": 296437,
+    "evaluated_vertices": 218598,
+    "estimated_material_primitives": 416,
+    "active_materials": 214,
+    "active_textures": 121,
+    "controllers_total": 70,
+    "non_unit_scale_objects_remaining": 11
+  },
+  "delta_vs_web02b": {
+    "triangles": 0,
+    "primitives": -158,
+    "materials": -96,
+    "textures": 64,
+    "uncompressed_vram_mb": 24.22,
+    "non_unit_scales": -13
+  },
+  "per_root_controller": {
+    "CTRL_CasedSportsCar": {
+      "objects": 6,
+      "eval_tris": 28387,
+      "primitives": 16
+    },
+    "CTRL_DeskDiary": {
+      "objects": 5,
+      "eval_tris": 8750,
+      "primitives": 5
+    },
+    "CTRL_DeskLamp": {
+      "objects": 7,
+      "eval_tris": 8044,
+      "primitives": 9
+    },
+    "CTRL_DeskMat": {
+      "objects": 1,
+      "eval_tris": 444,
+      "primitives": 3
+    },
+    "CTRL_DeskSurface": {
+      "objects": 3,
+      "eval_tris": 8268,
+      "primitives": 3
+    },
+    "CTRL_DiaryPen": {
+      "objects": 4,
+      "eval_tris": 1888,
+      "primitives": 4
+    },
+    "CTRL_DisplayCase": {
+      "objects": 4,
+      "eval_tris": 1412,
+      "primitives": 4
+    },
+    "CTRL_ForestGuardianFrame": {
+      "objects": 6,
+      "eval_tris": 1336,
+      "primitives": 6
+    },
+    "CTRL_GokuCollectible": {
+      "objects": 18,
+      "eval_tris": 20933,
+      "primitives": 18
+    },
+    "CTRL_Laptop": {
+      "objects": 13,
+      "eval_tris": 18348,
+      "primitives": 17
+    },
+    "CTRL_MechanicalKeyboard": {
+      "objects": 9,
+      "eval_tris": 28596,
+      "primitives": 9
+    },
+    "CTRL_Mouse": {
+      "objects": 5,
+      "eval_tris": 6300,
+      "primitives": 5
+    },
+    "CTRL_PuzzleCube": {
+      "objects": 81,
+      "eval_tris": 3564,
+      "primitives": 81
+    },
+    "CTRL_RightWallShelf": {
+      "objects": 25,
+      "eval_tris": 11576,
+      "primitives": 25
+    },
+    "CTRL_TWSChargingCase": {
+      "objects": 28,
+      "eval_tris": 14152,
+      "primitives": 28
+    },
+    "CTRL_Tapestry": {
+      "objects": 3,
+      "eval_tris": 5720,
+      "primitives": 4
+    },
+    "CTRL_UltrawideMonitor": {
+      "objects": 13,
+      "eval_tris": 8868,
+      "primitives": 15
+    },
+    "CTRL_VintageRacingCar": {
+      "objects": 11,
+      "eval_tris": 8931,
+      "primitives": 11
+    },
+    "CTRL_WallPegboard": {
+      "objects": 125,
+      "eval_tris": 81616,
+      "primitives": 129
+    },
+    "CTRL_YellowSportsCar": {
+      "objects": 8,
+      "eval_tris": 29174,
+      "primitives": 18
+    },
+    "UNPARENTED": {
+      "objects": 6,
+      "eval_tris": 130,
+      "primitives": 6
+    }
+  },
+  "non_unit_scale_objects": [
+    {
+      "object": "CTRL_TrailingPlantVine1",
+      "type": "EMPTY",
+      "scale": [
+        0.78,
+        0.78,
+        0.78
+      ]
+    },
+    {
+      "object": "CTRL_TrailingPlantVine4",
+      "type": "EMPTY",
+      "scale": [
+        0.78,
+        0.78,
+        0.78
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 01",
+      "type": "MESH",
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 02",
+      "type": "MESH",
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 03",
+      "type": "MESH",
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 04",
+      "type": "MESH",
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 05",
+      "type": "MESH",
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 06",
+      "type": "MESH",
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 07",
+      "type": "MESH",
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 08",
+      "type": "MESH",
+      "scale": [
+        0.89,
+        0.89,
+        0.89
+      ]
+    },
+    {
+      "object": "Trailing vine | Crown leaf 09",
+      "type": "MESH",
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ]
+    }
+  ],
+  "purged_orphans": {
+    "materials": 0,
+    "images": 0,
+    "meshes": 0
+  },
+  "runtime_instancing_opportunities": [
+    {
+      "group": "Puzzle Cube (27 cubies)",
+      "current_primitives": 81,
+      "potential_instanced_draw_calls": 2,
+      "notes": "Preserved as 27 independent animatable cubies in Blender; can be instanced or kept individual in Three.js for Rubik rotations."
+    },
+    {
+      "group": "Trailing Plant Crown Leaves (10 shared mesh users)",
+      "current_primitives": 10,
+      "potential_instanced_draw_calls": 1,
+      "notes": "10 objects share 1 mesh datablock with uniform scales; directly converts to Three.js InstancedMesh."
+    },
+    {
+      "group": "Miniature Car Wheels (4 pairs sharing FR/RR meshes)",
+      "current_primitives": 16,
+      "potential_instanced_draw_calls": 4,
+      "notes": "FL/FR share Wheel_FR mesh and RL/RR share Wheel_RR mesh across both cars while retaining independent wheel-spin transforms."
+    }
+  ],
+  "embedded_notes_preserved": [
+    "03F | Wallpaper source and replacement",
+    "R02 | Asset sources and licence"
+  ],
+  "utility_lighting_preserved": []
+}

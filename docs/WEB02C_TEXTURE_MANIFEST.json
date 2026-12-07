@@ -1,0 +1,2093 @@
+{
+  "phase": "WEB02C",
+  "blend_file": "blender/WEB02C_Web_Materials.blend",
+  "baked_textures_dir": "blender/_exports/web02c_baked_textures",
+  "total_textures": 121,
+  "baked_textures_count": 100,
+  "preserved_original_textures_count": 21,
+  "total_packed_mb": 24.04,
+  "total_uncompressed_vram_mb_no_mips": 159.28,
+  "total_uncompressed_vram_mb_with_mips": 212.37,
+  "estimated_ktx2_vram_mb_no_mips": 32.42,
+  "estimated_ktx2_vram_mb_with_mips": 43.23,
+  "estimation_note": "KTX2 GPU VRAM figures are engineering estimates (UASTC ~1 B/px for normals/ORM/hero artwork, ETC1S ~0.5 B/px for standard color maps); actual WEB02D export sizes will be measured after gltf-transform compression.",
+  "textures": [
+    {
+      "name": "266c56ccd56737d6",
+      "resolution": "64x64",
+      "width": 64,
+      "height": 64,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 241,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 16384,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 2048,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Potting soil"
+      ]
+    },
+    {
+      "name": "Image_1.001",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 137403,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_0"
+      ]
+    },
+    {
+      "name": "Image_10",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 37229,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_9"
+      ]
+    },
+    {
+      "name": "Image_11",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 45841,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_10"
+      ]
+    },
+    {
+      "name": "Image_12",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 13338,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_11"
+      ]
+    },
+    {
+      "name": "Image_2.001",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 34481,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_1"
+      ]
+    },
+    {
+      "name": "Image_3.001",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 126730,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_12",
+        "Mat_2"
+      ]
+    },
+    {
+      "name": "Image_4",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 32778,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_3"
+      ]
+    },
+    {
+      "name": "Image_5.001",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 138681,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_4"
+      ]
+    },
+    {
+      "name": "Image_6",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 95151,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_5"
+      ]
+    },
+    {
+      "name": "Image_7",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 140881,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_6"
+      ]
+    },
+    {
+      "name": "Image_8",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 113637,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_7"
+      ]
+    },
+    {
+      "name": "Image_9",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 40657,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Mat_8"
+      ]
+    },
+    {
+      "name": "Personal drawing | Blank natural note",
+      "resolution": "96x96",
+      "width": 96,
+      "height": 96,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 0,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 36864,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 4608,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Pegboard paper | PegboardNote03 artwork"
+      ]
+    },
+    {
+      "name": "Personal drawing | Sketch 01 (original)",
+      "resolution": "1220x881",
+      "width": 1220,
+      "height": 881,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1468368,
+      "disk_png_bytes": 1468368,
+      "uncompressed_rgba8_vram_bytes": 4299280,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1074820,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Pegboard paper | PegboardSketch01 artwork"
+      ]
+    },
+    {
+      "name": "Sukuna \u00b7 The King | Original supplied artwork",
+      "resolution": "1086x1448",
+      "width": 1086,
+      "height": 1448,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 3686435,
+      "disk_png_bytes": 3686435,
+      "uncompressed_rgba8_vram_bytes": 6290112,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1572528,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Tapestry | Printed matte cotton"
+      ]
+    },
+    {
+      "name": "Wallpaper | Night Transit",
+      "resolution": "1428x992",
+      "width": 1428,
+      "height": 992,
+      "colorspace": "sRGB",
+      "format": "JPEG",
+      "packed_bytes": 648941,
+      "disk_png_bytes": 648941,
+      "uncompressed_rgba8_vram_bytes": 5666304,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1416576,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Display | Laptop Content"
+      ]
+    },
+    {
+      "name": "Wallpaper | Observatory Terrace",
+      "resolution": "1933x813",
+      "width": 1933,
+      "height": 813,
+      "colorspace": "sRGB",
+      "format": "JPEG",
+      "packed_bytes": 611563,
+      "disk_png_bytes": 611563,
+      "uncompressed_rgba8_vram_bytes": 6286116,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1571529,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Display | Ultrawide Monitor Content"
+      ]
+    },
+    {
+      "name": "c0f0cdc88e79ddda",
+      "resolution": "64x64",
+      "width": 64,
+      "height": 64,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 239,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 16384,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 2048,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Glaucous succulent leaves"
+      ]
+    },
+    {
+      "name": "car_mesh_hex_rgba.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 3701,
+      "disk_png_bytes": 3701,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Mesh_Hex",
+        "Yellow supercar | Mesh_Hex"
+      ]
+    },
+    {
+      "name": "carbon",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "JPEG",
+      "packed_bytes": 4175,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Cased sports car | Carbon",
+        "Yellow supercar | Carbon"
+      ]
+    },
+    {
+      "name": "carbon_normal",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "JPEG",
+      "packed_bytes": 16844,
+      "disk_png_bytes": null,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": false,
+      "used_by_materials": [
+        "Cased sports car | Carbon",
+        "Yellow supercar | Carbon"
+      ]
+    },
+    {
+      "name": "cased_car_body_opaque_basecolor.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 339595,
+      "disk_png_bytes": 339595,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_body_opaque_emissive.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 12182,
+      "disk_png_bytes": 12182,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_body_opaque_normal.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 562098,
+      "disk_png_bytes": 562098,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1048576,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_body_opaque_orm.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 315822,
+      "disk_png_bytes": 315822,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1048576,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_steering_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 20209,
+      "disk_png_bytes": 20209,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_steering_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 76264,
+      "disk_png_bytes": 76264,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_steering_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 5867,
+      "disk_png_bytes": 5867,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_fr_tire_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 94470,
+      "disk_png_bytes": 94470,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_fr_tire_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 265211,
+      "disk_png_bytes": 265211,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_fr_tire_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 25162,
+      "disk_png_bytes": 25162,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_metal_basecolor.png",
+      "resolution": "256x64",
+      "width": 256,
+      "height": 64,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1068,
+      "disk_png_bytes": 1068,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_Metal_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_metal_orm.png",
+      "resolution": "256x64",
+      "width": 256,
+      "height": 64,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 698,
+      "disk_png_bytes": 698,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 16384,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_Metal_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_rr_tire_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 99271,
+      "disk_png_bytes": 99271,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_rr_tire_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 277014,
+      "disk_png_bytes": 277014,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "cased_car_wheel_rr_tire_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 28532,
+      "disk_png_bytes": 28532,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "desk_cutting_mat_basecolor.png",
+      "resolution": "2048x1024",
+      "width": 2048,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1960485,
+      "disk_png_bytes": 1960485,
+      "uncompressed_rgba8_vram_bytes": 8388608,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 2097152,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk Mat | Matte self-healing green surface"
+      ]
+    },
+    {
+      "name": "desk_cutting_mat_normal.png",
+      "resolution": "512x256",
+      "width": 512,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 2428,
+      "disk_png_bytes": 2428,
+      "uncompressed_rgba8_vram_bytes": 524288,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk Mat | Matte self-healing green surface"
+      ]
+    },
+    {
+      "name": "desk_lamp_diffuser_emissive.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 49835,
+      "disk_png_bytes": 49835,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Phase 2 | Lamp diffuser glow"
+      ]
+    },
+    {
+      "name": "desk_oiled_oak_basecolor.png",
+      "resolution": "2048x1024",
+      "width": 2048,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1974173,
+      "disk_png_bytes": 1974173,
+      "uncompressed_rgba8_vram_bytes": 8388608,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 2097152,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk | Natural oiled oak"
+      ]
+    },
+    {
+      "name": "desk_oiled_oak_normal.png",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 63424,
+      "disk_png_bytes": 63424,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk | Natural oiled oak"
+      ]
+    },
+    {
+      "name": "desk_oiled_oak_orm.png",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 341274,
+      "disk_png_bytes": 341274,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk | Natural oiled oak"
+      ]
+    },
+    {
+      "name": "forest_guardian_print_graded_basecolor.png",
+      "resolution": "537x718",
+      "width": 537,
+      "height": 718,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 695564,
+      "disk_png_bytes": 695564,
+      "uncompressed_rgba8_vram_bytes": 1542264,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 385566,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Forest Guardian | Replaceable printed image"
+      ]
+    },
+    {
+      "name": "forest_guardian_walnut_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 21172,
+      "disk_png_bytes": 21172,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Forest Guardian | Blackened walnut"
+      ]
+    },
+    {
+      "name": "forest_guardian_walnut_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 5435,
+      "disk_png_bytes": 5435,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Forest Guardian | Blackened walnut"
+      ]
+    },
+    {
+      "name": "goku_hair_albedo.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 36401,
+      "disk_png_bytes": 36401,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "material.001"
+      ]
+    },
+    {
+      "name": "hp_el101_brushed_normal_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 332161,
+      "disk_png_bytes": 332161,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Brushed aluminium slider"
+      ]
+    },
+    {
+      "name": "hp_el101_leather_normal_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 596175,
+      "disk_png_bytes": 596175,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Protein leather over memory foam"
+      ]
+    },
+    {
+      "name": "hp_el101_leather_tinted_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 211502,
+      "disk_png_bytes": 211502,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Protein leather over memory foam"
+      ]
+    },
+    {
+      "name": "hp_el101_metal_tinted_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 218858,
+      "disk_png_bytes": 218858,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Brushed aluminium slider"
+      ]
+    },
+    {
+      "name": "hp_el101_plastic_tinted_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 197653,
+      "disk_png_bytes": 197653,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Matte polycarbonate (slate grey)"
+      ]
+    },
+    {
+      "name": "hp_el101_scrim_left_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 188796,
+      "disk_png_bytes": 188796,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Fabric scrim, left (L)"
+      ]
+    },
+    {
+      "name": "hp_el101_scrim_normal_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 604493,
+      "disk_png_bytes": 604493,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Fabric scrim, right (R)"
+      ]
+    },
+    {
+      "name": "hp_el101_scrim_right_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 189575,
+      "disk_png_bytes": 189575,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Fabric scrim, right (R)"
+      ]
+    },
+    {
+      "name": "hp_el101_soft_normal_512.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 518975,
+      "disk_png_bytes": 518975,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Matte polycarbonate (slate grey)"
+      ]
+    },
+    {
+      "name": "hp_port_1643_128.png",
+      "resolution": "128x128",
+      "width": 128,
+      "height": 128,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1034,
+      "disk_png_bytes": 1034,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Nickel-plated steel"
+      ]
+    },
+    {
+      "name": "hp_port_2ff4_128.png",
+      "resolution": "128x128",
+      "width": 128,
+      "height": 128,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1032,
+      "disk_png_bytes": 1032,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Status LED (lit)"
+      ]
+    },
+    {
+      "name": "hp_port_3627_128.png",
+      "resolution": "128x128",
+      "width": 128,
+      "height": 128,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1034,
+      "disk_png_bytes": 1034,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Port interior"
+      ]
+    },
+    {
+      "name": "hp_port_feb9_128.png",
+      "resolution": "128x128",
+      "width": 128,
+      "height": 128,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1034,
+      "disk_png_bytes": 1034,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Over-ear | Button rubber"
+      ]
+    },
+    {
+      "name": "leaf_dark_waxy_green_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 20957,
+      "disk_png_bytes": 20957,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Dark waxy green"
+      ]
+    },
+    {
+      "name": "leaf_dark_waxy_green_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 63308,
+      "disk_png_bytes": 63308,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Dark waxy green"
+      ]
+    },
+    {
+      "name": "leaf_dark_waxy_green_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 59492,
+      "disk_png_bytes": 59492,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Dark waxy green"
+      ]
+    },
+    {
+      "name": "leaf_deep_mature_green_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 29334,
+      "disk_png_bytes": 29334,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Deep mature green"
+      ]
+    },
+    {
+      "name": "leaf_deep_mature_green_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 63160,
+      "disk_png_bytes": 63160,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Deep mature green"
+      ]
+    },
+    {
+      "name": "leaf_deep_mature_green_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 59492,
+      "disk_png_bytes": 59492,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Deep mature green"
+      ]
+    },
+    {
+      "name": "leaf_pale_golden_green_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 28177,
+      "disk_png_bytes": 28177,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Pale golden-green"
+      ]
+    },
+    {
+      "name": "leaf_pale_golden_green_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 62643,
+      "disk_png_bytes": 62643,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Pale golden-green"
+      ]
+    },
+    {
+      "name": "leaf_pale_golden_green_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 59492,
+      "disk_png_bytes": 59492,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Pale golden-green"
+      ]
+    },
+    {
+      "name": "leaf_tender_lime_growth_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 33246,
+      "disk_png_bytes": 33246,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Tender lime growth"
+      ]
+    },
+    {
+      "name": "leaf_tender_lime_growth_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 62586,
+      "disk_png_bytes": 62586,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Tender lime growth"
+      ]
+    },
+    {
+      "name": "leaf_tender_lime_growth_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 59492,
+      "disk_png_bytes": 59492,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Tender lime growth"
+      ]
+    },
+    {
+      "name": "leaf_warm_olive_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 29429,
+      "disk_png_bytes": 29429,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Warm olive"
+      ]
+    },
+    {
+      "name": "leaf_warm_olive_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 62892,
+      "disk_png_bytes": 62892,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Warm olive"
+      ]
+    },
+    {
+      "name": "leaf_warm_olive_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 59492,
+      "disk_png_bytes": 59492,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Warm olive"
+      ]
+    },
+    {
+      "name": "lightbar_brushed_alu_orm.png",
+      "resolution": "512x256",
+      "width": 512,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 98033,
+      "disk_png_bytes": 98033,
+      "uncompressed_rgba8_vram_bytes": 524288,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Light bar | Brushed warm aluminum"
+      ]
+    },
+    {
+      "name": "micrograin_beadblast_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 1500,
+      "disk_png_bytes": 1500,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk lamp | Matte black coated aluminum",
+        "Desk pen | Black satin lacquer",
+        "Laptop | Bead-blasted graphite aluminum",
+        "Shelf bottle | Knurled bronze cap"
+      ]
+    },
+    {
+      "name": "micrograin_paper_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 1500,
+      "disk_png_bytes": 1500,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Diary | Natural cream page edges",
+        "Notebook | Unprinted cream paperboard",
+        "Pegboard paper | PegboardNote02 artwork",
+        "Pegboard paper | PegboardNote03 artwork",
+        "Pegboard paper | PegboardSketch01 artwork",
+        "Shelf bottle | Weathered kraft paper"
+      ]
+    },
+    {
+      "name": "micrograin_pbt_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 1500,
+      "disk_png_bytes": 1500,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Keyboard | Deep-violet PBT",
+        "Keyboard | Lavender PBT",
+        "Keyboard | Warm off-white PBT",
+        "Laptop | Low-profile charcoal keycaps",
+        "Mouse | Matte charcoal polymer",
+        "Shelf helmet | Dark foam liner",
+        "TWS | Graphite charging insert",
+        "TWS | Soft-touch earbud body"
+      ]
+    },
+    {
+      "name": "micrograin_vine_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 61587,
+      "disk_png_bytes": 61587,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Trailing plant | Green-brown vine"
+      ]
+    },
+    {
+      "name": "notebook_printed_cover_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 21809,
+      "disk_png_bytes": 21809,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Notebook | Printed cream paperboard"
+      ]
+    },
+    {
+      "name": "notebook_printed_cover_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 221570,
+      "disk_png_bytes": 221570,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Notebook | Printed cream paperboard"
+      ]
+    },
+    {
+      "name": "pegboard_birch_core_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 51757,
+      "disk_png_bytes": 51757,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Pegboard | Exposed birch core"
+      ]
+    },
+    {
+      "name": "pegboard_honey_oak_basecolor.png",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 75918,
+      "disk_png_bytes": 75918,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Riser | Honey oak, satin oil"
+      ]
+    },
+    {
+      "name": "pegboard_honey_oak_normal.png",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 39639,
+      "disk_png_bytes": 39639,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Riser | Honey oak, satin oil"
+      ]
+    },
+    {
+      "name": "pegboard_honey_oak_orm.png",
+      "resolution": "1024x512",
+      "width": 1024,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 39741,
+      "disk_png_bytes": 39741,
+      "uncompressed_rgba8_vram_bytes": 2097152,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Riser | Honey oak, satin oil"
+      ]
+    },
+    {
+      "name": "pegboard_laminated_birch_basecolor.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 255382,
+      "disk_png_bytes": 255382,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Pegboard | Warm laminated birch"
+      ]
+    },
+    {
+      "name": "pegboard_laminated_birch_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 203188,
+      "disk_png_bytes": 203188,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Pegboard | Warm laminated birch"
+      ]
+    },
+    {
+      "name": "pegboard_laminated_birch_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 184370,
+      "disk_png_bytes": 184370,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Pegboard | Warm laminated birch"
+      ]
+    },
+    {
+      "name": "pegboard_note02_composed_basecolor.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 747324,
+      "disk_png_bytes": 747324,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Pegboard paper | PegboardNote02 artwork"
+      ]
+    },
+    {
+      "name": "powder_coated_steel_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 15772,
+      "disk_png_bytes": 15772,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk frame | Matte black powder-coated steel"
+      ]
+    },
+    {
+      "name": "powder_coated_steel_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 192108,
+      "disk_png_bytes": 192108,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Desk frame | Matte black powder-coated steel"
+      ]
+    },
+    {
+      "name": "right_shelf_smoked_walnut_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 96180,
+      "disk_png_bytes": 96180,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Smoked walnut veneer"
+      ]
+    },
+    {
+      "name": "right_shelf_smoked_walnut_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 140109,
+      "disk_png_bytes": 140109,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Smoked walnut veneer"
+      ]
+    },
+    {
+      "name": "right_shelf_smoked_walnut_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 102993,
+      "disk_png_bytes": 102993,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Smoked walnut veneer"
+      ]
+    },
+    {
+      "name": "right_shelf_steel_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 126768,
+      "disk_png_bytes": 126768,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Black powder-coated steel"
+      ]
+    },
+    {
+      "name": "right_shelf_steel_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 246250,
+      "disk_png_bytes": 246250,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Black powder-coated steel"
+      ]
+    },
+    {
+      "name": "right_shelf_steel_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 187216,
+      "disk_png_bytes": 187216,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Right shelf | Black powder-coated steel"
+      ]
+    },
+    {
+      "name": "shelf_helmet_enamel_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 100619,
+      "disk_png_bytes": 100619,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Shelf helmet | Smoky olive enamel"
+      ]
+    },
+    {
+      "name": "shelf_helmet_enamel_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 35924,
+      "disk_png_bytes": 35924,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Shelf helmet | Smoky olive enamel"
+      ]
+    },
+    {
+      "name": "shelf_helmet_enamel_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 148942,
+      "disk_png_bytes": 148942,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Shelf helmet | Smoky olive enamel"
+      ]
+    },
+    {
+      "name": "tapestry_cotton_weave_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 505500,
+      "disk_png_bytes": 505500,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Tapestry | Printed matte cotton"
+      ]
+    },
+    {
+      "name": "tapestry_cotton_weave_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 200573,
+      "disk_png_bytes": 200573,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Tapestry | Printed matte cotton"
+      ]
+    },
+    {
+      "name": "wall_mineral_paint_basecolor.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 265045,
+      "disk_png_bytes": 265045,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Wall | Warm neutral mineral paint"
+      ]
+    },
+    {
+      "name": "wall_mineral_paint_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 55551,
+      "disk_png_bytes": 55551,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Wall | Warm neutral mineral paint"
+      ]
+    },
+    {
+      "name": "wall_mineral_paint_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 182629,
+      "disk_png_bytes": 182629,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Wall | Warm neutral mineral paint"
+      ]
+    },
+    {
+      "name": "yellow_car_body_opaque_basecolor.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 337618,
+      "disk_png_bytes": 337618,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 524288,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_body_opaque_emissive.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 13127,
+      "disk_png_bytes": 13127,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_body_opaque_normal.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 539924,
+      "disk_png_bytes": 539924,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1048576,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_body_opaque_orm.png",
+      "resolution": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 317306,
+      "disk_png_bytes": 317306,
+      "uncompressed_rgba8_vram_bytes": 4194304,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 1048576,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Opaque_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_steering_basecolor.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 20239,
+      "disk_png_bytes": 20239,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 32768,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_steering_normal.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 76818,
+      "disk_png_bytes": 76818,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_steering_orm.png",
+      "resolution": "256x256",
+      "width": 256,
+      "height": 256,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 5575,
+      "disk_png_bytes": 5575,
+      "uncompressed_rgba8_vram_bytes": 262144,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 65536,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Steering_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_fr_tire_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 93355,
+      "disk_png_bytes": 93355,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_fr_tire_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 269639,
+      "disk_png_bytes": 269639,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_fr_tire_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 27071,
+      "disk_png_bytes": 27071,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_FR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_metal_basecolor.png",
+      "resolution": "256x64",
+      "width": 256,
+      "height": 64,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 1070,
+      "disk_png_bytes": 1070,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 8192,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_Metal_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_metal_orm.png",
+      "resolution": "256x64",
+      "width": 256,
+      "height": 64,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 700,
+      "disk_png_bytes": 700,
+      "uncompressed_rgba8_vram_bytes": 65536,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 16384,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_Metal_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_rr_tire_basecolor.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "sRGB",
+      "format": "PNG",
+      "packed_bytes": 99265,
+      "disk_png_bytes": 99265,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "ETC1S (BC1/BC7 ~0.5 B/px)",
+      "estimated_ktx2_vram_bytes": 131072,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_rr_tire_normal.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 281537,
+      "disk_png_bytes": 281537,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ]
+    },
+    {
+      "name": "yellow_car_wheel_rr_tire_orm.png",
+      "resolution": "512x512",
+      "width": 512,
+      "height": 512,
+      "colorspace": "Non-Color",
+      "format": "PNG",
+      "packed_bytes": 26927,
+      "disk_png_bytes": 26927,
+      "uncompressed_rgba8_vram_bytes": 1048576,
+      "estimated_ktx2_profile": "UASTC (BC7 ~1 B/px)",
+      "estimated_ktx2_vram_bytes": 262144,
+      "is_web02c_baked": true,
+      "used_by_materials": [
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ]
+    }
+  ]
+}

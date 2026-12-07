@@ -1,0 +1,3941 @@
+{
+  "schema_version": "1.0",
+  "phase": "WEB02A",
+  "source_scene": "R04A | Final Composition Refinement",
+  "frame": 0,
+  "render_output": {
+    "resolution_x": 1920,
+    "resolution_y": 1080,
+    "resolution_percentage": 100,
+    "pixel_aspect_x": 1.0,
+    "pixel_aspect_y": 1.0,
+    "aspect_ratio": 1.777778,
+    "aspect_label": "16:9",
+    "use_border": false,
+    "use_crop_to_border": false
+  },
+  "approved_hero_camera": {
+    "name": "Camera_R04C_A | Reference Match",
+    "data_name": "Lens_R04C_A | Reference Match",
+    "collection": [
+      "25  R04C Left-side Hero Tests"
+    ],
+    "is_approved_hero": true,
+    "lens_mm": 26.877253,
+    "lens_unit": "MILLIMETERS",
+    "sensor_fit": "HORIZONTAL",
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "clip_start_m": 0.025,
+    "clip_end_m": 30.0,
+    "hfov_deg_16x9": 67.621335,
+    "vfov_deg_16x9": 41.284049,
+    "blender": {
+      "world_matrix_4x4": [
+        [
+          0.867966,
+          -0.08511,
+          -0.489276,
+          -0.525422
+        ],
+        [
+          -0.496624,
+          -0.148749,
+          -0.855125,
+          -1.20041
+        ],
+        [
+          0.0,
+          0.985206,
+          -0.171377,
+          0.835136
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position": [
+        -0.525422,
+        -1.20041,
+        0.835136
+      ],
+      "rotation_euler_xyz_rad": [
+        1.743023,
+        -0.0,
+        -0.519705
+      ],
+      "rotation_euler_xyz_deg": [
+        99.867884,
+        -1e-06,
+        -29.776879
+      ],
+      "quaternion_wxyz": [
+        0.622061,
+        0.73961,
+        -0.196635,
+        -0.165383
+      ],
+      "forward": [
+        0.489276,
+        0.855125,
+        0.171377
+      ],
+      "up": [
+        -0.08511,
+        -0.148749,
+        0.985206
+      ],
+      "right": [
+        0.867966,
+        -0.496624,
+        0.0
+      ],
+      "look_at_at_focus_dist": [
+        0.022466,
+        -0.242849,
+        1.027042
+      ]
+    },
+    "threejs_y_up": {
+      "world_matrix_4x4": [
+        [
+          0.867966,
+          -0.08511,
+          -0.489276,
+          -0.525422
+        ],
+        [
+          0.0,
+          0.985206,
+          -0.171377,
+          0.835136
+        ],
+        [
+          0.496624,
+          0.148749,
+          0.855125,
+          1.20041
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position": [
+        -0.525422,
+        0.835136,
+        1.20041
+      ],
+      "quaternion_xyzw": [
+        0.08312,
+        -0.255986,
+        0.022099,
+        0.962847
+      ],
+      "rotation_euler_yxz_deg": [
+        8.554451,
+        -30.146379,
+        4.937404
+      ],
+      "forward": [
+        0.489276,
+        0.171377,
+        -0.855125
+      ],
+      "up": [
+        -0.08511,
+        0.985206,
+        0.148749
+      ],
+      "right": [
+        0.867966,
+        0.0,
+        0.496624
+      ],
+      "look_at_at_focus_dist": [
+        0.022466,
+        1.027042,
+        0.242849
+      ],
+      "perspective_camera_fov_16x9": 41.284049
+    },
+    "depth_of_field": {
+      "use_dof": true,
+      "focus_object": "Focus_R04C_Monitor_Left_Center",
+      "focus_object_pos_blender": [
+        -0.12,
+        -0.174,
+        1.025
+      ],
+      "focus_object_pos_threejs": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "focus_distance_property_m": 1.10861,
+      "optical_axis_focus_depth_m": 1.10861,
+      "euclidean_focus_distance_m": 1.119791,
+      "aperture_fstop": 4.0,
+      "aperture_blades": 9,
+      "aperture_rotation_deg": 0.0,
+      "aperture_ratio": 1.0
+    }
+  },
+  "responsive_threejs_guidance": {
+    "sensor_fit_rule": "HORIZONTAL (36 mm sensor, HFOV = 67.621335 deg)",
+    "formula_aspect_lt_16_9": "vfov = 2 * atan(tan(degToRad(67.621335) / 2) / aspect)",
+    "formula_aspect_gte_16_9": "vfov = 41.284049 deg",
+    "recommended_threejs_near_m": 0.05,
+    "original_blender_near_m": 0.025,
+    "far_m": 30.0
+  },
+  "candidate_centered_cameras_for_intro_pan": [
+    {
+      "name": "Camera_Desk_Level_A | Subtle Low Angle",
+      "lens_mm": 45.0,
+      "vfov_deg_16x9": 25.360767,
+      "position_blender": [
+        0.00092,
+        -1.826983,
+        0.94
+      ],
+      "position_threejs": [
+        0.00092,
+        0.94,
+        1.826983
+      ],
+      "quaternion_threejs_xyzw": [
+        0.043619,
+        0.0,
+        0.0,
+        0.999048
+      ],
+      "euler_yxz_deg_threejs": [
+        4.999999,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.084394,
+        0.176553
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Desk_Level_B | Cinematic Low Angle",
+      "lens_mm": 40.0,
+      "vfov_deg_16x9": 28.409272,
+      "position_blender": [
+        0.00092,
+        -1.616818,
+        0.878
+      ],
+      "position_threejs": [
+        0.00092,
+        0.878,
+        1.616818
+      ],
+      "quaternion_threejs_xyzw": [
+        0.061049,
+        0.0,
+        0.0,
+        0.998135
+      ],
+      "euler_yxz_deg_threejs": [
+        7.000001,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.054871,
+        0.176322
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Desk_Level_C | Immersive Desk Level",
+      "lens_mm": 35.0,
+      "vfov_deg_16x9": 32.268802,
+      "position_blender": [
+        0.00092,
+        -1.447991,
+        0.833
+      ],
+      "position_threejs": [
+        0.00092,
+        0.833,
+        1.447991
+      ],
+      "quaternion_threejs_xyzw": [
+        0.087156,
+        0.0,
+        0.0,
+        0.996195
+      ],
+      "euler_yxz_deg_threejs": [
+        9.999998,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.056813,
+        0.178687
+      ],
+      "recommended_use": "Primary desk-level centered target"
+    },
+    {
+      "name": "Camera_Foreground_A | More Desk",
+      "lens_mm": 27.6,
+      "vfov_deg_16x9": 40.290904,
+      "position_blender": [
+        0.0,
+        -1.521,
+        1.241
+      ],
+      "position_threejs": [
+        0.0,
+        1.241,
+        1.521
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.019197,
+        0.0,
+        0.0,
+        0.999816
+      ],
+      "euler_yxz_deg_threejs": [
+        -2.200004,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.187803,
+        0.136231
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Foreground_B | Downward Refinement",
+      "lens_mm": 27.1,
+      "vfov_deg_16x9": 40.973008,
+      "position_blender": [
+        0.0,
+        -1.565,
+        1.236
+      ],
+      "position_threejs": [
+        0.0,
+        1.236,
+        1.565
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.028794,
+        0.0,
+        0.0,
+        0.999585
+      ],
+      "euler_yxz_deg_threejs": [
+        -3.300006,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.153639,
+        0.136607
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Foreground_C | Foreground Breathing Room",
+      "lens_mm": 26.5,
+      "vfov_deg_16x9": 41.821261,
+      "position_blender": [
+        0.0,
+        -1.62,
+        1.234
+      ],
+      "position_threejs": [
+        0.0,
+        1.234,
+        1.62
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.0349,
+        0.0,
+        0.0,
+        0.999391
+      ],
+      "euler_yxz_deg_threejs": [
+        -4.000004,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.130343,
+        0.13764
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Hero_Frame_000",
+      "lens_mm": 39.409477,
+      "vfov_deg_16x9": 28.817365,
+      "position_blender": [
+        0.00092,
+        -1.63,
+        1.081
+      ],
+      "position_threejs": [
+        0.00092,
+        1.081,
+        1.63
+      ],
+      "quaternion_threejs_xyzw": [
+        0.009599,
+        0.0,
+        0.0,
+        0.999954
+      ],
+      "euler_yxz_deg_threejs": [
+        1.099995,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.108924,
+        0.175707
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Hero_Frame_000_Lower",
+      "lens_mm": 39.409477,
+      "vfov_deg_16x9": 28.817365,
+      "position_blender": [
+        0.00092,
+        -1.554474,
+        1.01
+      ],
+      "position_threejs": [
+        0.00092,
+        1.01,
+        1.554474
+      ],
+      "quaternion_threejs_xyzw": [
+        0.024868,
+        0.0,
+        0.0,
+        0.999691
+      ],
+      "euler_yxz_deg_threejs": [
+        2.849999,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.078916,
+        0.170143
+      ],
+      "recommended_use": "Centered hero composition with clear typography band"
+    },
+    {
+      "name": "Camera_Hero_Frame_000_Refined",
+      "lens_mm": 39.409477,
+      "vfov_deg_16x9": 28.817365,
+      "position_blender": [
+        0.00092,
+        -1.554474,
+        1.044
+      ],
+      "position_threejs": [
+        0.00092,
+        1.044,
+        1.554474
+      ],
+      "quaternion_threejs_xyzw": [
+        0.009599,
+        0.0,
+        0.0,
+        0.999954
+      ],
+      "euler_yxz_deg_threejs": [
+        1.099995,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.00092,
+        1.070608,
+        0.168684
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_R03 | Concept Matched",
+      "lens_mm": 41.748314,
+      "vfov_deg_16x9": 27.264869,
+      "position_blender": [
+        0.037,
+        -1.925,
+        1.126
+      ],
+      "position_threejs": [
+        0.037,
+        1.126,
+        1.925
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.027049,
+        0.0,
+        0.0,
+        0.999634
+      ],
+      "euler_yxz_deg_threejs": [
+        -3.100005,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.037,
+        1.031337,
+        0.177094
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Refined_A | Higher",
+      "lens_mm": 32.700001,
+      "vfov_deg_16x9": 34.408503,
+      "position_blender": [
+        0.0,
+        -1.197,
+        1.2
+      ],
+      "position_threejs": [
+        0.0,
+        1.2,
+        1.197
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.023996,
+        0.0,
+        0.0,
+        0.999712
+      ],
+      "euler_yxz_deg_threejs": [
+        -2.750005,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.149099,
+        0.137294
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Refined_B | Higher and Farther",
+      "lens_mm": 32.700001,
+      "vfov_deg_16x9": 34.408503,
+      "position_blender": [
+        0.0,
+        -1.29,
+        1.234
+      ],
+      "position_threejs": [
+        0.0,
+        1.234,
+        1.29
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.023124,
+        0.0,
+        0.0,
+        0.999733
+      ],
+      "euler_yxz_deg_threejs": [
+        -2.650004,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.180584,
+        0.135914
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Refined_C | Gentler Perspective",
+      "lens_mm": 32.299999,
+      "vfov_deg_16x9": 34.809025,
+      "position_blender": [
+        0.0,
+        -1.32,
+        1.263
+      ],
+      "position_threejs": [
+        0.0,
+        1.263,
+        1.32
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.01309,
+        0.0,
+        0.0,
+        0.999914
+      ],
+      "euler_yxz_deg_threejs": [
+        -1.500005,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.231998,
+        0.136087
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Typography_A | Balanced",
+      "lens_mm": 30.5,
+      "vfov_deg_16x9": 36.728949,
+      "position_blender": [
+        0.0,
+        -1.23,
+        1.164281
+      ],
+      "position_threejs": [
+        0.0,
+        1.164281,
+        1.23
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.018761,
+        0.0,
+        0.0,
+        0.999824
+      ],
+      "euler_yxz_deg_threejs": [
+        -2.15,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.123313,
+        0.138725
+      ],
+      "recommended_use": "Centered hero composition with clear typography band"
+    },
+    {
+      "name": "Camera_Typography_B | Cinematic Close",
+      "lens_mm": 37.5,
+      "vfov_deg_16x9": 30.21915,
+      "position_blender": [
+        0.0,
+        -1.18,
+        1.178921
+      ],
+      "position_threejs": [
+        0.0,
+        1.178921,
+        1.18
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.009163,
+        0.0,
+        0.0,
+        0.999958
+      ],
+      "euler_yxz_deg_threejs": [
+        -1.050005,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.159831,
+        0.138408
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Camera_Typography_C | Typography First",
+      "lens_mm": 32.700001,
+      "vfov_deg_16x9": 34.408503,
+      "position_blender": [
+        0.0,
+        -1.197,
+        1.091564
+      ],
+      "position_threejs": [
+        0.0,
+        1.091564,
+        1.197
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.003054,
+        0.0,
+        0.0,
+        0.999995
+      ],
+      "euler_yxz_deg_threejs": [
+        -0.349999,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        1.085104,
+        0.139534
+      ],
+      "recommended_use": "Alternate centered reference"
+    },
+    {
+      "name": "Hero Camera",
+      "lens_mm": 28.581293,
+      "vfov_deg_16x9": 39.013656,
+      "position_blender": [
+        0.0,
+        -1.46,
+        0.997
+      ],
+      "position_threejs": [
+        0.0,
+        0.997,
+        1.46
+      ],
+      "quaternion_threejs_xyzw": [
+        -0.026177,
+        0.0,
+        0.0,
+        0.999657
+      ],
+      "euler_yxz_deg_threejs": [
+        -3.000004,
+        -0.0,
+        -0.0
+      ],
+      "look_at_threejs": [
+        0.0,
+        0.929905,
+        0.179757
+      ],
+      "recommended_use": "Alternate centered reference"
+    }
+  ],
+  "excluded_cameras_full_archive": [
+    {
+      "name": "Camera_Desk_Level_A | Subtle Low Angle",
+      "data_name": "Optics | Desk level A",
+      "collection": [
+        "24  Desk-Level Hero Camera Tests"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 45.0,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.003856,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 43.602819,
+      "vfov_deg_16x9": 25.360767,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.087156,
+            -0.996195,
+            -1.826983
+          ],
+          [
+            0.0,
+            0.996195,
+            -0.087156,
+            0.94
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.826983,
+          0.94
+        ],
+        "rotation_euler_xyz_rad": [
+          1.658063,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          95.000002,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.67559,
+          0.737277,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.996195,
+          0.087156
+        ],
+        "up": [
+          0.0,
+          -0.087156,
+          0.996195
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.176553,
+          1.084394
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.996195,
+            -0.087156,
+            0.94
+          ],
+          [
+            0.0,
+            0.087156,
+            0.996195,
+            1.826983
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          0.94,
+          1.826983
+        ],
+        "quaternion_xyzw": [
+          0.043619,
+          0.0,
+          0.0,
+          0.999048
+        ],
+        "rotation_euler_yxz_deg": [
+          4.999999,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.087156,
+          -0.996195
+        ],
+        "up": [
+          0.0,
+          0.996195,
+          0.087156
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.084394,
+          0.176553
+        ],
+        "perspective_camera_fov_16x9": 25.360767
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": "Focus_Hero_Monitor_Front",
+        "focus_object_pos_blender": [
+          0.00092,
+          -0.171913,
+          1.014245
+        ],
+        "focus_object_pos_threejs": [
+          0.00092,
+          1.014245,
+          0.171913
+        ],
+        "focus_distance_property_m": 1.386046,
+        "optical_axis_focus_depth_m": 1.655243,
+        "euclidean_focus_distance_m": 1.656734,
+        "aperture_fstop": 4.0,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Desk_Level_B | Cinematic Low Angle",
+      "data_name": "Optics | Desk level B",
+      "collection": [
+        "24  Desk-Level Hero Camera Tests"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 40.0,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.024142,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 48.455491,
+      "vfov_deg_16x9": 28.409272,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.121869,
+            -0.992546,
+            -1.616818
+          ],
+          [
+            0.0,
+            0.992546,
+            -0.121869,
+            0.878
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.616818,
+          0.878
+        ],
+        "rotation_euler_xyz_rad": [
+          1.692969,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          97.000004,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.66262,
+          0.748956,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.992546,
+          0.121869
+        ],
+        "up": [
+          0.0,
+          -0.121869,
+          0.992546
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.176322,
+          1.054871
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.992546,
+            -0.121869,
+            0.878
+          ],
+          [
+            0.0,
+            0.121869,
+            0.992546,
+            1.616818
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          0.878,
+          1.616818
+        ],
+        "quaternion_xyzw": [
+          0.061049,
+          0.0,
+          0.0,
+          0.998135
+        ],
+        "rotation_euler_yxz_deg": [
+          7.000001,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.121869,
+          -0.992546
+        ],
+        "up": [
+          0.0,
+          0.992546,
+          0.121869
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.054871,
+          0.176322
+        ],
+        "perspective_camera_fov_16x9": 28.409272
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": "Focus_Hero_Monitor_Front",
+        "focus_object_pos_blender": [
+          0.00092,
+          -0.171913,
+          1.014245
+        ],
+        "focus_object_pos_threejs": [
+          0.00092,
+          1.014245,
+          0.171913
+        ],
+        "focus_distance_property_m": 1.386046,
+        "optical_axis_focus_depth_m": 1.450738,
+        "euclidean_focus_distance_m": 1.451314,
+        "aperture_fstop": 4.0,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Desk_Level_C | Immersive Desk Level",
+      "data_name": "Optics | Desk level C",
+      "collection": [
+        "24  Desk-Level Hero Camera Tests"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 35.0,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.012683,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 54.432223,
+      "vfov_deg_16x9": 32.268802,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.173648,
+            -0.984808,
+            -1.447991
+          ],
+          [
+            0.0,
+            0.984808,
+            -0.173648,
+            0.833
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.447991,
+          0.833
+        ],
+        "rotation_euler_xyz_rad": [
+          1.745329,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          100.000001,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.642788,
+          0.766044,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.984808,
+          0.173648
+        ],
+        "up": [
+          0.0,
+          -0.173648,
+          0.984808
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.178687,
+          1.056813
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.984808,
+            -0.173648,
+            0.833
+          ],
+          [
+            0.0,
+            0.173648,
+            0.984808,
+            1.447991
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          0.833,
+          1.447991
+        ],
+        "quaternion_xyzw": [
+          0.087156,
+          0.0,
+          0.0,
+          0.996195
+        ],
+        "rotation_euler_yxz_deg": [
+          9.999998,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.173648,
+          -0.984808
+        ],
+        "up": [
+          0.0,
+          0.984808,
+          0.173648
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.056813,
+          0.178687
+        ],
+        "perspective_camera_fov_16x9": 32.268802
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": "Focus_Hero_Monitor_Front",
+        "focus_object_pos_blender": [
+          0.00092,
+          -0.171913,
+          1.014245
+        ],
+        "focus_object_pos_threejs": [
+          0.00092,
+          1.014245,
+          0.171913
+        ],
+        "focus_distance_property_m": 1.386046,
+        "optical_axis_focus_depth_m": 1.288164,
+        "euclidean_focus_distance_m": 1.288885,
+        "aperture_fstop": 4.0,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Foreground_A | More Desk",
+      "data_name": "Optics | Foreground A 27.6 mm",
+      "collection": [
+        "15  Foreground Framing Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 27.6,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": -0.020044,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 66.222683,
+      "vfov_deg_16x9": 40.290904,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.038388,
+            -0.999263,
+            -1.521
+          ],
+          [
+            0.0,
+            0.999263,
+            0.038388,
+            1.241
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.521,
+          1.241
+        ],
+        "rotation_euler_xyz_rad": [
+          1.532399,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          87.799999,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.720551,
+          0.693402,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999263,
+          -0.038388
+        ],
+        "up": [
+          0.0,
+          0.038388,
+          0.999263
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.136231,
+          1.187803
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.999263,
+            0.038388,
+            1.241
+          ],
+          [
+            0.0,
+            -0.038388,
+            0.999263,
+            1.521
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.241,
+          1.521
+        ],
+        "quaternion_xyzw": [
+          -0.019197,
+          0.0,
+          0.0,
+          0.999816
+        ],
+        "rotation_euler_yxz_deg": [
+          -2.200004,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.038388,
+          -0.999263
+        ],
+        "up": [
+          0.0,
+          0.999263,
+          -0.038388
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.187803,
+          0.136231
+        ],
+        "perspective_camera_fov_16x9": 40.290904
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.38579,
+        "optical_axis_focus_depth_m": 1.38579,
+        "euclidean_focus_distance_m": 1.38579,
+        "aperture_fstop": 1.93,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Foreground_B | Downward Refinement",
+      "data_name": "Optics | Foreground B 27.1 mm",
+      "collection": [
+        "15  Foreground Framing Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 27.1,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": -0.00609,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 67.184752,
+      "vfov_deg_16x9": 40.973008,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.057564,
+            -0.998342,
+            -1.565
+          ],
+          [
+            0.0,
+            0.998342,
+            0.057564,
+            1.236
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.565,
+          1.236
+        ],
+        "rotation_euler_xyz_rad": [
+          1.5132,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          86.699997,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.727174,
+          0.686453,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.998342,
+          -0.057564
+        ],
+        "up": [
+          0.0,
+          0.057564,
+          0.998342
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.136607,
+          1.153639
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.998342,
+            0.057564,
+            1.236
+          ],
+          [
+            0.0,
+            -0.057564,
+            0.998342,
+            1.565
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.236,
+          1.565
+        ],
+        "quaternion_xyzw": [
+          -0.028794,
+          0.0,
+          0.0,
+          0.999585
+        ],
+        "rotation_euler_yxz_deg": [
+          -3.300006,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.057564,
+          -0.998342
+        ],
+        "up": [
+          0.0,
+          0.998342,
+          -0.057564
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.153639,
+          0.136607
+        ],
+        "perspective_camera_fov_16x9": 40.973008
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.430765,
+        "optical_axis_focus_depth_m": 1.430765,
+        "euclidean_focus_distance_m": 1.430765,
+        "aperture_fstop": 1.88,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Foreground_C | Foreground Breathing Room",
+      "data_name": "Optics | Foreground C 26.5 mm",
+      "collection": [
+        "15  Foreground Framing Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 26.5,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": -0.001461,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 68.372245,
+      "vfov_deg_16x9": 41.821261,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.069757,
+            -0.997564,
+            -1.62
+          ],
+          [
+            0.0,
+            0.997564,
+            0.069757,
+            1.234
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.62,
+          1.234
+        ],
+        "rotation_euler_xyz_rad": [
+          1.500983,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          85.999998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.731354,
+          0.681998,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.997564,
+          -0.069757
+        ],
+        "up": [
+          0.0,
+          0.069757,
+          0.997564
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.13764,
+          1.130343
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.997564,
+            0.069757,
+            1.234
+          ],
+          [
+            0.0,
+            -0.069757,
+            0.997564,
+            1.62
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.234,
+          1.62
+        ],
+        "quaternion_xyzw": [
+          -0.0349,
+          0.0,
+          0.0,
+          0.999391
+        ],
+        "rotation_euler_yxz_deg": [
+          -4.000004,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.069757,
+          -0.997564
+        ],
+        "up": [
+          0.0,
+          0.997564,
+          -0.069757
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.130343,
+          0.13764
+        ],
+        "perspective_camera_fov_16x9": 41.821261
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.48598,
+        "optical_axis_focus_depth_m": 1.48598,
+        "euclidean_focus_distance_m": 1.48598,
+        "aperture_fstop": 1.83,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Hero_Frame_000",
+      "data_name": "Optics | R04 hero at frame 000",
+      "collection": [
+        "20  Final Hero Camera"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 39.409477,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": -0.011991,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 49.09643,
+      "vfov_deg_16x9": 28.817365,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.019197,
+            -0.999816,
+            -1.63
+          ],
+          [
+            0.0,
+            0.999816,
+            -0.019197,
+            1.081
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.63,
+          1.081
+        ],
+        "rotation_euler_xyz_rad": [
+          1.589995,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          91.099998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.700287,
+          0.713862,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999816,
+          0.019197
+        ],
+        "up": [
+          0.0,
+          -0.019197,
+          0.999816
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.175707,
+          1.108924
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.999816,
+            -0.019197,
+            1.081
+          ],
+          [
+            0.0,
+            0.019197,
+            0.999816,
+            1.63
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          1.081,
+          1.63
+        ],
+        "quaternion_xyzw": [
+          0.009599,
+          0.0,
+          0.0,
+          0.999954
+        ],
+        "rotation_euler_yxz_deg": [
+          1.099995,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.019197,
+          -0.999816
+        ],
+        "up": [
+          0.0,
+          0.999816,
+          0.019197
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.108924,
+          0.175707
+        ],
+        "perspective_camera_fov_16x9": 28.817365
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.454561,
+        "optical_axis_focus_depth_m": 1.454561,
+        "euclidean_focus_distance_m": 1.454561,
+        "aperture_fstop": 2.5,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Hero_Frame_000_Lower",
+      "data_name": "Optics | Lower hero camera",
+      "collection": [
+        "23  R04A Composition Camera"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 39.409477,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.00327,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 49.09643,
+      "vfov_deg_16x9": 28.817365,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.049721,
+            -0.998763,
+            -1.554474
+          ],
+          [
+            0.0,
+            0.998763,
+            -0.049721,
+            1.01
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.554474,
+          1.01
+        ],
+        "rotation_euler_xyz_rad": [
+          1.620538,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          92.850001,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.689303,
+          0.724473,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.998763,
+          0.049721
+        ],
+        "up": [
+          0.0,
+          -0.049721,
+          0.998763
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.170143,
+          1.078916
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.998763,
+            -0.049721,
+            1.01
+          ],
+          [
+            0.0,
+            0.049721,
+            0.998763,
+            1.554474
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          1.01,
+          1.554474
+        ],
+        "quaternion_xyzw": [
+          0.024868,
+          0.0,
+          0.0,
+          0.999691
+        ],
+        "rotation_euler_yxz_deg": [
+          2.849999,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.049721,
+          -0.998763
+        ],
+        "up": [
+          0.0,
+          0.998763,
+          0.049721
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.078916,
+          0.170143
+        ],
+        "perspective_camera_fov_16x9": 28.817365
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.386046,
+        "optical_axis_focus_depth_m": 1.386046,
+        "euclidean_focus_distance_m": 1.386046,
+        "aperture_fstop": 2.72,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Hero_Frame_000_Refined",
+      "data_name": "Optics | Refined Frame 000",
+      "collection": [
+        "23  R04A Composition Camera"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 39.409477,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.007932,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 49.09643,
+      "vfov_deg_16x9": 28.817365,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            -0.019197,
+            -0.999816,
+            -1.554474
+          ],
+          [
+            0.0,
+            0.999816,
+            -0.019197,
+            1.044
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          -1.554474,
+          1.044
+        ],
+        "rotation_euler_xyz_rad": [
+          1.589995,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          91.099998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.700287,
+          0.713862,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999816,
+          0.019197
+        ],
+        "up": [
+          0.0,
+          -0.019197,
+          0.999816
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          -0.168684,
+          1.070608
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.00092
+          ],
+          [
+            0.0,
+            0.999816,
+            -0.019197,
+            1.044
+          ],
+          [
+            0.0,
+            0.019197,
+            0.999816,
+            1.554474
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.00092,
+          1.044,
+          1.554474
+        ],
+        "quaternion_xyzw": [
+          0.009599,
+          0.0,
+          0.0,
+          0.999954
+        ],
+        "rotation_euler_yxz_deg": [
+          1.099995,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          0.019197,
+          -0.999816
+        ],
+        "up": [
+          0.0,
+          0.999816,
+          0.019197
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.00092,
+          1.070608,
+          0.168684
+        ],
+        "perspective_camera_fov_16x9": 28.817365
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.386046,
+        "optical_axis_focus_depth_m": 1.386046,
+        "euclidean_focus_distance_m": 1.386046,
+        "aperture_fstop": 2.72,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_R03 | Concept Matched",
+      "data_name": "Optics | R03 concept-matched hero",
+      "collection": [
+        "18  R03 Cinematic Camera"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 41.748314,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": -0.015463,
+      "shift_y": 0.101103,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 46.647076,
+      "vfov_deg_16x9": 27.264869,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.037
+          ],
+          [
+            0.0,
+            0.054079,
+            -0.998537,
+            -1.925
+          ],
+          [
+            0.0,
+            0.998537,
+            0.054079,
+            1.126
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.037,
+          -1.925,
+          1.126
+        ],
+        "rotation_euler_xyz_rad": [
+          1.516691,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          86.899998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.725975,
+          0.687721,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.998537,
+          -0.054079
+        ],
+        "up": [
+          0.0,
+          0.054079,
+          0.998537
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.037,
+          -0.177094,
+          1.031337
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.037
+          ],
+          [
+            0.0,
+            0.998537,
+            0.054079,
+            1.126
+          ],
+          [
+            0.0,
+            -0.054079,
+            0.998537,
+            1.925
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.037,
+          1.126,
+          1.925
+        ],
+        "quaternion_xyzw": [
+          -0.027049,
+          0.0,
+          0.0,
+          0.999634
+        ],
+        "rotation_euler_yxz_deg": [
+          -3.100005,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.054079,
+          -0.998537
+        ],
+        "up": [
+          0.0,
+          0.998537,
+          -0.054079
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.037,
+          1.031337,
+          0.177094
+        ],
+        "perspective_camera_fov_16x9": 27.264869
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.750468,
+        "optical_axis_focus_depth_m": 1.750468,
+        "euclidean_focus_distance_m": 1.750468,
+        "aperture_fstop": 2.2,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_R04C_B | Cinematic Close-Up",
+      "data_name": "Lens_R04C_B | Cinematic Close-Up",
+      "collection": [
+        "25  R04C Left-side Hero Tests"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 28.5,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": -0.042,
+      "shift_y": 0.004,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 64.551289,
+      "vfov_deg_16x9": 39.116503,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            0.867966,
+            -0.08511,
+            -0.489276,
+            -0.478242
+          ],
+          [
+            -0.496624,
+            -0.148749,
+            -0.855125,
+            -1.117953
+          ],
+          [
+            0.0,
+            0.985206,
+            -0.171377,
+            0.835136
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          -0.478242,
+          -1.117953,
+          0.835136
+        ],
+        "rotation_euler_xyz_rad": [
+          1.743023,
+          -0.0,
+          -0.519705
+        ],
+        "rotation_euler_xyz_deg": [
+          99.867884,
+          -1e-06,
+          -29.776879
+        ],
+        "quaternion_wxyz": [
+          0.622061,
+          0.73961,
+          -0.196635,
+          -0.165383
+        ],
+        "forward": [
+          0.489276,
+          0.855125,
+          0.171377
+        ],
+        "up": [
+          -0.08511,
+          -0.148749,
+          0.985206
+        ],
+        "right": [
+          0.867966,
+          -0.496624,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.024413,
+          -0.239447,
+          1.011199
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            0.867966,
+            -0.08511,
+            -0.489276,
+            -0.478242
+          ],
+          [
+            0.0,
+            0.985206,
+            -0.171377,
+            0.835136
+          ],
+          [
+            0.496624,
+            0.148749,
+            0.855125,
+            1.117953
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          -0.478242,
+          0.835136,
+          1.117953
+        ],
+        "quaternion_xyzw": [
+          0.08312,
+          -0.255986,
+          0.022099,
+          0.962847
+        ],
+        "rotation_euler_yxz_deg": [
+          8.554451,
+          -30.146379,
+          4.937404
+        ],
+        "forward": [
+          0.489276,
+          0.171377,
+          -0.855125
+        ],
+        "up": [
+          -0.08511,
+          0.985206,
+          0.148749
+        ],
+        "right": [
+          0.867966,
+          0.0,
+          0.496624
+        ],
+        "look_at_at_focus_dist": [
+          0.024413,
+          1.011199,
+          0.239447
+        ],
+        "perspective_camera_fov_16x9": 39.116503
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": "Focus_R04C_Monitor_Left_Center",
+        "focus_object_pos_blender": [
+          -0.12,
+          -0.174,
+          1.025
+        ],
+        "focus_object_pos_threejs": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "focus_distance_property_m": 1.015016,
+        "optical_axis_focus_depth_m": 1.015016,
+        "euclidean_focus_distance_m": 1.027343,
+        "aperture_fstop": 4.0,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_R04C_C | Typography",
+      "data_name": "Lens_R04C_C | Typography",
+      "collection": [
+        "25  R04C Left-side Hero Tests"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 27.799999,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": -0.046,
+      "shift_y": 0.038,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 65.844663,
+      "vfov_deg_16x9": 40.024122,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            0.867966,
+            -0.08511,
+            -0.489276,
+            -0.511516
+          ],
+          [
+            -0.496624,
+            -0.148749,
+            -0.855125,
+            -1.176107
+          ],
+          [
+            0.0,
+            0.985206,
+            -0.171377,
+            0.835136
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          -0.511516,
+          -1.176107,
+          0.835136
+        ],
+        "rotation_euler_xyz_rad": [
+          1.743023,
+          -0.0,
+          -0.519705
+        ],
+        "rotation_euler_xyz_deg": [
+          99.867884,
+          -1e-06,
+          -29.776879
+        ],
+        "quaternion_wxyz": [
+          0.622061,
+          0.73961,
+          -0.196635,
+          -0.165383
+        ],
+        "forward": [
+          0.489276,
+          0.855125,
+          0.171377
+        ],
+        "up": [
+          -0.08511,
+          -0.148749,
+          0.985206
+        ],
+        "right": [
+          0.867966,
+          -0.496624,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.023017,
+          -0.241885,
+          1.022365
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            0.867966,
+            -0.08511,
+            -0.489276,
+            -0.511516
+          ],
+          [
+            0.0,
+            0.985206,
+            -0.171377,
+            0.835136
+          ],
+          [
+            0.496624,
+            0.148749,
+            0.855125,
+            1.176107
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          -0.511516,
+          0.835136,
+          1.176107
+        ],
+        "quaternion_xyzw": [
+          0.08312,
+          -0.255986,
+          0.022099,
+          0.962847
+        ],
+        "rotation_euler_yxz_deg": [
+          8.554451,
+          -30.146379,
+          4.937404
+        ],
+        "forward": [
+          0.489276,
+          0.171377,
+          -0.855125
+        ],
+        "up": [
+          -0.08511,
+          0.985206,
+          0.148749
+        ],
+        "right": [
+          0.867966,
+          0.0,
+          0.496624
+        ],
+        "look_at_at_focus_dist": [
+          0.023017,
+          1.022365,
+          0.241885
+        ],
+        "perspective_camera_fov_16x9": 40.024122
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": "Focus_R04C_Monitor_Left_Center",
+        "focus_object_pos_blender": [
+          -0.12,
+          -0.174,
+          1.025
+        ],
+        "focus_object_pos_threejs": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "focus_distance_property_m": 1.081024,
+        "optical_axis_focus_depth_m": 1.081024,
+        "euclidean_focus_distance_m": 1.092498,
+        "aperture_fstop": 4.0,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Refined_A | Higher",
+      "data_name": "Optics | Refined A 32.7 mm",
+      "collection": [
+        "14  Refined Hero Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 32.700001,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.119426,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 57.661935,
+      "vfov_deg_16x9": 34.408503,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.047978,
+            -0.998848,
+            -1.197
+          ],
+          [
+            0.0,
+            0.998848,
+            0.047978,
+            1.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.197,
+          1.2
+        ],
+        "rotation_euler_xyz_rad": [
+          1.5228,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          87.249998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.723871,
+          0.689935,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.998848,
+          -0.047978
+        ],
+        "up": [
+          0.0,
+          0.047978,
+          0.998848
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.137294,
+          1.149099
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.998848,
+            0.047978,
+            1.2
+          ],
+          [
+            0.0,
+            -0.047978,
+            0.998848,
+            1.197
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.2,
+          1.197
+        ],
+        "quaternion_xyzw": [
+          -0.023996,
+          0.0,
+          0.0,
+          0.999712
+        ],
+        "rotation_euler_yxz_deg": [
+          -2.750005,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.047978,
+          -0.998848
+        ],
+        "up": [
+          0.0,
+          0.998848,
+          -0.047978
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.149099,
+          0.137294
+        ],
+        "perspective_camera_fov_16x9": 34.408503
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.060928,
+        "optical_axis_focus_depth_m": 1.060928,
+        "euclidean_focus_distance_m": 1.060928,
+        "aperture_fstop": 2.2,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Refined_B | Higher and Farther",
+      "data_name": "Optics | Refined B 32.7 mm",
+      "collection": [
+        "14  Refined Hero Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 32.700001,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.09494,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 57.661935,
+      "vfov_deg_16x9": 34.408503,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.046235,
+            -0.998931,
+            -1.29
+          ],
+          [
+            0.0,
+            0.998931,
+            0.046235,
+            1.234
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.29,
+          1.234
+        ],
+        "rotation_euler_xyz_rad": [
+          1.524545,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          87.349998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.723269,
+          0.690567,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.998931,
+          -0.046235
+        ],
+        "up": [
+          0.0,
+          0.046235,
+          0.998931
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.135914,
+          1.180584
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.998931,
+            0.046235,
+            1.234
+          ],
+          [
+            0.0,
+            -0.046235,
+            0.998931,
+            1.29
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.234,
+          1.29
+        ],
+        "quaternion_xyzw": [
+          -0.023124,
+          0.0,
+          0.0,
+          0.999733
+        ],
+        "rotation_euler_yxz_deg": [
+          -2.650004,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.046235,
+          -0.998931
+        ],
+        "up": [
+          0.0,
+          0.998931,
+          -0.046235
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.180584,
+          0.135914
+        ],
+        "perspective_camera_fov_16x9": 34.408503
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.155322,
+        "optical_axis_focus_depth_m": 1.155322,
+        "euclidean_focus_distance_m": 1.155322,
+        "aperture_fstop": 2.06,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Refined_C | Gentler Perspective",
+      "data_name": "Optics | Refined C 32.3 mm",
+      "collection": [
+        "14  Refined Hero Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 32.299999,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.048944,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 58.25971,
+      "vfov_deg_16x9": 34.809025,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.026177,
+            -0.999657,
+            -1.32
+          ],
+          [
+            0.0,
+            0.999657,
+            0.026177,
+            1.263
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.32,
+          1.263
+        ],
+        "rotation_euler_xyz_rad": [
+          1.544616,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          88.499997,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.716302,
+          0.697791,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999657,
+          -0.026177
+        ],
+        "up": [
+          0.0,
+          0.026177,
+          0.999657
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.136087,
+          1.231998
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.999657,
+            0.026177,
+            1.263
+          ],
+          [
+            0.0,
+            -0.026177,
+            0.999657,
+            1.32
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.263,
+          1.32
+        ],
+        "quaternion_xyzw": [
+          -0.01309,
+          0.0,
+          0.0,
+          0.999914
+        ],
+        "rotation_euler_yxz_deg": [
+          -1.500005,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.026177,
+          -0.999657
+        ],
+        "up": [
+          0.0,
+          0.999657,
+          -0.026177
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.231998,
+          0.136087
+        ],
+        "perspective_camera_fov_16x9": 34.809025
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.184319,
+        "optical_axis_focus_depth_m": 1.184319,
+        "euclidean_focus_distance_m": 1.184319,
+        "aperture_fstop": 2.05,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Typography_A | Balanced",
+      "data_name": "Optics | Balanced 30.5 mm",
+      "collection": [
+        "12  Hero Typography Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 30.5,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.082,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 61.095143,
+      "vfov_deg_16x9": 36.728949,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.037516,
+            -0.999296,
+            -1.23
+          ],
+          [
+            0.0,
+            0.999296,
+            0.037516,
+            1.164281
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.23,
+          1.164281
+        ],
+        "rotation_euler_xyz_rad": [
+          1.533272,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          87.850002,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.720248,
+          0.693716,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999296,
+          -0.037516
+        ],
+        "up": [
+          0.0,
+          0.037516,
+          0.999296
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.138725,
+          1.123313
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.999296,
+            0.037516,
+            1.164281
+          ],
+          [
+            0.0,
+            -0.037516,
+            0.999296,
+            1.23
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.164281,
+          1.23
+        ],
+        "quaternion_xyzw": [
+          -0.018761,
+          0.0,
+          0.0,
+          0.999824
+        ],
+        "rotation_euler_yxz_deg": [
+          -2.15,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.037516,
+          -0.999296
+        ],
+        "up": [
+          0.0,
+          0.999296,
+          -0.037516
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.123313,
+          0.138725
+        ],
+        "perspective_camera_fov_16x9": 36.728949
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.092044,
+        "optical_axis_focus_depth_m": 1.092044,
+        "euclidean_focus_distance_m": 1.092044,
+        "aperture_fstop": 2.65,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Typography_B | Cinematic Close",
+      "data_name": "Optics | Cinematic Close 37.5 mm",
+      "collection": [
+        "12  Hero Typography Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 37.5,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.094,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 51.282012,
+      "vfov_deg_16x9": 30.21915,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.018325,
+            -0.999832,
+            -1.18
+          ],
+          [
+            0.0,
+            0.999832,
+            0.018325,
+            1.178921
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.18,
+          1.178921
+        ],
+        "rotation_euler_xyz_rad": [
+          1.55247,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          88.949998,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.713556,
+          0.700598,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999832,
+          -0.018325
+        ],
+        "up": [
+          0.0,
+          0.018325,
+          0.999832
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.138408,
+          1.159831
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.999832,
+            0.018325,
+            1.178921
+          ],
+          [
+            0.0,
+            -0.018325,
+            0.999832,
+            1.18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.178921,
+          1.18
+        ],
+        "quaternion_xyzw": [
+          -0.009163,
+          0.0,
+          0.0,
+          0.999958
+        ],
+        "rotation_euler_yxz_deg": [
+          -1.050005,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.018325,
+          -0.999832
+        ],
+        "up": [
+          0.0,
+          0.999832,
+          -0.018325
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.159831,
+          0.138408
+        ],
+        "perspective_camera_fov_16x9": 30.21915
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.041767,
+        "optical_axis_focus_depth_m": 1.041767,
+        "euclidean_focus_distance_m": 1.041767,
+        "aperture_fstop": 1.55,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Camera_Typography_C | Typography First",
+      "data_name": "Optics | Typography First 32.7 mm",
+      "collection": [
+        "12  Hero Typography Cameras"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 32.700001,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.148,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 57.661935,
+      "vfov_deg_16x9": 34.408503,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006109,
+            -0.999981,
+            -1.197
+          ],
+          [
+            0.0,
+            0.999981,
+            0.006109,
+            1.091564
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.197,
+          1.091564
+        ],
+        "rotation_euler_xyz_rad": [
+          1.564688,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          89.650003,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.709263,
+          0.704944,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.999981,
+          -0.006109
+        ],
+        "up": [
+          0.0,
+          0.006109,
+          0.999981
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.139534,
+          1.085104
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.999981,
+            0.006109,
+            1.091564
+          ],
+          [
+            0.0,
+            -0.006109,
+            0.999981,
+            1.197
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          1.091564,
+          1.197
+        ],
+        "quaternion_xyzw": [
+          -0.003054,
+          0.0,
+          0.0,
+          0.999995
+        ],
+        "rotation_euler_yxz_deg": [
+          -0.349999,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.006109,
+          -0.999981
+        ],
+        "up": [
+          0.0,
+          0.999981,
+          -0.006109
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          1.085104,
+          0.139534
+        ],
+        "perspective_camera_fov_16x9": 34.408503
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.057485,
+        "optical_axis_focus_depth_m": 1.057485,
+        "euclidean_focus_distance_m": 1.057485,
+        "aperture_fstop": 1.85,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    },
+    {
+      "name": "Hero Camera",
+      "data_name": "Hero Camera",
+      "collection": [
+        "08  Camera"
+      ],
+      "is_approved_hero": false,
+      "lens_mm": 28.581293,
+      "lens_unit": "MILLIMETERS",
+      "sensor_fit": "HORIZONTAL",
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "shift_x": 0.0,
+      "shift_y": 0.046853,
+      "clip_start_m": 0.025,
+      "clip_end_m": 30.0,
+      "hfov_deg_16x9": 64.404017,
+      "vfov_deg_16x9": 39.013656,
+      "blender": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.052336,
+            -0.99863,
+            -1.46
+          ],
+          [
+            0.0,
+            0.99863,
+            0.052336,
+            0.997
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          -1.46,
+          0.997
+        ],
+        "rotation_euler_xyz_rad": [
+          1.518436,
+          -0.0,
+          0.0
+        ],
+        "rotation_euler_xyz_deg": [
+          86.999999,
+          -0.0,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.725374,
+          0.688355,
+          0.0,
+          0.0
+        ],
+        "forward": [
+          0.0,
+          0.99863,
+          -0.052336
+        ],
+        "up": [
+          0.0,
+          0.052336,
+          0.99863
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          -0.179757,
+          0.929905
+        ]
+      },
+      "threejs_y_up": {
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.99863,
+            0.052336,
+            0.997
+          ],
+          [
+            0.0,
+            -0.052336,
+            0.99863,
+            1.46
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.997,
+          1.46
+        ],
+        "quaternion_xyzw": [
+          -0.026177,
+          0.0,
+          0.0,
+          0.999657
+        ],
+        "rotation_euler_yxz_deg": [
+          -3.000004,
+          -0.0,
+          -0.0
+        ],
+        "forward": [
+          0.0,
+          -0.052336,
+          -0.99863
+        ],
+        "up": [
+          0.0,
+          0.99863,
+          -0.052336
+        ],
+        "right": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "look_at_at_focus_dist": [
+          0.0,
+          0.929905,
+          0.179757
+        ],
+        "perspective_camera_fov_16x9": 39.013656
+      },
+      "depth_of_field": {
+        "use_dof": true,
+        "focus_object": null,
+        "focus_object_pos_blender": null,
+        "focus_object_pos_threejs": null,
+        "focus_distance_property_m": 1.282,
+        "optical_axis_focus_depth_m": 1.282,
+        "euclidean_focus_distance_m": 1.282,
+        "aperture_fstop": 4.35,
+        "aperture_blades": 9,
+        "aperture_rotation_deg": 0.0,
+        "aperture_ratio": 1.0
+      }
+    }
+  ]
+}
