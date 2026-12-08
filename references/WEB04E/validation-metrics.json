@@ -464,5 +464,167 @@
   },
   "exportVerified": true,
   "errors": [],
-  "notes": []
+  "notes": [],
+  "productionCrossCheck": {
+    "renderer": {
+      "width": 1920,
+      "height": 1080,
+      "pixelRatio": 1,
+      "drawingBufferWidth": 1920,
+      "drawingBufferHeight": 1080,
+      "maxAnisotropy": 16,
+      "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "shadowFilterMode": "pcf"
+    },
+    "loading": {
+      "cold": {
+        "wallMs": 46071,
+        "meshoptReadyMs": 37.6,
+        "workspaceFetchMs": 2275.8,
+        "workspaceParseAndTranscodeMs": 2146.6,
+        "workspaceGlbMs": 4422.4,
+        "environmentFetchMs": 290.7,
+        "environmentPmremMs": 1754.8,
+        "environmentExrMs": 2045.5,
+        "shadowMaskGlbMs": 75.2,
+        "attenuationMaskMs": 68.7,
+        "firstFrameCompileMs": 36623.5,
+        "totalMs": 4460.6
+      },
+      "warm": {
+        "wallMs": 15404,
+        "meshoptReadyMs": 25.2,
+        "workspaceFetchMs": 2136.4,
+        "workspaceParseAndTranscodeMs": 2107.1,
+        "workspaceGlbMs": 4243.6,
+        "environmentFetchMs": 198.8,
+        "environmentPmremMs": 1801.3,
+        "environmentExrMs": 2000.1,
+        "shadowMaskGlbMs": 141.5,
+        "attenuationMaskMs": 94.7,
+        "firstFrameCompileMs": 8448.8,
+        "totalMs": 4268.9
+      }
+    },
+    "rendering": [
+      {
+        "id": "web04d-baseline",
+        "moving": false,
+        "fps": 6.43,
+        "medianFrameMs": 140.5,
+        "p95FrameMs": 250.9,
+        "gpuFrameMs": 149.81,
+        "drawCalls": [
+          2067,
+          2067
+        ],
+        "focusDepthM": [
+          1.10861,
+          1.10861
+        ]
+      },
+      {
+        "id": "web04d-baseline",
+        "moving": true,
+        "fps": 3.64,
+        "medianFrameMs": 133.4,
+        "p95FrameMs": 792.3,
+        "gpuFrameMs": 195.68,
+        "drawCalls": [
+          2117,
+          2120
+        ],
+        "focusDepthM": [
+          1.012012,
+          1.119785
+        ]
+      },
+      {
+        "id": "web04e-final",
+        "moving": false,
+        "fps": 4.35,
+        "medianFrameMs": 87,
+        "p95FrameMs": 501.1,
+        "gpuFrameMs": 214.56,
+        "drawCalls": [
+          2067,
+          2067
+        ],
+        "focusDepthM": [
+          1.10861,
+          1.10861
+        ]
+      },
+      {
+        "id": "web04e-final",
+        "moving": true,
+        "fps": 4.22,
+        "medianFrameMs": 120.3,
+        "p95FrameMs": 524.1,
+        "gpuFrameMs": 206.58,
+        "drawCalls": [
+          2117,
+          2120
+        ],
+        "focusDepthM": [
+          1.012011,
+          1.119776
+        ]
+      }
+    ],
+    "verification": {
+      "resetD": [
+        {
+          "presetId": "web04d-baseline",
+          "gradeEnabled": false,
+          "contrast": 0,
+          "saturation": 1,
+          "warmth": 0,
+          "shadows": 0,
+          "highlights": 0,
+          "msaaSamples": 4,
+          "edgeStrength": 0,
+          "activeMsaaSamples": 4,
+          "activeEdgeStrength": 0
+        },
+        1.7
+      ],
+      "resetE": [
+        {
+          "presetId": "web04e-final",
+          "gradeEnabled": true,
+          "contrast": 0.34,
+          "saturation": 1.12,
+          "warmth": 0.025,
+          "shadows": -0.035,
+          "highlights": -0.018,
+          "msaaSamples": 4,
+          "edgeStrength": 0.3,
+          "activeMsaaSamples": 4,
+          "activeEdgeStrength": 0.3
+        },
+        1.44
+      ],
+      "restIdentical": true,
+      "focus": {
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "targetResolved": true,
+        "targetWorldPosition": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "opticalAxisFocusDepthM": 1.10861,
+        "euclideanDistanceM": 1.119791,
+        "smoothedFocusDepthM": 1.10861,
+        "manualFocusDistanceM": 1.10861,
+        "prefersReducedMotion": false
+      }
+    },
+    "errors": [],
+    "exportVerified": true,
+    "warmupMethod": "32 rAFs before each measurement; at least 4 seconds and 90 measured intervals; GPU time is the median of rolling timer-query readings",
+    "browser": "Headless Chrome 158, local Vite production preview"
+  }
 }
