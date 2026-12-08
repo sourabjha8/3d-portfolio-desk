@@ -311,5 +311,14 @@
     "03F | Wallpaper source and replacement",
     "R02 | Asset sources and licence"
   ],
-  "utility_lighting_preserved": []
+  "utility_lighting_preserved": [
+    "Desk lamp practical",
+    "Desk-level reflected daylight",
+    "Golden-hour sun",
+    "Lighting | Upper gallery soft sun flag",
+    "Pegboard miniature lamp | Warm practical",
+    "Soft ambient fill",
+    "Warm window bounce",
+    "Window shadow mask"
+  ]
 }

@@ -1,0 +1,1138 @@
+{
+  "schema_version": "1.1",
+  "phase": "WEB02D",
+  "blend_file": "blender/WEB02D_Lighting_Prepared.blend",
+  "source_checkpoint": "blender/WEB02C_Web_Materials.blend",
+  "scene": "R04A | Final Composition Refinement",
+  "frame": 0,
+  "web02c_verification": {
+    "utility_lighting_manifest_bug_resolved": true,
+    "root_cause": "WEB02C script queried util_col.objects (direct objects = 0) instead of util_col.all_objects (8 objects across child collections 'Lighting | Active Lights' and 'Lighting | Cycles Shadow Utilities'). Corrected in docs/WEB02C_SCENE_MANIFEST.json.",
+    "utility_cycles_lighting_all_objects": [
+      "Desk lamp practical",
+      "Desk-level reflected daylight",
+      "Golden-hour sun",
+      "Lighting | Upper gallery soft sun flag",
+      "Pegboard miniature lamp | Warm practical",
+      "Soft ambient fill",
+      "Warm window bounce",
+      "Window shadow mask"
+    ],
+    "matches_web02b_100_percent": {
+      "hero_camera": true,
+      "all_6_lights": true,
+      "window_shadow_mask": true,
+      "upper_gallery_soft_sun_flag": true,
+      "room_shadow_visibility_overrides": true,
+      "world_shader_and_color_management": true,
+      "all_70_controllers_pivots_and_rest_transforms": true,
+      "monitor_light_bar_resting_off": true,
+      "displays_independent_and_untouched": true,
+      "tapestry_pin_weight_and_uvs": true,
+      "texture_colorspace_errors_count": 0
+    }
+  },
+  "color_management_verified": {
+    "display_device": "sRGB",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure_ev": -0.27,
+    "threejs_toneMapping": "THREE.AgXToneMapping",
+    "threejs_initial_exposure_linear": 0.82932,
+    "gamma": 1.0,
+    "use_curve_mapping": false
+  },
+  "world_environment_verified": {
+    "name": "Phase 2 | Ambient skylight",
+    "background": {
+      "color_linear_rgb": [
+        0.42,
+        0.462,
+        0.515
+      ],
+      "strength": 0.103
+    },
+    "has_hdri": false
+  },
+  "verified_original_lights": [
+    {
+      "name": "Desk lamp practical",
+      "data_name": "Desk lamp practical",
+      "light_type": "AREA",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": "CTRL_DeskLamp",
+      "color_linear_rgb": [
+        1.0,
+        0.411,
+        0.125
+      ],
+      "energy": 7.15,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          0.603346,
+          0.043,
+          1.183305
+        ],
+        "rotation_euler_xyz_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.603346
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.043
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.183305
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          0.603346,
+          1.183305,
+          -0.043
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        "quaternion_xyzw": [
+          -0.707107,
+          -0.0,
+          -0.0,
+          0.707107
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "shape": "DISK",
+      "size_m": 0.183,
+      "size_y_m": 0.25,
+      "spread_deg": 89.0,
+      "threejs_mapping": "THREE.SpotLight parented to CTRL_DeskLamp",
+      "color_srgb_hex": "#ffac63",
+      "threejs_calibration_proposed": {
+        "threejs_type": "THREE.SpotLight (parented to CTRL_DeskLamp)",
+        "proposed_initial_intensity": 5.5,
+        "proposed_distance_m": 2.4,
+        "proposed_decay": 2.0,
+        "proposed_angle_rad": 0.7767,
+        "proposed_penumbra": 0.65,
+        "calibration_basis": "Starting physical candela/lumen calibration for 89 deg spread disk emitter at 0.44m above desktop; moves dynamically with CTRL_DeskLamp.",
+        "castShadow": true,
+        "role": "Warm amber downward pool illuminating right desk, Rubik's cube, diary, and mouse."
+      }
+    },
+    {
+      "name": "Desk-level reflected daylight",
+      "data_name": "Desk-level reflected daylight",
+      "light_type": "AREA",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": null,
+      "color_linear_rgb": [
+        1.0,
+        0.76,
+        0.56
+      ],
+      "energy": 3.65,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          0.883,
+          -0.634,
+          0.892
+        ],
+        "rotation_euler_xyz_deg": [
+          84.105,
+          -0.0,
+          67.4317
+        ],
+        "direction": [
+          -0.918539,
+          0.381756,
+          -0.102706
+        ],
+        "world_matrix_4x4": [
+          [
+            0.383785,
+            -0.094841,
+            0.918539,
+            0.883
+          ],
+          [
+            0.923422,
+            0.039417,
+            -0.381756,
+            -0.634
+          ],
+          [
+            0.0,
+            0.994712,
+            0.102706,
+            0.892
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          0.883,
+          0.892,
+          0.634
+        ],
+        "direction": [
+          -0.918539,
+          -0.102706,
+          -0.381756
+        ],
+        "quaternion_xyzw": [
+          -0.042772,
+          0.55434,
+          0.028542,
+          0.8307
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "shape": "RECTANGLE",
+      "size_m": 0.64,
+      "size_y_m": 0.14,
+      "spread_deg": 104.0,
+      "threejs_mapping": "Replace with empty-room PMREM IBL + soft fill light",
+      "color_srgb_hex": "#ffe2c5",
+      "threejs_calibration_proposed": {
+        "threejs_type": "Represented by workspace-golden-hour.exr PMREM IBL (no separate shadow light required)",
+        "proposed_initial_intensity": 0.0,
+        "calibration_basis": "Folded into empty-room HDR IBL lower/side bounce; add a 0.25-intensity non-shadow fill only if lower-right desk front needs lift in browser.",
+        "castShadow": false,
+        "role": "Soft warm daylight grazing across desktop front edge and lower props."
+      }
+    },
+    {
+      "name": "Golden-hour sun",
+      "data_name": "Golden-hour sun",
+      "light_type": "SUN",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": null,
+      "color_linear_rgb": [
+        1.0,
+        0.595,
+        0.352
+      ],
+      "energy": 18.0,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          2.24,
+          -1.83,
+          2.8
+        ],
+        "rotation_euler_xyz_deg": [
+          65.1668,
+          -0.0,
+          19.9723
+        ],
+        "direction": [
+          -0.309983,
+          0.852953,
+          -0.419977
+        ],
+        "world_matrix_4x4": [
+          [
+            0.939858,
+            -0.14345,
+            0.309983,
+            2.24
+          ],
+          [
+            0.341566,
+            0.394719,
+            -0.852953,
+            -1.83
+          ],
+          [
+            0.0,
+            0.907535,
+            0.419977,
+            2.8
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          2.24,
+          2.8,
+          1.83
+        ],
+        "direction": [
+          -0.309983,
+          -0.419977,
+          -0.852953
+        ],
+        "quaternion_xyzw": [
+          -0.21176,
+          0.169354,
+          0.037286,
+          0.961814
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "sun_angle_deg": 0.33,
+      "threejs_mapping": "THREE.DirectionalLight (primary shadow-casting golden-hour key)",
+      "color_srgb_hex": "#ffcba0",
+      "threejs_calibration_proposed": {
+        "threejs_type": "THREE.DirectionalLight",
+        "proposed_initial_intensity": 3.2,
+        "calibration_basis": "Starting value for Three.js r155+ physical units with AgX (-0.27 EV) + HDR IBL (0.75); tune visually in browser against WEB02D-validation-render.png",
+        "castShadow": true,
+        "role": "Primary golden-hour solar key casting dynamic window-mullion shadows across wall, desk, and movable props."
+      }
+    },
+    {
+      "name": "Pegboard miniature lamp | Warm practical",
+      "data_name": "Pegboard miniature lamp | 2420 K",
+      "light_type": "POINT",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": "CTRL_PegboardMiniLamp",
+      "color_linear_rgb": [
+        1.0,
+        0.52,
+        0.235
+      ],
+      "energy": 0.22,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          -0.829,
+          0.14,
+          1.07673
+        ],
+        "rotation_euler_xyz_deg": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "world_matrix_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.829
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.14
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.07673
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          -0.829,
+          1.07673,
+          -0.14
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          -0.0
+        ],
+        "quaternion_xyzw": [
+          -0.707107,
+          -0.0,
+          -0.0,
+          0.707107
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "shadow_soft_size_m": 0.02,
+      "threejs_mapping": "THREE.PointLight parented to CTRL_PegboardMiniLamp",
+      "color_srgb_hex": "#ffbf85",
+      "threejs_calibration_proposed": {
+        "threejs_type": "THREE.PointLight (parented to CTRL_PegboardMiniLamp)",
+        "proposed_initial_intensity": 0.35,
+        "proposed_distance_m": 0.95,
+        "proposed_decay": 2.0,
+        "calibration_basis": "Starting lightweight point light matching 2420K warm opal diffuser glow; keep castShadow=false for performance.",
+        "castShadow": false,
+        "role": "Local warm accent pool on lower pegboard shelf and surrounding birch board."
+      }
+    },
+    {
+      "name": "Soft ambient fill",
+      "data_name": "Soft ambient fill",
+      "light_type": "AREA",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": null,
+      "color_linear_rgb": [
+        1.0,
+        0.925,
+        0.86
+      ],
+      "energy": 8.1,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          -0.76,
+          -1.16,
+          1.3
+        ],
+        "rotation_euler_xyz_deg": [
+          77.7533,
+          -0.0,
+          -29.7449
+        ],
+        "direction": [
+          0.484849,
+          0.848485,
+          -0.212121
+        ],
+        "world_matrix_4x4": [
+          [
+            0.868243,
+            0.105242,
+            -0.484849,
+            -0.76
+          ],
+          [
+            -0.496139,
+            0.184173,
+            -0.848485,
+            -1.16
+          ],
+          [
+            0.0,
+            0.977243,
+            0.212121,
+            1.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          -0.76,
+          1.3,
+          1.16
+        ],
+        "direction": [
+          0.484849,
+          -0.212121,
+          -0.848485
+        ],
+        "quaternion_xyzw": [
+          -0.103096,
+          -0.255204,
+          -0.027379,
+          0.960985
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "shape": "DISK",
+      "size_m": 1.62,
+      "size_y_m": 0.25,
+      "spread_deg": 180.0,
+      "threejs_mapping": "Replace with empty-room PMREM IBL + soft fill light",
+      "color_srgb_hex": "#fff6ef",
+      "threejs_calibration_proposed": {
+        "threejs_type": "Represented by workspace-golden-hour.exr PMREM IBL + optional THREE.HemisphereLight",
+        "proposed_initial_intensity": 0.25,
+        "calibration_basis": "Starting value for subtle cool/warm ambient lift in shadows without washing out contrast.",
+        "castShadow": false,
+        "role": "Broad soft front-left room fill balancing golden-hour directional contrast."
+      }
+    },
+    {
+      "name": "Warm window bounce",
+      "data_name": "Warm window bounce",
+      "light_type": "AREA",
+      "collection": [
+        "Lighting | Active Lights"
+      ],
+      "parent": null,
+      "color_linear_rgb": [
+        1.0,
+        0.7,
+        0.5
+      ],
+      "energy": 18.2,
+      "use_shadow": true,
+      "blender": {
+        "position": [
+          1.28,
+          -0.52,
+          1.66
+        ],
+        "rotation_euler_xyz_deg": [
+          56.765,
+          0.0,
+          68.8243
+        ],
+        "direction": [
+          -0.779952,
+          0.302143,
+          -0.548074
+        ],
+        "world_matrix_4x4": [
+          [
+            0.36123,
+            -0.511066,
+            0.779952,
+            1.28
+          ],
+          [
+            0.932477,
+            0.197981,
+            -0.302143,
+            -0.52
+          ],
+          [
+            -0.0,
+            0.83643,
+            0.548074,
+            1.66
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "threejs_y_up": {
+        "position": [
+          1.28,
+          1.66,
+          0.52
+        ],
+        "direction": [
+          -0.779952,
+          -0.548074,
+          -0.302143
+        ],
+        "quaternion_xyzw": [
+          -0.235932,
+          0.541539,
+          0.16162,
+          0.790538
+        ]
+      },
+      "cycles_visibility": {
+        "camera": false,
+        "diffuse": true,
+        "glossy": true,
+        "transmission": true,
+        "shadow": true
+      },
+      "shape": "DISK",
+      "size_m": 0.88,
+      "size_y_m": 0.25,
+      "spread_deg": 99.0,
+      "threejs_mapping": "Replace with empty-room PMREM IBL + soft fill light",
+      "color_srgb_hex": "#ffdabc",
+      "threejs_calibration_proposed": {
+        "threejs_type": "Primarily represented by workspace-golden-hour.exr PMREM IBL + optional subtle non-shadow THREE.DirectionalLight fill",
+        "proposed_initial_intensity": 0.45,
+        "calibration_basis": "Starting value if supplementary fill is enabled alongside EXR IBL (0.75); keep castShadow=false to avoid redundant shadow passes.",
+        "castShadow": false,
+        "role": "Broad warm golden bounce entering from the right window onto wall, monitor, and desk."
+      }
+    }
+  ],
+  "verified_shadow_utilities_and_room_overrides": {
+    "cycles_lighting_utilities": [
+      {
+        "name": "Lighting | Upper gallery soft sun flag",
+        "object_type": "MESH",
+        "collection": [
+          "Lighting | Cycles Shadow Utilities"
+        ],
+        "export_to_production_glb": false,
+        "vertex_count": 4,
+        "triangle_count": 2,
+        "world_matrix_blender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.063159
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.104
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.6267
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position_blender": [
+          0.063159,
+          0.104,
+          1.6267
+        ],
+        "position_threejs": [
+          0.063159,
+          1.6267,
+          -0.104
+        ],
+        "bbox": {
+          "min_blender": [
+            -0.621841,
+            0.104,
+            1.3417
+          ],
+          "max_blender": [
+            0.748159,
+            0.104,
+            1.9117
+          ],
+          "center_blender": [
+            0.063159,
+            0.104,
+            1.6267
+          ],
+          "dims_m": [
+            1.37,
+            0.0,
+            0.57
+          ],
+          "center_threejs": [
+            0.063159,
+            1.6267,
+            -0.104
+          ]
+        },
+        "cycles_visibility": {
+          "camera": false,
+          "diffuse": true,
+          "glossy": false,
+          "transmission": false,
+          "shadow": true
+        },
+        "materials": [
+          {
+            "name": "Lighting | Feathered neutral density",
+            "node_tree": {
+              "node_count": 14,
+              "node_types": {
+                "BSDF_DIFFUSE": 1,
+                "BSDF_TRANSPARENT": 1,
+                "MAP_RANGE": 2,
+                "MATH": 6,
+                "MIX_SHADER": 1,
+                "OUTPUT_MATERIAL": 1,
+                "SEPXYZ": 1,
+                "UVMAP": 1
+              },
+              "links": [
+                "UV Map.UV -> Separate XYZ.Vector",
+                "Separate XYZ.X -> Math.Value",
+                "Math.Value -> Math.001.Value",
+                "Math.001.Value -> Map Range.Value",
+                "Separate XYZ.Y -> Math.002.Value",
+                "Math.002.Value -> Math.003.Value",
+                "Math.003.Value -> Map Range.001.Value",
+                "Map Range.Result -> Math.004.Value",
+                "Map Range.001.Result -> Math.004.Value",
+                "Math.004.Value -> Math.005.Value",
+                "Math.005.Value -> Mix Shader.Factor",
+                "Transparent BSDF.BSDF -> Mix Shader.Shader",
+                "Diffuse BSDF.BSDF -> Mix Shader.Shader",
+                "Mix Shader.Shader -> Material Output.Surface"
+              ]
+            }
+          }
+        ],
+        "threejs_reconstruction_note": "Feathered neutral-density sun flag softening upper typography wall; fold into DirectionalLight cookie or subtle wall gradient attenuation"
+      },
+      {
+        "name": "Window shadow mask",
+        "object_type": "MESH",
+        "collection": [
+          "Lighting | Cycles Shadow Utilities"
+        ],
+        "export_to_production_glb": false,
+        "vertex_count": 64,
+        "triangle_count": 80,
+        "world_matrix_blender": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.152
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position_blender": [
+          -0.152,
+          0.0,
+          0.0
+        ],
+        "position_threejs": [
+          -0.152,
+          0.0,
+          -0.0
+        ],
+        "bbox": {
+          "min_blender": [
+            -2.628867,
+            -2.04,
+            -2.160052
+          ],
+          "max_blender": [
+            6.067962,
+            -2.04,
+            6.517046
+          ],
+          "center_blender": [
+            1.719547,
+            -2.04,
+            2.178497
+          ],
+          "dims_m": [
+            8.696829,
+            0.0,
+            8.677097
+          ],
+          "center_threejs": [
+            1.719547,
+            2.178497,
+            2.04
+          ]
+        },
+        "cycles_visibility": {
+          "camera": false,
+          "diffuse": false,
+          "glossy": false,
+          "transmission": false,
+          "shadow": true
+        },
+        "materials": [],
+        "threejs_reconstruction_note": "Shadow-only window mullion blocker; replace with DirectionalLight shadow cookie or shadow-only customDepthMaterial mesh"
+      }
+    ],
+    "room_shadow_visibility": [
+      {
+        "name": "Room | Continuous main wall",
+        "cycles_visibility": {
+          "camera": true,
+          "diffuse": true,
+          "glossy": true,
+          "transmission": true,
+          "shadow": true
+        },
+        "threejs_castShadow": true,
+        "threejs_receiveShadow": true,
+        "note": "Standard shadow caster and receiver."
+      },
+      {
+        "name": "Room | Right return wall",
+        "cycles_visibility": {
+          "camera": true,
+          "diffuse": true,
+          "glossy": true,
+          "transmission": true,
+          "shadow": false
+        },
+        "threejs_castShadow": false,
+        "threejs_receiveShadow": true,
+        "note": "CRITICAL: visible_shadow=False in Cycles so exterior sun & bounce pass into the room. MUST set castShadow=false in Three.js!"
+      },
+      {
+        "name": "Room | Ceiling slab",
+        "cycles_visibility": {
+          "camera": true,
+          "diffuse": true,
+          "glossy": true,
+          "transmission": true,
+          "shadow": false
+        },
+        "threejs_castShadow": false,
+        "threejs_receiveShadow": true,
+        "note": "CRITICAL: visible_shadow=False in Cycles so exterior sun & bounce pass into the room. MUST set castShadow=false in Three.js!"
+      },
+      {
+        "name": "Room | Floor slab",
+        "cycles_visibility": {
+          "camera": true,
+          "diffuse": true,
+          "glossy": true,
+          "transmission": true,
+          "shadow": true
+        },
+        "threejs_castShadow": true,
+        "threejs_receiveShadow": true,
+        "note": "Standard shadow caster and receiver."
+      }
+    ]
+  },
+  "monitor_light_bar_interactive_spec": {
+    "parent_controller": "CTRL_MonitorLightBar",
+    "diffuser_object": "Light bar diffuser",
+    "diffuser_material": "Light bar | Frosted warm-neutral lens",
+    "resting_state_verified": {
+      "is_off": true,
+      "emission_color_linear": [
+        1.0,
+        0.88,
+        0.72
+      ],
+      "emission_color_srgb_hex": "#fff1dd",
+      "emission_strength": 0.0
+    },
+    "proposed_runtime_animation": {
+      "transition_trigger": "About What I Do scroll/section transition",
+      "animated_emissive_intensity_range": [
+        0.0,
+        3.5
+      ],
+      "optional_selective_bloom": {
+        "enabled_on_tiers": [
+          "high"
+        ],
+        "luminanceThreshold": 1.15,
+        "intensity": 0.25,
+        "note": "Keep subtle and selective so monitor/laptop wallpapers do not wash out."
+      },
+      "dynamic_threejs_light": {
+        "preferred_type": "THREE.SpotLight (or RectAreaLight on High tier if no shadows needed)",
+        "parent": "CTRL_MonitorLightBar",
+        "local_offset_threejs": [
+          0.002405,
+          -0.015786,
+          0.035366
+        ],
+        "world_position_threejs": [
+          0.000933,
+          1.240798,
+          0.140833
+        ],
+        "world_position_blender": [
+          0.000933,
+          -0.140833,
+          1.240798
+        ],
+        "target_world_position_threejs": [
+          -0.097379,
+          0.77667,
+          0.60678
+        ],
+        "target_world_position_blender": [
+          -0.097379,
+          -0.60678,
+          0.77667
+        ],
+        "aim_direction_threejs": [
+          -0.147845,
+          -0.697967,
+          0.700702
+        ],
+        "aim_direction_blender": [
+          -0.147845,
+          -0.700702,
+          -0.697967
+        ],
+        "color_srgb_hex": "#fff1d9",
+        "initial_intensity": 0.0,
+        "proposed_active_intensity_range": [
+          0.0,
+          4.5
+        ],
+        "angle_rad": 0.9076,
+        "penumbra": 0.72,
+        "distance_m": 1.6,
+        "decay": 2.0,
+        "coverage_description": "Downward asymmetric wash illuminating mechanical keyboard, cutting mat, mouse, and central desktop without glaring on the monitor screen.",
+        "castShadow_high_tier": true,
+        "castShadow_medium_low_tier": false
+      }
+    }
+  },
+  "runtime_environment_assets": {
+    "hdr_probe": {
+      "file": "public/environment/workspace-golden-hour.exr",
+      "preview": "references/WEB02D-diagnostics/diag_01_hdr_probe_preview.png",
+      "capture_position_blender": [
+        0.0,
+        -0.35,
+        1.12
+      ],
+      "capture_position_threejs": [
+        0.0,
+        1.12,
+        0.35
+      ],
+      "capture_rotation_euler_xyz_deg_blender": [
+        90.0,
+        0.0,
+        -90.0
+      ],
+      "threejs_environment_rotation_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orientation_mapping": "u=0.25 Main Wall (-Z Three.js / +Y Blender), u=0.50 Right Return Wall (+X), u=0.75 Open Back (+Z Three.js / -Y Blender), u=0.0/1.0 Open Left (-X), v=1.0 Ceiling (+Y Three.js / +Z Blender)",
+      "excluded_movable_objects_count": 378,
+      "sun_bounce_scale_in_probe": 0.45,
+      "sun_glossy_disabled_to_prevent_double_counting": true,
+      "stats": {
+        "resolution": [
+          1024,
+          512
+        ],
+        "file_bytes": 5876704,
+        "has_nan_or_inf": false,
+        "rgb_min": [
+          0.0684,
+          0.03994,
+          0.02049
+        ],
+        "rgb_mean": [
+          0.60052,
+          0.37502,
+          0.22103
+        ],
+        "rgb_p99": [
+          2.22592,
+          1.39239,
+          0.82854
+        ],
+        "rgb_max": [
+          3.59687,
+          2.15623,
+          1.28532
+        ],
+        "luma_min": 0.04461,
+        "luma_median": 0.27454,
+        "luma_mean": 0.41184,
+        "luma_p99": 1.52841,
+        "luma_max": 2.39354,
+        "dark_pixel_fraction_below_0_01": 0.0,
+        "quadrant_mean_luma": {
+          "u_0_00_to_0_25_left_to_main_wall": 0.5344,
+          "u_0_25_to_0_50_main_wall_to_right_wall": 0.5236,
+          "u_0_50_to_0_75_right_wall_to_back": 0.2569,
+          "u_0_75_to_1_00_back_to_left": 0.3324,
+          "upper_hemisphere_ceiling": 0.4136,
+          "lower_hemisphere_floor": 0.41
+        }
+      }
+    },
+    "window_shadow_mask_glb": {
+      "file": "public/environment/window-shadow-mask.glb",
+      "bytes": 2968,
+      "triangles": 80,
+      "vertices": 64,
+      "coordinate_space": "Three.js Y-up (baked via glTF export_yup=True)"
+    },
+    "window_shadow_projection_mask": {
+      "file": "public/environment/window-shadow-projection-mask.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "bytes": 149952,
+      "ortho_scale_m": 2.6,
+      "target_center_blender": [
+        0.62,
+        0.25,
+        1.32
+      ],
+      "target_center_threejs": [
+        0.62,
+        1.32,
+        -0.25
+      ],
+      "sun_direction_blender": [
+        -0.309983,
+        0.852953,
+        -0.419977
+      ],
+      "sun_direction_threejs": [
+        -0.309983,
+        -0.419977,
+        -0.852953
+      ],
+      "ortho_camera_matrix_blender": [
+        [
+          0.939858,
+          -0.14345,
+          0.309983,
+          2.63489
+        ],
+        [
+          0.341566,
+          0.394719,
+          -0.852953,
+          -5.294197
+        ],
+        [
+          -0.0,
+          0.907535,
+          0.419977,
+          4.049853
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "open_light_fraction": 0.0129
+    },
+    "upper_wall_attenuation_mask": {
+      "file": "public/environment/upper-wall-attenuation-mask.png",
+      "resolution": [
+        512,
+        256
+      ],
+      "bytes": 12788,
+      "transmittance_min": 0.26,
+      "transmittance_max": 1.0,
+      "peak_block_fraction": 0.74,
+      "plane_center_blender": [
+        0.063159,
+        0.104,
+        1.6267
+      ],
+      "plane_center_threejs": [
+        0.063159,
+        1.6267,
+        -0.104
+      ],
+      "plane_dims_m": [
+        1.37,
+        0.57
+      ]
+    }
+  }
+}

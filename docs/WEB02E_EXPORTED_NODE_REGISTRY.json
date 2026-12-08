@@ -1,0 +1,6796 @@
+{
+  "schema_version": "1.0",
+  "phase": "WEB02E",
+  "authoritative_source_glb": "public/models/workspace.glb",
+  "reference_glb_node_count": 463,
+  "production_glb_node_count": 497,
+  "quantization_child_mesh_nodes_added_in_production": 34,
+  "quantization_wrapper_parent_nodes": [
+    "Cased sports car | Body",
+    "Desk lamp base",
+    "Desk lamp shade",
+    "Laptop base",
+    "Laptop lid",
+    "Monitor light bar",
+    "Puzzle cube | Cubie +0 +0 +1",
+    "Puzzle cube | Cubie +0 +0 -1",
+    "Puzzle cube | Cubie +0 +1 +0",
+    "Puzzle cube | Cubie +0 +1 +1",
+    "Puzzle cube | Cubie +0 +1 -1",
+    "Puzzle cube | Cubie +0 -1 +0",
+    "Puzzle cube | Cubie +0 -1 +1",
+    "Puzzle cube | Cubie +0 -1 -1",
+    "Puzzle cube | Cubie +1 +0 +0",
+    "Puzzle cube | Cubie +1 +0 +1",
+    "Puzzle cube | Cubie +1 +0 -1",
+    "Puzzle cube | Cubie +1 +1 +0",
+    "Puzzle cube | Cubie +1 +1 +1",
+    "Puzzle cube | Cubie +1 +1 -1",
+    "Puzzle cube | Cubie +1 -1 +0",
+    "Puzzle cube | Cubie +1 -1 +1",
+    "Puzzle cube | Cubie +1 -1 -1",
+    "Puzzle cube | Cubie -1 +0 +0",
+    "Puzzle cube | Cubie -1 +0 +1",
+    "Puzzle cube | Cubie -1 +0 -1",
+    "Puzzle cube | Cubie -1 +1 +0",
+    "Puzzle cube | Cubie -1 +1 +1",
+    "Puzzle cube | Cubie -1 +1 -1",
+    "Puzzle cube | Cubie -1 -1 +0",
+    "Puzzle cube | Cubie -1 -1 +1",
+    "Puzzle cube | Cubie -1 -1 -1",
+    "Ultrawide monitor shell",
+    "Yellow supercar | Body"
+  ],
+  "controller_hierarchy_identical_between_ref_and_prod": true,
+  "total_exported_nodes_in_glb": 497,
+  "registered_key_nodes_count": 96,
+  "controllers_verified": {
+    "total": 70,
+    "root_controllers": 23,
+    "sub_controllers": 47,
+    "all_names_unique_after_threejs_sanitization": true
+  },
+  "dynamic_material_identifiers": {
+    "ultrawide_monitor_display": {
+      "material_name": "Display | Ultrawide Monitor Content",
+      "mesh_node": "Ultrawide display panel",
+      "replaceable_at_runtime": true,
+      "base_color_texture": null
+    },
+    "laptop_display": {
+      "material_name": "Display | Laptop Content",
+      "mesh_node": "Laptop display panel",
+      "replaceable_at_runtime": true,
+      "base_color_texture": null
+    },
+    "monitor_light_bar_diffuser": {
+      "material_name": "Light bar | Frosted warm-neutral lens",
+      "mesh_node": "Light bar diffuser",
+      "parent_controller": "CTRL_MonitorLightBar",
+      "resting_emissive_factor": [
+        0,
+        0,
+        0
+      ],
+      "resting_state_is_off": true
+    },
+    "desk_lamp_diffuser": {
+      "material_name": "Phase 2 | Lamp diffuser glow",
+      "mesh_node": "Desk lamp underside",
+      "parent_controller": "CTRL_DeskLamp"
+    },
+    "tapestry_cloth": {
+      "material_name": "Tapestry | Printed matte cotton",
+      "mesh_node": "Tapestry | Sukuna — The King",
+      "parent_controller": "CTRL_Tapestry",
+      "custom_vertex_attribute": "_PIN_WEIGHT",
+      "pinned_vertex_count": 44
+    }
+  },
+  "nodes": [
+    {
+      "stable_id": "camera_r04c_a_reference_match",
+      "blender_name": "Camera_R04C_A | Reference Match",
+      "exported_gltf_name": "Camera_R04C_A | Reference Match",
+      "threejs_sanitized_name": "Camera_R04C_A_|_Reference_Match",
+      "gltf_node_index": 0,
+      "classification": "hero_camera",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.525422,
+        0.835136,
+        1.20041
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.08312,
+        -0.255986,
+        0.022098,
+        0.962847
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.525422,
+        0.835136,
+        1.20041
+      ],
+      "world_matrix_col_major_threejs": [
+        0.867966,
+        0,
+        0.496624,
+        0,
+        -0.08511,
+        0.985206,
+        0.148749,
+        0,
+        -0.489276,
+        -0.171377,
+        0.855125,
+        0,
+        -0.525422,
+        0.835136,
+        1.20041,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0,
+        0,
+        0
+      ],
+      "associated_materials": [],
+      "extras": {
+        "Reference image dimensions": "1811 × 868",
+        "Preview intent": "Typography First",
+        "Typography safe area": "Centered layout above screen. Headline, description and calls to action added outside Blender.",
+        "Framing intent": "Gentler Perspective",
+        "Intent": "Primary proposed hero. Use R02 checkpoint for the previous lighting and composition.",
+        "Measured height above desktop (cm)": 20,
+        "Upward pitch relative to desktop (degrees)": 5,
+        "Focus target": "Monitor front. Slightly forward to include the desk collectibles."
+      },
+      "intended_animation_role": "Locked approved opening hero camera (starting frame of intro animation)"
+    },
+    {
+      "stable_id": "cased_sports_car_steering_wheel",
+      "blender_name": "Cased sports car | Steering_Wheel",
+      "exported_gltf_name": "Cased sports car | Steering_Wheel",
+      "threejs_sanitized_name": "Cased_sports_car_|_Steering_Wheel",
+      "gltf_node_index": 1,
+      "classification": "scene_object",
+      "parent_node": "Cased sports car | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.007687,
+        0.019803,
+        0.010813
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.157405,
+        -0.005808,
+        0.017744,
+        0.987358
+      ],
+      "local_rest_scale": [
+        0.005276,
+        0.005276,
+        0.005276
+      ],
+      "world_pivot_threejs": [
+        0.031488,
+        0.769073,
+        0.206901
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000458,
+        0.000175,
+        0.005253,
+        0,
+        -0.001621,
+        0.005011,
+        -0.000308,
+        0,
+        -0.005,
+        -0.001641,
+        -0.000381,
+        0,
+        0.031488,
+        0.769073,
+        0.206901,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0037,
+        0.01023,
+        0.0082
+      ],
+      "associated_materials": [
+        "Cased sports car | Steering_Atlas"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "cased_sports_car_wheel_fl",
+      "blender_name": "Cased sports car | Wheel_FL",
+      "exported_gltf_name": "Cased sports car | Wheel_FL",
+      "threejs_sanitized_name": "Cased_sports_car_|_Wheel_FL",
+      "gltf_node_index": 2,
+      "classification": "scene_object",
+      "parent_node": "Cased sports car | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.018288,
+        0.010573,
+        0.036502
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.010565,
+        0.010565,
+        0.010565
+      ],
+      "world_pivot_threejs": [
+        0.005123,
+        0.759843,
+        0.215684
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000737,
+        0,
+        0.010539,
+        0,
+        0,
+        0.010565,
+        0,
+        0,
+        -0.010539,
+        0,
+        -0.000737,
+        0,
+        0.005123,
+        0.759843,
+        0.215684,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0186,
+        0.02113,
+        0.0071
+      ],
+      "associated_materials": [
+        "Cased sports car | Wheel_FR_Tire_Atlas",
+        "Cased sports car | Wheel_Metal_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "cased_sports_car_wheel_fr",
+      "blender_name": "Cased sports car | Wheel_FR",
+      "exported_gltf_name": "Cased sports car | Wheel_FR",
+      "threejs_sanitized_name": "Cased_sports_car_|_Wheel_FR",
+      "gltf_node_index": 3,
+      "classification": "scene_object",
+      "parent_node": "Cased sports car | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.018288,
+        0.010573,
+        0.036502
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "local_rest_scale": [
+        0.010565,
+        0.010565,
+        0.010565
+      ],
+      "world_pivot_threejs": [
+        0.007674,
+        0.759843,
+        0.179197
+      ],
+      "world_matrix_col_major_threejs": [
+        0.000737,
+        0,
+        -0.010539,
+        0,
+        0,
+        0.010565,
+        0,
+        0,
+        0.010539,
+        0,
+        0.000737,
+        0,
+        0.007674,
+        0.759843,
+        0.179197,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0186,
+        0.02113,
+        0.0071
+      ],
+      "associated_materials": [
+        "Cased sports car | Wheel_FR_Tire_Atlas",
+        "Cased sports car | Wheel_Metal_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "cased_sports_car_wheel_rl",
+      "blender_name": "Cased sports car | Wheel_RL",
+      "exported_gltf_name": "Cased sports car | Wheel_RL",
+      "threejs_sanitized_name": "Cased_sports_car_|_Wheel_RL",
+      "gltf_node_index": 4,
+      "classification": "scene_object",
+      "parent_node": "Cased sports car | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.018196,
+        0.011403,
+        -0.037599
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.011302,
+        0.011302,
+        0.011302
+      ],
+      "world_pivot_threejs": [
+        0.079049,
+        0.760673,
+        0.220761
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000788,
+        0,
+        0.011274,
+        0,
+        0,
+        0.011302,
+        0,
+        0,
+        -0.011274,
+        0,
+        -0.000788,
+        0,
+        0.079049,
+        0.760673,
+        0.220761,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02013,
+        0.0226,
+        0.00917
+      ],
+      "associated_materials": [
+        "Cased sports car | Wheel_Metal_Atlas",
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "cased_sports_car_wheel_rr",
+      "blender_name": "Cased sports car | Wheel_RR",
+      "exported_gltf_name": "Cased sports car | Wheel_RR",
+      "threejs_sanitized_name": "Cased_sports_car_|_Wheel_RR",
+      "gltf_node_index": 5,
+      "classification": "scene_object",
+      "parent_node": "Cased sports car | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.018196,
+        0.011403,
+        -0.037651
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "local_rest_scale": [
+        0.011302,
+        0.011302,
+        0.011302
+      ],
+      "world_pivot_threejs": [
+        0.08164,
+        0.760673,
+        0.184462
+      ],
+      "world_matrix_col_major_threejs": [
+        0.000788,
+        0,
+        -0.011274,
+        0,
+        0,
+        0.011302,
+        0,
+        0,
+        0.011274,
+        0,
+        0.000788,
+        0,
+        0.08164,
+        0.760673,
+        0.184462,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02013,
+        0.0226,
+        0.00917
+      ],
+      "associated_materials": [
+        "Cased sports car | Wheel_Metal_Atlas",
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_casedsportscar",
+      "blender_name": "CTRL_CasedSportsCar",
+      "exported_gltf_name": "CTRL_CasedSportsCar",
+      "threejs_sanitized_name": "CTRL_CasedSportsCar",
+      "gltf_node_index": 8,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Cased sports car | Source fit"
+      ],
+      "local_rest_position_threejs": [
+        0.043,
+        0.74927,
+        0.2
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.043,
+        0.74927,
+        0.2
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.043,
+        0.74927,
+        0.2,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.12515,
+        0.03599,
+        0.05013
+      ],
+      "associated_materials": [
+        "Cased sports car | Carbon",
+        "Cased sports car | Glass",
+        "Cased sports car | Lens",
+        "Cased sports car | Lens_Red",
+        "Cased sports car | Mesh_Hex",
+        "Cased sports car | Opaque_Atlas",
+        "Cased sports car | Paint_Racing_Blue",
+        "Cased sports car | Steering_Atlas",
+        "Cased sports car | Wheel_FR_Tire_Atlas",
+        "Cased sports car | Wheel_Metal_Atlas",
+        "Cased sports car | Wheel_RR_Tire_Atlas"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres",
+        "Attribution": "Mid-Engine Sports Coupe by Vinish",
+        "Source URL": "https://vinish.dev/free-3d-models/sports-cars",
+        "License URL": "https://creativecommons.org/licenses/by/4.0/",
+        "Changes": "Red clear coat; miniature scale"
+      },
+      "intended_animation_role": "Scroll-dispersing collectible inside acrylic case with 4 independently spinning wheels"
+    },
+    {
+      "stable_id": "ctrl_deskdiarycover",
+      "blender_name": "CTRL_DeskDiaryCover",
+      "exported_gltf_name": "CTRL_DeskDiaryCover",
+      "threejs_sanitized_name": "CTRL_DeskDiaryCover",
+      "gltf_node_index": 10,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_DeskDiary",
+      "child_nodes": [
+        "Diary | Hinged upper paperboard cover"
+      ],
+      "local_rest_position_threejs": [
+        -0.05635,
+        0.00865,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.538135,
+        0.752488,
+        0.159554
+      ],
+      "world_matrix_col_major_threejs": [
+        0.960744,
+        -0.032806,
+        0.275489,
+        0,
+        0.031535,
+        0.999462,
+        0.009043,
+        0,
+        -0.275638,
+        0,
+        0.961262,
+        0,
+        0.538135,
+        0.752488,
+        0.159554,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.14455,
+        0.00566,
+        0.17423
+      ],
+      "associated_materials": [
+        "Notebook | Printed cream paperboard"
+      ],
+      "extras": {
+        "Pivot": "Longitudinal hinge axis at the bound spine",
+        "Motion": "Rotate around local Y. Negative angles open the cover.",
+        "Pivot axis": "Local Y through the continuous wire. Rotate negative Y to open."
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_DeskDiary"
+    },
+    {
+      "stable_id": "ctrl_deskdiary",
+      "blender_name": "CTRL_DeskDiary",
+      "exported_gltf_name": "CTRL_DeskDiary",
+      "threejs_sanitized_name": "CTRL_DeskDiary",
+      "gltf_node_index": 15,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_DeskDiaryCover",
+        "Diary | Rounded lower paperboard cover",
+        "Notebook | Continuous spiral binding",
+        "OptMesh_DeskDiary | Batched Fine page edge interruptions",
+        "OptMesh_DeskDiary | Batched Natural cream page edges"
+      ],
+      "local_rest_position_threejs": [
+        0.592,
+        0.741994,
+        0.175
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.002283,
+        -0.139154,
+        -0.016246,
+        0.990135
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.592,
+        0.741994,
+        0.175
+      ],
+      "world_matrix_col_major_threejs": [
+        0.960744,
+        -0.032806,
+        0.275489,
+        0,
+        0.031535,
+        0.999462,
+        0.009043,
+        0,
+        -0.275638,
+        0,
+        0.961262,
+        0,
+        0.592,
+        0.741994,
+        0.175,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.1578,
+        0.02495,
+        0.17436
+      ],
+      "associated_materials": [
+        "Diary | Fine page edge interruptions",
+        "Diary | Natural cream page edges",
+        "Notebook | Graphite coated binding wire",
+        "Notebook | Printed cream paperboard",
+        "Notebook | Unprinted cream paperboard"
+      ],
+      "extras": {
+        "Pivot": "Centre of the closed diary at its desk contact",
+        "Dimensions": "A6 page block, 105 × 148 mm"
+      },
+      "intended_animation_role": "Desk prop with hinged cover (CTRL_DeskDiaryCover) & independent pen (CTRL_DiaryPen)"
+    },
+    {
+      "stable_id": "desk_lamp_underside",
+      "blender_name": "Desk lamp underside",
+      "exported_gltf_name": "Desk lamp underside",
+      "threejs_sanitized_name": "Desk_lamp_underside",
+      "gltf_node_index": 16,
+      "classification": "scene_object",
+      "parent_node": "Desk lamp shade",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        -0.02631,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.13394,
+        0.13394,
+        0.13394
+      ],
+      "world_pivot_threejs": [
+        0.603346,
+        1.192315,
+        -0.043
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.13394,
+        0,
+        0,
+        0,
+        0,
+        0.13394,
+        0,
+        0,
+        0,
+        0,
+        -0.13394,
+        0,
+        0.603346,
+        1.192315,
+        -0.043,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.26788,
+        0.00562,
+        0.26788
+      ],
+      "associated_materials": [
+        "Phase 2 | Lamp diffuser glow"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_desklamp",
+      "blender_name": "CTRL_DeskLamp",
+      "exported_gltf_name": "CTRL_DeskLamp",
+      "threejs_sanitized_name": "CTRL_DeskLamp",
+      "gltf_node_index": 23,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Desk lamp base",
+        "OptMesh_DeskLamp | Elastomer base",
+        "OptMesh_DeskLamp | Graphite stem and fittings",
+        "OptMesh_DeskLamp | Matte black coated aluminum",
+        "OptMesh_DeskLamp | Satin charcoal trim"
+      ],
+      "local_rest_position_threejs": [
+        0.628054,
+        0.74,
+        -0.055
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.628054,
+        0.74,
+        -0.055
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.628054,
+        0.74,
+        -0.055,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.2907,
+        0.50541,
+        0.2907
+      ],
+      "associated_materials": [
+        "Desk lamp | Elastomer base",
+        "Desk lamp | Graphite stem and fittings",
+        "Desk lamp | Matte black coated aluminum",
+        "Desk lamp | Satin charcoal trim",
+        "Phase 2 | Lamp diffuser glow"
+      ],
+      "extras": {
+        "web_light_role": "dynamic_practical_spotlight"
+      },
+      "intended_animation_role": "Desk practical lamp (Three.js SpotLight follows this controller)"
+    },
+    {
+      "stable_id": "cutting_mat",
+      "blender_name": "Cutting mat",
+      "exported_gltf_name": "Cutting mat",
+      "threejs_sanitized_name": "Cutting_mat",
+      "gltf_node_index": 24,
+      "classification": "scene_object",
+      "parent_node": "CTRL_DeskMat",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0.002,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.482175,
+        0.482175,
+        0.482175
+      ],
+      "world_pivot_threejs": [
+        -0.033076,
+        0.742,
+        0.515624
+      ],
+      "world_matrix_col_major_threejs": [
+        0.482175,
+        0,
+        0,
+        0,
+        0,
+        0.482175,
+        0,
+        0,
+        0,
+        0,
+        0.482175,
+        0,
+        -0.033076,
+        0.742,
+        0.515624,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.96435,
+        0.004,
+        0.31458
+      ],
+      "associated_materials": [
+        "Desk Mat | Black recycled core",
+        "Desk Mat | Dark green PVC edge",
+        "Desk Mat | Matte self-healing green surface"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_deskmat",
+      "blender_name": "CTRL_DeskMat",
+      "exported_gltf_name": "CTRL_DeskMat",
+      "threejs_sanitized_name": "CTRL_DeskMat",
+      "gltf_node_index": 25,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Cutting mat"
+      ],
+      "local_rest_position_threejs": [
+        -0.033076,
+        0.74,
+        0.515624
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.033076,
+        0.74,
+        0.515624
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.033076,
+        0.74,
+        0.515624,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.96435,
+        0.004,
+        0.31458
+      ],
+      "associated_materials": [
+        "Desk Mat | Black recycled core",
+        "Desk Mat | Dark green PVC edge",
+        "Desk Mat | Matte self-healing green surface"
+      ],
+      "extras": {},
+      "intended_animation_role": "Desk surface anchor / subtle scroll offset"
+    },
+    {
+      "stable_id": "desktop_slab",
+      "blender_name": "Desktop slab",
+      "exported_gltf_name": "Desktop slab",
+      "threejs_sanitized_name": "Desktop_slab",
+      "gltf_node_index": 26,
+      "classification": "scene_object",
+      "parent_node": "CTRL_DeskSurface",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        -0.022,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "world_pivot_threejs": [
+        -0.015,
+        0.718,
+        0.246
+      ],
+      "world_matrix_col_major_threejs": [
+        0.94,
+        0,
+        0,
+        0,
+        0,
+        0.94,
+        0,
+        0,
+        0,
+        0,
+        0.94,
+        0,
+        -0.015,
+        0.718,
+        0.246,
+        1
+      ],
+      "world_bounding_dims_m": [
+        1.88,
+        0.04406,
+        0.94795
+      ],
+      "associated_materials": [
+        "Desk | Natural oiled oak"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_desksurface",
+      "blender_name": "CTRL_DeskSurface",
+      "exported_gltf_name": "CTRL_DeskSurface",
+      "threejs_sanitized_name": "CTRL_DeskSurface",
+      "gltf_node_index": 29,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Desktop slab",
+        "OptMesh_DeskSurface | Black oxide mounting screws",
+        "OptMesh_DeskSurface | Matte black powder-coated steel"
+      ],
+      "local_rest_position_threejs": [
+        -0.015,
+        0.74,
+        0.246
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.015,
+        0.74,
+        0.246
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.015,
+        0.74,
+        0.246,
+        1
+      ],
+      "world_bounding_dims_m": [
+        1.88,
+        0.73997,
+        0.94795
+      ],
+      "associated_materials": [
+        "Desk frame | Black oxide mounting screws",
+        "Desk frame | Matte black powder-coated steel",
+        "Desk | Natural oiled oak"
+      ],
+      "extras": {},
+      "intended_animation_role": "Static anchor / subtle scroll parallax base (wooden desk & metal frame)"
+    },
+    {
+      "stable_id": "ctrl_diarypen",
+      "blender_name": "CTRL_DiaryPen",
+      "exported_gltf_name": "CTRL_DiaryPen",
+      "threejs_sanitized_name": "CTRL_DiaryPen",
+      "gltf_node_index": 34,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "OptMesh_DiaryPen | Batched Black satin lacquer",
+        "OptMesh_DiaryPen | Batched Blackened stainless clip",
+        "OptMesh_DiaryPen | Batched Brushed gunmetal cap ring",
+        "OptMesh_DiaryPen | Batched Recessed charcoal joints"
+      ],
+      "local_rest_position_threejs": [
+        0.56,
+        0.744995,
+        0.272
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.061049,
+        0,
+        0.998135
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.56,
+        0.744995,
+        0.272
+      ],
+      "world_matrix_col_major_threejs": [
+        0.992546,
+        0,
+        0.121869,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.121869,
+        0,
+        0.992546,
+        0,
+        0.56,
+        0.744995,
+        0.272,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.13273,
+        0.01164,
+        0.02459
+      ],
+      "associated_materials": [
+        "Desk pen | Black satin lacquer",
+        "Desk pen | Blackened stainless clip",
+        "Desk pen | Brushed gunmetal cap ring",
+        "Desk pen | Recessed charcoal joints"
+      ],
+      "extras": {
+        "Pivot": "Centreline of cylindrical pen barrel",
+        "Dimensions": "133 mm capped black rollerball pen"
+      },
+      "intended_animation_role": "Scroll-dispersing stationery prop"
+    },
+    {
+      "stable_id": "ctrl_displaycasecover",
+      "blender_name": "CTRL_DisplayCaseCover",
+      "exported_gltf_name": "CTRL_DisplayCaseCover",
+      "threejs_sanitized_name": "CTRL_DisplayCaseCover",
+      "gltf_node_index": 37,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_DisplayCase",
+      "child_nodes": [
+        "OptMesh_DisplayCaseCover | Batched Optically clear PMMA",
+        "OptMesh_DisplayCaseCover | Batched Polished clear seams"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.008,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.043,
+        0.748035,
+        0.191
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.043,
+        0.748035,
+        0.191,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.15434,
+        0.05579,
+        0.08787
+      ],
+      "associated_materials": [
+        "Display case | Optically clear PMMA",
+        "Display case | Polished clear seams"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres"
+      },
+      "intended_animation_role": "Sub-controller to lift transparent PMMA hood off base"
+    },
+    {
+      "stable_id": "ctrl_displaycase",
+      "blender_name": "CTRL_DisplayCase",
+      "exported_gltf_name": "CTRL_DisplayCase",
+      "threejs_sanitized_name": "CTRL_DisplayCase",
+      "gltf_node_index": 40,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_DisplayCaseCover",
+        "Display case | Bevelled plinth",
+        "Display case | Flocked insert"
+      ],
+      "local_rest_position_threejs": [
+        0.043,
+        0.740035,
+        0.191
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.043,
+        0.740035,
+        0.191
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.043,
+        0.740035,
+        0.191,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.15588,
+        0.0638,
+        0.08916
+      ],
+      "associated_materials": [
+        "Display case | Charcoal satin plinth",
+        "Display case | Fine charcoal flocking",
+        "Display case | Optically clear PMMA",
+        "Display case | Polished clear seams"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres"
+      },
+      "intended_animation_role": "Acrylic display hood (CTRL_DisplayCaseCover lifts independently from base)"
+    },
+    {
+      "stable_id": "forest_guardian_independent_artwork_panel",
+      "blender_name": "Forest Guardian | Independent artwork panel",
+      "exported_gltf_name": "Forest Guardian | Independent artwork panel",
+      "threejs_sanitized_name": "Forest_Guardian_|_Independent_artwork_panel",
+      "gltf_node_index": 41,
+      "classification": "scene_object",
+      "parent_node": "CTRL_ForestGuardianFrame",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0,
+        0.0035
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.136175,
+        0.136175,
+        0.136175
+      ],
+      "world_pivot_threejs": [
+        0.714,
+        1.468,
+        -0.2197
+      ],
+      "world_matrix_col_major_threejs": [
+        0.136175,
+        0,
+        0,
+        0,
+        0,
+        0.136175,
+        0,
+        0,
+        0,
+        0,
+        0.136175,
+        0,
+        0.714,
+        1.468,
+        -0.2197,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.23415,
+        0.27235,
+        0
+      ],
+      "associated_materials": [
+        "Forest Guardian | Replaceable printed image"
+      ],
+      "extras": {
+        "Editable": "UV-mapped paper mesh with an independent packed image"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "forest_guardian_low_reflection_glazing",
+      "blender_name": "Forest Guardian | Low-reflection glazing",
+      "exported_gltf_name": "Forest Guardian | Low-reflection glazing",
+      "threejs_sanitized_name": "Forest_Guardian_|_Low-reflection_glazing",
+      "gltf_node_index": 42,
+      "classification": "scene_object",
+      "parent_node": "CTRL_ForestGuardianFrame",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0,
+        0.0068
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.138155,
+        0.138155,
+        0.138155
+      ],
+      "world_pivot_threejs": [
+        0.714,
+        1.468,
+        -0.2164
+      ],
+      "world_matrix_col_major_threejs": [
+        0.138155,
+        0,
+        0,
+        0,
+        0,
+        0.138155,
+        0,
+        0,
+        0,
+        0,
+        0.138155,
+        0,
+        0.714,
+        1.468,
+        -0.2164,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.23809,
+        0.27631,
+        0
+      ],
+      "associated_materials": [
+        "Forest Guardian | Anti-reflective glazing"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_forestguardianframe",
+      "blender_name": "CTRL_ForestGuardianFrame",
+      "exported_gltf_name": "CTRL_ForestGuardianFrame",
+      "threejs_sanitized_name": "CTRL_ForestGuardianFrame",
+      "gltf_node_index": 47,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Forest Guardian | Independent artwork panel",
+        "Forest Guardian | Low-reflection glazing",
+        "OptMesh_ForestGuardianFrame | Acid-free grey backing",
+        "OptMesh_ForestGuardianFrame | Black archival paper mat",
+        "OptMesh_ForestGuardianFrame | Blackened walnut",
+        "OptMesh_ForestGuardianFrame | Dark hanger cleat"
+      ],
+      "local_rest_position_threejs": [
+        0.714,
+        1.468,
+        -0.2232
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.714,
+        1.468,
+        -0.2232
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.714,
+        1.468,
+        -0.2232,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.26186,
+        0.30007,
+        0.02548
+      ],
+      "associated_materials": [
+        "Forest Guardian | Acid-free grey backing",
+        "Forest Guardian | Anti-reflective glazing",
+        "Forest Guardian | Blackened walnut",
+        "Forest Guardian | Replaceable printed image",
+        "Wall frames | Black archival paper mat",
+        "Wall frames | Dark hanger cleat"
+      ],
+      "extras": {
+        "Pivot": "Centre of the frame at the hanging wall plane"
+      },
+      "intended_animation_role": "Framed wall artwork with independent replaceable print & glazing"
+    },
+    {
+      "stable_id": "ctrl_gokurigplacement",
+      "blender_name": "CTRL_GokuRigPlacement",
+      "exported_gltf_name": "CTRL_GokuRigPlacement",
+      "threejs_sanitized_name": "CTRL_GokuRigPlacement",
+      "gltf_node_index": 64,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_GokuCollectible",
+      "child_nodes": [
+        "OptMesh_GokuRigPlacement | Mat_0",
+        "OptMesh_GokuRigPlacement | Mat_1",
+        "OptMesh_GokuRigPlacement | Mat_10",
+        "OptMesh_GokuRigPlacement | Mat_11",
+        "OptMesh_GokuRigPlacement | Mat_12",
+        "OptMesh_GokuRigPlacement | Mat_2",
+        "OptMesh_GokuRigPlacement | Mat_3",
+        "OptMesh_GokuRigPlacement | Mat_4",
+        "OptMesh_GokuRigPlacement | Mat_5",
+        "OptMesh_GokuRigPlacement | Mat_6",
+        "OptMesh_GokuRigPlacement | Mat_7",
+        "OptMesh_GokuRigPlacement | Mat_8",
+        "OptMesh_GokuRigPlacement | Mat_9",
+        "OptMesh_GokuRigPlacement | RootNode",
+        "OptMesh_GokuRigPlacement | RootNode0",
+        "OptMesh_GokuRigPlacement | material.001"
+      ],
+      "local_rest_position_threejs": [
+        0.000088,
+        0.008753,
+        0.000047
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.000399,
+        0,
+        0.007621,
+        0.999971
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.435914,
+        0.748757,
+        0.155052
+      ],
+      "world_matrix_col_major_threejs": [
+        0.998513,
+        0.015242,
+        0.052336,
+        0,
+        -0.015263,
+        0.999884,
+        0,
+        0,
+        -0.05233,
+        -0.000799,
+        0.99863,
+        0,
+        -0.435914,
+        0.748757,
+        0.155052,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.07771,
+        0.20052,
+        0.03881
+      ],
+      "associated_materials": [
+        "Mat_0",
+        "Mat_1",
+        "Mat_10",
+        "Mat_11",
+        "Mat_12",
+        "Mat_2",
+        "Mat_3",
+        "Mat_4",
+        "Mat_5",
+        "Mat_6",
+        "Mat_7",
+        "Mat_8",
+        "Mat_9",
+        "RootNode",
+        "RootNode0",
+        "material.001"
+      ],
+      "extras": {},
+      "intended_animation_role": "Articulated sub-controller under CTRL_GokuCollectible"
+    },
+    {
+      "stable_id": "ctrl_gokucollectible",
+      "blender_name": "CTRL_GokuCollectible",
+      "exported_gltf_name": "CTRL_GokuCollectible",
+      "threejs_sanitized_name": "CTRL_GokuCollectible",
+      "gltf_node_index": 67,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_GokuRigPlacement",
+        "Goku | Fine satin molding rim",
+        "Goku | Round molded display base"
+      ],
+      "local_rest_position_threejs": [
+        -0.436,
+        0.740004,
+        0.155
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.026177,
+        0,
+        0.999657
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.436,
+        0.740004,
+        0.155
+      ],
+      "world_matrix_col_major_threejs": [
+        0.99863,
+        0,
+        0.052336,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.052336,
+        0,
+        0.99863,
+        0,
+        -0.436,
+        0.740004,
+        0.155,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.09056,
+        0.20844,
+        0.09056
+      ],
+      "associated_materials": [
+        "Goku | Black round display base",
+        "Goku | Satin charcoal base edge",
+        "Mat_0",
+        "Mat_1",
+        "Mat_10",
+        "Mat_11",
+        "Mat_12",
+        "Mat_2",
+        "Mat_3",
+        "Mat_4",
+        "Mat_5",
+        "Mat_6",
+        "Mat_7",
+        "Mat_8",
+        "Mat_9",
+        "RootNode",
+        "RootNode0",
+        "material.001"
+      ],
+      "extras": {
+        "Source file": "goku_animaciones.glb",
+        "Creator": "Sethian.Lord.Balcifer (https://sketchfab.com/Sethian.Lord.Balcifer)",
+        "Original model": "https://sketchfab.com/3d-models/goku-animaciones-70582e5d436c472f8a1977f5a197bb2a",
+        "License": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "Modifications": "Rescaled and posed for the display base. Source materials, skin weights and supplied actions preserved.",
+        "Animation playback": "Choose a supplied action in the armature Action Editor. The NLA tracks are muted for Frame 0."
+      },
+      "intended_animation_role": "Scroll-dispersing desk figurine hero prop"
+    },
+    {
+      "stable_id": "laptop_display_panel",
+      "blender_name": "Laptop display panel",
+      "exported_gltf_name": "Laptop display panel",
+      "threejs_sanitized_name": "Laptop_display_panel",
+      "gltf_node_index": 68,
+      "classification": "scene_object",
+      "parent_node": "Laptop lid",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0.0017,
+        0.007375
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.1679,
+        0.1679,
+        0.1679
+      ],
+      "world_pivot_threejs": [
+        -0.806995,
+        0.920312,
+        0.038016
+      ],
+      "world_matrix_col_major_threejs": [
+        0.137408,
+        0,
+        -0.096486,
+        0,
+        -0.020061,
+        0.164231,
+        -0.028569,
+        0,
+        0.094378,
+        0.034908,
+        0.134405,
+        0,
+        -0.806995,
+        0.920312,
+        0.038016,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.30329,
+        0.22878,
+        0.23369
+      ],
+      "associated_materials": [
+        "Display | Laptop Content",
+        "Laptop | Black glass bezel and port liner"
+      ],
+      "extras": {
+        "Purpose": "Independent display panel with its own material and normalized screen UVs"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_laptophinge",
+      "blender_name": "CTRL_LaptopHinge",
+      "exported_gltf_name": "CTRL_LaptopHinge",
+      "threejs_sanitized_name": "CTRL_LaptopHinge",
+      "gltf_node_index": 72,
+      "classification": "root_controller",
+      "parent_node": "Laptop base",
+      "child_nodes": [
+        "Laptop lid",
+        "OptMesh_LaptopHinge | Black glass bezel and port liner",
+        "OptMesh_LaptopHinge | Webcam optical glass"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.010942,
+        -0.164803
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.795286,
+        0.788978,
+        0.054692
+      ],
+      "world_matrix_col_major_threejs": [
+        0.81839,
+        0,
+        -0.574663,
+        0,
+        0.057712,
+        0.994944,
+        0.082189,
+        0,
+        0.571758,
+        -0.100428,
+        0.814252,
+        0,
+        -0.795286,
+        0.788978,
+        0.054692,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.32044,
+        0.26449,
+        0.25167
+      ],
+      "associated_materials": [
+        "Display | Laptop Content",
+        "Laptop | Bead-blasted graphite aluminum",
+        "Laptop | Black glass bezel and port liner",
+        "Laptop | Machined aluminum edge",
+        "Laptop | Webcam optical glass"
+      ],
+      "extras": {
+        "Motion": "Rotate local X to open or close the lid"
+      },
+      "intended_animation_role": "Sub-controller for laptop lid open/close rotation around hinge pivot"
+    },
+    {
+      "stable_id": "ctrl_laptop",
+      "blender_name": "CTRL_Laptop",
+      "exported_gltf_name": "CTRL_Laptop",
+      "threejs_sanitized_name": "CTRL_Laptop",
+      "gltf_node_index": 82,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Laptop base",
+        "OptMesh_Laptop | Bead-blasted graphite aluminum",
+        "OptMesh_Laptop | Black glass bezel and port liner",
+        "OptMesh_Laptop | Black rubber feet",
+        "OptMesh_Laptop | Low-profile charcoal keycaps",
+        "OptMesh_Laptop | Machined aluminum edge",
+        "OptMesh_Laptop | Pale key legends",
+        "OptMesh_Laptop | Recessed keyboard well",
+        "OptMesh_Laptop | Satin glass trackpad"
+      ],
+      "local_rest_position_threejs": [
+        -0.701689,
+        0.74,
+        0.187984
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.301339,
+        0,
+        0.953517
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.701689,
+        0.74,
+        0.187984
+      ],
+      "world_matrix_col_major_threejs": [
+        0.81839,
+        0,
+        -0.574663,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.574663,
+        0,
+        0.81839,
+        0,
+        -0.701689,
+        0.74,
+        0.187984,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.50049,
+        0.30984,
+        0.50929
+      ],
+      "associated_materials": [
+        "Display | Laptop Content",
+        "Laptop | Bead-blasted graphite aluminum",
+        "Laptop | Black glass bezel and port liner",
+        "Laptop | Black rubber feet",
+        "Laptop | Low-profile charcoal keycaps",
+        "Laptop | Machined aluminum edge",
+        "Laptop | Pale key legends",
+        "Laptop | Recessed keyboard well",
+        "Laptop | Satin glass trackpad",
+        "Laptop | Webcam optical glass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Scroll-dispersing hero prop with articulated lid hinge (CTRL_LaptopHinge)"
+    },
+    {
+      "stable_id": "ctrl_mechanicalkeyboard",
+      "blender_name": "CTRL_MechanicalKeyboard",
+      "exported_gltf_name": "CTRL_MechanicalKeyboard",
+      "threejs_sanitized_name": "CTRL_MechanicalKeyboard",
+      "gltf_node_index": 92,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "OptMesh_MechanicalKeyboard | Anodized switch plate",
+        "OptMesh_MechanicalKeyboard | Deep-violet PBT",
+        "OptMesh_MechanicalKeyboard | Grippy rubber feet",
+        "OptMesh_MechanicalKeyboard | Lavender PBT",
+        "OptMesh_MechanicalKeyboard | Plum chassis seam",
+        "OptMesh_MechanicalKeyboard | Plum legends",
+        "OptMesh_MechanicalKeyboard | Satin violet chassis",
+        "OptMesh_MechanicalKeyboard | Warm off-white PBT",
+        "OptMesh_MechanicalKeyboard | Warm white legends"
+      ],
+      "local_rest_position_threejs": [
+        -0.097379,
+        0.744,
+        0.575245
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.097379,
+        0.744,
+        0.575245
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.097379,
+        0.744,
+        0.575245,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.47276,
+        0.04479,
+        0.20097
+      ],
+      "associated_materials": [
+        "Keyboard | Anodized switch plate",
+        "Keyboard | Deep-violet PBT",
+        "Keyboard | Grippy rubber feet",
+        "Keyboard | Lavender PBT",
+        "Keyboard | Plum chassis seam",
+        "Keyboard | Plum legends",
+        "Keyboard | Satin violet chassis",
+        "Keyboard | Warm off-white PBT",
+        "Keyboard | Warm white legends"
+      ],
+      "extras": {},
+      "intended_animation_role": "Foreground scroll-dispersing hero prop (receives light bar wash)"
+    },
+    {
+      "stable_id": "ctrl_mouse",
+      "blender_name": "CTRL_Mouse",
+      "exported_gltf_name": "CTRL_Mouse",
+      "threejs_sanitized_name": "CTRL_Mouse",
+      "gltf_node_index": 98,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "OptMesh_Mouse | Low-friction feet",
+        "OptMesh_Mouse | Lower graphite frame",
+        "OptMesh_Mouse | Matte charcoal polymer",
+        "OptMesh_Mouse | Satin graphite controls",
+        "OptMesh_Mouse | Tactile wheel rubber"
+      ],
+      "local_rest_position_threejs": [
+        0.27286,
+        0.744,
+        0.583608
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.147809,
+        0,
+        0.989016
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.27286,
+        0.744,
+        0.583608
+      ],
+      "world_matrix_col_major_threejs": [
+        0.956305,
+        0,
+        -0.292372,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.292372,
+        0,
+        0.956305,
+        0,
+        0.27286,
+        0.744,
+        0.583608,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.10523,
+        0.05445,
+        0.15177
+      ],
+      "associated_materials": [
+        "Mouse | Low-friction feet",
+        "Mouse | Lower graphite frame",
+        "Mouse | Matte charcoal polymer",
+        "Mouse | Satin graphite controls",
+        "Mouse | Tactile wheel rubber"
+      ],
+      "extras": {},
+      "intended_animation_role": "Foreground scroll-dispersing desk prop"
+    },
+    {
+      "stable_id": "ctrl_puzzlelayerpivot",
+      "blender_name": "CTRL_PuzzleLayerPivot",
+      "exported_gltf_name": "CTRL_PuzzleLayerPivot",
+      "threejs_sanitized_name": "CTRL_PuzzleLayerPivot",
+      "gltf_node_index": 99,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PuzzleCube",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.481,
+        0.780905,
+        0.111
+      ],
+      "world_matrix_col_major_threejs": [
+        0.994522,
+        0,
+        -0.104528,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.104528,
+        0,
+        0.994522,
+        0,
+        0.481,
+        0.780905,
+        0.111,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0,
+        0,
+        0
+      ],
+      "associated_materials": [],
+      "extras": {
+        "Pivot": "Local real-world metres",
+        "How to use": "Parent one coordinate plane of nine cubies to this centred pivot, preserving transforms. Rotate on a local axis, then detach the cubies and reset the pivot."
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_PuzzleCube"
+    },
+    {
+      "stable_id": "ctrl_puzzlecube",
+      "blender_name": "CTRL_PuzzleCube",
+      "exported_gltf_name": "CTRL_PuzzleCube",
+      "threejs_sanitized_name": "CTRL_PuzzleCube",
+      "gltf_node_index": 181,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_PuzzleLayerPivot",
+        "Puzzle cube | Cubie +0 +0 +0",
+        "Puzzle cube | Cubie +0 +0 +1",
+        "Puzzle cube | Cubie +0 +0 -1",
+        "Puzzle cube | Cubie +0 +1 +0",
+        "Puzzle cube | Cubie +0 +1 +1",
+        "Puzzle cube | Cubie +0 +1 -1",
+        "Puzzle cube | Cubie +0 -1 +0",
+        "Puzzle cube | Cubie +0 -1 +1",
+        "Puzzle cube | Cubie +0 -1 -1",
+        "Puzzle cube | Cubie +1 +0 +0",
+        "Puzzle cube | Cubie +1 +0 +1",
+        "Puzzle cube | Cubie +1 +0 -1",
+        "Puzzle cube | Cubie +1 +1 +0",
+        "Puzzle cube | Cubie +1 +1 +1",
+        "Puzzle cube | Cubie +1 +1 -1",
+        "Puzzle cube | Cubie +1 -1 +0",
+        "Puzzle cube | Cubie +1 -1 +1",
+        "Puzzle cube | Cubie +1 -1 -1",
+        "Puzzle cube | Cubie -1 +0 +0",
+        "Puzzle cube | Cubie -1 +0 +1",
+        "Puzzle cube | Cubie -1 +0 -1",
+        "Puzzle cube | Cubie -1 +1 +0",
+        "Puzzle cube | Cubie -1 +1 +1",
+        "Puzzle cube | Cubie -1 +1 -1",
+        "Puzzle cube | Cubie -1 -1 +0",
+        "Puzzle cube | Cubie -1 -1 +1",
+        "Puzzle cube | Cubie -1 -1 -1"
+      ],
+      "local_rest_position_threejs": [
+        0.481,
+        0.780905,
+        0.111
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.052336,
+        0,
+        0.99863
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.481,
+        0.780905,
+        0.111
+      ],
+      "world_matrix_col_major_threejs": [
+        0.994522,
+        0,
+        -0.104528,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.104528,
+        0,
+        0.994522,
+        0,
+        0.481,
+        0.780905,
+        0.111,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.08935,
+        0.08174,
+        0.08935
+      ],
+      "associated_materials": [
+        "Puzzle cube | Black ABS",
+        "Puzzle cube | blue",
+        "Puzzle cube | green",
+        "Puzzle cube | orange",
+        "Puzzle cube | red",
+        "Puzzle cube | white",
+        "Puzzle cube | yellow"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres"
+      },
+      "intended_animation_role": "Scroll-dispersing Rubik cube with 27 independent cubies for layer rotations"
+    },
+    {
+      "stable_id": "ctrl_shelfbottlecap",
+      "blender_name": "CTRL_ShelfBottleCap",
+      "exported_gltf_name": "CTRL_ShelfBottleCap",
+      "threejs_sanitized_name": "CTRL_ShelfBottleCap",
+      "gltf_node_index": 188,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_ShelfAmberBottle",
+      "child_nodes": [
+        "Amber bottle | Knurled stopper core",
+        "Amber bottle | Rubber collar",
+        "OptMesh_ShelfBottleCap | Batched Knurled bronze cap"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.104,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.966937,
+        1.420046,
+        -0.157
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.966937,
+        1.420046,
+        -0.157,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.03176,
+        0.016,
+        0.03176
+      ],
+      "associated_materials": [
+        "Shelf bottle | Charcoal rubber seal",
+        "Shelf bottle | Knurled bronze cap"
+      ],
+      "extras": {
+        "Pivot": "Centre axis through the threaded stopper"
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_ShelfAmberBottle"
+    },
+    {
+      "stable_id": "ctrl_shelfamberbottle",
+      "blender_name": "CTRL_ShelfAmberBottle",
+      "exported_gltf_name": "CTRL_ShelfAmberBottle",
+      "threejs_sanitized_name": "CTRL_ShelfAmberBottle",
+      "gltf_node_index": 190,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_RightWallShelf",
+      "child_nodes": [
+        "Amber bottle | Curved paper label",
+        "Amber bottle | Subtle inner amber column",
+        "Amber bottle | Thick-walled molded glass",
+        "CTRL_ShelfBottleCap",
+        "OptMesh_ShelfAmberBottle | Batched Black label ink"
+      ],
+      "local_rest_position_threejs": [
+        0.048937,
+        0.574046,
+        0.005
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.966937,
+        1.316046,
+        -0.157
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.966937,
+        1.316046,
+        -0.157,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05801,
+        0.117,
+        0.05844
+      ],
+      "associated_materials": [
+        "Shelf bottle | Amber liquid tint",
+        "Shelf bottle | Black label ink",
+        "Shelf bottle | Charcoal rubber seal",
+        "Shelf bottle | Honey brown glass",
+        "Shelf bottle | Knurled bronze cap",
+        "Shelf bottle | Weathered kraft paper"
+      ],
+      "extras": {
+        "Pivot": "Underside of the glass base"
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_RightWallShelf"
+    },
+    {
+      "stable_id": "ctrl_shelfhelmetvisor",
+      "blender_name": "CTRL_ShelfHelmetVisor",
+      "exported_gltf_name": "CTRL_ShelfHelmetVisor",
+      "threejs_sanitized_name": "CTRL_ShelfHelmetVisor",
+      "gltf_node_index": 193,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_ShelfDisplayHelmet",
+      "child_nodes": [
+        "OptMesh_ShelfHelmetVisor | Batched Charcoal EPDM edging",
+        "Shelf helmet | Independent curved visor"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.094,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.995236,
+        0.995812,
+        -0.159
+      ],
+      "world_matrix_col_major_threejs": [
+        0.975897,
+        0,
+        0.21823,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.21823,
+        0,
+        0.975897,
+        0,
+        0.995236,
+        0.995812,
+        -0.159,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.15074,
+        0.0384,
+        0.08143
+      ],
+      "associated_materials": [
+        "Shelf helmet | Charcoal EPDM edging",
+        "Shelf helmet | Smoke-tinted visor"
+      ],
+      "extras": {
+        "Pivot": "Hinge line through the two temple pivots"
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_ShelfDisplayHelmet"
+    },
+    {
+      "stable_id": "ctrl_shelfdisplayhelmet",
+      "blender_name": "CTRL_ShelfDisplayHelmet",
+      "exported_gltf_name": "CTRL_ShelfDisplayHelmet",
+      "threejs_sanitized_name": "CTRL_ShelfDisplayHelmet",
+      "gltf_node_index": 200,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_RightWallShelf",
+      "child_nodes": [
+        "CTRL_ShelfHelmetVisor",
+        "OptMesh_ShelfDisplayHelmet | Batched Brushed nickel pivot",
+        "OptMesh_ShelfDisplayHelmet | Batched Charcoal EPDM edging",
+        "OptMesh_ShelfDisplayHelmet | Batched Recess and rivet slot",
+        "OptMesh_ShelfDisplayHelmet | Batched Rust-red enamel stripe",
+        "Shelf helmet | Padded chin opening",
+        "Shelf helmet | Vented curved shell"
+      ],
+      "local_rest_position_threejs": [
+        0.077236,
+        0.159812,
+        0.003
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.109778,
+        0,
+        0.993956
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.995236,
+        0.901812,
+        -0.159
+      ],
+      "world_matrix_col_major_threejs": [
+        0.975897,
+        0,
+        0.21823,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.21823,
+        0,
+        0.975897,
+        0,
+        0.995236,
+        0.901812,
+        -0.159,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.15507,
+        0.19692,
+        0.14675
+      ],
+      "associated_materials": [
+        "Shelf helmet | Brushed nickel pivot",
+        "Shelf helmet | Charcoal EPDM edging",
+        "Shelf helmet | Dark foam liner",
+        "Shelf helmet | Recess and rivet slot",
+        "Shelf helmet | Rust-red enamel stripe",
+        "Shelf helmet | Smoke-tinted visor",
+        "Shelf helmet | Smoky olive enamel"
+      ],
+      "extras": {
+        "Pivot": "Center at the helmet’s contact with the shelf"
+      },
+      "intended_animation_role": "Shelf helmet with articulated visor (CTRL_ShelfHelmetVisor)"
+    },
+    {
+      "stable_id": "ctrl_shelfhelmetcharm",
+      "blender_name": "CTRL_ShelfHelmetCharm",
+      "exported_gltf_name": "CTRL_ShelfHelmetCharm",
+      "threejs_sanitized_name": "CTRL_ShelfHelmetCharm",
+      "gltf_node_index": 206,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_RightWallShelf",
+      "child_nodes": [
+        "Shelf charm | Brass face inset",
+        "Shelf charm | Lower jaw seam",
+        "Shelf charm | Short leather hanger",
+        "Shelf charm | Small helmet body",
+        "Shelf charm | Split ring"
+      ],
+      "local_rest_position_threejs": [
+        -0.035,
+        0.765,
+        -0.052
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.883,
+        1.507,
+        -0.214
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.883,
+        1.507,
+        -0.214,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.032,
+        0.07456,
+        0.03278
+      ],
+      "associated_materials": [
+        "Shelf charm | Dark face gasket",
+        "Shelf charm | Deep red lacquer",
+        "Shelf charm | Oxidised bronze link",
+        "Shelf charm | Warm brass highlight"
+      ],
+      "extras": {
+        "Pivot": "Top eyelet in the hanging charm"
+      },
+      "intended_animation_role": "Articulated sub-controller under CTRL_RightWallShelf"
+    },
+    {
+      "stable_id": "ctrl_rightwallshelf",
+      "blender_name": "CTRL_RightWallShelf",
+      "exported_gltf_name": "CTRL_RightWallShelf",
+      "threejs_sanitized_name": "CTRL_RightWallShelf",
+      "gltf_node_index": 212,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_ShelfAmberBottle",
+        "CTRL_ShelfDisplayHelmet",
+        "CTRL_ShelfHelmetCharm",
+        "OptMesh_RightWallShelf | Batched Black edge banding",
+        "OptMesh_RightWallShelf | Batched Black powder-coated steel",
+        "OptMesh_RightWallShelf | Batched Dark nickel hardware",
+        "OptMesh_RightWallShelf | Batched Smoked walnut veneer",
+        "Right shelf | Charm mounting arm"
+      ],
+      "local_rest_position_threejs": [
+        0.918,
+        0.742,
+        -0.162
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.918,
+        0.742,
+        -0.162
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.918,
+        0.742,
+        -0.162,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.2335,
+        1.026,
+        0.17273
+      ],
+      "associated_materials": [
+        "Right shelf | Black edge banding",
+        "Right shelf | Black powder-coated steel",
+        "Right shelf | Dark nickel hardware",
+        "Right shelf | Smoked walnut veneer",
+        "Shelf bottle | Amber liquid tint",
+        "Shelf bottle | Black label ink",
+        "Shelf bottle | Charcoal rubber seal",
+        "Shelf bottle | Honey brown glass",
+        "Shelf bottle | Knurled bronze cap",
+        "Shelf bottle | Weathered kraft paper",
+        "Shelf charm | Dark face gasket",
+        "Shelf charm | Deep red lacquer",
+        "Shelf charm | Oxidised bronze link",
+        "Shelf charm | Warm brass highlight",
+        "Shelf helmet | Brushed nickel pivot",
+        "Shelf helmet | Charcoal EPDM edging",
+        "Shelf helmet | Dark foam liner",
+        "Shelf helmet | Recess and rivet slot",
+        "Shelf helmet | Rust-red enamel stripe",
+        "Shelf helmet | Smoke-tinted visor",
+        "Shelf helmet | Smoky olive enamel"
+      ],
+      "extras": {
+        "Pivot": "Left upright at shelf foot level"
+      },
+      "intended_animation_role": "Right wall shelf with amber apothecary bottle, helmet charm & display helmet"
+    },
+    {
+      "stable_id": "tapestry_sukuna_the_king",
+      "blender_name": "Tapestry | Sukuna — The King",
+      "exported_gltf_name": "Tapestry | Sukuna — The King",
+      "threejs_sanitized_name": "Tapestry_|_Sukuna_—_The_King",
+      "gltf_node_index": 215,
+      "classification": "scene_object",
+      "parent_node": "CTRL_Tapestry",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.000001,
+        -0.546681,
+        0.009758
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.546681,
+        0.546681,
+        0.546681
+      ],
+      "world_pivot_threejs": [
+        1.537501,
+        1.62268,
+        -0.229242
+      ],
+      "world_matrix_col_major_threejs": [
+        0.546681,
+        0,
+        0,
+        0,
+        0,
+        0.546681,
+        0,
+        0,
+        0,
+        0,
+        0.546681,
+        0,
+        1.537501,
+        1.62268,
+        -0.229242,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.80503,
+        1.09336,
+        0.01375
+      ],
+      "associated_materials": [
+        "Tapestry | Cotton edge binding",
+        "Tapestry | Printed matte cotton"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_tapestry",
+      "blender_name": "CTRL_Tapestry",
+      "exported_gltf_name": "CTRL_Tapestry",
+      "threejs_sanitized_name": "CTRL_Tapestry",
+      "gltf_node_index": 216,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Tapestry | Concealed left top pin",
+        "Tapestry | Concealed right top pin",
+        "Tapestry | Sukuna — The King"
+      ],
+      "local_rest_position_threejs": [
+        1.5375,
+        2.169361,
+        -0.239
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        1.5375,
+        2.169361,
+        -0.239
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1.5375,
+        2.169361,
+        -0.239,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.80503,
+        1.09336,
+        0.01963
+      ],
+      "associated_materials": [
+        "Tapestry | Concealed pin steel",
+        "Tapestry | Cotton edge binding",
+        "Tapestry | Printed matte cotton"
+      ],
+      "extras": {
+        "Mount": "Concealed top corner pins at the main wall",
+        "Cloth width (m)": 0.805,
+        "Cloth height (m)": 1.09336
+      },
+      "intended_animation_role": "Sukuna cloth tapestry with _PIN_WEIGHT custom vertex attribute (44 top pins) for gentle breeze sway"
+    },
+    {
+      "stable_id": "ctrl_twscasebody",
+      "blender_name": "CTRL_TWSCaseBody",
+      "exported_gltf_name": "CTRL_TWSCaseBody",
+      "threejs_sanitized_name": "CTRL_TWSCaseBody",
+      "gltf_node_index": 226,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TWSChargingCase",
+      "child_nodes": [
+        "OptMesh_TWSCaseBody | Batched Black flexible gasket",
+        "OptMesh_TWSCaseBody | Batched Brushed graphite hinge",
+        "OptMesh_TWSCaseBody | Batched Charge pin gold",
+        "OptMesh_TWSCaseBody | Batched Graphite charging insert",
+        "TWS case | Captive stainless hinge shaft",
+        "TWS case | Clear double-wall lower shell",
+        "TWS case | Front status indicator",
+        "TWS case | Recessed USB-C tongue",
+        "TWS case | Upper IP seal line"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.55,
+        0.74006,
+        0.627
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990268,
+        0,
+        0.139173,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.139173,
+        0,
+        0.990268,
+        0,
+        0.55,
+        0.74006,
+        0.627,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0606,
+        0.01998,
+        0.0589
+      ],
+      "associated_materials": [
+        "TWS | Black flexible gasket",
+        "TWS | Brushed graphite hinge",
+        "TWS | Case status indicator",
+        "TWS | Charge pin gold",
+        "TWS | Clear molded polycarbonate",
+        "TWS | Exposed dark circuit board",
+        "TWS | Graphite charging insert",
+        "TWS | Nickel pin and microphone rim"
+      ],
+      "extras": {
+        "Pivot": "Centred at the desk contact plane"
+      },
+      "intended_animation_role": "TWS charging case / lid / individual earbud sub-controller"
+    },
+    {
+      "stable_id": "ctrl_twscaselid",
+      "blender_name": "CTRL_TWSCaseLid",
+      "exported_gltf_name": "CTRL_TWSCaseLid",
+      "threejs_sanitized_name": "CTRL_TWSCaseLid",
+      "gltf_node_index": 230,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TWSChargingCase",
+      "child_nodes": [
+        "OptMesh_TWSCaseLid | Batched Brushed graphite hinge",
+        "TWS lid | Optical molded cover",
+        "TWS lid | Polished edge bead"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.0176,
+        -0.0248
+      ],
+      "local_rest_quaternion_xyzw": [
+        -0.793353,
+        0,
+        0,
+        0.608761
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.553451,
+        0.75766,
+        0.602441
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990268,
+        0,
+        0.139173,
+        0,
+        0.134431,
+        -0.258819,
+        -0.956526,
+        0,
+        0.036021,
+        0.965926,
+        -0.2563,
+        0,
+        0.553451,
+        0.75766,
+        0.602441,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05694,
+        0.05225,
+        0.02485
+      ],
+      "associated_materials": [
+        "TWS | Brushed graphite hinge",
+        "TWS | Clear molded polycarbonate",
+        "TWS | Neutral smoked cap resin"
+      ],
+      "extras": {
+        "Pivot": "Axis through the physical rear hinge pin",
+        "Motion": "Local X. 0° closed, about -104° in the approved resting pose."
+      },
+      "intended_animation_role": "TWS charging case / lid / individual earbud sub-controller"
+    },
+    {
+      "stable_id": "ctrl_twsleftearbud",
+      "blender_name": "CTRL_TWSLeftEarbud",
+      "exported_gltf_name": "CTRL_TWSLeftEarbud",
+      "threejs_sanitized_name": "CTRL_TWSLeftEarbud",
+      "gltf_node_index": 239,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TWSChargingCase",
+      "child_nodes": [
+        "OptMesh_TWSLeftEarbud | Batched Black flexible gasket",
+        "OptMesh_TWSLeftEarbud | Batched Brushed graphite hinge",
+        "OptMesh_TWSLeftEarbud | Batched Charge pin gold",
+        "OptMesh_TWSLeftEarbud | Batched Exposed dark circuit board",
+        "OptMesh_TWSLeftEarbud | Batched Nickel pin and microphone rim",
+        "OptMesh_TWSLeftEarbud | Batched Soft-touch earbud body",
+        "TWS left earbud | Clear rounded stem jacket",
+        "TWS left earbud | Side identifier dot"
+      ],
+      "local_rest_position_threejs": [
+        -0.01165,
+        0.01495,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.538463,
+        0.75501,
+        0.625379
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990268,
+        0,
+        0.139173,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.139173,
+        0,
+        0.990268,
+        0,
+        0.538463,
+        0.75501,
+        0.625379,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.01842,
+        0.0107,
+        0.03208
+      ],
+      "associated_materials": [
+        "TWS | Black flexible gasket",
+        "TWS | Brushed graphite hinge",
+        "TWS | Charge pin gold",
+        "TWS | Exposed dark circuit board",
+        "TWS | Left porcelain marker",
+        "TWS | Nickel pin and microphone rim",
+        "TWS | Soft-touch earbud body",
+        "TWS | Transparent stem polymer"
+      ],
+      "extras": {
+        "Pivot": "Centre of the seated drive housing",
+        "Motion": "Lift on local Z from its individual charging seat."
+      },
+      "intended_animation_role": "TWS charging case / lid / individual earbud sub-controller"
+    },
+    {
+      "stable_id": "ctrl_twsrightearbud",
+      "blender_name": "CTRL_TWSRightEarbud",
+      "exported_gltf_name": "CTRL_TWSRightEarbud",
+      "threejs_sanitized_name": "CTRL_TWSRightEarbud",
+      "gltf_node_index": 248,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TWSChargingCase",
+      "child_nodes": [
+        "OptMesh_TWSRightEarbud | Batched Black flexible gasket",
+        "OptMesh_TWSRightEarbud | Batched Brushed graphite hinge",
+        "OptMesh_TWSRightEarbud | Batched Charge pin gold",
+        "OptMesh_TWSRightEarbud | Batched Exposed dark circuit board",
+        "OptMesh_TWSRightEarbud | Batched Nickel pin and microphone rim",
+        "OptMesh_TWSRightEarbud | Batched Soft-touch earbud body",
+        "TWS right earbud | Clear rounded stem jacket",
+        "TWS right earbud | Side identifier dot"
+      ],
+      "local_rest_position_threejs": [
+        0.01165,
+        0.01495,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.561536,
+        0.75501,
+        0.628621
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990268,
+        0,
+        0.139173,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.139173,
+        0,
+        0.990268,
+        0,
+        0.561536,
+        0.75501,
+        0.628621,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.01929,
+        0.0107,
+        0.03052
+      ],
+      "associated_materials": [
+        "TWS | Black flexible gasket",
+        "TWS | Brushed graphite hinge",
+        "TWS | Charge pin gold",
+        "TWS | Exposed dark circuit board",
+        "TWS | Nickel pin and microphone rim",
+        "TWS | Right red marker",
+        "TWS | Soft-touch earbud body",
+        "TWS | Transparent stem polymer"
+      ],
+      "extras": {
+        "Pivot": "Centre of the seated drive housing",
+        "Motion": "Lift on local Z from its individual charging seat."
+      },
+      "intended_animation_role": "TWS charging case / lid / individual earbud sub-controller"
+    },
+    {
+      "stable_id": "ctrl_twschargingcase",
+      "blender_name": "CTRL_TWSChargingCase",
+      "exported_gltf_name": "CTRL_TWSChargingCase",
+      "threejs_sanitized_name": "CTRL_TWSChargingCase",
+      "gltf_node_index": 249,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_TWSCaseBody",
+        "CTRL_TWSCaseLid",
+        "CTRL_TWSLeftEarbud",
+        "CTRL_TWSRightEarbud"
+      ],
+      "local_rest_position_threejs": [
+        0.55,
+        0.74006,
+        0.627
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.069757,
+        0,
+        0.997564
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.55,
+        0.74006,
+        0.627
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990268,
+        0,
+        0.139173,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.139173,
+        0,
+        0.990268,
+        0,
+        0.55,
+        0.74006,
+        0.627,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.06323,
+        0.06722,
+        0.0755
+      ],
+      "associated_materials": [
+        "TWS | Black flexible gasket",
+        "TWS | Brushed graphite hinge",
+        "TWS | Case status indicator",
+        "TWS | Charge pin gold",
+        "TWS | Clear molded polycarbonate",
+        "TWS | Exposed dark circuit board",
+        "TWS | Graphite charging insert",
+        "TWS | Left porcelain marker",
+        "TWS | Neutral smoked cap resin",
+        "TWS | Nickel pin and microphone rim",
+        "TWS | Right red marker",
+        "TWS | Soft-touch earbud body",
+        "TWS | Transparent stem polymer"
+      ],
+      "extras": {
+        "Pivot": "Centre of the underside on the desk",
+        "Source": "Original project model. Visual study of transparent consumer audio design.",
+        "Design scale": "56 mm wide × 54 mm deep. Approximately 24 mm closed."
+      },
+      "intended_animation_role": "Scroll-dispersing transparent earbud case with hinged lid & independent L/R earbuds"
+    },
+    {
+      "stable_id": "light_bar_diffuser",
+      "blender_name": "Light bar diffuser",
+      "exported_gltf_name": "Light bar diffuser",
+      "threejs_sanitized_name": "Light_bar_diffuser",
+      "gltf_node_index": 250,
+      "classification": "scene_object",
+      "parent_node": "Monitor light bar",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.009366,
+        0,
+        0.008739
+      ],
+      "local_rest_quaternion_xyzw": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "local_rest_scale": [
+        0.265,
+        0.265,
+        0.265
+      ],
+      "world_pivot_threejs": [
+        0.000933,
+        1.255798,
+        0.128833
+      ],
+      "world_matrix_col_major_threejs": [
+        0.265,
+        0,
+        0,
+        0,
+        0,
+        0.265,
+        0,
+        0,
+        0,
+        0,
+        0.265,
+        0,
+        0.000933,
+        1.255798,
+        0.128833,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.53,
+        0.00686,
+        0.00602
+      ],
+      "associated_materials": [
+        "Light bar | Frosted warm-neutral lens"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_monitorlightbar",
+      "blender_name": "CTRL_MonitorLightBar",
+      "exported_gltf_name": "CTRL_MonitorLightBar",
+      "threejs_sanitized_name": "CTRL_MonitorLightBar",
+      "gltf_node_index": 256,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_UltrawideMonitor",
+      "child_nodes": [
+        "Monitor light bar",
+        "OptMesh_MonitorLightBar | Brushed warm aluminum",
+        "OptMesh_MonitorLightBar | Satin-black coated aluminum",
+        "OptMesh_MonitorLightBar | Satin-black coated aluminum 2",
+        "OptMesh_MonitorLightBar | Soft black silicone"
+      ],
+      "local_rest_position_threejs": [
+        -0.001472,
+        0.516584,
+        -0.002
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.001472,
+        1.256584,
+        0.105467
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.001472,
+        1.256584,
+        0.105467,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.5464,
+        0.05535,
+        0.04861
+      ],
+      "associated_materials": [
+        "Hardware | Satin-black coated aluminum",
+        "Hardware | Soft black silicone",
+        "Light bar | Brushed warm aluminum",
+        "Light bar | Frosted warm-neutral lens"
+      ],
+      "extras": {
+        "web_light_role": "interactive_downward_desk_light_resting_off",
+        "web_diffuser_material": "Light bar | Frosted warm-neutral lens"
+      },
+      "intended_animation_role": "Interactive overhead task light (resting OFF; illuminates keyboard in About What I Do transition)"
+    },
+    {
+      "stable_id": "ultrawide_display_panel",
+      "blender_name": "Ultrawide display panel",
+      "exported_gltf_name": "Ultrawide display panel",
+      "threejs_sanitized_name": "Ultrawide_display_panel",
+      "gltf_node_index": 262,
+      "classification": "scene_object",
+      "parent_node": "Ultrawide monitor shell",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0,
+        0.006,
+        0.017
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.398,
+        0.398,
+        0.398
+      ],
+      "world_pivot_threejs": [
+        0.00092,
+        1.056304,
+        0.136218
+      ],
+      "world_matrix_col_major_threejs": [
+        0.398,
+        0,
+        0,
+        0,
+        0,
+        0.397663,
+        -0.016374,
+        0,
+        0,
+        0.016374,
+        0.397663,
+        0,
+        0.00092,
+        1.056304,
+        0.136218,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.796,
+        0.33485,
+        0.01977
+      ],
+      "associated_materials": [
+        "Display | Ultrawide Monitor Content",
+        "Monitor | Casing seams and panel edge"
+      ],
+      "extras": {
+        "Purpose": "Independent glass surface with normalized UVs for replaceable website content"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_ultrawidemonitor",
+      "blender_name": "CTRL_UltrawideMonitor",
+      "exported_gltf_name": "CTRL_UltrawideMonitor",
+      "threejs_sanitized_name": "CTRL_UltrawideMonitor",
+      "gltf_node_index": 264,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_MonitorLightBar",
+        "OptMesh_UltrawideMonitor | Casing seams and panel edge",
+        "OptMesh_UltrawideMonitor | Matte black polycarbonate",
+        "OptMesh_UltrawideMonitor | Satin black bezel",
+        "OptMesh_UltrawideMonitor | Satin-black coated aluminum",
+        "OptMesh_UltrawideMonitor | Soft-touch controls",
+        "Ultrawide monitor shell"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.74,
+        0.107467
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0,
+        0.74,
+        0.107467
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.74,
+        0.107467,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.815,
+        0.54093,
+        0.13613
+      ],
+      "associated_materials": [
+        "Display | Ultrawide Monitor Content",
+        "Hardware | Satin-black coated aluminum",
+        "Hardware | Soft black silicone",
+        "Light bar | Brushed warm aluminum",
+        "Light bar | Frosted warm-neutral lens",
+        "Monitor | Casing seams and panel edge",
+        "Monitor | Matte black polycarbonate",
+        "Monitor | Satin black bezel",
+        "Monitor | Soft-touch controls"
+      ],
+      "extras": {},
+      "intended_animation_role": "Hero focal display — scroll framing anchor + replaceable screen texture"
+    },
+    {
+      "stable_id": "ctrl_vintageracingcar",
+      "blender_name": "CTRL_VintageRacingCar",
+      "exported_gltf_name": "CTRL_VintageRacingCar",
+      "threejs_sanitized_name": "CTRL_VintageRacingCar",
+      "gltf_node_index": 285,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "OptMesh_VintageRacingCar | Carbon black number ink",
+        "OptMesh_VintageRacingCar | Ivory racing ink",
+        "OptMesh_VintageRacingCar | Warm white bonnet stripes",
+        "OptMesh_VintageRacingCar | accent",
+        "OptMesh_VintageRacingCar | alloy",
+        "OptMesh_VintageRacingCar | glass",
+        "OptMesh_VintageRacingCar | paint",
+        "OptMesh_VintageRacingCar | rubber",
+        "OptMesh_VintageRacingCar | steel",
+        "OptMesh_VintageRacingCar | trim",
+        "OptMesh_VintageRacingCar | white",
+        "Vintage racer | Source fit"
+      ],
+      "local_rest_position_threejs": [
+        0.3,
+        0.74033,
+        0.184
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.043619,
+        0,
+        0.999048
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        0.3,
+        0.74033,
+        0.184
+      ],
+      "world_matrix_col_major_threejs": [
+        0.996195,
+        0,
+        0.087156,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.087156,
+        0,
+        0.996195,
+        0,
+        0.3,
+        0.74033,
+        0.184,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.18589,
+        0.0508,
+        0.08135
+      ],
+      "associated_materials": [
+        "Vintage racer | Warm white bonnet stripes",
+        "Vintage racer | accent",
+        "Vintage racer | alloy",
+        "Vintage racer | glass",
+        "Vintage racer | paint",
+        "Vintage racer | rubber",
+        "Vintage racer | steel",
+        "Vintage racer | trim",
+        "Vintage racer | white",
+        "VintageRacingCar | Carbon black number ink",
+        "VintageRacingCar | Ivory racing ink"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres",
+        "Attribution": "1970s Long-tail Prototype by 3DAssets.dev",
+        "Source URL": "https://3dassets.dev/assets/endurance-and-gt-paddock-classic-long-tail-prototype-8f18a59a",
+        "License URL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Changes": "Rosso enamel, brass wheel centres, original number 4; miniature scale"
+      },
+      "intended_animation_role": "Scroll-dispersing collectible prop"
+    },
+    {
+      "stable_id": "ctrl_pegboardastronauthelmet",
+      "blender_name": "CTRL_PegboardAstronautHelmet",
+      "exported_gltf_name": "CTRL_PegboardAstronautHelmet",
+      "threejs_sanitized_name": "CTRL_PegboardAstronautHelmet",
+      "gltf_node_index": 292,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardAstronaut",
+      "child_nodes": [
+        "Astronaut | Gold mirrored visor",
+        "OptMesh_PegboardAstronautHelmet | Dark coated steel",
+        "OptMesh_PegboardAstronautHelmet | Elastomer fitting and alloy hinge",
+        "OptMesh_PegboardAstronautHelmet | Safety orange trim",
+        "OptMesh_PegboardAstronautHelmet | Warm white painted pressure suit"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.055055,
+        0.0037
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.757,
+        1.096785,
+        -0.1623
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.757,
+        1.096785,
+        -0.1623,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.04569,
+        0.0361,
+        0.0415
+      ],
+      "associated_materials": [
+        "Astronaut | Elastomer fitting and alloy hinge",
+        "Astronaut | Polished gold visor",
+        "Astronaut | Safety orange trim",
+        "Astronaut | Warm white painted pressure suit",
+        "Pegboard accessories | Dark coated steel"
+      ],
+      "extras": {},
+      "intended_animation_role": "Reflective gold-visor astronaut helmet collectible"
+    },
+    {
+      "stable_id": "ctrl_pegboardastronaut",
+      "blender_name": "CTRL_PegboardAstronaut",
+      "exported_gltf_name": "CTRL_PegboardAstronaut",
+      "threejs_sanitized_name": "CTRL_PegboardAstronaut",
+      "gltf_node_index": 293,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "Astronaut miniature | Imported pressure suit",
+        "CTRL_PegboardAstronautHelmet"
+      ],
+      "local_rest_position_threejs": [
+        -0.057,
+        0.00003,
+        0.0534
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.757,
+        1.04173,
+        -0.166
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.757,
+        1.04173,
+        -0.166,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.06,
+        0.07156,
+        0.0415
+      ],
+      "associated_materials": [
+        "Astronaut | Elastomer fitting and alloy hinge",
+        "Astronaut | Polished gold visor",
+        "Astronaut | Safety orange trim",
+        "Astronaut | Warm white painted pressure suit",
+        "Pegboard accessories | Dark coated steel"
+      ],
+      "extras": {
+        "Asset credit": "Quaternius Ultimate Space Kit, CC0-1.0. Original pressure suit and rig, custom helmet and shelf pose.",
+        "Source URL": "https://quaternius.com/packs/ultimatespacekit.html"
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboarddateblock",
+      "blender_name": "CTRL_PegboardDateBlock",
+      "exported_gltf_name": "CTRL_PegboardDateBlock",
+      "threejs_sanitized_name": "CTRL_PegboardDateBlock",
+      "gltf_node_index": 299,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "Date block | Editable day",
+        "Date block | Editable month",
+        "Date block | Matte replaceable face",
+        "Date block | Satin smoked-bronze bezel",
+        "Date block | Soft-touch black housing"
+      ],
+      "local_rest_position_threejs": [
+        0.019,
+        0.00003,
+        0.0544
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.681,
+        1.04173,
+        -0.165
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.681,
+        1.04173,
+        -0.165,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.052,
+        0.057,
+        0.02685
+      ],
+      "associated_materials": [
+        "Date block | Matte charcoal face",
+        "Date block | Off-white date lettering",
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {
+        "Changing the date": "Edit the separate day and month text objects in Blender Edit Mode."
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboarddisplayshelfleftbracket",
+      "blender_name": "CTRL_PegboardDisplayShelfLeftBracket",
+      "exported_gltf_name": "CTRL_PegboardDisplayShelfLeftBracket",
+      "threejs_sanitized_name": "CTRL_PegboardDisplayShelfLeftBracket",
+      "gltf_node_index": 302,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "OptMesh_PegboardDisplayShelfLeftBracket | Dark coated steel",
+        "OptMesh_PegboardDisplayShelfLeftBracket | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        -0.10744,
+        -0.014,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.80744,
+        1.0277,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.80744,
+        1.0277,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.011,
+        0.027,
+        0.044
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboarddisplayshelfrightbracket",
+      "blender_name": "CTRL_PegboardDisplayShelfRightBracket",
+      "exported_gltf_name": "CTRL_PegboardDisplayShelfRightBracket",
+      "threejs_sanitized_name": "CTRL_PegboardDisplayShelfRightBracket",
+      "gltf_node_index": 305,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "OptMesh_PegboardDisplayShelfRightBracket | Dark coated steel",
+        "OptMesh_PegboardDisplayShelfRightBracket | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        0.10744,
+        -0.014,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.59256,
+        1.0277,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.59256,
+        1.0277,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.011,
+        0.027,
+        0.044
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardminilamp",
+      "blender_name": "CTRL_PegboardMiniLamp",
+      "exported_gltf_name": "CTRL_PegboardMiniLamp",
+      "threejs_sanitized_name": "CTRL_PegboardMiniLamp",
+      "gltf_node_index": 309,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "Mini lamp | Rounded opal diffuser",
+        "OptMesh_PegboardMiniLamp | Dark coated steel",
+        "OptMesh_PegboardMiniLamp | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        -0.129,
+        0.00003,
+        0.0544
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.829,
+        1.04173,
+        -0.165
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.829,
+        1.04173,
+        -0.165,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.046,
+        0.0576,
+        0.0464
+      ],
+      "associated_materials": [
+        "Miniature lamp | Warm opal diffuser",
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {
+        "web_light_role": "dynamic_practical_pointlight"
+      },
+      "intended_animation_role": "Practical pegboard lamp (Three.js PointLight follows this controller)"
+    },
+    {
+      "stable_id": "ctrl_pegboardsucculent",
+      "blender_name": "CTRL_PegboardSucculent",
+      "exported_gltf_name": "CTRL_PegboardSucculent",
+      "threejs_sanitized_name": "CTRL_PegboardSucculent",
+      "gltf_node_index": 311,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardSucculentPot",
+      "child_nodes": [
+        "OptMesh_PegboardSucculent | Glaucous succulent leaves"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.024779,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.591,
+        1.066509,
+        -0.169
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.591,
+        1.066509,
+        -0.169,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05614,
+        0.03914,
+        0.057
+      ],
+      "associated_materials": [
+        "Glaucous succulent leaves"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardsucculentpot",
+      "blender_name": "CTRL_PegboardSucculentPot",
+      "exported_gltf_name": "CTRL_PegboardSucculentPot",
+      "threejs_sanitized_name": "CTRL_PegboardSucculentPot",
+      "gltf_node_index": 314,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardDisplayShelf",
+      "child_nodes": [
+        "CTRL_PegboardSucculent",
+        "OptMesh_PegboardSucculentPot | Neutral ivory ceramic",
+        "OptMesh_PegboardSucculentPot | Potting soil"
+      ],
+      "local_rest_position_threejs": [
+        0.109,
+        0.00003,
+        0.0504
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.591,
+        1.04173,
+        -0.169
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.591,
+        1.04173,
+        -0.169,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05614,
+        0.06026,
+        0.057
+      ],
+      "associated_materials": [
+        "Glaucous succulent leaves",
+        "Potting soil",
+        "Succulent | Neutral ivory ceramic"
+      ],
+      "extras": {
+        "Asset credit": "Innerscene original Potted rosette succulent, CC0-1.0. Scaled and split into independent planter and plant controllers.",
+        "Source URL": "https://www.innerscene.com/tools/library/3d-parts/potted-rosette-succulent-217a7940"
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboarddisplayshelf",
+      "blender_name": "CTRL_PegboardDisplayShelf",
+      "exported_gltf_name": "CTRL_PegboardDisplayShelf",
+      "threejs_sanitized_name": "CTRL_PegboardDisplayShelf",
+      "gltf_node_index": 316,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "CTRL_PegboardAstronaut",
+        "CTRL_PegboardDateBlock",
+        "CTRL_PegboardDisplayShelfLeftBracket",
+        "CTRL_PegboardDisplayShelfRightBracket",
+        "CTRL_PegboardMiniLamp",
+        "CTRL_PegboardSucculentPot",
+        "Pegboard lower shelf | Honey-oak slab"
+      ],
+      "local_rest_position_threejs": [
+        0.000219,
+        -0.197511,
+        0.0036
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.7,
+        1.0417,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.7,
+        1.0417,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.316,
+        0.10908,
+        0.099
+      ],
+      "associated_materials": [
+        "Astronaut | Elastomer fitting and alloy hinge",
+        "Astronaut | Polished gold visor",
+        "Astronaut | Safety orange trim",
+        "Astronaut | Warm white painted pressure suit",
+        "Date block | Matte charcoal face",
+        "Date block | Off-white date lettering",
+        "Glaucous succulent leaves",
+        "Miniature lamp | Warm opal diffuser",
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass",
+        "Potting soil",
+        "Riser | Honey oak, satin oil",
+        "Succulent | Neutral ivory ceramic"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_leftswivel",
+      "blender_name": "CTRL_WallHeadphones_LeftSwivel",
+      "exported_gltf_name": "CTRL_WallHeadphones_LeftSwivel",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_LeftSwivel",
+      "gltf_node_index": 321,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallHeadphones_LeftFold",
+      "child_nodes": [
+        "OptMesh_WallHeadphones_LeftSwivel | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_LeftSwivel | Fabric scrim, left (L)",
+        "OptMesh_WallHeadphones_LeftSwivel | Matte polycarbonate (slate grey)",
+        "OptMesh_WallHeadphones_LeftSwivel | Protein leather over memory foam"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        -0.018,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.035028,
+        -0.587586,
+        -0.024827,
+        0.808022
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.653689,
+        1.193593,
+        -0.154642
+      ],
+      "world_matrix_col_major_threejs": [
+        0.15009,
+        -0.186153,
+        0.970989,
+        0,
+        -0.026756,
+        0.98099,
+        0.192206,
+        0,
+        -0.98831,
+        -0.054827,
+        0.142256,
+        0,
+        -0.653689,
+        1.193593,
+        -0.154642,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.08322,
+        0.09442,
+        0.04637
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Protein leather over memory foam"
+      ],
+      "extras": {
+        "Pivot": "Vertical swivel axis through the earcup and fork",
+        "Motion": "Swivel around local Z."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_leftfold",
+      "blender_name": "CTRL_WallHeadphones_LeftFold",
+      "exported_gltf_name": "CTRL_WallHeadphones_LeftFold",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_LeftFold",
+      "gltf_node_index": 324,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallHeadphones_LeftSlider",
+      "child_nodes": [
+        "CTRL_WallHeadphones_LeftSwivel",
+        "Over-ear | Left hinge shell",
+        "Over-ear | Left machined pivot pin"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        -0.048,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0.034899,
+        0.999391
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.6539,
+        1.211486,
+        -0.152686
+      ],
+      "world_matrix_col_major_threejs": [
+        0.986477,
+        -0.006248,
+        0.163782,
+        0,
+        -0.011746,
+        0.994009,
+        0.108668,
+        0,
+        -0.163479,
+        -0.109122,
+        0.980493,
+        0,
+        -0.6539,
+        1.211486,
+        -0.152686,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.08322,
+        0.09562,
+        0.04637
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Protein leather over memory foam"
+      ],
+      "extras": {
+        "Pivot": "Hinge at the bottom of the headband slide",
+        "Motion": "Fold about local Y."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_leftslider",
+      "blender_name": "CTRL_WallHeadphones_LeftSlider",
+      "exported_gltf_name": "CTRL_WallHeadphones_LeftSlider",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_LeftSlider",
+      "gltf_node_index": 329,
+      "classification": "root_controller",
+      "parent_node": "Over-ear | Neutral fit",
+      "child_nodes": [
+        "CTRL_WallHeadphones_LeftFold",
+        "OptMesh_WallHeadphones_LeftSlider | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_LeftSlider | Dark slider latch and rails",
+        "OptMesh_WallHeadphones_LeftSlider | Hinge gunmetal accent",
+        "OptMesh_WallHeadphones_LeftSlider | Subtle slider gauge etch"
+      ],
+      "local_rest_position_threejs": [
+        0.060114,
+        0.106,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.65116,
+        1.259061,
+        -0.146934
+      ],
+      "world_matrix_col_major_threejs": [
+        0.984893,
+        -0.075571,
+        0.155802,
+        0,
+        0.057096,
+        0.991152,
+        0.119828,
+        0,
+        -0.163479,
+        -0.109122,
+        0.980493,
+        0,
+        -0.65116,
+        1.259061,
+        -0.146934,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.08322,
+        0.14018,
+        0.04753
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Subtle slider gauge etch"
+      ],
+      "extras": {
+        "Pivot": "Origin of the telescoping slider at the band end",
+        "Motion": "Extend along local Z."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_rightswivel",
+      "blender_name": "CTRL_WallHeadphones_RightSwivel",
+      "exported_gltf_name": "CTRL_WallHeadphones_RightSwivel",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_RightSwivel",
+      "gltf_node_index": 338,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallHeadphones_RightFold",
+      "child_nodes": [
+        "OptMesh_WallHeadphones_RightSwivel | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_RightSwivel | Button rubber",
+        "OptMesh_WallHeadphones_RightSwivel | Fabric scrim, right (R)",
+        "OptMesh_WallHeadphones_RightSwivel | Matte polycarbonate (slate grey)",
+        "OptMesh_WallHeadphones_RightSwivel | Nickel-plated steel",
+        "OptMesh_WallHeadphones_RightSwivel | Port interior",
+        "OptMesh_WallHeadphones_RightSwivel | Protein leather over memory foam",
+        "OptMesh_WallHeadphones_RightSwivel | Status LED (lit)"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        -0.018,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        -0.024246,
+        0.665258,
+        -0.022064,
+        0.745893
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.774881,
+        1.202917,
+        -0.173811
+      ],
+      "world_matrix_col_major_threejs": [
+        0.26394,
+        0.025843,
+        -0.964193,
+        0,
+        0.153762,
+        0.98573,
+        0.068511,
+        0,
+        0.952204,
+        -0.166339,
+        0.2562,
+        0,
+        -0.774881,
+        1.202917,
+        -0.173811,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0811,
+        0.09608,
+        0.04462
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)"
+      ],
+      "extras": {
+        "Pivot": "Vertical swivel axis through the earcup and fork",
+        "Motion": "Swivel around local Z."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_rightfold",
+      "blender_name": "CTRL_WallHeadphones_RightFold",
+      "exported_gltf_name": "CTRL_WallHeadphones_RightFold",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_RightFold",
+      "gltf_node_index": 341,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallHeadphones_RightSlider",
+      "child_nodes": [
+        "CTRL_WallHeadphones_RightSwivel",
+        "Over-ear | Right hinge shell",
+        "Over-ear | Right machined pivot pin"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        -0.048,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        -0.043619,
+        0.999048
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.772312,
+        1.220571,
+        -0.171418
+      ],
+      "world_matrix_col_major_threejs": [
+        0.976169,
+        -0.161668,
+        0.144766,
+        0,
+        0.142717,
+        0.980793,
+        0.132951,
+        0,
+        -0.163479,
+        -0.109122,
+        0.980493,
+        0,
+        -0.772312,
+        1.220571,
+        -0.171418,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0811,
+        0.09619,
+        0.04462
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)"
+      ],
+      "extras": {
+        "Pivot": "Hinge at the bottom of the headband slide",
+        "Motion": "Fold about local Y."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones_rightslider",
+      "blender_name": "CTRL_WallHeadphones_RightSlider",
+      "exported_gltf_name": "CTRL_WallHeadphones_RightSlider",
+      "threejs_sanitized_name": "CTRL_WallHeadphones_RightSlider",
+      "gltf_node_index": 346,
+      "classification": "root_controller",
+      "parent_node": "Over-ear | Neutral fit",
+      "child_nodes": [
+        "CTRL_WallHeadphones_RightFold",
+        "OptMesh_WallHeadphones_RightSlider | Brushed aluminium slider",
+        "OptMesh_WallHeadphones_RightSlider | Dark slider latch and rails",
+        "OptMesh_WallHeadphones_RightSlider | Hinge gunmetal accent",
+        "OptMesh_WallHeadphones_RightSlider | Subtle slider gauge etch"
+      ],
+      "local_rest_position_threejs": [
+        -0.060114,
+        0.106,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.769571,
+        1.268147,
+        -0.165666
+      ],
+      "world_matrix_col_major_threejs": [
+        0.984893,
+        -0.075571,
+        0.155802,
+        0,
+        0.057096,
+        0.991152,
+        0.119828,
+        0,
+        -0.163479,
+        -0.109122,
+        0.980493,
+        0,
+        -0.769571,
+        1.268147,
+        -0.165666,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0811,
+        0.14085,
+        0.04462
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)",
+        "Over-ear | Subtle slider gauge etch"
+      ],
+      "extras": {
+        "Pivot": "Origin of the telescoping slider at the band end",
+        "Motion": "Extend along local Z."
+      },
+      "intended_animation_role": "Headphone articulation sub-controller (slider/swivel)"
+    },
+    {
+      "stable_id": "ctrl_wallheadphones",
+      "blender_name": "CTRL_WallHeadphones",
+      "exported_gltf_name": "CTRL_WallHeadphones",
+      "threejs_sanitized_name": "CTRL_WallHeadphones",
+      "gltf_node_index": 350,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardHeadphoneMount",
+      "child_nodes": [
+        "Over-ear | Neutral fit"
+      ],
+      "local_rest_position_threejs": [
+        -0.029564,
+        -0.011177,
+        0.064569
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.057551,
+        -0.080258,
+        -0.033348,
+        0.994552
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.752132,
+        1.300844,
+        -0.153931
+      ],
+      "world_matrix_col_major_threejs": [
+        0.984893,
+        -0.075571,
+        0.155802,
+        0,
+        0.057096,
+        0.991152,
+        0.119828,
+        0,
+        -0.163479,
+        -0.109122,
+        0.980493,
+        0,
+        -0.752132,
+        1.300844,
+        -0.153931,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.2087,
+        0.2146,
+        0.07476
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)",
+        "Over-ear | Subtle slider gauge etch"
+      ],
+      "extras": {
+        "Pivot": "Centre of the padded underside where it contacts the existing saddle",
+        "Source": "Innerscene Corp, original over-ear headphones",
+        "Source URL": "https://www.innerscene.com/tools/library/3d-parts/over-ear-headphones-de211466",
+        "License": "CC0 1.0 Universal",
+        "License URL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Adaptation": "Headband fit, individualized sliders, folding and swivel controls, black finish and hanging pose"
+      },
+      "intended_animation_role": "Articulated over-ear headphones (swivels & sliders under sub-controllers)"
+    },
+    {
+      "stable_id": "ctrl_pegboardheadphonemount",
+      "blender_name": "CTRL_PegboardHeadphoneMount",
+      "exported_gltf_name": "CTRL_PegboardHeadphoneMount",
+      "threejs_sanitized_name": "CTRL_PegboardHeadphoneMount",
+      "gltf_node_index": 354,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "CTRL_WallHeadphones",
+        "OptMesh_PegboardHeadphoneMount | Blackened steel mounting hardware",
+        "OptMesh_PegboardHeadphoneMount | Molded charcoal rubber",
+        "OptMesh_PegboardHeadphoneMount | Recess and fastener slots"
+      ],
+      "local_rest_position_threejs": [
+        -0.022349,
+        0.072809,
+        0.0045
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.722568,
+        1.31202,
+        -0.2185
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.722568,
+        1.31202,
+        -0.2185,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.2087,
+        0.2146,
+        0.0982
+      ],
+      "associated_materials": [
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)",
+        "Over-ear | Subtle slider gauge etch",
+        "Pegboard | Blackened steel mounting hardware",
+        "Pegboard | Molded charcoal rubber",
+        "Pegboard | Recess and fastener slots"
+      ],
+      "extras": {
+        "Pivot": "Pegboard mounting face between the screws"
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardnote02",
+      "blender_name": "CTRL_PegboardNote02",
+      "exported_gltf_name": "CTRL_PegboardNote02",
+      "threejs_sanitized_name": "CTRL_PegboardNote02",
+      "gltf_node_index": 359,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "Pegboard | PegboardNote02 paper",
+        "Pegboard | PegboardNote02 pin shaft",
+        "Pegboard | PegboardNote02 spring clip clasp",
+        "Pegboard | PegboardNote02 spring loop"
+      ],
+      "local_rest_position_threejs": [
+        0.020219,
+        0.239789,
+        0.00348
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0.068015,
+        0.997684
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.68,
+        1.479,
+        -0.21952
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990748,
+        0.135716,
+        0,
+        0,
+        -0.135716,
+        0.990748,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.68,
+        1.479,
+        -0.21952,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.0917,
+        0.07318,
+        0.00673
+      ],
+      "associated_materials": [
+        "Pegboard paper | PegboardNote02 artwork",
+        "Pegboard paper | PegboardNote02 cut fibre edge",
+        "Pegboard pins | Blued steel",
+        "Pegboard pins | Muted nickel spring"
+      ],
+      "extras": {
+        "Pivot": "Upper paper centre at the fastener",
+        "Artwork": "Replace the Drawing node image in the individual paper material. Full image uses 0–1 UVs.",
+        "Design scope": "Paper and its fastener move together."
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardnote03",
+      "blender_name": "CTRL_PegboardNote03",
+      "exported_gltf_name": "CTRL_PegboardNote03",
+      "threejs_sanitized_name": "CTRL_PegboardNote03",
+      "gltf_node_index": 363,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "Pegboard | PegboardNote03 low-profile pin cap",
+        "Pegboard | PegboardNote03 paper",
+        "Pegboard | PegboardNote03 pin shaft"
+      ],
+      "local_rest_position_threejs": [
+        0.046219,
+        0.147789,
+        0.00369
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        -0.070627,
+        0.997503
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.654,
+        1.387,
+        -0.21931
+      ],
+      "world_matrix_col_major_threejs": [
+        0.990024,
+        -0.140901,
+        0,
+        0,
+        0.140901,
+        0.990024,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.654,
+        1.387,
+        -0.21931,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05542,
+        0.05544,
+        0.00487
+      ],
+      "associated_materials": [
+        "Pegboard paper | PegboardNote03 artwork",
+        "Pegboard paper | PegboardNote03 cut fibre edge",
+        "Pegboard pins | Blued steel",
+        "Pegboard pins | Muted nickel spring"
+      ],
+      "extras": {
+        "Pivot": "Upper paper centre at the fastener",
+        "Artwork": "Replace the Drawing node image in the individual paper material. Full image uses 0–1 UVs.",
+        "Design scope": "Paper and its fastener move together."
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardplantshelfleftbracket",
+      "blender_name": "CTRL_PegboardPlantShelfLeftBracket",
+      "exported_gltf_name": "CTRL_PegboardPlantShelfLeftBracket",
+      "threejs_sanitized_name": "CTRL_PegboardPlantShelfLeftBracket",
+      "gltf_node_index": 366,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardPlantShelf",
+      "child_nodes": [
+        "OptMesh_PegboardPlantShelfLeftBracket | Dark coated steel",
+        "OptMesh_PegboardPlantShelfLeftBracket | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        -0.02958,
+        -0.014,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.60458,
+        1.393,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.60458,
+        1.393,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.011,
+        0.027,
+        0.044
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardplantshelfrightbracket",
+      "blender_name": "CTRL_PegboardPlantShelfRightBracket",
+      "exported_gltf_name": "CTRL_PegboardPlantShelfRightBracket",
+      "threejs_sanitized_name": "CTRL_PegboardPlantShelfRightBracket",
+      "gltf_node_index": 369,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardPlantShelf",
+      "child_nodes": [
+        "OptMesh_PegboardPlantShelfRightBracket | Dark coated steel",
+        "OptMesh_PegboardPlantShelfRightBracket | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        0.02958,
+        -0.014,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.54542,
+        1.393,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.54542,
+        1.393,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.011,
+        0.027,
+        0.044
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplantvine1",
+      "blender_name": "CTRL_TrailingPlantVine1",
+      "exported_gltf_name": "CTRL_TrailingPlantVine1",
+      "threejs_sanitized_name": "CTRL_TrailingPlantVine1",
+      "gltf_node_index": 377,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TrailingPlant",
+      "child_nodes": [
+        "OptMesh_TrailingPlantVine1 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine1 | Leaves (Deep mature green)",
+        "OptMesh_TrailingPlantVine1 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine1 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine1 | Stems & veins (Green-brown vine)",
+        "Trailing plant | Heart-shaped leaf 01",
+        "Trailing plant | Heart-shaped leaf 04"
+      ],
+      "local_rest_position_threejs": [
+        0.018957,
+        0.007,
+        0.041157
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.165048,
+        0,
+        0.986286
+      ],
+      "local_rest_scale": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "world_pivot_threejs": [
+        -0.557043,
+        1.46067,
+        -0.132843
+      ],
+      "world_matrix_col_major_threejs": [
+        0.737504,
+        0,
+        0.253943,
+        0,
+        0,
+        0.78,
+        0,
+        0,
+        -0.253943,
+        0,
+        0.737504,
+        0,
+        -0.557043,
+        1.46067,
+        -0.132843,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05342,
+        0.14549,
+        0.03237
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive"
+      ],
+      "extras": {
+        "Pivot": "Branch junction at the top of the hanging stem"
+      },
+      "intended_animation_role": "Independent trailing plant vine sway sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplantvine2",
+      "blender_name": "CTRL_TrailingPlantVine2",
+      "exported_gltf_name": "CTRL_TrailingPlantVine2",
+      "threejs_sanitized_name": "CTRL_TrailingPlantVine2",
+      "gltf_node_index": 384,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TrailingPlant",
+      "child_nodes": [
+        "OptMesh_TrailingPlantVine2 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine2 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine2 | Leaves (Tender lime growth)",
+        "OptMesh_TrailingPlantVine2 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine2 | Stems & veins (Green-brown vine)",
+        "Trailing plant | Heart-shaped leaf 16"
+      ],
+      "local_rest_position_threejs": [
+        0.02729,
+        0.0082,
+        0.024214
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        -0.061049,
+        0,
+        0.998135
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.54871,
+        1.46187,
+        -0.149786
+      ],
+      "world_matrix_col_major_threejs": [
+        0.992546,
+        0,
+        0.121869,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.121869,
+        0,
+        0.992546,
+        0,
+        -0.54871,
+        1.46187,
+        -0.149786,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05644,
+        0.15973,
+        0.06504
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive"
+      ],
+      "extras": {
+        "Pivot": "Branch junction at the top of the hanging stem"
+      },
+      "intended_animation_role": "Independent trailing plant vine sway sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplantvine3",
+      "blender_name": "CTRL_TrailingPlantVine3",
+      "exported_gltf_name": "CTRL_TrailingPlantVine3",
+      "threejs_sanitized_name": "CTRL_TrailingPlantVine3",
+      "gltf_node_index": 391,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TrailingPlant",
+      "child_nodes": [
+        "OptMesh_TrailingPlantVine3 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Deep mature green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine3 | Leaves (Tender lime growth)",
+        "OptMesh_TrailingPlantVine3 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine3 | Stems & veins (Green-brown vine)"
+      ],
+      "local_rest_position_threejs": [
+        0.049582,
+        0.0094,
+        0.005921
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.043619,
+        0,
+        0.999048
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.526418,
+        1.46307,
+        -0.168079
+      ],
+      "world_matrix_col_major_threejs": [
+        0.996195,
+        0,
+        -0.087156,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.087156,
+        0,
+        0.996195,
+        0,
+        -0.526418,
+        1.46307,
+        -0.168079,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.07777,
+        0.13051,
+        0.03377
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth"
+      ],
+      "extras": {
+        "Pivot": "Branch junction at the top of the hanging stem"
+      },
+      "intended_animation_role": "Independent trailing plant vine sway sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplantvine4",
+      "blender_name": "CTRL_TrailingPlantVine4",
+      "exported_gltf_name": "CTRL_TrailingPlantVine4",
+      "threejs_sanitized_name": "CTRL_TrailingPlantVine4",
+      "gltf_node_index": 397,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TrailingPlant",
+      "child_nodes": [
+        "OptMesh_TrailingPlantVine4 | Leaves (Warm olive)",
+        "OptMesh_TrailingPlantVine4 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine4 | Stems & veins (Green-brown vine)",
+        "Trailing plant | Heart-shaped leaf 27",
+        "Trailing plant | Heart-shaped leaf 31"
+      ],
+      "local_rest_position_threejs": [
+        0.00736,
+        0.0106,
+        0.042626
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.147809,
+        0,
+        0.989016
+      ],
+      "local_rest_scale": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "world_pivot_threejs": [
+        -0.56864,
+        1.46427,
+        -0.131374
+      ],
+      "world_matrix_col_major_threejs": [
+        0.745918,
+        0,
+        -0.22805,
+        0,
+        0,
+        0.78,
+        0,
+        0,
+        0.22805,
+        0,
+        0.745918,
+        0,
+        -0.56864,
+        1.46427,
+        -0.131374,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.03587,
+        0.10564,
+        0.04437
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Warm olive"
+      ],
+      "extras": {
+        "Pivot": "Branch junction at the top of the hanging stem"
+      },
+      "intended_animation_role": "Independent trailing plant vine sway sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplantvine5",
+      "blender_name": "CTRL_TrailingPlantVine5",
+      "exported_gltf_name": "CTRL_TrailingPlantVine5",
+      "threejs_sanitized_name": "CTRL_TrailingPlantVine5",
+      "gltf_node_index": 405,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_TrailingPlant",
+      "child_nodes": [
+        "OptMesh_TrailingPlantVine5 | Leaves (Dark waxy green)",
+        "OptMesh_TrailingPlantVine5 | Leaves (Deep mature green)",
+        "OptMesh_TrailingPlantVine5 | Leaves (Pale golden-green)",
+        "OptMesh_TrailingPlantVine5 | Stems & veins (Desaturated chartreuse midrib)",
+        "OptMesh_TrailingPlantVine5 | Stems & veins (Green-brown vine)",
+        "Trailing plant | Heart-shaped leaf 34",
+        "Trailing plant | Heart-shaped leaf 37"
+      ],
+      "local_rest_position_threejs": [
+        0.016661,
+        0.0118,
+        0.0327
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.25038,
+        0,
+        0.968148
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.559339,
+        1.46547,
+        -0.1413
+      ],
+      "world_matrix_col_major_threejs": [
+        0.87462,
+        0,
+        -0.48481,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.48481,
+        0,
+        0.87462,
+        0,
+        -0.559339,
+        1.46547,
+        -0.1413,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.05183,
+        0.13298,
+        0.05622
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive"
+      ],
+      "extras": {
+        "Pivot": "Branch junction at the top of the hanging stem"
+      },
+      "intended_animation_role": "Independent trailing plant vine sway sub-controller"
+    },
+    {
+      "stable_id": "ctrl_trailingplant",
+      "blender_name": "CTRL_TrailingPlant",
+      "exported_gltf_name": "CTRL_TrailingPlant",
+      "threejs_sanitized_name": "CTRL_TrailingPlant",
+      "gltf_node_index": 416,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardVinePot",
+      "child_nodes": [
+        "CTRL_TrailingPlantVine1",
+        "CTRL_TrailingPlantVine2",
+        "CTRL_TrailingPlantVine3",
+        "CTRL_TrailingPlantVine4",
+        "CTRL_TrailingPlantVine5",
+        "OptMesh_TrailingPlant | Stems & veins (Green-brown vine)",
+        "Trailing vine | Crown leaf 01",
+        "Trailing vine | Crown leaf 02",
+        "Trailing vine | Crown leaf 03",
+        "Trailing vine | Crown leaf 04",
+        "Trailing vine | Crown leaf 05",
+        "Trailing vine | Crown leaf 06",
+        "Trailing vine | Crown leaf 07",
+        "Trailing vine | Crown leaf 08",
+        "Trailing vine | Crown leaf 09"
+      ],
+      "local_rest_position_threejs": [
+        0,
+        0.04664,
+        0
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.576,
+        1.45367,
+        -0.174
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.576,
+        1.45367,
+        -0.174,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.14314,
+        0.18785,
+        0.10611
+      ],
+      "associated_materials": [
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive"
+      ],
+      "extras": {
+        "Pivot": "Root above the visible trailing stems",
+        "Individual blade count": 52
+      },
+      "intended_animation_role": "Hanging plant root with 5 independent vine controllers (CTRL_TrailingPlantVine1..5) + 10 instanced Crown leaves"
+    },
+    {
+      "stable_id": "ctrl_pegboardvinepot",
+      "blender_name": "CTRL_PegboardVinePot",
+      "exported_gltf_name": "CTRL_PegboardVinePot",
+      "threejs_sanitized_name": "CTRL_PegboardVinePot",
+      "gltf_node_index": 419,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardPlantShelf",
+      "child_nodes": [
+        "CTRL_TrailingPlant",
+        "Trailing vine | Glazed ceramic pot",
+        "Trailing vine | Inset potting soil"
+      ],
+      "local_rest_position_threejs": [
+        -0.001,
+        0.00003,
+        0.0454
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.576,
+        1.40703,
+        -0.174
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.576,
+        1.40703,
+        -0.174,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.14314,
+        0.18785,
+        0.10611
+      ],
+      "associated_materials": [
+        "Pegboard plants | Potting soil",
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive",
+        "Vine | Warm ivory stoneware glaze"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardplantshelf",
+      "blender_name": "CTRL_PegboardPlantShelf",
+      "exported_gltf_name": "CTRL_PegboardPlantShelf",
+      "threejs_sanitized_name": "CTRL_PegboardPlantShelf",
+      "gltf_node_index": 421,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "CTRL_PegboardPlantShelfLeftBracket",
+        "CTRL_PegboardPlantShelfRightBracket",
+        "CTRL_PegboardVinePot",
+        "Pegboard upper shelf | Honey-oak slab"
+      ],
+      "local_rest_position_threejs": [
+        0.125219,
+        0.167789,
+        0.0036
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.575,
+        1.407,
+        -0.2194
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.575,
+        1.407,
+        -0.2194,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.14945,
+        0.18785,
+        0.12228
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass",
+        "Pegboard plants | Potting soil",
+        "Riser | Honey oak, satin oil",
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive",
+        "Vine | Warm ivory stoneware glaze"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardsketch01",
+      "blender_name": "CTRL_PegboardSketch01",
+      "exported_gltf_name": "CTRL_PegboardSketch01",
+      "threejs_sanitized_name": "CTRL_PegboardSketch01",
+      "gltf_node_index": 427,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "OptMesh_PegboardSketch01 | Blued steel",
+        "OptMesh_PegboardSketch01 | Dark mahogany polymer",
+        "OptMesh_PegboardSketch01 | Satin antique brass",
+        "OptMesh_PegboardSketch01 | Satin antique brass 2",
+        "Pegboard | PegboardSketch01 paper"
+      ],
+      "local_rest_position_threejs": [
+        -0.089781,
+        0.237789,
+        0.00352
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        -0.031411,
+        0.999507
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.79,
+        1.477,
+        -0.21948
+      ],
+      "world_matrix_col_major_threejs": [
+        0.998027,
+        -0.062791,
+        0,
+        0,
+        0.062791,
+        0.998027,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.79,
+        1.477,
+        -0.21948,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.13356,
+        0.10741,
+        0.00944
+      ],
+      "associated_materials": [
+        "Pegboard mounting details | Satin antique brass",
+        "Pegboard paper | PegboardSketch01 artwork",
+        "Pegboard paper | PegboardSketch01 cut fibre edge",
+        "Pegboard pins | Blued steel",
+        "Pegboard pins | Dark mahogany polymer"
+      ],
+      "extras": {
+        "Pivot": "Upper paper centre at the fastener",
+        "Artwork": "Replace the Drawing node image in the individual paper material. Full image uses 0–1 UVs.",
+        "Design scope": "Paper and its fastener move together."
+      },
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardwritingtool01",
+      "blender_name": "CTRL_PegboardWritingTool01",
+      "exported_gltf_name": "CTRL_PegboardWritingTool01",
+      "threejs_sanitized_name": "CTRL_PegboardWritingTool01",
+      "gltf_node_index": 431,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardStationeryHolder",
+      "child_nodes": [
+        "Pencil 1 | Graphite tip",
+        "Pencil 1 | Sharpened wood cone",
+        "Writing tool 1 | Barrel"
+      ],
+      "local_rest_position_threejs": [
+        -0.009,
+        0.0045,
+        0.005
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.578,
+        1.1575,
+        -0.172
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.578,
+        1.1575,
+        -0.172,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.00805,
+        0.10108,
+        0.00507
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Writing tools | Cut cedar",
+        "Writing tools | Ochre lacquer"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardwritingtool02",
+      "blender_name": "CTRL_PegboardWritingTool02",
+      "exported_gltf_name": "CTRL_PegboardWritingTool02",
+      "threejs_sanitized_name": "CTRL_PegboardWritingTool02",
+      "gltf_node_index": 434,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardStationeryHolder",
+      "child_nodes": [
+        "OptMesh_PegboardWritingTool02 | Cut cedar",
+        "OptMesh_PegboardWritingTool02 | Dark coated steel"
+      ],
+      "local_rest_position_threejs": [
+        0.007,
+        0.0045,
+        0.007
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.562,
+        1.1575,
+        -0.17
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.562,
+        1.1575,
+        -0.17,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.01204,
+        0.11313,
+        0.00608
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Writing tools | Cut cedar"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardwritingtool03",
+      "blender_name": "CTRL_PegboardWritingTool03",
+      "exported_gltf_name": "CTRL_PegboardWritingTool03",
+      "threejs_sanitized_name": "CTRL_PegboardWritingTool03",
+      "gltf_node_index": 437,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardStationeryHolder",
+      "child_nodes": [
+        "OptMesh_PegboardWritingTool03 | Dark coated steel",
+        "OptMesh_PegboardWritingTool03 | Satin antique brass"
+      ],
+      "local_rest_position_threejs": [
+        -0.004,
+        0.0045,
+        -0.009
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.573,
+        1.1575,
+        -0.186
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.573,
+        1.1575,
+        -0.186,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.01206,
+        0.09061,
+        0.00798
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardwritingtool04",
+      "blender_name": "CTRL_PegboardWritingTool04",
+      "exported_gltf_name": "CTRL_PegboardWritingTool04",
+      "threejs_sanitized_name": "CTRL_PegboardWritingTool04",
+      "gltf_node_index": 440,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_PegboardStationeryHolder",
+      "child_nodes": [
+        "OptMesh_PegboardWritingTool04 | Satin antique brass",
+        "OptMesh_PegboardWritingTool04 | Slate resin"
+      ],
+      "local_rest_position_threejs": [
+        0.009,
+        0.0045,
+        -0.007
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.56,
+        1.1575,
+        -0.184
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.56,
+        1.1575,
+        -0.184,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.009,
+        0.09745,
+        0.00893
+      ],
+      "associated_materials": [
+        "Pegboard mounting details | Satin antique brass",
+        "Writing tools | Slate resin"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_pegboardstationeryholder",
+      "blender_name": "CTRL_PegboardStationeryHolder",
+      "exported_gltf_name": "CTRL_PegboardStationeryHolder",
+      "threejs_sanitized_name": "CTRL_PegboardStationeryHolder",
+      "gltf_node_index": 443,
+      "classification": "sub_controller",
+      "parent_node": "CTRL_WallPegboard",
+      "child_nodes": [
+        "CTRL_PegboardWritingTool01",
+        "CTRL_PegboardWritingTool02",
+        "CTRL_PegboardWritingTool03",
+        "CTRL_PegboardWritingTool04",
+        "OptMesh_PegboardStationeryHolder | Batched Dark coated steel",
+        "Stationery holder | Woven black diamond mesh"
+      ],
+      "local_rest_position_threejs": [
+        0.131219,
+        -0.086211,
+        0.046
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.569,
+        1.153,
+        -0.177
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.569,
+        1.153,
+        -0.177,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.049,
+        0.11749,
+        0.0705
+      ],
+      "associated_materials": [
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass",
+        "Writing tools | Cut cedar",
+        "Writing tools | Ochre lacquer",
+        "Writing tools | Slate resin"
+      ],
+      "extras": {},
+      "intended_animation_role": "Pegboard accessory / shelf / note independent sub-controller"
+    },
+    {
+      "stable_id": "ctrl_wallpegboard",
+      "blender_name": "CTRL_WallPegboard",
+      "exported_gltf_name": "CTRL_WallPegboard",
+      "threejs_sanitized_name": "CTRL_WallPegboard",
+      "gltf_node_index": 447,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "CTRL_PegboardDisplayShelf",
+        "CTRL_PegboardHeadphoneMount",
+        "CTRL_PegboardNote02",
+        "CTRL_PegboardNote03",
+        "CTRL_PegboardPlantShelf",
+        "CTRL_PegboardSketch01",
+        "CTRL_PegboardStationeryHolder",
+        "OptMesh_WallPegboard | Blackened steel mounting hardware",
+        "OptMesh_WallPegboard | Recess and fastener slots",
+        "Pegboard | Drilled through-hole birch board"
+      ],
+      "local_rest_position_threejs": [
+        -0.700219,
+        1.239211,
+        -0.223
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.700219,
+        1.239211,
+        -0.223
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.700219,
+        1.239211,
+        -0.223,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.39818,
+        0.608,
+        0.14104
+      ],
+      "associated_materials": [
+        "Astronaut | Elastomer fitting and alloy hinge",
+        "Astronaut | Polished gold visor",
+        "Astronaut | Safety orange trim",
+        "Astronaut | Warm white painted pressure suit",
+        "Date block | Matte charcoal face",
+        "Date block | Off-white date lettering",
+        "Glaucous succulent leaves",
+        "Miniature lamp | Warm opal diffuser",
+        "Over-ear | Brushed aluminium slider",
+        "Over-ear | Button rubber",
+        "Over-ear | Dark slider latch and rails",
+        "Over-ear | Fabric scrim, left (L)",
+        "Over-ear | Fabric scrim, right (R)",
+        "Over-ear | Hinge gunmetal accent",
+        "Over-ear | Matte polycarbonate (slate grey)",
+        "Over-ear | Nickel-plated steel",
+        "Over-ear | Port interior",
+        "Over-ear | Protein leather over memory foam",
+        "Over-ear | Status LED (lit)",
+        "Over-ear | Subtle slider gauge etch",
+        "Pegboard accessories | Dark coated steel",
+        "Pegboard mounting details | Satin antique brass",
+        "Pegboard paper | PegboardNote02 artwork",
+        "Pegboard paper | PegboardNote02 cut fibre edge",
+        "Pegboard paper | PegboardNote03 artwork",
+        "Pegboard paper | PegboardNote03 cut fibre edge",
+        "Pegboard paper | PegboardSketch01 artwork",
+        "Pegboard paper | PegboardSketch01 cut fibre edge",
+        "Pegboard pins | Blued steel",
+        "Pegboard pins | Dark mahogany polymer",
+        "Pegboard pins | Muted nickel spring",
+        "Pegboard plants | Potting soil",
+        "Pegboard | Blackened steel mounting hardware",
+        "Pegboard | Exposed birch core",
+        "Pegboard | Molded charcoal rubber",
+        "Pegboard | Recess and fastener slots",
+        "Pegboard | Warm laminated birch",
+        "Potting soil",
+        "Riser | Honey oak, satin oil",
+        "Succulent | Neutral ivory ceramic",
+        "Trailing plant | Dark waxy green",
+        "Trailing plant | Deep mature green",
+        "Trailing plant | Desaturated chartreuse midrib",
+        "Trailing plant | Green-brown vine",
+        "Trailing plant | Pale golden-green",
+        "Trailing plant | Tender lime growth",
+        "Trailing plant | Warm olive",
+        "Vine | Warm ivory stoneware glaze",
+        "Writing tools | Cut cedar",
+        "Writing tools | Ochre lacquer",
+        "Writing tools | Slate resin"
+      ],
+      "extras": {
+        "Pivot": "Centre of mounting plate at the wall",
+        "Hole grid": "17 columns × 31 rows"
+      },
+      "intended_animation_role": "Left wall organizer group with shelves, drawings, headphones, mini lamp, astronaut helmet & trailing plant"
+    },
+    {
+      "stable_id": "yellow_supercar_steering_wheel",
+      "blender_name": "Yellow supercar | Steering_Wheel",
+      "exported_gltf_name": "Yellow supercar | Steering_Wheel",
+      "threejs_sanitized_name": "Yellow_supercar_|_Steering_Wheel",
+      "gltf_node_index": 448,
+      "classification": "scene_object",
+      "parent_node": "Yellow supercar | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.0094,
+        0.023393,
+        0.014282
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.155908,
+        -0.001213,
+        0.002793,
+        0.987767
+      ],
+      "local_rest_scale": [
+        0.006292,
+        0.006292,
+        0.006292
+      ],
+      "world_pivot_threejs": [
+        -0.298005,
+        0.763428,
+        0.207625
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000352,
+        0.000032,
+        0.006282,
+        0,
+        -0.001933,
+        0.005986,
+        -0.000139,
+        0,
+        -0.005978,
+        -0.001938,
+        -0.000325,
+        0,
+        -0.298005,
+        0.763428,
+        0.207625,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.00483,
+        0.01208,
+        0.00989
+      ],
+      "associated_materials": [
+        "Yellow supercar | Steering_Atlas"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "yellow_supercar_wheel_fl",
+      "blender_name": "Yellow supercar | Wheel_FL",
+      "exported_gltf_name": "Yellow supercar | Wheel_FL",
+      "threejs_sanitized_name": "Yellow_supercar_|_Wheel_FL",
+      "gltf_node_index": 449,
+      "classification": "scene_object",
+      "parent_node": "Yellow supercar | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.022514,
+        0.012441,
+        0.048305
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.012491,
+        0.012491,
+        0.012491
+      ],
+      "world_pivot_threejs": [
+        -0.332671,
+        0.752476,
+        0.21893
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000657,
+        0,
+        0.012474,
+        0,
+        0,
+        0.012491,
+        0,
+        0,
+        -0.012474,
+        0,
+        -0.000657,
+        0,
+        -0.332671,
+        0.752476,
+        0.21893,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02446,
+        0.02498,
+        0.00817
+      ],
+      "associated_materials": [
+        "Yellow supercar | Wheel_FR_Tire_Atlas",
+        "Yellow supercar | Wheel_Metal_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "yellow_supercar_wheel_fr",
+      "blender_name": "Yellow supercar | Wheel_FR",
+      "exported_gltf_name": "Yellow supercar | Wheel_FR",
+      "threejs_sanitized_name": "Yellow_supercar_|_Wheel_FR",
+      "gltf_node_index": 450,
+      "classification": "scene_object",
+      "parent_node": "Yellow supercar | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.021772,
+        0.012441,
+        0.047863
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        1,
+        0,
+        0.000028
+      ],
+      "local_rest_scale": [
+        0.012491,
+        0.012491,
+        0.012491
+      ],
+      "world_pivot_threejs": [
+        -0.3299,
+        0.752476,
+        0.174729
+      ],
+      "world_matrix_col_major_threejs": [
+        0.000658,
+        0,
+        -0.012474,
+        0,
+        0,
+        0.012491,
+        0,
+        0,
+        0.012474,
+        0,
+        0.000658,
+        0,
+        -0.3299,
+        0.752476,
+        0.174729,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02446,
+        0.02498,
+        0.00818
+      ],
+      "associated_materials": [
+        "Yellow supercar | Wheel_FR_Tire_Atlas",
+        "Yellow supercar | Wheel_Metal_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "yellow_supercar_wheel_rl",
+      "blender_name": "Yellow supercar | Wheel_RL",
+      "exported_gltf_name": "Yellow supercar | Wheel_RL",
+      "threejs_sanitized_name": "Yellow_supercar_|_Wheel_RL",
+      "gltf_node_index": 451,
+      "classification": "scene_object",
+      "parent_node": "Yellow supercar | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.021538,
+        0.013467,
+        -0.049394
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        0.013327,
+        0.013327,
+        0.013327
+      ],
+      "world_pivot_threejs": [
+        -0.235056,
+        0.753502,
+        0.223096
+      ],
+      "world_matrix_col_major_threejs": [
+        -0.000701,
+        0,
+        0.013309,
+        0,
+        0,
+        0.013327,
+        0,
+        0,
+        -0.013309,
+        0,
+        -0.000701,
+        0,
+        -0.235056,
+        0.753502,
+        0.223096,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02636,
+        0.02665,
+        0.01064
+      ],
+      "associated_materials": [
+        "Yellow supercar | Wheel_Metal_Atlas",
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "yellow_supercar_wheel_rr",
+      "blender_name": "Yellow supercar | Wheel_RR",
+      "exported_gltf_name": "Yellow supercar | Wheel_RR",
+      "threejs_sanitized_name": "Yellow_supercar_|_Wheel_RR",
+      "gltf_node_index": 452,
+      "classification": "scene_object",
+      "parent_node": "Yellow supercar | Body",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.022303,
+        0.013467,
+        -0.049732
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        1,
+        0,
+        0.000028
+      ],
+      "local_rest_scale": [
+        0.013327,
+        0.013327,
+        0.013327
+      ],
+      "world_pivot_threejs": [
+        -0.232412,
+        0.753502,
+        0.179333
+      ],
+      "world_matrix_col_major_threejs": [
+        0.000702,
+        0,
+        -0.013309,
+        0,
+        0,
+        0.013327,
+        0,
+        0,
+        0.013309,
+        0,
+        0.000702,
+        0,
+        -0.232412,
+        0.753502,
+        0.179333,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.02636,
+        0.02665,
+        0.01064
+      ],
+      "associated_materials": [
+        "Yellow supercar | Wheel_Metal_Atlas",
+        "Yellow supercar | Wheel_RR_Tire_Atlas"
+      ],
+      "extras": {
+        "Local roll axis": "X",
+        "Component": "Independent wheel with hub-centred pivot"
+      },
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "yellowsportscar_side_race_number_28",
+      "blender_name": "YellowSportsCar | Side race number 28",
+      "exported_gltf_name": "YellowSportsCar | Side race number 28",
+      "threejs_sanitized_name": "YellowSportsCar_|_Side_race_number_28",
+      "gltf_node_index": 455,
+      "classification": "scene_object",
+      "parent_node": "CTRL_YellowSportsCar",
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.003243,
+        0.022617,
+        0.026553
+      ],
+      "local_rest_quaternion_xyzw": [
+        0.707107,
+        0,
+        0,
+        0.707107
+      ],
+      "local_rest_scale": [
+        0.005544,
+        0.005544,
+        0.005544
+      ],
+      "world_pivot_threejs": [
+        -0.278372,
+        0.762652,
+        0.225347
+      ],
+      "world_matrix_col_major_threejs": [
+        0.005537,
+        0,
+        -0.00029,
+        0,
+        0.00029,
+        0,
+        0.005537,
+        0,
+        0,
+        -0.005544,
+        0,
+        0,
+        -0.278372,
+        0.762652,
+        0.225347,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.01107,
+        0.01053,
+        0.00058
+      ],
+      "associated_materials": [
+        "YellowSportsCar | Carbon black number ink"
+      ],
+      "extras": {},
+      "intended_animation_role": "Key dynamic display / emissive / articulated mesh"
+    },
+    {
+      "stable_id": "ctrl_yellowsportscar",
+      "blender_name": "CTRL_YellowSportsCar",
+      "exported_gltf_name": "CTRL_YellowSportsCar",
+      "threejs_sanitized_name": "CTRL_YellowSportsCar",
+      "gltf_node_index": 457,
+      "classification": "root_controller",
+      "parent_node": null,
+      "child_nodes": [
+        "Yellow supercar | Source fit",
+        "YellowSportsCar | Side race number 28",
+        "YellowSportsCar | Side racing roundel"
+      ],
+      "local_rest_position_threejs": [
+        -0.283,
+        0.740035,
+        0.199
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0.026177,
+        0,
+        0.999657
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.283,
+        0.740035,
+        0.199
+      ],
+      "world_matrix_col_major_threejs": [
+        0.99863,
+        0,
+        -0.052336,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.052336,
+        0,
+        0.99863,
+        0,
+        -0.283,
+        0.740035,
+        0.199,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.16586,
+        0.04405,
+        0.05889
+      ],
+      "associated_materials": [
+        "Yellow supercar | Carbon",
+        "Yellow supercar | Glass",
+        "Yellow supercar | Lens",
+        "Yellow supercar | Lens_Red",
+        "Yellow supercar | Mesh_Hex",
+        "Yellow supercar | Opaque_Atlas",
+        "Yellow supercar | Paint_Silver",
+        "Yellow supercar | Steering_Atlas",
+        "Yellow supercar | Wheel_FR_Tire_Atlas",
+        "Yellow supercar | Wheel_Metal_Atlas",
+        "Yellow supercar | Wheel_RR_Tire_Atlas",
+        "YellowSportsCar | Carbon black number ink",
+        "YellowSportsCar | Ivory racing ink"
+      ],
+      "extras": {
+        "Pivot": "Local real-world metres",
+        "Attribution": "Wedge Supercar by Vinish",
+        "Source URL": "https://vinish.dev/free-3d-models/supercars",
+        "License URL": "https://creativecommons.org/licenses/by/4.0/",
+        "Changes": "Yellow clear coat and original number 28; miniature scale"
+      },
+      "intended_animation_role": "Scroll-dispersing collectible with 4 independently spinning wheels & steering wheel"
+    },
+    {
+      "stable_id": "focus_r04c_monitor_left_center",
+      "blender_name": "Focus_R04C_Monitor_Left_Center",
+      "exported_gltf_name": "Focus_R04C_Monitor_Left_Center",
+      "threejs_sanitized_name": "Focus_R04C_Monitor_Left_Center",
+      "gltf_node_index": 458,
+      "classification": "camera_focus_target",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1,
+        1,
+        1
+      ],
+      "world_pivot_threejs": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "world_matrix_col_major_threejs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.12,
+        1.025,
+        0.174,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0,
+        0,
+        0
+      ],
+      "associated_materials": [],
+      "extras": {},
+      "intended_animation_role": "Approved camera depth-of-field focus target"
+    },
+    {
+      "stable_id": "room_ceiling_slab",
+      "blender_name": "Room | Ceiling slab",
+      "exported_gltf_name": "Room | Ceiling slab",
+      "threejs_sanitized_name": "Room_|_Ceiling_slab",
+      "gltf_node_index": 459,
+      "classification": "static_architecture",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.5429,
+        2.87,
+        1.209
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1.552,
+        1.552,
+        1.552
+      ],
+      "world_pivot_threejs": [
+        0.5429,
+        2.87,
+        1.209
+      ],
+      "world_matrix_col_major_threejs": [
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        0.5429,
+        2.87,
+        1.209,
+        1
+      ],
+      "world_bounding_dims_m": [
+        3.07596,
+        0.12012,
+        3.104
+      ],
+      "associated_materials": [
+        "Wall | Warm neutral mineral paint"
+      ],
+      "extras": {
+        "web_castShadow": false
+      },
+      "intended_animation_role": "Static room enclosure geometry"
+    },
+    {
+      "stable_id": "room_continuous_main_wall",
+      "blender_name": "Room | Continuous main wall",
+      "exported_gltf_name": "Room | Continuous main wall",
+      "threejs_sanitized_name": "Room_|_Continuous_main_wall",
+      "gltf_node_index": 460,
+      "classification": "static_architecture",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.4909,
+        1.405,
+        -0.291
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1.4859,
+        1.4859,
+        1.4859
+      ],
+      "world_pivot_threejs": [
+        0.4909,
+        1.405,
+        -0.291
+      ],
+      "world_matrix_col_major_threejs": [
+        1.4859,
+        0,
+        0,
+        0,
+        0,
+        1.4859,
+        0,
+        0,
+        0,
+        0,
+        1.4859,
+        0,
+        0.4909,
+        1.405,
+        -0.291,
+        1
+      ],
+      "world_bounding_dims_m": [
+        2.9718,
+        2.81,
+        0.10412
+      ],
+      "associated_materials": [
+        "Wall | Warm neutral mineral paint"
+      ],
+      "extras": {},
+      "intended_animation_role": "Static room enclosure geometry"
+    },
+    {
+      "stable_id": "room_floor_slab",
+      "blender_name": "Room | Floor slab",
+      "exported_gltf_name": "Room | Floor slab",
+      "threejs_sanitized_name": "Room_|_Floor_slab",
+      "gltf_node_index": 461,
+      "classification": "static_architecture",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        0.5429,
+        -0.06,
+        1.209
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1.552,
+        1.552,
+        1.552
+      ],
+      "world_pivot_threejs": [
+        0.5429,
+        -0.06,
+        1.209
+      ],
+      "world_matrix_col_major_threejs": [
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        0.5429,
+        -0.06,
+        1.209,
+        1
+      ],
+      "world_bounding_dims_m": [
+        3.07596,
+        0.12012,
+        3.104
+      ],
+      "associated_materials": [
+        "Room | Matte unfinished floor"
+      ],
+      "extras": {},
+      "intended_animation_role": "Static room enclosure geometry"
+    },
+    {
+      "stable_id": "room_right_return_wall",
+      "blender_name": "Room | Right return wall",
+      "exported_gltf_name": "Room | Right return wall",
+      "threejs_sanitized_name": "Room_|_Right_return_wall",
+      "gltf_node_index": 462,
+      "classification": "static_architecture",
+      "parent_node": null,
+      "child_nodes": [],
+      "local_rest_position_threejs": [
+        2.0288,
+        1.405,
+        1.209
+      ],
+      "local_rest_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_rest_scale": [
+        1.552,
+        1.552,
+        1.552
+      ],
+      "world_pivot_threejs": [
+        2.0288,
+        1.405,
+        1.209
+      ],
+      "world_matrix_col_major_threejs": [
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        0,
+        0,
+        0,
+        1.552,
+        0,
+        2.0288,
+        1.405,
+        1.209,
+        1
+      ],
+      "world_bounding_dims_m": [
+        0.10382,
+        2.80996,
+        3.104
+      ],
+      "associated_materials": [
+        "Wall | Warm neutral mineral paint"
+      ],
+      "extras": {
+        "web_castShadow": false
+      },
+      "intended_animation_role": "Static room enclosure geometry"
+    }
+  ]
+}

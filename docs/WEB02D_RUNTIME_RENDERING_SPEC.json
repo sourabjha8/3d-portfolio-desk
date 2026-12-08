@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "phase": "WEB02D",
+  "status_note": "Strictly distinguishes VERIFIED Blender/asset parameters from PROPOSED initial Three.js runtime calibration values. All runtime intensities, bias values, and postprocessing weights must be visually calibrated in the browser against references/WEB02D-validation-render.png.",
+  "renderer_proposed": {
+    "antialias_high_medium": true,
+    "antialias_low": false,
+    "outputColorSpace": "THREE.SRGBColorSpace",
+    "toneMapping": "THREE.AgXToneMapping",
+    "toneMappingExposure_initial": 0.82932,
+    "blender_exposure_ev_verified": -0.27,
+    "blender_look_verified": "AgX - Medium High Contrast",
+    "contrast_approximation_note": "Three.js AgXToneMapping matches Blender AgX Base closely; 'Medium High Contrast' look adds a subtle S-curve that may require a tiny browser-side exposure/contrast calibration (+/-0.05 exposure or lightweight ToneMappingEffect/LUT).",
+    "shadowMap": {
+      "enabled": true,
+      "type": "THREE.PCFSoftShadowMap"
+    }
+  },
+  "camera_and_dof_verified_and_proposed": {
+    "verified_hero_camera": {
+      "name": "Camera_R04C_A | Reference Match",
+      "lens_mm": 26.877253,
+      "vfov_deg_16x9": 41.284049,
+      "hfov_deg_16x9": 67.621335,
+      "sensor_fit": "HORIZONTAL",
+      "clip_near": 0.025,
+      "clip_far": 30.0,
+      "position_threejs": [
+        -0.525422,
+        0.835136,
+        1.20041
+      ],
+      "quaternion_xyzw_threejs": [
+        0.08312,
+        -0.255986,
+        0.022099,
+        0.962847
+      ],
+      "dof_focus_object": "Focus_R04C_Monitor_Left_Center",
+      "dof_focus_object_position_threejs": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "dof_focus_distance_euclidean_m": 1.119791,
+      "dof_optical_axis_focus_depth_m": 1.10861,
+      "blender_dof_focus_distance_property_m": 1.10861,
+      "dof_fstop": 4.0,
+      "dof_focus_note": "Blender sets focus_object=Focus_R04C_Monitor_Left_Center; Euclidean distance is 1.119791 m, while projection onto the camera optical axis is 1.108610 m (use optical-axis focus depth 1.10861 m for view-space Z-buffer DOF shaders in Three.js)."
+    },
+    "proposed_realtime_dof": {
+      "enabled_tiers": [
+        "high"
+      ],
+      "disabled_tiers": [
+        "medium",
+        "low"
+      ],
+      "implementation": "Optional subtle pmndrs/postprocessing DepthOfFieldEffect bound to dynamic camera-to-focus-target distance; keep bokehScale <= 1.6 so keyboard/tapestry stay pleasantly soft without smearing monitor typography.",
+      "restrictions": "No permanent cinematic color filters, no artificial lens flares, no excessive bloom."
+    }
+  },
+  "environment_ibl_proposed": {
+    "asset_url": "/environment/workspace-golden-hour.exr",
+    "loader": "EXRLoader (THREE.HalfFloatType) -> PMREMGenerator.fromEquirectangular(tex).texture",
+    "resolution_verified": [
+      1024,
+      512
+    ],
+    "format_verified": "32-bit float Linear OpenEXR (ZIP), no tone mapping baked",
+    "environmentRotation_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "orientation_verified": "Blender capture rotation (90, 0, -90) deg aligns 1:1 with Three.js Y-up EquirectangularReflectionMapping.",
+    "environmentIntensity_initial": 0.75,
+    "apply_as_scene_background": false,
+    "double_counting_prevention": "Captured from empty room shell excluding movable props, excluding movable practical lights, and with Golden-hour sun scaled to 0.45x indirect-only (visible_glossy=False) so Three.js DirectionalLight adds crisp direct key without double-counting."
+  },
+  "runtime_lights_proposed": {
+    "primary_sun_key": {
+      "type": "THREE.DirectionalLight",
+      "name": "Golden-hour sun",
+      "color_srgb_hex": "#ffcba0",
+      "intensity_initial": 3.2,
+      "position_threejs": [
+        2.24,
+        2.8,
+        1.83
+      ],
+      "direction_threejs": [
+        -0.309983,
+        -0.419977,
+        -0.852953
+      ],
+      "target_threejs": [
+        0.69,
+        0.7,
+        -2.435
+      ],
+      "castShadow": true,
+      "shadow_camera_ortho_proposed": {
+        "left": -2.4,
+        "right": 2.4,
+        "top": 2.2,
+        "bottom": -1.8,
+        "near": 0.5,
+        "far": 11.0,
+        "bias": -0.0004,
+        "normalBias": 0.018,
+        "radius_pcf": 3.0
+      }
+    },
+    "desk_lamp_practical": {
+      "type": "THREE.SpotLight",
+      "name": "Desk lamp practical",
+      "parent_controller": "CTRL_DeskLamp",
+      "color_srgb_hex": "#ffac63",
+      "intensity_initial": 5.5,
+      "world_position_threejs": [
+        0.603346,
+        1.183305,
+        -0.043
+      ],
+      "target_world_position_threejs": [
+        0.603346,
+        0.74,
+        -0.043
+      ],
+      "angle_rad": 0.7767,
+      "penumbra": 0.65,
+      "distance": 2.4,
+      "decay": 2.0,
+      "castShadow_high_medium": true,
+      "castShadow_low": false
+    },
+    "pegboard_mini_lamp_practical": {
+      "type": "THREE.PointLight",
+      "name": "Pegboard miniature lamp | Warm practical",
+      "parent_controller": "CTRL_PegboardMiniLamp",
+      "color_srgb_hex": "#ffbf85",
+      "intensity_initial": 0.35,
+      "world_position_threejs": [
+        -0.829,
+        1.07673,
+        -0.14
+      ],
+      "distance": 0.95,
+      "decay": 2.0,
+      "castShadow": false
+    },
+    "monitor_light_bar_interactive": {
+      "preferred_type": "THREE.SpotLight (or RectAreaLight on High tier if no shadows needed)",
+      "parent": "CTRL_MonitorLightBar",
+      "local_offset_threejs": [
+        0.002405,
+        -0.015786,
+        0.035366
+      ],
+      "world_position_threejs": [
+        0.000933,
+        1.240798,
+        0.140833
+      ],
+      "world_position_blender": [
+        0.000933,
+        -0.140833,
+        1.240798
+      ],
+      "target_world_position_threejs": [
+        -0.097379,
+        0.77667,
+        0.60678
+      ],
+      "target_world_position_blender": [
+        -0.097379,
+        -0.60678,
+        0.77667
+      ],
+      "aim_direction_threejs": [
+        -0.147845,
+        -0.697967,
+        0.700702
+      ],
+      "aim_direction_blender": [
+        -0.147845,
+        -0.700702,
+        -0.697967
+      ],
+      "color_srgb_hex": "#fff1d9",
+      "initial_intensity": 0.0,
+      "proposed_active_intensity_range": [
+        0.0,
+        4.5
+      ],
+      "angle_rad": 0.9076,
+      "penumbra": 0.72,
+      "distance_m": 1.6,
+      "decay": 2.0,
+      "coverage_description": "Downward asymmetric wash illuminating mechanical keyboard, cutting mat, mouse, and central desktop without glaring on the monitor screen.",
+      "castShadow_high_tier": true,
+      "castShadow_medium_low_tier": false
+    },
+    "optional_subtle_ambient_fill": {
+      "type": "THREE.HemisphereLight",
+      "skyColor_hex": "#ccd8e8",
+      "groundColor_hex": "#9c724f",
+      "intensity_initial": 0.2,
+      "note": "Optional gentle lift; set to 0.0 if workspace-golden-hour.exr IBL alone matches target shadow density."
+    }
+  },
+  "window_shadow_reconstruction_proposed": {
+    "preferred_strategy": "Option A \u2014 Standalone shadow-only utility geometry (public/environment/window-shadow-mask.glb) cast by Golden-hour sun DirectionalLight.",
+    "option_a_shadow_mesh": {
+      "asset_url": "/environment/window-shadow-mask.glb",
+      "mesh_setup": "material.colorWrite = false; material.depthWrite = false; material.side = THREE.DoubleSide; mesh.castShadow = true; mesh.receiveShadow = false; mesh.renderOrder = -1;",
+      "why_preferred": "Works natively with Three.js DirectionalLight shadow maps, casts crisp real-time window mullion patterns dynamically onto BOTH static walls AND moving/dispersing props during scroll without custom shader patches."
+    },
+    "option_b_custom_projection_cookie": {
+      "important_limitation": "Three.js DirectionalLight does NOT natively support a light-cookie texture (unlike SpotLight.map). Using window-shadow-projection-mask.png requires injecting a light-space projection matrix + texture lookup into standard/physical fragment shaders via material.onBeforeCompile.",
+      "projection_mask_url": "/environment/window-shadow-projection-mask.png",
+      "projection_ortho_scale_m": 2.6
+    },
+    "upper_wall_attenuation": {
+      "asset_url": "/environment/upper-wall-attenuation-mask.png",
+      "purpose": "Reproduces 'Lighting | Upper gallery soft sun flag' (74% peak sun softening behind upper wall typography area) WITHOUT baking shadows into wall BaseColor.",
+      "recommended_implementation": "Either attenuate DirectionalLight contribution on 'Room | Continuous main wall' in UV/world box X in [-0.622, 0.748], Y_threejs in [1.342, 1.912] using upper-wall-attenuation-mask.png via lightweight onBeforeCompile, OR use a subtle wall-only alpha-feathered shadow-attenuation plane."
+    },
+    "mandatory_room_shadow_exclusions_verified": {
+      "Room | Right return wall": {
+        "castShadow": false,
+        "receiveShadow": true
+      },
+      "Room | Ceiling slab": {
+        "castShadow": false,
+        "receiveShadow": true
+      },
+      "Room | Continuous main wall": {
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "Room | Floor slab": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    }
+  },
+  "dynamic_shadows_and_ao_strategy_proposed": {
+    "no_baked_movable_shadows": true,
+    "directional_shadows": "Single primary shadow-casting DirectionalLight (Golden-hour sun) with tight workspace frustum + PCFSoftShadowMap; optional second shadow map for Desk lamp SpotLight on High/Medium tiers.",
+    "contact_shadows": "Use Three.js / drei ContactShadows or screen-space micro-shadowing strictly as dynamic real-time passes (updating when objects move/disperse or fading out as objects lift off the desk during scroll dispersal!).",
+    "ssao_strategy": "Optional N8AO / half-res SSAO on High tier only (radius ~0.12m, intensity ~0.9, distanceFalloff ~0.6) to ground small props (keycaps, cars, Rubik's cube) dynamically without baking static AO.",
+    "transparent_shadow_exclusions": [
+      "OptMesh_DisplayCaseCover | Batched Optically clear PMMA",
+      "OptMesh_DisplayCaseCover | Batched Polished clear seams",
+      "Forest Guardian | Low-reflection glazing",
+      "Amber bottle | Thick-walled molded glass",
+      "Amber bottle | Subtle inner amber column",
+      "TWS case | Clear double-wall lower shell",
+      "TWS lid | Polished edge bead",
+      "TWS lid | Optical molded cover",
+      "TWS left earbud | Clear rounded stem jacket",
+      "TWS right earbud | Clear rounded stem jacket"
+    ]
+  },
+  "quality_tiers_proposed": {
+    "benchmark_disclaimer": "No FPS figures are claimed prior to browser profiling in WEB02E+.",
+    "high": {
+      "target_hardware": "Dedicated GPU (desktop/laptop RTX/RX/Apple M-Pro+)",
+      "pixel_ratio_cap": 2.0,
+      "sun_shadow_map_size": 2048,
+      "desk_lamp_shadow_map_size": 1024,
+      "light_bar_cast_shadow": true,
+      "transmission_samples_resolution": "full_or_half_res_transmission_buffer",
+      "ssao": "half_res_N8AO_subtle",
+      "selective_bloom_lightbar": true,
+      "realtime_dof": "optional_subtle_bokeh",
+      "env_map_intensity": 0.75
+    },
+    "medium": {
+      "target_hardware": "Integrated GPU / standard laptop",
+      "pixel_ratio_cap": 1.5,
+      "sun_shadow_map_size": 1024,
+      "desk_lamp_shadow_map_size": 512,
+      "light_bar_cast_shadow": false,
+      "transmission_samples_resolution": "half_res_transmission_buffer_or_alpha_physical_for_small_parts",
+      "ssao": "disabled",
+      "selective_bloom_lightbar": false,
+      "realtime_dof": "disabled",
+      "env_map_intensity": 0.75
+    },
+    "low": {
+      "target_hardware": "Mobile / battery-constrained WebGL",
+      "pixel_ratio_cap": 1.0,
+      "sun_shadow_map_size": 1024,
+      "desk_lamp_shadow_map_size": 0,
+      "light_bar_cast_shadow": false,
+      "transmission_samples_resolution": "alpha_blended_specular_glass_fallback_no_extra_transmission_pass",
+      "ssao": "disabled",
+      "selective_bloom_lightbar": false,
+      "realtime_dof": "disabled",
+      "env_map_intensity": 0.7
+    }
+  },
+  "material_reflection_and_transparency_overrides": {
+    "all_8_gltf_transmission_materials": {
+      "Display case | Optically clear PMMA": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.984,
+            0.993,
+            0.996
+          ],
+          "roughness": 0.016,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.968
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.984,
+            0.993,
+            0.996
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.016,
+          "thickness": 0.004,
+          "clearcoat": 0.25,
+          "clearcoatRoughness": 0.02,
+          "attenuationColor": "#f8feff",
+          "attenuationDistance": 0.5,
+          "opacity": 0.968,
+          "castShadow": false,
+          "notes": "Acrylic display hood over Cased sports car. Use MeshPhysicalMaterial with transmission=1.0, ior=1.49, thickness=0.004, roughness=0.016, castShadow=false (replaces Cycles LightPath shadow bypass)."
+        }
+      },
+      "Display case | Polished clear seams": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.87,
+            0.942,
+            0.96
+          ],
+          "roughness": 0.039,
+          "ior": 1.49,
+          "transmission_weight": 0.87,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.87,
+            0.942,
+            0.96
+          ],
+          "transmission": 0.87,
+          "ior": 1.49,
+          "roughness": 0.039,
+          "thickness": 0.006,
+          "clearcoat": 0.35,
+          "clearcoatRoughness": 0.03,
+          "attenuationColor": "#ddf0f5",
+          "attenuationDistance": 0.2,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Polished cemented acrylic seams with slight blue-green edge tint. Use MeshPhysicalMaterial with transmission=0.87, ior=1.49, roughness=0.039, castShadow=false."
+        }
+      },
+      "Forest Guardian | Anti-reflective glazing": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.8963,
+            0.9047,
+            0.8796
+          ],
+          "roughness": 0.31,
+          "ior": 1.46,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.005
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.8963,
+            0.9047,
+            0.8796
+          ],
+          "transmission": 1.0,
+          "ior": 1.46,
+          "roughness": 0.31,
+          "thickness": 0.002,
+          "clearcoat": 0.15,
+          "clearcoatRoughness": 0.1,
+          "attenuationColor": "#e5e7e0",
+          "attenuationDistance": 0.4,
+          "opacity": 0.005,
+          "castShadow": false,
+          "notes": "Low-reflection picture-frame glass over Forest Guardian artwork. In Three.js either MeshPhysicalMaterial(transmission=0.95, roughness=0.18, ior=1.46, thickness=0.002, castShadow=false) or low-opacity specular overlay (opacity=0.18, transparent=true, depthWrite=false) to keep artwork crisp without extra transmission pass cost."
+        }
+      },
+      "Shelf bottle | Honey brown glass": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.5333,
+            0.2623,
+            0.0648
+          ],
+          "roughness": 0.11,
+          "ior": 1.46,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 0.65
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.5333,
+            0.2623,
+            0.0648
+          ],
+          "transmission": 1.0,
+          "ior": 1.46,
+          "roughness": 0.11,
+          "thickness": 0.008,
+          "clearcoat": 0.4,
+          "clearcoatRoughness": 0.06,
+          "attenuationColor": "#884311",
+          "attenuationDistance": 0.04,
+          "opacity": 0.65,
+          "castShadow": false,
+          "notes": "Thick-walled amber apothecary bottle. Use MeshPhysicalMaterial with transmission=1.0, ior=1.46, roughness=0.11, thickness=0.008, attenuationColor=#884311, attenuationDistance=0.04, castShadow=false."
+        }
+      },
+      "Shelf bottle | Amber liquid tint": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.2961,
+            0.1195,
+            0.0176
+          ],
+          "roughness": 0.25,
+          "ior": 1.5,
+          "transmission_weight": 0.28,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": false,
+          "transparent_bsdf_color": null,
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ]
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.2961,
+            0.1195,
+            0.0176
+          ],
+          "transmission": 0.28,
+          "ior": 1.5,
+          "roughness": 0.25,
+          "thickness": 0.025,
+          "clearcoat": 0.0,
+          "clearcoatRoughness": 0.2,
+          "attenuationColor": "#4b1f05",
+          "attenuationDistance": 0.03,
+          "opacity": 0.85,
+          "castShadow": false,
+          "notes": "Inner amber liquid column. Already pure Principled BSDF (transmission=0.28, ior=1.50, roughness=0.25). Keep castShadow=false in Three.js."
+        }
+      },
+      "TWS | Clear molded polycarbonate": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.9473,
+            0.9734,
+            1.0
+          ],
+          "roughness": 0.095,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.9473,
+            0.9734,
+            1.0
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.095,
+          "thickness": 0.003,
+          "clearcoat": 0.3,
+          "clearcoatRoughness": 0.05,
+          "attenuationColor": "#f2f8ff",
+          "attenuationDistance": 0.25,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Nothing-style transparent TWS lower charging case shell. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.095, thickness=0.003, castShadow=false."
+        }
+      },
+      "TWS | Neutral smoked cap resin": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.7758,
+            0.855,
+            0.8879
+          ],
+          "roughness": 0.112,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.7758,
+            0.855,
+            0.8879
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.112,
+          "thickness": 0.003,
+          "clearcoat": 0.3,
+          "clearcoatRoughness": 0.06,
+          "attenuationColor": "#c6dae2",
+          "attenuationDistance": 0.12,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Smoked transparent TWS hinged lid. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.112, thickness=0.003, castShadow=false."
+        }
+      },
+      "TWS | Transparent stem polymer": {
+        "cycles_original": {
+          "base_color_linear": [
+            0.8796,
+            0.9216,
+            0.9387
+          ],
+          "roughness": 0.082,
+          "ior": 1.49,
+          "transmission_weight": 1.0,
+          "specular_ior_level": 0.5,
+          "alpha": 1.0,
+          "had_light_path_shadow_bypass": true,
+          "transparent_bsdf_color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "original_node_types": [
+            "BSDF_PRINCIPLED",
+            "BSDF_TRANSPARENT",
+            "LIGHT_PATH",
+            "MIX_SHADER",
+            "OUTPUT_MATERIAL"
+          ],
+          "mix_shader_opacity_factor": 1.0
+        },
+        "gltf_exported_extensions": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "threejs_spec": {
+          "material_class": "THREE.MeshPhysicalMaterial",
+          "color_linear": [
+            0.8796,
+            0.9216,
+            0.9387
+          ],
+          "transmission": 1.0,
+          "ior": 1.49,
+          "roughness": 0.082,
+          "thickness": 0.002,
+          "clearcoat": 0.25,
+          "clearcoatRoughness": 0.05,
+          "attenuationColor": "#e0ebf0",
+          "attenuationDistance": 0.18,
+          "opacity": 1.0,
+          "castShadow": false,
+          "notes": "Transparent earbud stem jacket. MeshPhysicalMaterial with transmission=1.0, ior=1.49, roughness=0.082, thickness=0.002, castShadow=false."
+        }
+      }
+    },
+    "reflective_and_special_materials": {
+      "metallic_car_paints": {
+        "materials": [
+          "Yellow supercar | Paint_Silver",
+          "Cased sports car | Paint_Racing_Blue",
+          "Vintage racer | paint"
+        ],
+        "threejs_guidance": "Preserve glTF KHR_materials_clearcoat (0.46-0.54) and metallic/roughness; keep envMapIntensity=0.85-1.0 so golden-hour HDR reflections read crisp without chrome look."
+      },
+      "monitor_and_laptop_displays": {
+        "materials": [
+          "Display | Ultrawide Monitor Content",
+          "Display | Laptop Content"
+        ],
+        "threejs_guidance": "Keep baseColor/emissive wallpapers untouched & replaceable; preserve subtle clearcoat (0.105-0.115) & roughness (0.215-0.24) with low envMapIntensity (0.35-0.45) so screen artwork stays vivid and glare-free."
+      },
+      "gold_astronaut_visor": {
+        "materials": [
+          "Astronaut | Polished gold visor"
+        ],
+        "verified_params": {
+          "metallic": 0.86,
+          "roughness": 0.19
+        },
+        "threejs_guidance": "Driven directly by workspace-golden-hour.exr IBL; keep envMapIntensity=1.05 for warm reflective helmet gleam."
+      },
+      "shelf_helmet": {
+        "materials": [
+          "Shelf helmet | Smoky olive enamel",
+          "Shelf charm | Deep red lacquer"
+        ],
+        "verified_params": {
+          "coat": 0.36
+        },
+        "threejs_guidance": "Preserves baked 512x512 enamel ORM/normal + KHR_materials_clearcoat=0.36; envMapIntensity=0.85."
+      },
+      "brushed_aluminum": {
+        "materials": [
+          "Light bar | Brushed warm aluminum",
+          "Over-ear | Brushed aluminium slider",
+          "Laptop | Bead-blasted graphite aluminum"
+        ],
+        "threejs_guidance": "Light bar exports KHR_materials_anisotropy (0.47) + clearcoat (0.09) + ORM on UV_Brush; Three.js r155+ MeshPhysicalMaterial supports anisotropy natively."
+      },
+      "foliage_translucency": {
+        "materials": [
+          "Trailing plant | Dark waxy green",
+          "Trailing plant | Deep mature green",
+          "Trailing plant | Pale golden-green",
+          "Trailing plant | Tender lime growth",
+          "Trailing plant | Warm olive"
+        ],
+        "threejs_guidance": "All 5 export doubleSided=true with baked 256x256 BaseColor/ORM/Normal & clearcoat=0.10. For subtle Cycles BSDF_TRANSLUCENT backlight recreation, add low sheen (0.15 warm-green) or thin-leaf backlight attenuation in Three.js without full transmission pass cost."
+      },
+      "tapestry_sheen": {
+        "materials": [
+          "Tapestry | Printed matte cotton"
+        ],
+        "threejs_guidance": "Exports doubleSided=true, KHR_materials_sheen (roughness=0.71, weight=0.17), KHR_materials_specular, BaseColor on TEXCOORD_0 (1086x1448 untouched), weave ORM/Normal on TEXCOORD_1, and custom vertex attribute _PIN_WEIGHT (44 pinned verts) for cloth sway."
+      }
+    }
+  }
+}
