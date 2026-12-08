@@ -40,7 +40,7 @@ const WORKSPACE_AO_COMPOSITE_SHADER = {
     uniform float uAoOnlyMode;
 
     void main() {
-      vec4 sceneColor = texture2D( tScene, vUv );
+      vec4 sceneColor = texelFetch( tScene, ivec2( gl_FragCoord.xy ), 0 );
       float macroAo = clamp( texture2D( tAo, vUv ).r, 0.0, 1.0 );
       float contactAo = uContactEnabled > 0.5 ? clamp( texture2D( tContact, vUv ).r, 0.0, 1.0 ) : 1.0;
 
@@ -80,6 +80,18 @@ const WORKSPACE_AO_COMPOSITE_SHADER = {
  */
 export class WorkspaceGTAOPass extends GTAOPass {
   private readonly excludedObjects: THREE.Object3D[] = [];
+  private readonly excludedVisibility: boolean[] = [];
+  private readonly clearColor = new THREE.Color();
+  private readonly cameraWorld = new THREE.Matrix4();
+  private readonly cameraProjection = new THREE.Matrix4();
+  private readonly depthInputs = new Map<THREE.Mesh, {
+    world: THREE.Matrix4;
+    geometry: number;
+    positionVersion: number;
+    instanceVersion: number;
+    visibleMaterials: number;
+    seen: number;
+  }>();
   private readonly displayPanelMeshes: { source: THREE.Mesh; proxy: THREE.Mesh }[] = [];
   private readonly displayMaskScene = new THREE.Scene();
   private readonly displayMaskMaterial: THREE.MeshBasicMaterial;
@@ -91,6 +103,12 @@ export class WorkspaceGTAOPass extends GTAOPass {
   private fullWidth: number;
   private fullHeight: number;
   private halfResolution = false;
+  private fullResolutionDepth = false;
+  private reuseDepth = false;
+  private depthValid = false;
+  private occlusionValid = false;
+  private depthFrame = 0;
+  private cameraLayers = -1;
   private contactShadowsEnabled = true;
 
   constructor(
@@ -224,6 +242,35 @@ export class WorkspaceGTAOPass extends GTAOPass {
     this.setSize(this.fullWidth, this.fullHeight);
   }
 
+  public setFullResolutionDepth(enabled: boolean): void {
+    if (this.fullResolutionDepth === enabled) return;
+    this.fullResolutionDepth = enabled;
+    this.setSize(this.fullWidth, this.fullHeight);
+  }
+
+  public setDepthReuse(enabled: boolean): void {
+    if (this.reuseDepth === enabled) return;
+    this.reuseDepth = enabled;
+    this.depthValid = this.occlusionValid = false;
+    if (!enabled) this.depthInputs.clear();
+  }
+
+  public invalidateOcclusion(): void {
+    this.occlusionValid = false;
+  }
+
+  public getBufferSizes() {
+    const depth = this.getSceneDepthTexture()?.image;
+    return {
+      depth: depth?.width && depth.height ? [depth.width, depth.height] : null,
+      occlusion: [this.gtaoRenderTarget.width, this.gtaoRenderTarget.height],
+      denoisedOcclusion: [this.pdRenderTarget.width, this.pdRenderTarget.height],
+      contactOcclusion: [this.contactRenderTarget.width, this.contactRenderTarget.height],
+      displayMask: [this.screenMaskTarget.width, this.screenMaskTarget.height],
+      reuseDepth: this.reuseDepth,
+    };
+  }
+
   public setContactParams(
     enabled: boolean,
     strength: number,
@@ -256,25 +303,75 @@ export class WorkspaceGTAOPass extends GTAOPass {
    * Renders ONLY the excluded-object-aware depth+normal G-buffer (with shadowMap.autoUpdate=false)
    * when AO is disabled but Depth of Field still needs live scene depth.
    */
-  public renderDepthOnly(renderer: THREE.WebGLRenderer): void {
+  public renderDepthOnly(renderer: THREE.WebGLRenderer, monitor?: PerformanceMonitor): void {
+    monitor?.beginStage('Depth validation');
+    const dirty = this.updateDepthInputs();
+    monitor?.endStage('Depth validation');
+    if (this.depthValid && !dirty) return;
+    monitor?.beginStage('Depth');
     const prevShadowAutoUpdate = renderer.shadowMap.autoUpdate;
-    const savedVis: { obj: THREE.Object3D; visible: boolean }[] = [];
-    for (const obj of this.excludedObjects) {
-      savedVis.push({ obj, visible: obj.visible });
+    const prevShadowNeedsUpdate = renderer.shadowMap.needsUpdate;
+    for (const [index, obj] of this.excludedObjects.entries()) {
+      this.excludedVisibility[index] = obj.visible;
       obj.visible = false;
     }
 
     renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = false;
     try {
       const normalRt = (this as unknown as { normalRenderTarget: THREE.WebGLRenderTarget })
         .normalRenderTarget;
       this._renderGBufferPass(renderer, normalRt);
     } finally {
-      for (const item of savedVis) {
-        item.obj.visible = item.visible;
+      for (const [index, obj] of this.excludedObjects.entries()) {
+        obj.visible = this.excludedVisibility[index];
       }
       renderer.shadowMap.autoUpdate = prevShadowAutoUpdate;
+      renderer.shadowMap.needsUpdate = prevShadowNeedsUpdate;
+      monitor?.endStage('Depth');
     }
+    this.depthValid = true;
+    this.occlusionValid = false;
+  }
+
+  private updateDepthInputs(): boolean {
+    if (!this.reuseDepth) return true;
+    const { camera } = this;
+    const frame = ++this.depthFrame;
+    let dirty = !this.cameraWorld.equals(camera.matrixWorld) ||
+      !this.cameraProjection.equals(camera.projectionMatrix) || this.cameraLayers !== camera.layers.mask;
+    this.cameraWorld.copy(camera.matrixWorld);
+    this.cameraProjection.copy(camera.projectionMatrix);
+    this.cameraLayers = camera.layers.mask;
+    this.scene.traverseVisible(object => {
+      if (!(object instanceof THREE.Mesh) || !object.layers.test(camera.layers)) return;
+      const geometry = object.geometry.id;
+      const positionVersion = object.geometry.attributes.position?.version ?? 0;
+      const instanceVersion = object instanceof THREE.InstancedMesh ? object.instanceMatrix.version : 0;
+      const visibleMaterials = Array.isArray(object.material)
+        ? object.material.reduce((mask, material) => (mask * 2 + Number(material.visible)), 0)
+        : Number(object.material.visible);
+      const input = this.depthInputs.get(object);
+      if (!input || !input.world.equals(object.matrixWorld) || input.geometry !== geometry ||
+          input.positionVersion !== positionVersion || input.instanceVersion !== instanceVersion ||
+          input.visibleMaterials !== visibleMaterials) {
+        dirty = true;
+        if (input) {
+          input.world.copy(object.matrixWorld);
+          Object.assign(input, { geometry, positionVersion, instanceVersion, visibleMaterials });
+        } else {
+          this.depthInputs.set(object, { world: object.matrixWorld.clone(), geometry, positionVersion, instanceVersion, visibleMaterials, seen: frame });
+        }
+      }
+      if (input) input.seen = frame;
+      if (object instanceof THREE.SkinnedMesh || object.morphTargetInfluences) dirty = true;
+    });
+    for (const [object, input] of this.depthInputs) {
+      if (input.seen === frame) continue;
+      this.depthInputs.delete(object);
+      dirty = true;
+    }
+    return dirty;
   }
 
   public override setSize(width: number, height: number): void {
@@ -285,15 +382,25 @@ export class WorkspaceGTAOPass extends GTAOPass {
     const aoW = Math.max(2, Math.round(this.fullWidth * scale));
     const aoH = Math.max(2, Math.round(this.fullHeight * scale));
 
-    super.setSize(aoW, aoH);
+    const depthW = this.fullResolutionDepth ? this.fullWidth : aoW;
+    const depthH = this.fullResolutionDepth ? this.fullHeight : aoH;
+    if (this.gtaoRenderTarget.width !== aoW || this.gtaoRenderTarget.height !== aoH) {
+      super.setSize(aoW, aoH);
+      this.depthValid = this.occlusionValid = false;
+    }
 
-    // Guard constructor call before subclass fields are initialized
     if (this.contactRenderTarget) {
       this.contactRenderTarget.setSize(aoW, aoH);
       this.contactMaterial.uniforms.resolution.value.set(aoW, aoH);
     }
     if (this.screenMaskTarget) {
-      this.screenMaskTarget.setSize(aoW, aoH);
+      const normalTarget = (this as unknown as { normalRenderTarget: THREE.WebGLRenderTarget }).normalRenderTarget;
+      if (normalTarget.width !== depthW || normalTarget.height !== depthH ||
+          this.screenMaskTarget.width !== depthW || this.screenMaskTarget.height !== depthH) {
+        normalTarget.setSize(depthW, depthH);
+        this.screenMaskTarget.setSize(depthW, depthH);
+        this.depthValid = this.occlusionValid = false;
+      }
     }
   }
 
@@ -305,30 +412,28 @@ export class WorkspaceGTAOPass extends GTAOPass {
     _maskActive: boolean,
     monitor?: PerformanceMonitor,
   ): void {
+    this.renderDepthOnly(renderer, monitor);
+    if (!this.occlusionValid) {
+      this.updateOcclusion(renderer, monitor);
+      this.occlusionValid = true;
+    }
+
+    // Composite every frame so light, emissive and material changes use the live HDR color.
+    this.compositeMaterial.uniforms.tScene.value = readBuffer.texture;
+    this.compositeMaterial.uniforms.tAo.value = this.pdRenderTarget.texture;
+    this.compositeMaterial.uniforms.tContact.value = this.contactShadowsEnabled
+      ? this.contactRenderTarget.texture
+      : this.pdRenderTarget.texture;
+    this.compositeMaterial.uniforms.tScreenMask.value = this.screenMaskTarget.texture;
+    monitor?.beginStage('AO composite');
+    this._renderQuadPass(renderer, this.compositeMaterial, writeBuffer);
+    monitor?.endStage('AO composite');
+  }
+
+  private updateOcclusion(renderer: THREE.WebGLRenderer, monitor?: PerformanceMonitor): void {
     const cam = this.camera as THREE.PerspectiveCamera;
-
-    // 1. Render depth + normal G-buffer (excluding window shadow mask & transparent glass,
-    //    and critically disabling shadowMap.autoUpdate to avoid redundant shadow passes!)
-    const prevShadowAutoUpdate = renderer.shadowMap.autoUpdate;
-    const savedVis: { obj: THREE.Object3D; visible: boolean }[] = [];
-    for (const obj of this.excludedObjects) {
-      savedVis.push({ obj, visible: obj.visible });
-      obj.visible = false;
-    }
-
     monitor?.beginStage('Depth');
-    renderer.shadowMap.autoUpdate = false;
-    try {
-      const normalRt = (this as unknown as { normalRenderTarget: THREE.WebGLRenderTarget })
-        .normalRenderTarget;
-      this._renderGBufferPass(renderer, normalRt);
-      this._renderDisplayScreenMask(renderer);
-    } finally {
-      for (const item of savedVis) {
-        item.obj.visible = item.visible;
-      }
-      renderer.shadowMap.autoUpdate = prevShadowAutoUpdate;
-    }
+    this._renderDisplayScreenMask(renderer);
     monitor?.endStage('Depth');
 
     monitor?.beginStage('AO');
@@ -369,28 +474,13 @@ export class WorkspaceGTAOPass extends GTAOPass {
       monitor?.endStage('Contact');
     }
 
-    // 5. Luminance-aware + emissive-screen-safe linear HDR composite
-    this.compositeMaterial.uniforms.tScene.value = readBuffer.texture;
-    this.compositeMaterial.uniforms.tAo.value = this.pdRenderTarget.texture;
-    this.compositeMaterial.uniforms.tContact.value = this.contactShadowsEnabled
-      ? this.contactRenderTarget.texture
-      : this.pdRenderTarget.texture;
-    this.compositeMaterial.uniforms.tScreenMask.value = this.screenMaskTarget.texture;
-
-    monitor?.beginStage('AO composite');
-    this._renderQuadPass(
-      renderer,
-      this.compositeMaterial,
-      this.renderToScreen ? null : writeBuffer,
-    );
-    monitor?.endStage('AO composite');
   }
 
   private _renderGBufferPass(
     renderer: THREE.WebGLRenderer,
     target: THREE.WebGLRenderTarget,
   ): void {
-    const clearColor = new THREE.Color();
+    const clearColor = this.clearColor;
     renderer.getClearColor(clearColor);
     const clearAlpha = renderer.getClearAlpha();
     const autoClear = renderer.autoClear;
@@ -414,7 +504,7 @@ export class WorkspaceGTAOPass extends GTAOPass {
    * still receive full AO while the display artwork itself receives strictly 0% darkening.
    */
   private _renderDisplayScreenMask(renderer: THREE.WebGLRenderer): void {
-    const clearColor = new THREE.Color();
+    const clearColor = this.clearColor;
     renderer.getClearColor(clearColor);
     const clearAlpha = renderer.getClearAlpha();
     const autoClear = renderer.autoClear;
@@ -446,7 +536,7 @@ export class WorkspaceGTAOPass extends GTAOPass {
     clearHex?: number,
     clearAlphaVal?: number,
   ): void {
-    const clearColor = new THREE.Color();
+    const clearColor = this.clearColor;
     renderer.getClearColor(clearColor);
     const prevAlpha = renderer.getClearAlpha();
     const prevAutoClear = renderer.autoClear;

@@ -9,8 +9,6 @@ export type LightingPresetId =
 export interface QualityPresetConfig {
   tier: QualityTier;
   label: string;
-  pixelRatioCap: number;
-  maxRenderPixels: number;
   hdrMsaaSamples: 0 | 2 | 4;
   transmissionResolutionScale: number;
   cacheShadows: boolean;
@@ -512,8 +510,6 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
   ultra: {
     tier: 'ultra',
     label: 'Ultra',
-    pixelRatioCap: 2.0,
-    maxRenderPixels: Infinity,
     hdrMsaaSamples: 4,
     transmissionResolutionScale: 1,
     cacheShadows: false,
@@ -530,8 +526,6 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
   high: {
     tier: 'high',
     label: 'High',
-    pixelRatioCap: 1,
-    maxRenderPixels: 1920 * 1080,
     hdrMsaaSamples: 2,
     transmissionResolutionScale: 0.5,
     cacheShadows: true,
@@ -548,8 +542,6 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
   balanced: {
     tier: 'balanced',
     label: 'Balanced',
-    pixelRatioCap: 0.75,
-    maxRenderPixels: 1440 * 810,
     hdrMsaaSamples: 2,
     transmissionResolutionScale: 0.5,
     cacheShadows: true,
@@ -566,8 +558,6 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
   low: {
     tier: 'low',
     label: 'Low',
-    pixelRatioCap: 0.55,
-    maxRenderPixels: 1024 * 576,
     hdrMsaaSamples: 0,
     transmissionResolutionScale: 0.5,
     cacheShadows: true,

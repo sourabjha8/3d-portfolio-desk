@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
 import {
   ACTIVE_DEFAULT_AO_PRESET,
   AO_PRESETS,
@@ -32,15 +34,15 @@ import { WorkspaceOutputPass } from './WorkspaceOutputPass';
  */
 export class PostProcessingManager {
   private readonly renderer: THREE.WebGLRenderer;
-  private readonly scene: THREE.Scene;
   private readonly sceneTarget: THREE.WebGLRenderTarget;
   private readonly aoTarget: THREE.WebGLRenderTarget;
   private readonly dofTarget: THREE.WebGLRenderTarget;
-  private readonly drawingSize = new THREE.Vector2();
   private readonly renderPass: RenderPass;
   private readonly gtaoPass: WorkspaceGTAOPass;
   private readonly dofPass: WorkspaceDOFPass;
   private readonly outputPass: WorkspaceOutputPass;
+  private fxaaPass: ShaderPass | null = null;
+  private fxaaTarget: THREE.WebGLRenderTarget | null = null;
   private readonly supportedHdrSamples: number[];
 
   public readonly focusController: FocusController;
@@ -53,6 +55,7 @@ export class PostProcessingManager {
     ...VISUAL_PRESETS[DEFAULT_VISUAL_PRESET].config,
   };
   private qualityTier: QualityTier = 'ultra';
+  private web05Reference = false;
   private lastFrameTimeMs = 0;
 
   constructor(
@@ -63,15 +66,12 @@ export class PostProcessingManager {
     initialCamera: THREE.PerspectiveCamera,
   ) {
     this.renderer = renderer;
-    this.scene = scene;
     this.activeCamera = initialCamera;
     const gl = renderer.getContext() as WebGL2RenderingContext;
     this.supportedHdrSamples = Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES));
 
-    const drawingSize = new THREE.Vector2();
-    renderer.getDrawingBufferSize(drawingSize);
-    const width = Math.max(1, Math.round(drawingSize.x));
-    const height = Math.max(1, Math.round(drawingSize.y));
+    const width = Math.max(1, gl.drawingBufferWidth);
+    const height = Math.max(1, gl.drawingBufferHeight);
 
     this.sceneTarget = new THREE.WebGLRenderTarget(width, height, {
       type: THREE.HalfFloatType,
@@ -119,15 +119,37 @@ export class PostProcessingManager {
   }
 
   public resize(): void {
-    this.renderer.getDrawingBufferSize(this.drawingSize);
-    const width = Math.max(1, this.drawingSize.x);
-    const height = Math.max(1, this.drawingSize.y);
+    const gl = this.renderer.getContext();
+    const width = Math.max(1, gl.drawingBufferWidth);
+    const height = Math.max(1, gl.drawingBufferHeight);
     this.sceneTarget.setSize(width, height);
     this.aoTarget.setSize(width, height);
     this.dofTarget.setSize(width, height);
     this.gtaoPass.setSize(width, height);
     this.dofPass.setSize(width, height);
     this.outputPass.setSize(width, height);
+    if (this.fxaaPass && this.fxaaTarget) {
+      this.fxaaTarget.setSize(width, height);
+      this.fxaaPass.uniforms.resolution.value.set(1 / width, 1 / height);
+    }
+  }
+
+  private ensureFxaa(): void {
+    if (this.fxaaPass && this.fxaaTarget) return;
+    const { width, height } = this.sceneTarget;
+    this.fxaaTarget = new THREE.WebGLRenderTarget(width, height, { depthBuffer: false });
+    if (!this.fxaaPass) {
+      // The SDR buffer has no mipmaps. Explicit LOD keeps the FXAA edge
+      // search independent of derivatives inside its variable-length loops.
+      const fragmentShader = FXAAShader.fragmentShader
+        .replace('texture( tex2D, uv )', 'textureLod( tex2D, uv, 0.0 )')
+        .replace(/if \( ShouldSkipPixel\( luminance \) \) \{\s*return Sample\( tex2D, uv \);\s*\}/,
+          'if ( !ShouldSkipPixel( luminance ) ) {')
+        .replace(/(return Sample\( tex2D, uv \);)(\s*}\s*void main\(\))/, '}\n\t\t\t$1$2');
+      this.fxaaPass = new ShaderPass({ ...FXAAShader, fragmentShader });
+    }
+    this.fxaaPass.renderToScreen = true;
+    this.fxaaPass.uniforms.resolution.value.set(1 / width, 1 / height);
   }
 
   public render(camera: THREE.PerspectiveCamera, monitor?: PerformanceMonitor): void {
@@ -149,13 +171,8 @@ export class PostProcessingManager {
     const isDiagnostic = this.dofConfig.debugView !== 'final' || (needsAo && this.aoConfig.debugView !== 'final');
     const displayGrade = this.visualConfig.gradeEnabled && !isDiagnostic;
     const edgeStrength = this.getActiveEdgeStrength();
-
-    if (!needsAo && !needsDof && !displayGrade) {
-      monitor?.beginStage('Scene');
-      this.renderer.render(this.scene, camera);
-      monitor?.endStage('Scene');
-      return;
-    }
+    const needsDepth = needsDof || edgeStrength > 0;
+    this.gtaoPass.setFullResolutionDepth(needsDepth && !this.web05Reference);
 
     monitor?.beginStage('Scene');
     this.renderPass.render(this.renderer, this.aoTarget, this.sceneTarget, dt, false);
@@ -165,10 +182,8 @@ export class PostProcessingManager {
     if (needsAo) {
       this.gtaoPass.render(this.renderer, this.aoTarget, input, dt, false, monitor);
       input = this.aoTarget;
-    } else if (needsDof) {
-      monitor?.beginStage('Depth');
-      this.gtaoPass.renderDepthOnly(this.renderer);
-      monitor?.endStage('Depth');
+    } else if (needsDepth) {
+      this.gtaoPass.renderDepthOnly(this.renderer, monitor);
     }
 
     if (needsDof) {
@@ -179,8 +194,14 @@ export class PostProcessingManager {
       input = this.dofTarget;
     }
     this.outputPass.update(camera, this.visualConfig, displayGrade, edgeStrength);
+    const fxaa = this.visualConfig.fxaa && !isDiagnostic;
     monitor?.beginStage('Output');
-    this.outputPass.render(this.renderer, this.aoTarget, input, dt, false);
+    if (fxaa) this.ensureFxaa();
+    this.outputPass.renderToScreen = !fxaa;
+    this.outputPass.render(this.renderer, fxaa && this.fxaaTarget ? this.fxaaTarget : this.aoTarget, input, dt, false);
+    if (fxaa && this.fxaaPass && this.fxaaTarget) {
+      this.fxaaPass.render(this.renderer, this.aoTarget, this.fxaaTarget, dt, false);
+    }
     monitor?.endStage('Output');
   }
 
@@ -196,8 +217,10 @@ export class PostProcessingManager {
     this.syncAoPassFromConfig();
   }
 
-  public applyQualityTier(tier: QualityTier): void {
+  public applyQualityTier(tier: QualityTier, web05Reference = false): void {
     this.qualityTier = tier;
+    this.web05Reference = web05Reference;
+    this.gtaoPass.setDepthReuse(tier !== 'ultra' && !web05Reference);
     const aoTier = QUALITY_AO_DEFAULTS[tier];
     this.aoConfig.enabled = aoTier.enabled;
     this.aoConfig.halfResolution = aoTier.halfResolution;
@@ -207,17 +230,23 @@ export class PostProcessingManager {
     this.syncAoPassFromConfig();
 
     const dofTier = QUALITY_DOF_DEFAULTS[tier];
-    this.dofConfig.enabled = dofTier.enabled && this.dofConfig.presetId !== 'web04c-baseline';
-    this.dofConfig.samples = dofTier.samples;
+    this.dofConfig.enabled = !web05Reference && dofTier.enabled && this.dofConfig.presetId !== 'web04c-baseline';
+    this.dofConfig.samples = web05Reference ? 16 : dofTier.samples;
+    this.dofConfig.foregroundBlurScale = this.getForegroundBlurScale(this.visualConfig.presetId);
     this.dofConfig.debugView = 'final';
     this.visualConfig.msaaSamples = QUALITY_PRESETS[tier].hdrMsaaSamples;
-    this.syncMsaaSamples();
+    this.updateVisualConfig({ fxaa: false });
   }
 
   public applyVisualPreset(presetId: VisualPresetId): void {
     const preset = VISUAL_PRESETS[presetId];
     this.updateVisualConfig({ presetId, ...preset.config, msaaSamples: QUALITY_PRESETS[this.qualityTier].hdrMsaaSamples });
-    this.setDofForegroundScale(preset.foregroundBlurScale);
+    this.setDofForegroundScale(this.getForegroundBlurScale(presetId));
+  }
+
+  private getForegroundBlurScale(presetId: VisualPresetId): number {
+    if (this.qualityTier === 'balanced' && !this.web05Reference && presetId === DEFAULT_VISUAL_PRESET) return 0.9;
+    return VISUAL_PRESETS[presetId].foregroundBlurScale;
   }
 
   public resetVisualPreset(presetId: VisualPresetId): void {
@@ -227,7 +256,11 @@ export class PostProcessingManager {
 
   public updateVisualConfig(values: Partial<VisualConfig>): void {
     this.visualConfig = { ...this.visualConfig, ...values };
-    if (values.msaaSamples !== undefined) this.syncMsaaSamples();
+    if (values.fxaa === false && this.fxaaTarget) {
+      this.fxaaTarget.dispose();
+      this.fxaaTarget = null;
+    }
+    if (values.msaaSamples !== undefined || values.fxaa !== undefined) this.syncMsaaSamples();
   }
 
   public getVisualConfig() {
@@ -239,6 +272,7 @@ export class PostProcessingManager {
   }
 
   private getActiveMsaaSamples(): number {
+    if (this.visualConfig.fxaa) return 0;
     return Math.max(0, ...this.supportedHdrSamples.filter(count => count >= 2 && count <= this.visualConfig.msaaSamples));
   }
 
@@ -250,8 +284,11 @@ export class PostProcessingManager {
   }
 
   private getActiveEdgeStrength(): number {
-    return this.aoConfig.enabled && !this.aoConfig.halfResolution &&
-      this.aoConfig.debugView === 'final' && this.dofConfig.debugView === 'final'
+    if (this.visualConfig.fxaa) return 0;
+    const eligible = this.qualityTier === 'ultra'
+      ? this.sceneTarget.samples > 0 && this.aoConfig.enabled && !this.aoConfig.halfResolution
+      : this.qualityTier !== 'low' && !this.web05Reference && this.sceneTarget.samples === 0;
+    return eligible && this.aoConfig.debugView === 'final' && this.dofConfig.debugView === 'final'
       ? this.visualConfig.edgeStrength : 0;
   }
 
@@ -314,9 +351,10 @@ export class PostProcessingManager {
   public resetPostProcessing(presetId: 'web04c-baseline' | 'web04d-candidate'): void {
     this.applyPreset(ACTIVE_DEFAULT_AO_PRESET);
     this.setDebugView('final');
-    this.applyQualityTier(this.qualityTier);
+    this.applyQualityTier(this.qualityTier, this.web05Reference);
     this.applyDofPreset(presetId);
-    this.dofConfig.enabled = this.dofConfig.enabled && QUALITY_DOF_DEFAULTS[this.qualityTier].enabled;
+    this.dofConfig.enabled = this.dofConfig.enabled && !this.web05Reference && QUALITY_DOF_DEFAULTS[this.qualityTier].enabled;
+    this.dofConfig.samples = this.web05Reference ? 16 : QUALITY_DOF_DEFAULTS[this.qualityTier].samples;
     this.focusController.snapToCurrentTarget(this.activeCamera);
   }
 
@@ -385,6 +423,18 @@ export class PostProcessingManager {
     return this.focusController.getSnapshot();
   }
 
+  public getBufferSizes() {
+    const gl = this.renderer.getContext();
+    return {
+      hdrColor: [this.sceneTarget.width, this.sceneTarget.height],
+      aoComposite: [this.aoTarget.width, this.aoTarget.height],
+      dofColor: [this.dofTarget.width, this.dofTarget.height],
+      fxaaInput: this.visualConfig.fxaa && this.fxaaTarget ? [this.fxaaTarget.width, this.fxaaTarget.height] : null,
+      finalOutput: [gl.drawingBufferWidth, gl.drawingBufferHeight],
+      ...this.gtaoPass.getBufferSizes(),
+    };
+  }
+
   public exportConfig(): Record<string, unknown> {
     const ao = this.getConfig();
     const dof = this.getDofConfig();
@@ -392,16 +442,18 @@ export class PostProcessingManager {
 
     return {
       schema_version: '1.2',
-      phase: 'WEB05',
+      phase: 'WEB05C',
+      web05Reference: this.web05Reference,
       exported_at: new Date().toISOString(),
       qualityTier: this.qualityTier,
       postprocessing: {
         hdrRenderTarget: 'WebGLRenderTarget(HalfFloatType)',
-        order: ['RenderPass', 'WorkspaceGTAOPass', 'WorkspaceDOFPass', 'WorkspaceOutputPass'],
+        order: ['RenderPass', 'WorkspaceGTAOPass', 'WorkspaceDOFPass', 'WorkspaceOutputPass', 'FXAA (optional)'],
         outputPassOrder: ['HDR edge AA', 'AgX tone mapping', 'display-linear grade', 'sRGB output transfer'],
         toneMapping: 'OutputPass -> THREE.AgXToneMapping (single pass)',
         outputColorSpace: 'THREE.SRGBColorSpace',
         exposure: this.renderer.toneMappingExposure,
+        buffers: this.getBufferSizes(),
         depthSource: 'GTAO opaque perspective depth; transparent shells use the opaque scene behind them',
       },
       visual: this.getVisualConfig(),
@@ -442,6 +494,7 @@ export class PostProcessingManager {
   }
 
   private syncAoPassFromConfig(): void {
+    this.gtaoPass.invalidateOcclusion();
     this.gtaoPass.enabled = this.aoConfig.enabled;
     this.gtaoPass.setHalfResolution(this.aoConfig.halfResolution);
     this.gtaoPass.updateGtaoMaterial({
@@ -482,5 +535,7 @@ export class PostProcessingManager {
     this.sceneTarget.dispose();
     this.aoTarget.dispose();
     this.dofTarget.dispose();
+    this.fxaaTarget?.dispose();
+    this.fxaaPass?.dispose();
   }
 }

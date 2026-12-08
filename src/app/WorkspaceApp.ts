@@ -57,6 +57,8 @@ export class WorkspaceApp {
   private benchmark: AbortController | null = null;
   private uniqueSceneTriangles = 0;
   private instances: RigidMeshInstances | null = null;
+  private logResolution = false;
+  private lastResolutionLog = '';
 
   private rafId: number | null = null;
   private readonly handleResizeBound: () => void;
@@ -88,6 +90,7 @@ export class WorkspaceApp {
       // Optional 16:9 exact composition lock via URL query (?aspect=16x9)
       const params = new URLSearchParams(window.location.search);
       const debug = import.meta.env.DEV || params.get('debug') === '1';
+      this.logResolution = debug;
       if (params.get('aspect') === '16x9') {
         this.rendererManager.setAspectLock16x9(true);
       }
@@ -137,9 +140,9 @@ export class WorkspaceApp {
         this.postProcessingManager,
         initialTier,
       );
-      this.qualityManager.setAdaptive(!requestedTier || requestedTier === 'auto');
+      if (params.get('reference') === 'web05') this.qualityManager.useWeb05Reference();
       this.instances = new RigidMeshInstances(this.runtime.scene, this.runtime.workspaceRoot);
-      this.instances.setEnabled(initialTier !== 'ultra');
+      this.instances.setEnabled(this.qualityManager.getTier() !== 'ultra');
       this.qualityManager.onChange(tier => this.instances?.setEnabled(tier !== 'ultra'));
 
       const requestedVisualPreset = params.get('visualPreset') as VisualPresetId | null;
@@ -200,6 +203,7 @@ export class WorkspaceApp {
       this.runtime.timings.timeToFirstFrameMs = Number((performance.now() - startTime).toFixed(1));
 
       window.addEventListener('resize', this.handleResizeBound);
+      this.rendererManager.observeResolution(this.handleResizeBound);
       this.startRenderLoop();
       this.overlayUI.hideLoading();
       this.runtime.timings.timeToInteractiveMs = Number((performance.now() - startTime).toFixed(1));
@@ -234,37 +238,46 @@ export class WorkspaceApp {
     const { aspect } = this.rendererManager.resize();
     this.runtime.cameraManager.updateAspect(aspect);
     this.postProcessingManager?.resize();
+    if (this.logResolution && this.postProcessingManager) {
+      const resolution = this.rendererManager.getMetrics();
+      const buffers = this.postProcessingManager.getBufferSizes();
+      const signature = JSON.stringify([resolution.windowSize, resolution.canvasCssSize, resolution.pixelRatio, buffers]);
+      if (signature !== this.lastResolutionLog) {
+        this.lastResolutionLog = signature;
+        console.info('[WEB05C native resolution]', { ...resolution, buffers, adaptiveResolution: false });
+      }
+    }
   }
 
   private renderSingleFrame(): void {
     if (!this.rendererManager || !this.runtime) return;
+    const monitor = this.performanceMonitor;
+    this.rendererManager.renderer.info.reset();
+    monitor?.beginGpuFrame();
+    monitor?.beginStage('Scene updates');
     this.runtime.cameraManager.update();
     const activeCam = this.runtime.cameraManager.getActiveCamera();
     this.instances?.update();
+    monitor?.endStage('Scene updates');
+    monitor?.beginStage('Shadow validation');
     this.shadowCache.update(this.rendererManager.renderer, this.runtime.scene, activeCam);
-    this.rendererManager.renderer.info.reset();
-    this.performanceMonitor?.beginGpuFrame();
+    monitor?.endStage('Shadow validation');
     if (this.postProcessingManager) {
-      this.postProcessingManager.render(activeCam, this.performanceMonitor ?? undefined);
+      this.postProcessingManager.render(activeCam, monitor ?? undefined);
     } else {
       this.rendererManager.renderer.render(this.runtime.scene, activeCam);
     }
-    this.performanceMonitor?.endGpuFrame();
+    monitor?.endGpuFrame();
   }
 
   private startRenderLoop(): void {
-    let previous = 0;
     const tick = (now: number) => {
       try {
         this.renderSingleFrame();
         this.performanceMonitor?.recordFrame(now);
-        if (previous && this.qualityManager?.observeFrame(now, now - previous)) {
-          this.showFallback('Showing the static workspace', 'Interactive 3D could not maintain a responsive frame rate.');
-          return;
-        }
-        previous = now;
         this.rafId = window.requestAnimationFrame(tick);
       } catch (error) {
+        if (this.logResolution) console.error('[WEB05C rendering]', error);
         this.showFallback('3D workspace unavailable', error instanceof Error ? error.message : 'Rendering stopped.');
       }
     };
@@ -287,12 +300,10 @@ export class WorkspaceApp {
     if (this.benchmark || !this.runtime || !this.postProcessingManager || !this.performanceMonitor) return null;
     const controller = new AbortController();
     this.benchmark = controller;
-    this.qualityManager?.setAdaptivePaused(true);
     try {
       return await measureRendering(this.runtime, this.postProcessingManager, this.performanceMonitor, moving, controller.signal);
     } finally {
       this.benchmark = null;
-      this.qualityManager?.setAdaptivePaused(false);
     }
   }
 
@@ -326,7 +337,9 @@ export class WorkspaceApp {
       visual: this.postProcessingManager?.getVisualConfig() ?? null,
       focus: this.postProcessingManager?.getFocusSnapshot() ?? null,
       qualityTier: this.qualityManager.getTier(),
-      adaptiveQuality: this.qualityManager.isAdaptive(),
+      adaptiveQuality: false,
+      renderBuffers: this.postProcessingManager?.getBufferSizes(),
+      web05Reference: this.qualityManager.isWeb05Reference(),
       uniqueSceneTriangles: this.uniqueSceneTriangles,
       instancing: this.instances?.getStats(),
       activeTransmissionMaterials: this.runtime.materialManager.getActiveTransmissionMaterials(),

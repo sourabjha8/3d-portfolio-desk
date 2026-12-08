@@ -122,6 +122,7 @@ export class MaterialManager {
   private currentQualityAnisotropyCap: number = QUALITY_PRESETS.high.maxAnisotropyCap;
   private forceLightweightTransmission = false;
   private qualityAllowsTransmission = true;
+  private selectiveTransmission = false;
   private activePresetId: MaterialPresetId = 'web04a-baseline';
 
   public readonly tapestryVerification: TapestryPinWeightVerification;
@@ -478,6 +479,8 @@ export class MaterialManager {
     if (!this.qualityAllowsTransmission || this.forceLightweightTransmission) {
       return true;
     }
+    if (this.selectiveTransmission &&
+        (spec.name.startsWith('Shelf bottle |') || spec.name === 'TWS | Transparent stem polymer')) return true;
     return Boolean(spec.preferLightweightOverlay);
   }
 
@@ -769,6 +772,7 @@ float evalUpperWallFlag( vec2 hitXY, float strength ) {
   public applyQualityTier(tier: QualityTier): void {
     const preset = QUALITY_PRESETS[tier];
     this.qualityAllowsTransmission = preset.usePhysicalTransmission;
+    this.selectiveTransmission = tier === 'high';
     this.currentQualityAnisotropyCap = preset.maxAnisotropyCap;
     this.applyTextureAnisotropy(preset.maxAnisotropyCap);
     // Preserve targeted oblique-angle anisotropy on hero surfaces on High/Medium

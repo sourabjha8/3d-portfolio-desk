@@ -12,6 +12,7 @@ export interface VisualConfig {
   shadows: number;
   highlights: number;
   msaaSamples: HdrMsaaSamples;
+  fxaa: boolean;
   edgeStrength: number;
 }
 
@@ -33,6 +34,7 @@ export const VISUAL_PRESETS: Record<VisualPresetId, VisualPreset> = {
       shadows: 0,
       highlights: 0,
       msaaSamples: 4,
+      fxaa: false,
       edgeStrength: 0,
     },
   },
@@ -47,6 +49,7 @@ export const VISUAL_PRESETS: Record<VisualPresetId, VisualPreset> = {
       shadows: -0.025,
       highlights: 0.01,
       msaaSamples: 4,
+      fxaa: false,
       edgeStrength: 0,
     },
   },
@@ -61,6 +64,7 @@ export const VISUAL_PRESETS: Record<VisualPresetId, VisualPreset> = {
       shadows: -0.035,
       highlights: -0.018,
       msaaSamples: 4,
+      fxaa: false,
       edgeStrength: 0.30,
     },
   },

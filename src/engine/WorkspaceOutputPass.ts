@@ -18,7 +18,7 @@ const visualShader = /* glsl */ `
   const vec3 LUMA = vec3( 0.2126, 0.7152, 0.0722 );
 
   vec4 readSceneColor() {
-    vec4 center = texture( tDiffuse, vUv );
+    vec4 center = texelFetch( tDiffuse, ivec2( gl_FragCoord.xy ), 0 );
     if ( uEdgeStrength == 0.0 ) return center;
 
     // Only geometry edges qualify, leaving texture and emissive detail intact.

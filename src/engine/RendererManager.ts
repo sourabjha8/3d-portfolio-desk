@@ -10,7 +10,15 @@ import {
 export interface RendererMetrics {
   width: number;
   height: number;
+  windowSize: [number, number];
+  canvasClientSize: [number, number];
+  canvasCssSize: [number, number];
+  canvasBackingSize: [number, number];
+  nativeDeviceSize: [number, number];
+  nativeOutput: boolean;
+  viewportScale: number;
   pixelRatio: number;
+  devicePixelRatio: number;
   drawingBufferWidth: number;
   drawingBufferHeight: number;
   maxAnisotropy: number;
@@ -23,9 +31,9 @@ export class RendererManager {
   public readonly canvas: HTMLCanvasElement;
   public readonly stageEl: HTMLElement;
 
-  private pixelRatioCap: number = QUALITY_PRESETS.balanced.pixelRatioCap;
-  private maxRenderPixels: number = QUALITY_PRESETS.balanced.maxRenderPixels;
-  private readonly size = new THREE.Vector2();
+  private deviceBox: { cssWidth: number; cssHeight: number; width: number; height: number; dpr: number } | null = null;
+  private resizeObserver: ResizeObserver | null = null;
+  private ratioQuery: MediaQueryList | null = null;
   private lock16x9 = false;
   private exposure: number = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].exposure;
   private shadowFilterMode: ShadowFilterMode = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].shadowFilter;
@@ -36,7 +44,7 @@ export class RendererManager {
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: false,
       powerPreference: 'high-performance',
       alpha: false,
       stencil: false,
@@ -49,7 +57,7 @@ export class RendererManager {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = true;
-    // Manual per-frame reset so multi-pass EffectComposer telemetry reports true total draw calls
+    // Keep the draw count across the scene and all postprocessing passes.
     this.renderer.info.autoReset = false;
 
     this.resize();
@@ -98,40 +106,78 @@ export class RendererManager {
     return this.shadowFilterMode;
   }
 
-  public setPixelRatioCap(cap: number): void {
-    this.pixelRatioCap = cap;
-    this.resize();
-  }
-
   public applyQualityTier(tier: QualityTier): void {
-    const preset = QUALITY_PRESETS[tier];
-    this.pixelRatioCap = preset.pixelRatioCap;
-    this.maxRenderPixels = preset.maxRenderPixels;
-    this.renderer.transmissionResolutionScale = preset.transmissionResolutionScale;
-    this.resize();
+    this.renderer.transmissionResolutionScale = QUALITY_PRESETS[tier].transmissionResolutionScale;
   }
 
   public resize(): { width: number; height: number; aspect: number } {
-    const rect = this.stageEl.getBoundingClientRect();
-    const width = Math.max(1, Math.round(rect.width || window.innerWidth));
-    const height = Math.max(1, Math.round(rect.height || window.innerHeight));
-    const dpr = Math.min(window.devicePixelRatio || 1, this.pixelRatioCap, Math.sqrt(this.maxRenderPixels / (width * height)));
-    if (this.renderer.getPixelRatio() !== dpr) this.renderer.setPixelRatio(dpr);
-    this.renderer.getSize(this.size);
-    if (this.size.x !== width || this.size.y !== height) this.renderer.setSize(width, height, false);
+    const rect = this.canvas.getBoundingClientRect();
+    const width = Math.max(1, rect.width || window.innerWidth);
+    const height = Math.max(1, rect.height || window.innerHeight);
+    const aspect = this.lock16x9 ? 16 / 9 : width / height;
+    if (!rect.width || !rect.height || this.renderer.getContext().isContextLost()) return { width, height, aspect };
+    const dpr = window.devicePixelRatio || 1;
+    const [physicalWidth, physicalHeight] = this.getNativeDeviceSize(rect, dpr);
+    if (this.canvas.width !== physicalWidth || this.canvas.height !== physicalHeight ||
+        this.renderer.getPixelRatio() !== dpr) {
+      // Three.js floors CSS size × DPR. Keep the browser's snapped device box
+      // when the canvas or its centered letterbox spans fractional CSS pixels.
+      const cssUnits = (pixels: number) => (pixels + 1e-7) / dpr;
+      this.renderer.setDrawingBufferSize(cssUnits(physicalWidth), cssUnits(physicalHeight), dpr);
+    }
 
-    return { width, height, aspect: width / height };
+    return { width, height, aspect };
   }
 
-  public getMetrics(): RendererMetrics {
-    const size = new THREE.Vector2();
-    const drawingSize = new THREE.Vector2();
-    this.renderer.getSize(size);
-    this.renderer.getDrawingBufferSize(drawingSize);
+  private getNativeDeviceSize(rect: DOMRect, dpr: number): [number, number] {
+    const box = this.deviceBox;
+    if (box?.dpr === dpr && Math.abs(rect.width - box.cssWidth) < 0.02 &&
+        Math.abs(rect.height - box.cssHeight) < 0.02 &&
+        Math.abs(rect.width * dpr - box.width) <= 1 &&
+        Math.abs(rect.height * dpr - box.height) <= 1) {
+      return [box.width, box.height];
+    }
+    return [
+      Math.max(1, Math.round(rect.right * dpr) - Math.round(rect.left * dpr)),
+      Math.max(1, Math.round(rect.bottom * dpr) - Math.round(rect.top * dpr)),
+    ];
+  }
 
+  public observeResolution(onResize: () => void): void {
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      const box = entry?.devicePixelContentBoxSize?.[0];
+      this.deviceBox = box && box.inlineSize > 0 && box.blockSize > 0 ? {
+        cssWidth: entry.contentRect.width, cssHeight: entry.contentRect.height,
+        width: box.inlineSize, height: box.blockSize, dpr: window.devicePixelRatio || 1,
+      } : null;
+      onResize();
+    });
+    try {
+      this.resizeObserver.observe(this.canvas, { box: 'device-pixel-content-box' });
+    } catch {
+      this.resizeObserver.observe(this.canvas);
+    }
+    const watchRatio = () => {
+      this.ratioQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+      this.ratioQuery.addEventListener('change', this.handleRatioChange, { once: true });
+    };
+    this.handleRatioChange = () => {
+      this.deviceBox = null;
+      watchRatio();
+      onResize();
+    };
+    watchRatio();
+  }
+
+  private handleRatioChange = () => {};
+
+  public getMetrics(): RendererMetrics {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const nativeDeviceSize = this.getNativeDeviceSize(rect, dpr);
+    const gl = this.renderer.getContext();
     let rendererLabel = 'WebGL';
     try {
-      const gl = this.renderer.getContext();
       const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
       if (debugInfo) {
         rendererLabel = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL));
@@ -143,11 +189,21 @@ export class RendererManager {
     }
 
     return {
-      width: Math.round(size.x),
-      height: Math.round(size.y),
+      width: this.canvas.clientWidth,
+      height: this.canvas.clientHeight,
+      windowSize: [window.innerWidth, window.innerHeight],
+      canvasClientSize: [this.canvas.clientWidth, this.canvas.clientHeight],
+      canvasCssSize: [rect.width, rect.height],
+      canvasBackingSize: [this.canvas.width, this.canvas.height],
+      nativeDeviceSize,
+      nativeOutput: rect.width > 0 && rect.height > 0 && !gl.isContextLost() &&
+        gl.drawingBufferWidth === nativeDeviceSize[0] && gl.drawingBufferHeight === nativeDeviceSize[1] &&
+        this.renderer.getPixelRatio() === dpr,
+      viewportScale: window.visualViewport?.scale ?? 1,
       pixelRatio: this.renderer.getPixelRatio(),
-      drawingBufferWidth: Math.round(drawingSize.x),
-      drawingBufferHeight: Math.round(drawingSize.y),
+      devicePixelRatio: dpr,
+      drawingBufferWidth: gl.drawingBufferWidth,
+      drawingBufferHeight: gl.drawingBufferHeight,
       maxAnisotropy: this.renderer.capabilities.getMaxAnisotropy(),
       rendererLabel,
       shadowFilterMode: this.shadowFilterMode,
@@ -155,6 +211,8 @@ export class RendererManager {
   }
 
   public dispose(): void {
+    this.resizeObserver?.disconnect();
+    this.ratioQuery?.removeEventListener('change', this.handleRatioChange);
     this.renderer.dispose();
   }
 }

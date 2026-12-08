@@ -1,0 +1,2134 @@
+{
+  "browser": "Headless Chrome 158, ANGLE D3D11",
+  "renderer": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1,
+    "devicePixelRatio": 1,
+    "renderRatioOverride": null,
+    "drawingBufferWidth": 1920,
+    "drawingBufferHeight": 1080,
+    "maxAnisotropy": 16,
+    "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "shadowFilterMode": "pcf"
+  },
+  "viewport": [
+    1920,
+    1080
+  ],
+  "browserDevicePixelRatio": 1,
+  "rows": [
+    {
+      "name": "E Final Balanced",
+      "frames": 40,
+      "fps": 30.6,
+      "medianMs": 18.1,
+      "p95Ms": 121,
+      "gpuMs": 43.39,
+      "cpuMs": 17.6,
+      "cpuP95Ms": 103.3,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "A WEB04E Ultra",
+      "frames": 18,
+      "fps": 7.81,
+      "medianMs": 102.9,
+      "p95Ms": 217.3,
+      "gpuMs": 124.56,
+      "cpuMs": 96.5,
+      "cpuP95Ms": 226.9,
+      "targetBinds": null,
+      "drawCalls": 2067,
+      "stages": {},
+      "quality": "ultra",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          1920,
+          1080
+        ],
+        "reuseDepth": false
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 4,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 4,
+        "activeEdgeStrength": 0.3
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 16,
+        "halfResolution": false,
+        "denoiseSamples": 12,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": true,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "B WEB05 Balanced",
+      "frames": 49,
+      "fps": 40.62,
+      "medianMs": 24.3,
+      "p95Ms": 54.7,
+      "gpuMs": 22.73,
+      "cpuMs": 20.5,
+      "cpuP95Ms": 59.4,
+      "targetBinds": null,
+      "drawCalls": 573,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 0.75,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": null,
+        "drawingBufferWidth": 1440,
+        "drawingBufferHeight": 810,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1440,
+          810
+        ],
+        "dofColor": null,
+        "depth": [
+          720,
+          405
+        ],
+        "occlusion": [
+          720,
+          405
+        ],
+        "reuseDepth": false
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "C WEB05 at native",
+      "frames": 37,
+      "fps": 30.68,
+      "medianMs": 28.3,
+      "p95Ms": 119.1,
+      "gpuMs": 32.75,
+      "cpuMs": 22.7,
+      "cpuP95Ms": 107.2,
+      "targetBinds": null,
+      "drawCalls": 573,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": null,
+        "depth": [
+          960,
+          540
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": false
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "D Native with 16-tap DOF",
+      "frames": 39,
+      "fps": 32.22,
+      "medianMs": 25.7,
+      "p95Ms": 106.7,
+      "gpuMs": 33.87,
+      "cpuMs": 22,
+      "cpuP95Ms": 116.1,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "DPR 0.75",
+      "frames": 51,
+      "fps": 42.02,
+      "medianMs": 16.3,
+      "p95Ms": 88,
+      "gpuMs": 19.53,
+      "cpuMs": 16.3,
+      "cpuP95Ms": 92.7,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 0.75,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 0.75,
+        "drawingBufferWidth": 1440,
+        "drawingBufferHeight": 810,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1440,
+          810
+        ],
+        "dofColor": [
+          1440,
+          810
+        ],
+        "depth": [
+          1440,
+          810
+        ],
+        "occlusion": [
+          720,
+          405
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "DPR 0.85",
+      "frames": 48,
+      "fps": 39.56,
+      "medianMs": 16.7,
+      "p95Ms": 85.4,
+      "gpuMs": 26.35,
+      "cpuMs": 16.3,
+      "cpuP95Ms": 88.4,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 0.85,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 0.85,
+        "drawingBufferWidth": 1632,
+        "drawingBufferHeight": 918,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1632,
+          918
+        ],
+        "dofColor": [
+          1632,
+          918
+        ],
+        "depth": [
+          1632,
+          918
+        ],
+        "occlusion": [
+          816,
+          459
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "DPR 1.25",
+      "frames": 24,
+      "fps": 19.53,
+      "medianMs": 25.3,
+      "p95Ms": 177.7,
+      "gpuMs": 58.2,
+      "cpuMs": 20.5,
+      "cpuP95Ms": 183.4,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1.25,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1.25,
+        "drawingBufferWidth": 2400,
+        "drawingBufferHeight": 1350,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          2400,
+          1350
+        ],
+        "dofColor": [
+          2400,
+          1350
+        ],
+        "depth": [
+          2400,
+          1350
+        ],
+        "occlusion": [
+          1200,
+          675
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "Native DOF off",
+      "frames": 34,
+      "fps": 28.19,
+      "medianMs": 27.3,
+      "p95Ms": 118.2,
+      "gpuMs": 34.91,
+      "cpuMs": 26,
+      "cpuP95Ms": 114.7,
+      "targetBinds": null,
+      "drawCalls": 297,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": null,
+        "depth": [
+          960,
+          540
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "AA A · 0×",
+      "frames": 29,
+      "fps": 23.57,
+      "medianMs": 31.1,
+      "p95Ms": 103.5,
+      "gpuMs": 38.49,
+      "cpuMs": 30.7,
+      "cpuP95Ms": 102.3,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 0,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 0,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "AA B · edge only",
+      "frames": 28,
+      "fps": 23.16,
+      "medianMs": 29.4,
+      "p95Ms": 126.4,
+      "gpuMs": 40.51,
+      "cpuMs": 28.3,
+      "cpuP95Ms": 132.8,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 0,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 0,
+        "activeEdgeStrength": 0.3
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "AA C · 2×",
+      "frames": 29,
+      "fps": 24.01,
+      "medianMs": 32.7,
+      "p95Ms": 102,
+      "gpuMs": 41.99,
+      "cpuMs": 30.4,
+      "cpuP95Ms": 99.2,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "AA D · 4×",
+      "frames": 26,
+      "fps": 21.5,
+      "medianMs": 28,
+      "p95Ms": 166.2,
+      "gpuMs": 43.99,
+      "cpuMs": 26.7,
+      "cpuP95Ms": 160.6,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 4,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 4,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "Native, full-resolution AO",
+      "frames": 29,
+      "fps": 23.76,
+      "medianMs": 29,
+      "p95Ms": 157.7,
+      "gpuMs": 43.68,
+      "cpuMs": 28.8,
+      "cpuP95Ms": 155.9,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          1920,
+          1080
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": false,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "E Final, GPU timer off",
+      "frames": 42,
+      "fps": 30.55,
+      "medianMs": 27.3,
+      "p95Ms": 65.9,
+      "gpuMs": null,
+      "cpuMs": 27.1,
+      "cpuP95Ms": 53.2,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "E Final, HUD visible",
+      "frames": 27,
+      "fps": 21.54,
+      "medianMs": 27.5,
+      "p95Ms": 218.4,
+      "gpuMs": 41.46,
+      "cpuMs": 23.2,
+      "cpuP95Ms": 29,
+      "targetBinds": null,
+      "drawCalls": 298,
+      "stages": {},
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "E Final, stage profiler",
+      "frames": 31,
+      "fps": 23.34,
+      "medianMs": 29,
+      "p95Ms": 164.1,
+      "gpuMs": 40.32,
+      "cpuMs": 28,
+      "cpuP95Ms": 160.6,
+      "targetBinds": 4,
+      "drawCalls": 298,
+      "stages": {
+        "Scene": {
+          "cpuMs": 23.6,
+          "gpuMs": 25.53,
+          "calls": 295
+        },
+        "Shadows": {
+          "cpuMs": 0,
+          "gpuMs": null,
+          "calls": 0
+        },
+        "AO composite": {
+          "cpuMs": 0.2,
+          "gpuMs": 4.51,
+          "calls": 1
+        },
+        "DOF": {
+          "cpuMs": 0.1,
+          "gpuMs": 6.1,
+          "calls": 1
+        },
+        "Output": {
+          "cpuMs": 0.1,
+          "gpuMs": null,
+          "calls": 1
+        },
+        "Scene updates": {
+          "cpuMs": 0.4,
+          "gpuMs": null,
+          "calls": 0
+        },
+        "Shadow validation": {
+          "cpuMs": 1.1,
+          "gpuMs": null,
+          "calls": 0
+        },
+        "Depth validation": {
+          "cpuMs": 0.6,
+          "gpuMs": null,
+          "calls": 0
+        },
+        "Target switches": {
+          "cpuMs": 0.1,
+          "gpuMs": null,
+          "calls": 0
+        },
+        "GPU timer polling": {
+          "cpuMs": 0,
+          "gpuMs": null,
+          "calls": 0
+        }
+      },
+      "quality": "balanced",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "name": "High native with selective refraction",
+      "frames": 23,
+      "fps": 18.66,
+      "medianMs": 47.4,
+      "p95Ms": 107.4,
+      "gpuMs": 52.94,
+      "cpuMs": 42.6,
+      "cpuP95Ms": 109.7,
+      "targetBinds": null,
+      "drawCalls": 563,
+      "stages": {},
+      "quality": "high",
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "pixelRatio": 1,
+        "devicePixelRatio": 1,
+        "renderRatioOverride": 1,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "buffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "reuseDepth": true
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": true,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    }
+  ],
+  "errors": [],
+  "validation": {
+    "cached": {
+      "Scene": 295,
+      "Shadows": 0,
+      "AO composite": 1,
+      "DOF": 1,
+      "Output": 1,
+      "Scene updates": 0,
+      "Shadow validation": 0,
+      "Depth validation": 0,
+      "Target switches": 0,
+      "GPU timer polling": 0
+    },
+    "movingCamera": {
+      "Scene": 233,
+      "Shadows": 0,
+      "Depth": 213,
+      "AO": 2,
+      "AO composite": 1,
+      "DOF": 1,
+      "Output": 1,
+      "Scene updates": 0,
+      "Shadow validation": 0,
+      "Depth validation": 0,
+      "Target switches": 0,
+      "GPU timer polling": 0
+    },
+    "movingCaster": {
+      "Scene": 962,
+      "Shadows": 729,
+      "Depth": 213,
+      "AO": 2,
+      "AO composite": 1,
+      "DOF": 1,
+      "Output": 1,
+      "Scene updates": 0,
+      "Shadow validation": 0,
+      "Depth validation": 0,
+      "Target switches": 0,
+      "GPU timer polling": 0
+    },
+    "restored": {
+      "Scene": 295,
+      "Shadows": 0,
+      "AO composite": 1,
+      "DOF": 1,
+      "Output": 1,
+      "Scene updates": 0,
+      "Shadow validation": 0,
+      "Depth validation": 0,
+      "Target switches": 0,
+      "GPU timer polling": 0
+    },
+    "focusMoving": 0.974361,
+    "focusRest": 1.10861,
+    "restIdentical": true,
+    "controllers": 70,
+    "lightBarOff": true,
+    "exportVerified": true,
+    "motionWarmupNote": "An initial run captured first-use shader stalls in the benchmark window, so those motion rows were excluded. The runtime benchmark now warms both the scene and monitor light bar before timing.",
+    "finalBuildSmoke": {
+      "depths": {
+        "on": {
+          "hdrColor": [
+            1920,
+            1080
+          ],
+          "dofColor": [
+            1920,
+            1080
+          ],
+          "depth": [
+            1920,
+            1080
+          ],
+          "occlusion": [
+            960,
+            540
+          ],
+          "reuseDepth": true
+        },
+        "bypass": {
+          "hdrColor": [
+            1920,
+            1080
+          ],
+          "dofColor": [
+            1920,
+            1080
+          ],
+          "depth": [
+            1920,
+            1080
+          ],
+          "occlusion": [
+            960,
+            540
+          ],
+          "reuseDepth": true
+        }
+      },
+      "motion": {
+        "balanced": {
+          "result": {
+            "fps": 8.227374719521316,
+            "medianMs": 94.30000000000291,
+            "p95Ms": 509.5,
+            "gpuMs": 79.02,
+            "drawCalls": [
+              1175,
+              1303
+            ],
+            "frames": 33
+          },
+          "renderer": {
+            "width": 1920,
+            "height": 1080,
+            "pixelRatio": 1,
+            "devicePixelRatio": 1,
+            "renderRatioOverride": null,
+            "drawingBufferWidth": 1920,
+            "drawingBufferHeight": 1080,
+            "maxAnisotropy": 16,
+            "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "shadowFilterMode": "pcf"
+          },
+          "restIdentical": true,
+          "focus": 1.10861,
+          "lampOff": true
+        },
+        "web05": {
+          "result": {
+            "fps": 13.449405780799134,
+            "medianMs": 76.30000000000291,
+            "p95Ms": 108.5,
+            "gpuMs": 35.33,
+            "drawCalls": [
+              1174,
+              1302
+            ],
+            "frames": 55
+          },
+          "renderer": {
+            "width": 1920,
+            "height": 1080,
+            "pixelRatio": 0.75,
+            "devicePixelRatio": 1,
+            "renderRatioOverride": null,
+            "drawingBufferWidth": 1440,
+            "drawingBufferHeight": 810,
+            "maxAnisotropy": 16,
+            "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "shadowFilterMode": "pcf"
+          },
+          "restIdentical": true,
+          "focus": 1.10861,
+          "lampOff": true
+        },
+        "low": {
+          "result": {
+            "fps": 32.740177946616036,
+            "medianMs": 31,
+            "p95Ms": 47.70000000001164,
+            "gpuMs": 13.32,
+            "drawCalls": [
+              549,
+              612
+            ],
+            "frames": 131
+          },
+          "renderer": {
+            "width": 1920,
+            "height": 1080,
+            "pixelRatio": 0.5333333333333333,
+            "devicePixelRatio": 1,
+            "renderRatioOverride": null,
+            "drawingBufferWidth": 1024,
+            "drawingBufferHeight": 576,
+            "maxAnisotropy": 16,
+            "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "shadowFilterMode": "pcf"
+          },
+          "restIdentical": true,
+          "focus": 1.10861,
+          "lampOff": true
+        }
+      },
+      "viewport": {
+        "cssNative": {
+          "width": 1536,
+          "height": 742,
+          "pixelRatio": 1,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": null,
+          "drawingBufferWidth": 1536,
+          "drawingBufferHeight": 742,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "hidpi": {
+          "width": 1536,
+          "height": 742,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": 1.25,
+          "drawingBufferWidth": 1920,
+          "drawingBufferHeight": 927,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        }
+      },
+      "errors": []
+    },
+    "nativeFallbackAndRecovery": {
+      "depths": {
+        "on": {
+          "hdrColor": [
+            1920,
+            1080
+          ],
+          "dofColor": [
+            1920,
+            1080
+          ],
+          "depth": [
+            1920,
+            1080
+          ],
+          "occlusion": [
+            960,
+            540
+          ],
+          "reuseDepth": true
+        },
+        "bypass": {
+          "hdrColor": [
+            1920,
+            1080
+          ],
+          "dofColor": [
+            1920,
+            1080
+          ],
+          "depth": [
+            1920,
+            1080
+          ],
+          "occlusion": [
+            960,
+            540
+          ],
+          "reuseDepth": true
+        }
+      },
+      "motion": {
+        "nativeLean": {
+          "result": {
+            "fps": 15.239332467272899,
+            "medianMs": 61.5,
+            "p95Ms": 124.40000000000146,
+            "gpuMs": 36.71,
+            "drawCalls": [
+              961,
+              1025
+            ],
+            "frames": 61
+          },
+          "renderer": {
+            "width": 1920,
+            "height": 1080,
+            "pixelRatio": 1,
+            "devicePixelRatio": 1,
+            "renderRatioOverride": null,
+            "drawingBufferWidth": 1920,
+            "drawingBufferHeight": 1080,
+            "maxAnisotropy": 16,
+            "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "shadowFilterMode": "pcf"
+          },
+          "restIdentical": true,
+          "focus": 1.10861,
+          "lampOff": true
+        },
+        "nativeC": {
+          "result": {
+            "fps": 12.101454644241935,
+            "medianMs": 67,
+            "p95Ms": 149,
+            "gpuMs": 44.96,
+            "drawCalls": [
+              1174,
+              1302
+            ],
+            "frames": 49
+          },
+          "renderer": {
+            "width": 1920,
+            "height": 1080,
+            "pixelRatio": 1,
+            "devicePixelRatio": 1,
+            "renderRatioOverride": 1,
+            "drawingBufferWidth": 1920,
+            "drawingBufferHeight": 1080,
+            "maxAnisotropy": 16,
+            "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "shadowFilterMode": "pcf"
+          },
+          "restIdentical": true,
+          "focus": 1.10861,
+          "lampOff": true
+        }
+      },
+      "viewport": {
+        "cssNative": {
+          "width": 1536,
+          "height": 742,
+          "pixelRatio": 1,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": 1,
+          "drawingBufferWidth": 1536,
+          "drawingBufferHeight": 742,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "hidpi": {
+          "width": 1536,
+          "height": 742,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": 1.25,
+          "drawingBufferWidth": 1920,
+          "drawingBufferHeight": 927,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        }
+      },
+      "presetSmoke": {
+        "nativePriority": {
+          "tier": "balanced",
+          "dof": false,
+          "ao": false,
+          "ratio": 1
+        },
+        "fallback": {
+          "tier": "low",
+          "ratio": 0.55
+        },
+        "reset05": {
+          "tier": "balanced",
+          "ref": true,
+          "dof": false
+        },
+        "reset04": {
+          "tier": "ultra",
+          "samples": 24,
+          "grade": true
+        }
+      },
+      "errors": []
+    }
+  },
+  "cold": {
+    "wallMs": 16051,
+    "meshoptReadyMs": 5.3,
+    "workspaceFetchMs": 869.5,
+    "workspaceParseAndTranscodeMs": 868.3,
+    "workspaceGlbMs": 1737.9,
+    "environmentFetchMs": 130.5,
+    "environmentPmremMs": 583.5,
+    "environmentExrMs": 714,
+    "shadowMaskGlbMs": 48.5,
+    "attenuationMaskMs": 49.1,
+    "firstFrameCompileMs": 11220.6,
+    "totalMs": 1743.4,
+    "timeToFirstFrameMs": 15825.3,
+    "timeToInteractiveMs": 15825.6
+  },
+  "method": {
+    "browser": "Headless Chrome 158 · ANGLE D3D11",
+    "power": "Acer Windows power scheme, AC offline",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "aspectLock": "16:9",
+    "staticWarmup": "6 frames before resetting GPU timing, then 16 warm-up frames",
+    "minimumStaticWindow": "1.2 s and 18 requestAnimationFrame intervals",
+    "comparison": "HDR output buffered once at the selected ratio, adaptive quality and panel disabled unless named",
+    "motionWarmup": "At least 12 frames and 1.5 seconds with the monitor light bar on before sampling; 4-second minimum timed window"
+  }
+}

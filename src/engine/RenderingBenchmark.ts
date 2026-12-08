@@ -29,7 +29,6 @@ export async function measureRendering(
     return object && transform ? [{ object, transform }] : [];
   });
   const lightBarOn = lightingManager.getState().monitorLightBarOn;
-  const start = performance.now();
   const tick = () => new Promise<number>(resolve => requestAnimationFrame(resolve));
   const intervals: number[] = [];
   const gpu: number[] = [];
@@ -42,6 +41,13 @@ export async function measureRendering(
       cameraManager.setDiagnosticCamera(path);
       lightingManager.setMonitorLightBar(true);
     }
+    const warmup = performance.now();
+    let warmFrames = 0;
+    while (!signal.aborted && !document.hidden && (warmFrames < 12 || performance.now() - warmup < 1_500)) {
+      await tick();
+      warmFrames++;
+    }
+    const start = performance.now();
     let previous = await tick();
     while (!signal.aborted && !document.hidden) {
       if (moving) {
@@ -54,17 +60,15 @@ export async function measureRendering(
         }
       }
       const now = await tick();
-      if (now - start > 2_000) {
-        const delta = now - previous;
-        if (delta > 0) {
-          intervals.push(delta);
-          elapsed += delta;
-        }
-        const metrics = monitor.getMetrics();
-        if (metrics.gpuFrameTimeMs !== null) gpu.push(metrics.gpuFrameTimeMs);
-        minCalls = Math.min(minCalls, metrics.drawCalls);
-        maxCalls = Math.max(maxCalls, metrics.drawCalls);
+      const delta = now - previous;
+      if (delta > 0) {
+        intervals.push(delta);
+        elapsed += delta;
       }
+      const metrics = monitor.getMetrics();
+      if (metrics.gpuFrameTimeMs !== null) gpu.push(metrics.gpuFrameTimeMs);
+      minCalls = Math.min(minCalls, metrics.drawCalls);
+      maxCalls = Math.max(maxCalls, metrics.drawCalls);
       if ((elapsed >= 4_000 && intervals.length >= 20) || now - start > 25_000) break;
       previous = now;
     }

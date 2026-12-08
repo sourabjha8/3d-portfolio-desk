@@ -120,7 +120,7 @@ export class DebugPanel {
       <div class="debug-header">
         <div class="debug-brand">
           <span class="debug-dot"></span>
-          <span>WEB05 Development Panel</span>
+          <span>WEB05C Development Panel</span>
         </div>
         <button id="dbg-collapse-btn" class="btn btn--small" type="button">
           ${this.collapsed ? 'Expand' : 'Collapse'}
@@ -164,6 +164,7 @@ export class DebugPanel {
                 <span id="dbg-resolution" class="telemetry-value">--</span>
               </div>
             </div>
+            <pre id="dbg-native-sizes" class="telemetry-note"></pre>
             <div class="telemetry-note">
               <label><input id="dbg-profile-stages" type="checkbox"> Profile rendering stages</label>
               <pre id="dbg-stage-times" hidden></pre>
@@ -185,10 +186,11 @@ export class DebugPanel {
             ${VISUAL_SLIDERS.map(({ key, label, min, max }) =>
               this.sliderHtml(`dbg-visual-${key}`, label, visual[key], min, max, 0.005),
             ).join('')}
-            <label for="dbg-visual-msaa" class="control-label">HDR MSAA</label>
+            <label for="dbg-visual-msaa" class="control-label">Anti-aliasing</label>
             <select id="dbg-visual-msaa">
               <option value="4">4× MSAA</option>
               <option value="2">2× MSAA</option>
+              <option value="fxaa">FXAA only</option>
               <option value="0">Off</option>
             </select>
             <div id="dbg-visual-aa-state" class="telemetry-note"></div>
@@ -309,13 +311,15 @@ export class DebugPanel {
                 `<button class="btn btn--small" data-tier="${tier}" type="button">${label}</button>`).join('')}
               <button id="dbg-aspect-btn" class="btn btn--small" type="button">16:9 Lock: OFF</button>
             </div>
-            <label><input id="dbg-adaptive" type="checkbox"> Adaptive quality</label>
+            <div class="telemetry-note">Device-pixel output locked across quality presets. Adaptive resolution off.</div>
+            <div id="dbg-ratio-status" class="telemetry-note"></div>
             <div class="btn-row">
               <label><input id="dbg-cache-shadows" type="checkbox"> Reuse shadow maps</label>
               <label><input id="dbg-environment" type="checkbox" checked> HDR reflections</label>
             </div>
             <div class="btn-row">
               <button id="dbg-reference-reset" class="btn btn--small" type="button">Reset to WEB04E</button>
+              <button id="dbg-web05-reset" class="btn btn--small" type="button">WEB05 Effects at Native</button>
               <button id="dbg-static-bench" class="btn btn--small" type="button">Benchmark Static</button>
               <button id="dbg-motion-bench" class="btn btn--small" type="button">Benchmark Motion</button>
             </div>
@@ -621,13 +625,13 @@ export class DebugPanel {
   private syncVisualAAStatus(): void {
     const state = this.deps.postProcessingManager.getVisualConfig();
     this.root.querySelector('#dbg-visual-aa-state')!.textContent =
-      `HDR MSAA ${state.activeMsaaSamples ? `${state.activeMsaaSamples}×` : 'off'} · Edge AA ${state.activeEdgeStrength ? state.activeEdgeStrength.toFixed(2) : 'off'}`;
+      `HDR MSAA ${state.activeMsaaSamples ? `${state.activeMsaaSamples}×` : 'off'} · FXAA ${state.fxaa ? 'on' : 'off'} · Edge AA ${state.activeEdgeStrength ? state.activeEdgeStrength.toFixed(2) : 'off'}`;
   }
 
   private syncVisualControlsFromState(): void {
     const state = this.deps.postProcessingManager.getVisualConfig();
     this.root.querySelector<HTMLSelectElement>('#dbg-visual-preset')!.value = state.presetId;
-    this.root.querySelector<HTMLSelectElement>('#dbg-visual-msaa')!.value = String(state.msaaSamples);
+    this.root.querySelector<HTMLSelectElement>('#dbg-visual-msaa')!.value = state.fxaa ? 'fxaa' : String(state.msaaSamples);
     const toggle = this.root.querySelector<HTMLButtonElement>('#dbg-grade-toggle')!;
     toggle.setAttribute('aria-pressed', String(state.gradeEnabled));
     toggle.classList.toggle('btn--active', state.gradeEnabled);
@@ -663,8 +667,9 @@ export class DebugPanel {
     }
     const msaa = this.root.querySelector<HTMLSelectElement>('#dbg-visual-msaa')!;
     msaa.addEventListener('change', () => {
-      post.updateVisualConfig({ msaaSamples: Number(msaa.value) as HdrMsaaSamples });
-      this.syncVisualAAStatus();
+      const fxaa = msaa.value === 'fxaa';
+      post.updateVisualConfig({ msaaSamples: fxaa ? 0 : Number(msaa.value) as HdrMsaaSamples, fxaa, edgeStrength: 0 });
+      this.syncVisualControlsFromState();
     });
     const resetVisual = (preset: VisualPresetId) => {
       post.resetVisualPreset(preset);
@@ -748,7 +753,7 @@ export class DebugPanel {
         qualityPresets: QUALITY_PRESETS,
         qualityAoDefaults: QUALITY_AO_DEFAULTS,
         qualityDofDefaults: QUALITY_DOF_DEFAULTS,
-        adaptiveQuality: this.deps.qualityManager.isAdaptive(),
+        adaptiveQuality: false,
         activeQuality: this.deps.qualityManager.getPresetConfig(),
         camera: this.deps.cameraManager.verification,
         renderer: this.deps.rendererManager.getMetrics(),
@@ -764,7 +769,7 @@ export class DebugPanel {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'web05-rendering-config.json';
+      a.download = 'web05c-rendering-config.json';
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -884,14 +889,15 @@ export class DebugPanel {
     // Quality presets
     const qualityRow = this.root.querySelector<HTMLElement>('#dbg-quality-row')!;
     const tierButtons = qualityRow.querySelectorAll<HTMLButtonElement>('button[data-tier]');
-    const adaptive = this.root.querySelector<HTMLInputElement>('#dbg-adaptive')!;
     const referenceReset = this.root.querySelector<HTMLButtonElement>('#dbg-reference-reset')!;
+    const web05Reset = this.root.querySelector<HTMLButtonElement>('#dbg-web05-reset')!;
+    const ratioStatus = this.root.querySelector<HTMLElement>('#dbg-ratio-status')!;
     const cacheShadows = this.root.querySelector<HTMLInputElement>('#dbg-cache-shadows')!;
     const environment = this.root.querySelector<HTMLInputElement>('#dbg-environment')!;
     const shadows = this.deps.rendererManager.renderer.shadowMap;
     const refreshQuality = () => {
       const quality = this.deps.qualityManager;
-      adaptive.checked = quality.isAdaptive();
+      ratioStatus.textContent = quality.isWeb05Reference() ? 'WEB05 Balanced effects at device-pixel resolution' : '';
       cacheShadows.checked = !shadows.autoUpdate;
       tierButtons.forEach(button => button.classList.toggle('btn--active', button.dataset.tier === quality.getTier()));
       this.syncAoControlsFromState();
@@ -899,7 +905,6 @@ export class DebugPanel {
       this.syncVisualControlsFromState();
       this.refreshSelectedMaterial();
     };
-    adaptive.addEventListener('change', () => this.deps.qualityManager.setAdaptive(adaptive.checked));
     cacheShadows.addEventListener('change', () => {
       shadows.autoUpdate = !cacheShadows.checked;
       shadows.needsUpdate = true;
@@ -913,8 +918,12 @@ export class DebugPanel {
         this.deps.qualityManager.setTier(tier);
       });
     });
-    referenceReset.addEventListener('click', () => {
-      this.deps.qualityManager.setTier('ultra');
+    const restoreReference = (web05: boolean) => {
+      if (web05) {
+        this.deps.qualityManager.useWeb05Reference();
+      } else {
+        this.deps.qualityManager.setTier('ultra');
+      }
       this.deps.lightingManager.setShadowsEnabled(true);
       this.deps.lightingManager.applyPreset(ACTIVE_DEFAULT_PRESET_ID);
       this.deps.lightingManager.setMonitorLightBar(false);
@@ -926,11 +935,13 @@ export class DebugPanel {
       this.deps.postProcessingManager.resetVisualPreset('web04e-final');
       this.syncControlsFromLightingState();
       refreshQuality();
-    });
+    };
+    referenceReset.addEventListener('click', () => restoreReference(false));
+    web05Reset.addEventListener('click', () => restoreReference(true));
     const staticBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-static-bench')!;
     const motionBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-motion-bench')!;
     const benchmarkResult = this.root.querySelector<HTMLElement>('#dbg-benchmark-result')!;
-    const benchmarkControls = [staticBenchmark, motionBenchmark, referenceReset, adaptive, ...tierButtons];
+    const benchmarkControls = [staticBenchmark, motionBenchmark, referenceReset, web05Reset, ...tierButtons];
     const runBenchmark = async (moving: boolean) => {
       benchmarkControls.forEach(control => { control.disabled = true; });
       benchmarkResult.textContent = moving ? 'Measuring camera and object motion…' : 'Measuring static rendering…';
@@ -1280,11 +1291,33 @@ export class DebugPanel {
       this.elTextures.textContent = `${m.gpuTextureCount} / ${m.sceneTextureCount}`;
       this.elLoadTime.textContent = `${Math.round(m.assetLoadMs.totalMs)} ms`;
       this.elControllers.textContent = `${m.controllerCount}/70`;
-      this.elResolution.textContent = `${m.resolutionWidth}×${m.resolutionHeight} (${m.pixelRatio}×)`;
+      const renderer = this.deps.rendererManager;
+      const resolution = renderer.getMetrics();
+      const sizes = this.deps.postProcessingManager.getBufferSizes();
+      const textSize = (size: number[] | null) => size ? size.join(' × ') : 'off';
+      const native = resolution.nativeOutput && sizes.hdrColor.join() === sizes.finalOutput.join();
+      this.elResolution.textContent = `${textSize(sizes.finalOutput)} px · ${native ? 'Native' : 'Size mismatch'}`;
+      this.root.querySelector<HTMLElement>('#dbg-native-sizes')!.textContent = [
+        `Window CSS    ${textSize(resolution.windowSize)}`,
+        `Canvas CSS    ${textSize(resolution.canvasClientSize)}`,
+        `Browser DPR   ${resolution.devicePixelRatio} · renderer DPR ${resolution.pixelRatio}`,
+        `Device box    ${textSize(resolution.nativeDeviceSize)}`,
+        `Beauty HDR    ${textSize(sizes.hdrColor)}`,
+        `AO / denoise  ${textSize(sizes.occlusion)} / ${textSize(sizes.denoisedOcclusion)}`,
+        `AO composite  ${textSize(sizes.aoComposite)}`,
+        `Contact AO    ${textSize(sizes.contactOcclusion)}`,
+        `Depth / mask  ${textSize(sizes.depth)} / ${textSize(sizes.displayMask)}`,
+        `DOF color     ${textSize(sizes.dofColor)}`,
+        `FXAA input    ${textSize(sizes.fxaaInput)}`,
+        `Final output  ${textSize(sizes.finalOutput)}`,
+      ].join('\n');
       const stages = this.root.querySelector<HTMLElement>('#dbg-stage-times')!;
       if (!stages.hidden) {
-        stages.textContent = this.deps.performanceMonitor.getStageMetrics().map(({ stage, drawCalls, gpuMs }) =>
-          `${stage} · ${drawCalls} draws · ${gpuMs === null ? 'GPU n/a' : `${gpuMs.toFixed(2)} ms GPU`}`).join('\n');
+        stages.textContent = [
+          `Submission ${m.submissionMs.toFixed(2)} ms CPU · ${m.targetSwitches} target binds`,
+          ...this.deps.performanceMonitor.getStageMetrics().map(({ stage, drawCalls, gpuMs, cpuMs }) =>
+            `${stage} · ${drawCalls} draws · ${cpuMs.toFixed(2)} ms CPU${gpuMs === null ? '' : ` · ${gpuMs.toFixed(2)} ms GPU`}`),
+        ].join('\n');
       }
       const focusSnap = this.deps.postProcessingManager.getFocusSnapshot();
       const dofCfg = this.deps.postProcessingManager.getDofConfig();

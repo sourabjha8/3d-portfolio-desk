@@ -24,7 +24,7 @@ export interface DofConfig {
   /** In-focus deadzone half-width in meters so angled monitor stays edge-to-edge sharp. */
   focusDeadzoneM: number;
   /** Number of disk samples used for pixels outside the focus band. */
-  samples: 16 | 24;
+  samples: 12 | 16 | 24;
   /** When true, automatically tracks focusTargetId along the active camera's optical axis. */
   autoFocus: boolean;
   /** Active focus target identifier (object name in scene/registry). */
@@ -140,8 +140,8 @@ export const QUALITY_DOF_DEFAULTS: Record<QualityTier, QualityDofDefaults> = {
     samples: 16,
   },
   balanced: {
-    enabled: false,
-    samples: 16,
+    enabled: true,
+    samples: 12,
   },
   low: {
     enabled: false,

@@ -1,0 +1,2527 @@
+{
+  "baseline": {
+    "chrome": "158",
+    "startup": {
+      "wallMs": 19344,
+      "meshoptReadyMs": 14.8,
+      "workspaceFetchMs": 1263.6,
+      "workspaceParseAndTranscodeMs": 1286.2,
+      "workspaceGlbMs": 2549.8,
+      "environmentFetchMs": 197.4,
+      "environmentPmremMs": 910.4,
+      "environmentExrMs": 1107.8,
+      "shadowMaskGlbMs": 55.9,
+      "attenuationMaskMs": 59.2,
+      "firstFrameCompileMs": 12521,
+      "totalMs": 2564.8,
+      "timeToFirstFrameMs": 18662.5,
+      "timeToInteractiveMs": 18662.6
+    },
+    "rows": [
+      {
+        "name": "WEB05B Balanced at DPR 1.25",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "pixelRatio": 1,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": null,
+          "drawingBufferWidth": 1920,
+          "drawingBufferHeight": 1080,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              1920,
+              1080
+            ],
+            "dofColor": [
+              1920,
+              1080
+            ],
+            "depth": [
+              1920,
+              1080
+            ],
+            "occlusion": [
+              960,
+              540
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 31.8,
+          "frameTimeMs": 31.4,
+          "gpuFrameTimeMs": 44.42,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.8,
+            "workspaceFetchMs": 1263.6,
+            "workspaceParseAndTranscodeMs": 1286.2,
+            "workspaceGlbMs": 2549.8,
+            "environmentFetchMs": 197.4,
+            "environmentPmremMs": 910.4,
+            "environmentExrMs": 1107.8,
+            "shadowMaskGlbMs": 55.9,
+            "attenuationMaskMs": 59.2,
+            "firstFrameCompileMs": 12521,
+            "totalMs": 2564.8,
+            "timeToFirstFrameMs": 18662.5,
+            "timeToInteractiveMs": 18662.6
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 1920,
+          "resolutionHeight": 1080,
+          "pixelRatio": 1,
+          "submissionMs": 41.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 26,
+        "fps": 23.35,
+        "medianMs": 31.6,
+        "p95Ms": 121.8,
+        "gpuMs": 41.83,
+        "cpuMs": 34.4
+      },
+      {
+        "name": "WEB05B adaptive Low simulation",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          1024,
+          576
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "pixelRatio": 0.5333333333333333,
+          "devicePixelRatio": 1.25,
+          "renderRatioOverride": null,
+          "drawingBufferWidth": 1024,
+          "drawingBufferHeight": 576,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              1024,
+              576
+            ],
+            "dofColor": null,
+            "depth": [
+              1920,
+              1080
+            ],
+            "occlusion": [
+              512,
+              288
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 11.1,
+          "frameTimeMs": 89.7,
+          "gpuFrameTimeMs": 9.53,
+          "gpuTimerSupported": true,
+          "drawCalls": 296,
+          "triangles": 280217,
+          "gpuTextureCount": 128,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.8,
+            "workspaceFetchMs": 1263.6,
+            "workspaceParseAndTranscodeMs": 1286.2,
+            "workspaceGlbMs": 2549.8,
+            "environmentFetchMs": 197.4,
+            "environmentPmremMs": 910.4,
+            "environmentExrMs": 1107.8,
+            "shadowMaskGlbMs": 55.9,
+            "attenuationMaskMs": 59.2,
+            "firstFrameCompileMs": 12521,
+            "totalMs": 2564.8,
+            "timeToFirstFrameMs": 18662.5,
+            "timeToInteractiveMs": 18662.6
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 1024,
+          "resolutionHeight": 576,
+          "pixelRatio": 0.53,
+          "submissionMs": 16.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "adaptive": false,
+        "quality": "low",
+        "frames": 68,
+        "fps": 61.66,
+        "medianMs": 13.9,
+        "p95Ms": 32.8,
+        "gpuMs": 8.25,
+        "cpuMs": 13.3
+      }
+    ],
+    "validation": {
+      "passed": true
+    },
+    "errors": []
+  },
+  "nativeVerification": {
+    "chrome": "158",
+    "startup": {
+      "wallMs": 30243,
+      "meshoptReadyMs": 14.1,
+      "workspaceFetchMs": 1584.9,
+      "workspaceParseAndTranscodeMs": 1847.1,
+      "workspaceGlbMs": 3432.1,
+      "environmentFetchMs": 245.3,
+      "environmentPmremMs": 1092.6,
+      "environmentExrMs": 1337.9,
+      "shadowMaskGlbMs": 53.7,
+      "attenuationMaskMs": 58.4,
+      "firstFrameCompileMs": 21408.3,
+      "totalMs": 3446.5,
+      "timeToFirstFrameMs": 29857.6,
+      "timeToInteractiveMs": 29857.9
+    },
+    "rows": [
+      {
+        "name": "Device-pixel Balanced default",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 6.9,
+          "frameTimeMs": 145.66,
+          "gpuFrameTimeMs": 256.09,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.1,
+            "workspaceFetchMs": 1584.9,
+            "workspaceParseAndTranscodeMs": 1847.1,
+            "workspaceGlbMs": 3432.1,
+            "environmentFetchMs": 245.3,
+            "environmentPmremMs": 1092.6,
+            "environmentExrMs": 1337.9,
+            "shadowMaskGlbMs": 53.7,
+            "attenuationMaskMs": 58.4,
+            "firstFrameCompileMs": 21408.3,
+            "totalMs": 3446.5,
+            "timeToFirstFrameMs": 29857.6,
+            "timeToInteractiveMs": 29857.9
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 14.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 25,
+        "fps": 21.33,
+        "medianMs": 30.2,
+        "p95Ms": 189.3,
+        "gpuMs": 71.75,
+        "cpuMs": 22.1
+      },
+      {
+        "name": "Native Low at DPR 1.25",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              1200,
+              675
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 26.5,
+          "frameTimeMs": 37.75,
+          "gpuFrameTimeMs": null,
+          "gpuTimerSupported": true,
+          "drawCalls": 296,
+          "triangles": 280217,
+          "gpuTextureCount": 132,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.1,
+            "workspaceFetchMs": 1584.9,
+            "workspaceParseAndTranscodeMs": 1847.1,
+            "workspaceGlbMs": 3432.1,
+            "environmentFetchMs": 245.3,
+            "environmentPmremMs": 1092.6,
+            "environmentExrMs": 1337.9,
+            "shadowMaskGlbMs": 53.7,
+            "attenuationMaskMs": 58.4,
+            "firstFrameCompileMs": 21408.3,
+            "totalMs": 3446.5,
+            "timeToFirstFrameMs": 29857.6,
+            "timeToInteractiveMs": 29857.9
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 21.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "low",
+        "frames": 22,
+        "fps": 16.55,
+        "medianMs": 14.6,
+        "p95Ms": 55.2,
+        "gpuMs": 73.96,
+        "cpuMs": 18.2
+      },
+      {
+        "name": "1536 × 742 native at DPR 1.25",
+        "window": [
+          1536,
+          742
+        ],
+        "client": [
+          1536,
+          742
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 742.4000244140625,
+          "width": 1536,
+          "height": 742.4000244140625
+        },
+        "expected": [
+          1920,
+          928
+        ],
+        "drawingBuffer": [
+          1920,
+          928
+        ],
+        "renderer": {
+          "width": 1536,
+          "height": 742,
+          "windowSize": [
+            1536,
+            742
+          ],
+          "canvasClientSize": [
+            1536,
+            742
+          ],
+          "canvasCssSize": [
+            1536,
+            742.4000244140625
+          ],
+          "canvasBackingSize": [
+            1920,
+            928
+          ],
+          "nativeDeviceSize": [
+            1920,
+            928
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 1920,
+          "drawingBufferHeight": 928,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              1920,
+              928
+            ],
+            "aoComposite": [
+              1920,
+              928
+            ],
+            "dofColor": [
+              1920,
+              928
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              1920,
+              928
+            ],
+            "depth": [
+              1920,
+              928
+            ],
+            "occlusion": [
+              960,
+              464
+            ],
+            "denoisedOcclusion": [
+              960,
+              464
+            ],
+            "contactOcclusion": [
+              960,
+              464
+            ],
+            "displayMask": [
+              1920,
+              928
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 25.1,
+          "frameTimeMs": 39.92,
+          "gpuFrameTimeMs": 38.91,
+          "gpuTimerSupported": true,
+          "drawCalls": 327,
+          "triangles": 297317,
+          "gpuTextureCount": 136,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.1,
+            "workspaceFetchMs": 1584.9,
+            "workspaceParseAndTranscodeMs": 1847.1,
+            "workspaceGlbMs": 3432.1,
+            "environmentFetchMs": 245.3,
+            "environmentPmremMs": 1092.6,
+            "environmentExrMs": 1337.9,
+            "shadowMaskGlbMs": 53.7,
+            "attenuationMaskMs": 58.4,
+            "firstFrameCompileMs": 21408.3,
+            "totalMs": 3446.5,
+            "timeToFirstFrameMs": 29857.6,
+            "timeToInteractiveMs": 29857.9
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 1920,
+          "resolutionHeight": 928,
+          "pixelRatio": 1.25,
+          "submissionMs": 19.8,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 21,
+        "fps": 18.02,
+        "medianMs": 27,
+        "p95Ms": 268.8,
+        "gpuMs": 77.96,
+        "cpuMs": 26.9
+      },
+      {
+        "name": "Fractional letterbox at DPR 1.10",
+        "window": [
+          1338,
+          915
+        ],
+        "client": [
+          1338,
+          752
+        ],
+        "dpr": 1.0999999940395355,
+        "rect": {
+          "left": 0,
+          "top": 81.4000015258789,
+          "right": 1337.5999755859375,
+          "bottom": 833.8000259399414,
+          "width": 1337.5999755859375,
+          "height": 752.4000244140625
+        },
+        "expected": [
+          1471,
+          827
+        ],
+        "drawingBuffer": [
+          1471,
+          827
+        ],
+        "renderer": {
+          "width": 1338,
+          "height": 752,
+          "windowSize": [
+            1338,
+            915
+          ],
+          "canvasClientSize": [
+            1338,
+            752
+          ],
+          "canvasCssSize": [
+            1337.5999755859375,
+            752.4000244140625
+          ],
+          "canvasBackingSize": [
+            1471,
+            827
+          ],
+          "nativeDeviceSize": [
+            1471,
+            827
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.0999999940395355,
+          "devicePixelRatio": 1.0999999940395355,
+          "drawingBufferWidth": 1471,
+          "drawingBufferHeight": 827,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              1471,
+              827
+            ],
+            "aoComposite": [
+              1471,
+              827
+            ],
+            "dofColor": [
+              1471,
+              827
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              1471,
+              827
+            ],
+            "depth": [
+              1471,
+              827
+            ],
+            "occlusion": [
+              736,
+              414
+            ],
+            "denoisedOcclusion": [
+              736,
+              414
+            ],
+            "contactOcclusion": [
+              736,
+              414
+            ],
+            "displayMask": [
+              1471,
+              827
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 38.7,
+          "frameTimeMs": 25.83,
+          "gpuFrameTimeMs": 92.05,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 136,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.1,
+            "workspaceFetchMs": 1584.9,
+            "workspaceParseAndTranscodeMs": 1847.1,
+            "workspaceGlbMs": 3432.1,
+            "environmentFetchMs": 245.3,
+            "environmentPmremMs": 1092.6,
+            "environmentExrMs": 1337.9,
+            "shadowMaskGlbMs": 53.7,
+            "attenuationMaskMs": 58.4,
+            "firstFrameCompileMs": 21408.3,
+            "totalMs": 3446.5,
+            "timeToFirstFrameMs": 29857.6,
+            "timeToInteractiveMs": 29857.9
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 1471,
+          "resolutionHeight": 827,
+          "pixelRatio": 1.1,
+          "submissionMs": 29,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 23,
+        "fps": 20.54,
+        "medianMs": 34.3,
+        "p95Ms": 71.9,
+        "gpuMs": 60.96,
+        "cpuMs": 30.2
+      },
+      {
+        "name": "Native at DPR 1",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.0000000149011612,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          1920,
+          1080
+        ],
+        "drawingBuffer": [
+          1920,
+          1080
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            1920,
+            1080
+          ],
+          "nativeDeviceSize": [
+            1920,
+            1080
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.0000000149011612,
+          "devicePixelRatio": 1.0000000149011612,
+          "drawingBufferWidth": 1920,
+          "drawingBufferHeight": 1080,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              1920,
+              1080
+            ],
+            "aoComposite": [
+              1920,
+              1080
+            ],
+            "dofColor": [
+              1920,
+              1080
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              1920,
+              1080
+            ],
+            "depth": [
+              1920,
+              1080
+            ],
+            "occlusion": [
+              960,
+              540
+            ],
+            "denoisedOcclusion": [
+              960,
+              540
+            ],
+            "contactOcclusion": [
+              960,
+              540
+            ],
+            "displayMask": [
+              1920,
+              1080
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 32.1,
+          "frameTimeMs": 31.19,
+          "gpuFrameTimeMs": 86.89,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 136,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 14.1,
+            "workspaceFetchMs": 1584.9,
+            "workspaceParseAndTranscodeMs": 1847.1,
+            "workspaceGlbMs": 3432.1,
+            "environmentFetchMs": 245.3,
+            "environmentPmremMs": 1092.6,
+            "environmentExrMs": 1337.9,
+            "shadowMaskGlbMs": 53.7,
+            "attenuationMaskMs": 58.4,
+            "firstFrameCompileMs": 21408.3,
+            "totalMs": 3446.5,
+            "timeToFirstFrameMs": 29857.6,
+            "timeToInteractiveMs": 29857.9
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 1920,
+          "resolutionHeight": 1080,
+          "pixelRatio": 1,
+          "submissionMs": 236,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 21,
+        "fps": 18.13,
+        "medianMs": 30.6,
+        "p95Ms": 93.5,
+        "gpuMs": 44.87,
+        "cpuMs": 23.8
+      }
+    ],
+    "validation": {
+      "panel": {
+        "title": "WEB05C DEVELOPMENT PANEL",
+        "sizes": "Window CSS    1920 × 1080\nCanvas CSS    1920 × 1080\nBrowser DPR   1.25 · renderer DPR 1.25\nDevice box    2400 × 1350\nBeauty HDR    2400 × 1350\nAO / denoise  1200 × 675 / 1200 × 675\nAO composite  2400 × 1350\nContact AO    1200 × 675\nDepth / mask  2400 × 1350 / 2400 × 1350\nDOF color     2400 × 1350\nFXAA input    off\nFinal output  2400 × 1350"
+      },
+      "motion": {
+        "cached": {
+          "Scene": 295,
+          "Shadows": 0,
+          "AO composite": 1,
+          "DOF": 1,
+          "Output": 1,
+          "Scene updates": 0,
+          "Shadow validation": 0,
+          "Depth validation": 0,
+          "Target switches": 0,
+          "GPU timer polling": 0
+        },
+        "cameraOnly": {
+          "Scene": 238,
+          "Shadows": 0,
+          "Depth": 218,
+          "AO": 2,
+          "AO composite": 1,
+          "DOF": 1,
+          "Output": 1,
+          "Scene updates": 0,
+          "Shadow validation": 0,
+          "Depth validation": 0,
+          "Target switches": 0,
+          "GPU timer polling": 0
+        },
+        "objectMovement": {
+          "Scene": 967,
+          "Shadows": 729,
+          "Depth": 218,
+          "AO": 2,
+          "AO composite": 1,
+          "DOF": 1,
+          "Output": 1,
+          "Scene updates": 0,
+          "Shadow validation": 0,
+          "Depth validation": 0,
+          "Target switches": 0,
+          "GPU timer polling": 0
+        },
+        "movingFocus": 0.979254,
+        "restFocus": 1.10861,
+        "restored": true
+      }
+    },
+    "errors": []
+  },
+  "aaAndOptics": {
+    "chrome": "158",
+    "startup": {
+      "wallMs": 33104,
+      "meshoptReadyMs": 7.7,
+      "workspaceFetchMs": 1342.8,
+      "workspaceParseAndTranscodeMs": 1498.1,
+      "workspaceGlbMs": 2840.9,
+      "environmentFetchMs": 342.4,
+      "environmentPmremMs": 832.1,
+      "environmentExrMs": 1174.5,
+      "shadowMaskGlbMs": 59,
+      "attenuationMaskMs": 68,
+      "firstFrameCompileMs": 24716.4,
+      "totalMs": 2849.2,
+      "timeToFirstFrameMs": 32740.2,
+      "timeToInteractiveMs": 32741.1
+    },
+    "rows": [
+      {
+        "name": "WEB05C Native Balanced · 2× MSAA",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 25.5,
+          "frameTimeMs": 39.19,
+          "gpuFrameTimeMs": 95.08,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 90.6,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 21,
+        "fps": 19.01,
+        "medianMs": 34.3,
+        "p95Ms": 184.1,
+        "gpuMs": 94.63,
+        "cpuMs": 32.8
+      },
+      {
+        "name": "Native · DOF off",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              1200,
+              675
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              1200,
+              675
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 6,
+          "frameTimeMs": 166.71,
+          "gpuFrameTimeMs": 84.16,
+          "gpuTimerSupported": true,
+          "drawCalls": 297,
+          "triangles": 280218,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 23.9,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 24,
+        "fps": 20.9,
+        "medianMs": 31.1,
+        "p95Ms": 78.9,
+        "gpuMs": 82.73,
+        "cpuMs": 30.7
+      },
+      {
+        "name": "Native · no AA",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 6.3,
+          "frameTimeMs": 158.58,
+          "gpuFrameTimeMs": 67.61,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 29.7,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 25,
+        "fps": 16.43,
+        "medianMs": 31.3,
+        "p95Ms": 359.4,
+        "gpuMs": 91.83,
+        "cpuMs": 28.5
+      },
+      {
+        "name": "Native · FXAA only",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": [
+              2400,
+              1350
+            ],
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 23.8,
+          "frameTimeMs": 42.08,
+          "gpuFrameTimeMs": 121.99,
+          "gpuTimerSupported": true,
+          "drawCalls": 299,
+          "triangles": 280220,
+          "gpuTextureCount": 135,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 382.8,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 20,
+        "fps": 12.53,
+        "medianMs": 31.1,
+        "p95Ms": 99.2,
+        "gpuMs": 124.26,
+        "cpuMs": 32.9
+      },
+      {
+        "name": "Native · 2× MSAA",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 4.4,
+          "frameTimeMs": 228.84,
+          "gpuFrameTimeMs": 117.2,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 39.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 23,
+        "fps": 12.8,
+        "medianMs": 30.9,
+        "p95Ms": 185.5,
+        "gpuMs": 119.93,
+        "cpuMs": 25.6
+      },
+      {
+        "name": "Native · 4× MSAA",
+        "window": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ],
+        "dpr": 1.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "expected": [
+          2400,
+          1350
+        ],
+        "drawingBuffer": [
+          2400,
+          1350
+        ],
+        "renderer": {
+          "width": 1920,
+          "height": 1080,
+          "windowSize": [
+            1920,
+            1080
+          ],
+          "canvasClientSize": [
+            1920,
+            1080
+          ],
+          "canvasCssSize": [
+            1920,
+            1080
+          ],
+          "canvasBackingSize": [
+            2400,
+            1350
+          ],
+          "nativeDeviceSize": [
+            2400,
+            1350
+          ],
+          "nativeOutput": true,
+          "viewportScale": 1,
+          "pixelRatio": 1.25,
+          "devicePixelRatio": 1.25,
+          "drawingBufferWidth": 2400,
+          "drawingBufferHeight": 1350,
+          "maxAnisotropy": 16,
+          "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "shadowFilterMode": "pcf"
+        },
+        "config": {
+          "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType)",
+          "order": [
+            "RenderPass",
+            "WorkspaceGTAOPass",
+            "WorkspaceDOFPass",
+            "WorkspaceOutputPass",
+            "FXAA (optional)"
+          ],
+          "outputPassOrder": [
+            "HDR edge AA",
+            "AgX tone mapping",
+            "display-linear grade",
+            "sRGB output transfer"
+          ],
+          "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+          "outputColorSpace": "THREE.SRGBColorSpace",
+          "exposure": 0.83,
+          "buffers": {
+            "hdrColor": [
+              2400,
+              1350
+            ],
+            "aoComposite": [
+              2400,
+              1350
+            ],
+            "dofColor": [
+              2400,
+              1350
+            ],
+            "fxaaInput": null,
+            "finalOutput": [
+              2400,
+              1350
+            ],
+            "depth": [
+              2400,
+              1350
+            ],
+            "occlusion": [
+              1200,
+              675
+            ],
+            "denoisedOcclusion": [
+              1200,
+              675
+            ],
+            "contactOcclusion": [
+              1200,
+              675
+            ],
+            "displayMask": [
+              2400,
+              1350
+            ],
+            "reuseDepth": true
+          },
+          "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+        },
+        "performance": {
+          "fps": 3.8,
+          "frameTimeMs": 264.72,
+          "gpuFrameTimeMs": 102.28,
+          "gpuTimerSupported": true,
+          "drawCalls": 298,
+          "triangles": 280219,
+          "gpuTextureCount": 134,
+          "gpuGeometryCount": 306,
+          "sceneTextureCount": 128,
+          "assetLoadMs": {
+            "meshoptReadyMs": 7.7,
+            "workspaceFetchMs": 1342.8,
+            "workspaceParseAndTranscodeMs": 1498.1,
+            "workspaceGlbMs": 2840.9,
+            "environmentFetchMs": 342.4,
+            "environmentPmremMs": 832.1,
+            "environmentExrMs": 1174.5,
+            "shadowMaskGlbMs": 59,
+            "attenuationMaskMs": 68,
+            "firstFrameCompileMs": 24716.4,
+            "totalMs": 2849.2,
+            "timeToFirstFrameMs": 32740.2,
+            "timeToInteractiveMs": 32741.1
+          },
+          "controllerCount": 70,
+          "resolutionWidth": 2400,
+          "resolutionHeight": 1350,
+          "pixelRatio": 1.25,
+          "submissionMs": 37.3,
+          "targetSwitches": 0
+        },
+        "camera": {
+          "cameraName": "Camera_R04C_A_|_Reference_Match",
+          "positionThreeJs": [
+            -0.525422,
+            0.835136,
+            1.20041
+          ],
+          "quaternionXyzw": [
+            0.08312,
+            -0.255986,
+            0.022098,
+            0.962847
+          ],
+          "vfovDeg16x9": 41.284046,
+          "near": 0.025,
+          "far": 30,
+          "maxPositionDeltaM": 0,
+          "maxQuaternionDelta": 1e-06,
+          "matchedApprovedSpec": true
+        },
+        "registry": {
+          "expectedControllers": 70,
+          "foundControllers": 70,
+          "missingControllers": [],
+          "quantizedMeshNodesDetected": 34,
+          "quantizedNodesExcludedFromControllers": true,
+          "totalSceneNodes": 556,
+          "registeredKeyNodes": 96
+        },
+        "fallback": null,
+        "adaptive": false,
+        "quality": "balanced",
+        "frames": 24,
+        "fps": 21.43,
+        "medianMs": 32,
+        "p95Ms": 154.6,
+        "gpuMs": 98.49,
+        "cpuMs": 29.9
+      }
+    ],
+    "validation": {
+      "exportVerified": true,
+      "passed": true
+    },
+    "errors": []
+  },
+  "comparison": {
+    "dofOnOffMeanAbsoluteLuma255": {
+      "wallpaper": 0.11466936473345908,
+      "keyboard": 3.628451882845188
+    }
+  }
+}

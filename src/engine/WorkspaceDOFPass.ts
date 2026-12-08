@@ -38,7 +38,7 @@ const fragmentShader = /* glsl */ `
       return;
     }
 
-    vec4 center = texture2D( tColor, vUv );
+    vec4 center = texelFetch( tColor, ivec2( gl_FragCoord.xy ), 0 );
     float dz = z - uFocusDepth;
     float distanceFromBand = max( abs( dz ) - uDeadzone, 0.0 );
     if ( uDebugMode == 2 ) {

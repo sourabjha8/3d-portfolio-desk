@@ -6,9 +6,11 @@ interface DisjointTimerQueryExt {
   GPU_DISJOINT_EXT: number;
 }
 
-const STAGES = ['Scene', 'Shadows', 'Depth', 'AO', 'Contact', 'AO composite', 'DOF', 'Output'] as const;
+const GPU_STAGES = ['Scene', 'Shadows', 'Depth', 'AO', 'Contact', 'AO composite', 'DOF', 'Output'] as const;
+const CPU_STAGES = ['Scene updates', 'Shadow validation', 'Depth validation', 'Target switches', 'GPU timer polling'] as const;
+const STAGES = [...GPU_STAGES, ...CPU_STAGES];
 export type RenderingStage = typeof STAGES[number];
-type TimerLabel = RenderingStage | 'Frame';
+type TimerLabel = typeof GPU_STAGES[number] | 'Frame';
 interface GpuQuery { query: WebGLQuery; label: TimerLabel }
 
 export interface MeasuredPerformanceMetrics {
@@ -37,6 +39,8 @@ export interface MeasuredPerformanceMetrics {
   resolutionWidth: number;
   resolutionHeight: number;
   pixelRatio: number;
+  submissionMs: number;
+  targetSwitches: number;
 }
 
 export class PerformanceMonitor {
@@ -55,9 +59,14 @@ export class PerformanceMonitor {
   private enableGpu: boolean;
   private profileFrame = 0;
   private readonly stageStarts = new Map<RenderingStage, number>();
+  private readonly stageTimeStarts = new Map<RenderingStage, number>();
+  private readonly stageCpu = new Map<RenderingStage, number>();
   private readonly stageCalls = new Map<RenderingStage, number>();
   private readonly drawingSize = new THREE.Vector2();
   private restoreShadowProfiler: (() => void) | null = null;
+  private submissionStart = 0;
+  private submissionMs = 0;
+  private targetSwitches = 0;
 
   private lastTimestamp = 0;
   private accumTimeMs = 0;
@@ -91,16 +100,22 @@ export class PerformanceMonitor {
   }
 
   public beginGpuFrame(): void {
-    this.pollGpuQueries();
+    this.submissionStart = performance.now();
     this.stageCalls.clear();
+    this.stageCpu.clear();
+    this.targetSwitches = 0;
+    this.beginStage('GPU timer polling');
+    this.pollGpuQueries();
+    this.endStage('GPU timer polling');
     if (this.profileStages) this.stageCalls.set('Shadows', 0);
     this.selectedTimer = this.profileStages && ++this.profileFrame % 2 === 0
-      ? STAGES[(this.profileFrame / 2 - 1) % STAGES.length] : 'Frame';
+      ? GPU_STAGES[(this.profileFrame / 2 - 1) % GPU_STAGES.length] : 'Frame';
     if (this.selectedTimer === 'Frame') this.startQuery('Frame');
   }
 
   public endGpuFrame(): void {
     this.finishQuery('Frame');
+    this.submissionMs = performance.now() - this.submissionStart;
   }
 
   public setGpuTiming(enabled: boolean): void {
@@ -131,26 +146,44 @@ export class PerformanceMonitor {
         this.endStage('Shadows');
       }
     };
-    this.restoreShadowProfiler = () => { shadowMap.render = original; };
+    const setTarget = this.renderer.setRenderTarget;
+    this.renderer.setRenderTarget = (...args) => {
+      this.targetSwitches++;
+      this.beginStage('Target switches');
+      try {
+        setTarget.apply(this.renderer, args);
+      } finally {
+        this.endStage('Target switches');
+      }
+    };
+    this.restoreShadowProfiler = () => {
+      shadowMap.render = original;
+      this.renderer.setRenderTarget = setTarget;
+    };
   }
 
   public beginStage(stage: RenderingStage): void {
     if (!this.profileStages) return;
     this.stageStarts.set(stage, this.renderer.info.render.calls);
+    this.stageTimeStarts.set(stage, performance.now());
     if (stage === this.selectedTimer) this.startQuery(stage);
   }
 
   public endStage(stage: RenderingStage): void {
     if (!this.profileStages) return;
-    this.finishQuery(stage);
+    if (stage === this.selectedTimer) this.finishQuery(stage);
+    const start = this.stageTimeStarts.get(stage);
+    if (start !== undefined) this.stageCpu.set(stage, (this.stageCpu.get(stage) ?? 0) + performance.now() - start);
     const calls = this.renderer.info.render.calls - (this.stageStarts.get(stage) ?? 0);
     this.stageCalls.set(stage, (this.stageCalls.get(stage) ?? 0) + calls);
   }
 
-  public getStageMetrics(): { stage: RenderingStage; drawCalls: number; gpuMs: number | null }[] {
+  public getStageMetrics(): { stage: RenderingStage; drawCalls: number; gpuMs: number | null; cpuMs: number }[] {
     return STAGES.filter(stage => this.stageCalls.has(stage)).map(stage => {
       const drawCalls = this.stageCalls.get(stage) ?? 0;
-      return { stage, drawCalls, gpuMs: drawCalls > 0 ? this.getGpuTime(stage) : null };
+      const gpuStage = GPU_STAGES.find(item => item === stage);
+      return { stage, drawCalls, gpuMs: drawCalls > 0 && gpuStage ? this.getGpuTime(gpuStage) : null,
+        cpuMs: Number((this.stageCpu.get(stage) ?? 0).toFixed(2)) };
     });
   }
 
@@ -249,6 +282,8 @@ export class PerformanceMonitor {
       resolutionWidth: Math.round(this.drawingSize.x),
       resolutionHeight: Math.round(this.drawingSize.y),
       pixelRatio: Number(this.renderer.getPixelRatio().toFixed(2)),
+      submissionMs: Number(this.submissionMs.toFixed(2)),
+      targetSwitches: this.targetSwitches,
     };
   }
 }
