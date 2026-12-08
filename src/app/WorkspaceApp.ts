@@ -1,6 +1,17 @@
 import { AnimationDirector } from '../animations/AnimationDirector';
-import type { QualityTier } from '../config/sceneConfig';
+import { AO_PRESETS, type AoPresetId } from '../config/aoConfig';
+import { DOF_PRESETS, type DofPresetId } from '../config/dofConfig';
+import {
+  MATERIAL_PRESET_BATCHES,
+  type MaterialPresetId,
+} from '../config/materialOverrides';
+import {
+  LIGHTING_PRESETS,
+  type LightingPresetId,
+  type QualityTier,
+} from '../config/sceneConfig';
 import { PerformanceMonitor } from '../engine/PerformanceMonitor';
+import { PostProcessingManager } from '../engine/PostProcessingManager';
 import { QualityManager } from '../engine/QualityManager';
 import { RendererManager } from '../engine/RendererManager';
 import { SceneLoader, type LoadedWorkspaceRuntime } from '../engine/SceneLoader';
@@ -10,6 +21,7 @@ import { OverlayUI } from '../ui/OverlayUI';
 export interface WorkspaceAppDebugHandle {
   runtime: LoadedWorkspaceRuntime;
   rendererManager: RendererManager;
+  postProcessingManager: PostProcessingManager;
   qualityManager: QualityManager;
   performanceMonitor: PerformanceMonitor;
   animationDirector: AnimationDirector;
@@ -27,6 +39,7 @@ declare global {
 export class WorkspaceApp {
   private readonly overlayUI: OverlayUI;
   private rendererManager: RendererManager | null = null;
+  private postProcessingManager: PostProcessingManager | null = null;
   private sceneLoader: SceneLoader | null = null;
   private runtime: LoadedWorkspaceRuntime | null = null;
   private qualityManager: QualityManager | null = null;
@@ -91,12 +104,42 @@ export class WorkspaceApp {
           ? requestedTier
           : 'high';
 
+      // Optional lighting/material preset overrides via URL query
+      const requestedPreset = params.get('preset') as LightingPresetId | null;
+      if (requestedPreset && requestedPreset in LIGHTING_PRESETS) {
+        this.runtime.lightingManager.applyPreset(requestedPreset);
+      }
+      const requestedMatPreset = params.get('matPreset') as MaterialPresetId | null;
+      if (requestedMatPreset && requestedMatPreset in MATERIAL_PRESET_BATCHES) {
+        this.runtime.materialManager.applyMaterialPreset(requestedMatPreset);
+      }
+
+      // Initialize maintainable postprocessing manager (HDR MSAA + GTAO + Optical DOF + OutputPass)
+      this.postProcessingManager = new PostProcessingManager(
+        this.rendererManager.renderer,
+        this.runtime.scene,
+        this.runtime.workspaceRoot,
+        this.runtime.objectRegistry,
+        this.runtime.cameraManager.getActiveCamera(),
+      );
+
       this.qualityManager = new QualityManager(
         this.rendererManager,
         this.runtime.lightingManager,
         this.runtime.materialManager,
+        this.postProcessingManager,
         initialTier,
       );
+
+      // Optional AO / DOF preset overrides via URL query
+      const requestedAoPreset = params.get('aoPreset') as AoPresetId | null;
+      if (requestedAoPreset && requestedAoPreset in AO_PRESETS) {
+        this.postProcessingManager.applyPreset(requestedAoPreset);
+      }
+      const requestedDofPreset = params.get('dofPreset') as DofPresetId | null;
+      if (requestedDofPreset && Object.hasOwn(DOF_PRESETS, requestedDofPreset)) {
+        this.postProcessingManager.applyDofPreset(requestedDofPreset);
+      }
 
       this.performanceMonitor = new PerformanceMonitor(
         this.rendererManager.renderer,
@@ -118,6 +161,7 @@ export class WorkspaceApp {
         this.debugPanel = new DebugPanel({
           rootEl: debugRoot,
           rendererManager: this.rendererManager,
+          postProcessingManager: this.postProcessingManager,
           cameraManager: this.runtime.cameraManager,
           lightingManager: this.runtime.lightingManager,
           materialManager: this.runtime.materialManager,
@@ -127,9 +171,13 @@ export class WorkspaceApp {
         });
       }
 
-      // Sync initial resize & render first frame before fading out loading overlay
+      // Sync initial resize & render first frame (measuring WebGL shader compile time separately)
       this.handleResize();
+      const firstCompileStart = performance.now();
       this.renderSingleFrame();
+      this.runtime.timings.firstFrameCompileMs = Number(
+        (performance.now() - firstCompileStart).toFixed(1),
+      );
 
       window.addEventListener('resize', this.handleResizeBound);
       this.startRenderLoop();
@@ -140,6 +188,7 @@ export class WorkspaceApp {
         window.__WORKSPACE_APP__ = {
           runtime: this.runtime,
           rendererManager: this.rendererManager,
+          postProcessingManager: this.postProcessingManager,
           qualityManager: this.qualityManager,
           performanceMonitor: this.performanceMonitor,
           animationDirector: this.animationDirector,
@@ -163,13 +212,21 @@ export class WorkspaceApp {
     if (!this.rendererManager || !this.runtime) return;
     const { aspect } = this.rendererManager.resize();
     this.runtime.cameraManager.updateAspect(aspect);
+    this.postProcessingManager?.resize();
   }
 
   private renderSingleFrame(): void {
     if (!this.rendererManager || !this.runtime) return;
     this.runtime.cameraManager.update();
     const activeCam = this.runtime.cameraManager.getActiveCamera();
-    this.rendererManager.renderer.render(this.runtime.scene, activeCam);
+    this.rendererManager.renderer.info.reset();
+    this.performanceMonitor?.beginGpuFrame();
+    if (this.postProcessingManager) {
+      this.postProcessingManager.render(activeCam);
+    } else {
+      this.rendererManager.renderer.render(this.runtime.scene, activeCam);
+    }
+    this.performanceMonitor?.endGpuFrame();
   }
 
   private startRenderLoop(): void {
@@ -206,6 +263,9 @@ export class WorkspaceApp {
         ),
       },
       lighting: this.runtime.lightingManager.getState(),
+      ao: this.postProcessingManager?.getConfig() ?? null,
+      dof: this.postProcessingManager?.getDofConfig() ?? null,
+      focus: this.postProcessingManager?.getFocusSnapshot() ?? null,
       qualityTier: this.qualityManager.getTier(),
       renderer: this.rendererManager.getMetrics(),
       performance: this.performanceMonitor.getMetrics(),
@@ -224,6 +284,7 @@ export class WorkspaceApp {
     window.removeEventListener('resize', this.handleResizeBound);
     this.debugPanel?.dispose();
     this.animationDirector?.dispose();
+    this.postProcessingManager?.dispose();
     this.runtime?.cameraManager.dispose();
     this.sceneLoader?.dispose();
     this.rendererManager?.dispose();

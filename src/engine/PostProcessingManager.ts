@@ -1,0 +1,410 @@
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {
+  ACTIVE_DEFAULT_AO_PRESET,
+  AO_PRESETS,
+  QUALITY_AO_DEFAULTS,
+  type AoConfig,
+  type AoDebugViewMode,
+  type AoPresetId,
+  type AoSamplingQuality,
+} from '../config/aoConfig';
+import {
+  DEFAULT_DOF_CONFIG,
+  DOF_PRESETS,
+  QUALITY_DOF_DEFAULTS,
+  type DofConfig,
+  type DofDebugViewMode,
+  type DofPresetId,
+} from '../config/dofConfig';
+import type { QualityTier } from '../config/sceneConfig';
+import { FocusController, type FocusStateSnapshot } from './FocusController';
+import type { ObjectRegistry } from './ObjectRegistry';
+import { WorkspaceDOFPass } from './WorkspaceDOFPass';
+import { WorkspaceGTAOPass } from './WorkspaceGTAOPass';
+
+/**
+ * Maintainable postprocessing pipeline manager.
+ * - Renders into a 16-bit HalfFloat linear HDR MSAA (4x) target so AgX tone mapping
+ *   and sRGB output conversion are applied ONCE in OutputPass (zero double tone-mapping).
+ * - Order: RenderPass -> WorkspaceGTAOPass -> WorkspaceDOFPass (reuses G-buffer depth) -> OutputPass.
+ * - Bypasses straight to renderer.render() when both AO and DOF are disabled (Low tier).
+ */
+export class PostProcessingManager {
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene: THREE.Scene;
+  private readonly composer: EffectComposer;
+  private readonly renderPass: RenderPass;
+  private readonly gtaoPass: WorkspaceGTAOPass;
+  private readonly dofPass: WorkspaceDOFPass;
+  private readonly outputPass: OutputPass;
+
+  public readonly focusController: FocusController;
+
+  private activeCamera: THREE.PerspectiveCamera;
+  private aoConfig: AoConfig;
+  private dofConfig: DofConfig;
+  private qualityTier: QualityTier = 'high';
+  private lastFrameTimeMs = 0;
+
+  constructor(
+    renderer: THREE.WebGLRenderer,
+    scene: THREE.Scene,
+    workspaceRoot: THREE.Object3D,
+    registry: ObjectRegistry,
+    initialCamera: THREE.PerspectiveCamera,
+  ) {
+    this.renderer = renderer;
+    this.scene = scene;
+    this.activeCamera = initialCamera;
+
+    const drawingSize = new THREE.Vector2();
+    renderer.getDrawingBufferSize(drawingSize);
+    const width = Math.max(1, Math.round(drawingSize.x));
+    const height = Math.max(1, Math.round(drawingSize.y));
+
+    const composerTarget = new THREE.WebGLRenderTarget(width, height, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+    });
+
+    this.composer = new EffectComposer(renderer, composerTarget);
+    this.composer.setPixelRatio(1);
+    this.composer.setSize(width, height);
+
+    this.renderPass = new RenderPass(scene, initialCamera);
+    this.composer.addPass(this.renderPass);
+
+    this.gtaoPass = new WorkspaceGTAOPass(scene, initialCamera, width, height);
+    this.composer.addPass(this.gtaoPass);
+
+    this.dofPass = new WorkspaceDOFPass(this.gtaoPass.getSceneDepthTexture());
+    this.composer.addPass(this.dofPass);
+
+    this.outputPass = new OutputPass();
+    this.composer.addPass(this.outputPass);
+
+    this.focusController = new FocusController(workspaceRoot, registry);
+
+    // Initialize WEB04C AO configuration (preserved)
+    const defaultAoDef = AO_PRESETS[ACTIVE_DEFAULT_AO_PRESET];
+    this.aoConfig = {
+      presetId: ACTIVE_DEFAULT_AO_PRESET,
+      debugView: 'final',
+      ...defaultAoDef.config,
+    };
+
+    // Initialize WEB04D DOF configuration
+    this.dofConfig = { ...DEFAULT_DOF_CONFIG };
+    this.focusController.snapToCurrentTarget(initialCamera);
+
+    this.syncAoPassFromConfig();
+  }
+
+  public setCamera(camera: THREE.PerspectiveCamera): void {
+    if (this.activeCamera === camera) return;
+    this.activeCamera = camera;
+    this.renderPass.camera = camera;
+    this.gtaoPass.camera = camera;
+  }
+
+  public resize(): void {
+    const drawingSize = new THREE.Vector2();
+    this.renderer.getDrawingBufferSize(drawingSize);
+    const width = Math.max(1, Math.round(drawingSize.x));
+    const height = Math.max(1, Math.round(drawingSize.y));
+
+    this.composer.setSize(width, height);
+  }
+
+  public render(camera: THREE.PerspectiveCamera): void {
+    this.setCamera(camera);
+
+    const now = performance.now();
+    const dt = this.lastFrameTimeMs > 0 ? Math.min((now - this.lastFrameTimeMs) * 0.001, 0.1) : 0;
+    this.lastFrameTimeMs = now;
+
+    // Update dynamic optical-axis focus depth every frame
+    const focusDepthM = this.focusController.update(camera, dt);
+
+    const needsAo = this.aoConfig.enabled;
+    const needsDof = this.dofConfig.debugView !== 'final' || (
+      this.dofConfig.enabled && this.dofConfig.maxBlurPx > 0 &&
+      (!needsAo || this.aoConfig.debugView === 'final')
+    );
+
+    // Zero-overhead bypass when neither AO nor DOF is active
+    if (!needsAo && !needsDof) {
+      this.renderer.render(this.scene, camera);
+      return;
+    }
+
+    // If AO is OFF while DOF/depth visualization is ON, render just the lightweight depth G-buffer
+    if (!needsAo && needsDof) {
+      this.gtaoPass.renderDepthOnly(this.renderer);
+    }
+
+    this.dofPass.enabled = needsDof;
+    if (needsDof) {
+      this.dofPass.update(camera, focusDepthM, this.dofConfig);
+    }
+
+    this.composer.render();
+  }
+
+  // --- AO Controls (WEB04C preserved) ---
+  public applyPreset(presetId: AoPresetId): void {
+    const def = AO_PRESETS[presetId];
+    if (!def) return;
+    this.aoConfig = {
+      ...this.aoConfig,
+      presetId,
+      ...def.config,
+    };
+    this.syncAoPassFromConfig();
+  }
+
+  public applyQualityTier(tier: QualityTier): void {
+    this.qualityTier = tier;
+    const aoTier = QUALITY_AO_DEFAULTS[tier];
+    this.aoConfig.enabled = aoTier.enabled;
+    this.aoConfig.halfResolution = aoTier.halfResolution;
+    this.aoConfig.samples = aoTier.samples;
+    this.aoConfig.denoiseSamples = aoTier.denoiseSamples;
+    this.aoConfig.contactShadowsEnabled = aoTier.contactShadowsEnabled;
+    this.syncAoPassFromConfig();
+
+    const dofTier = QUALITY_DOF_DEFAULTS[tier];
+    this.dofConfig.enabled = dofTier.enabled && this.dofConfig.presetId !== 'web04c-baseline';
+    this.dofConfig.samples = dofTier.samples;
+    this.dofConfig.debugView = 'final';
+  }
+
+  public updateConfig(partial: Partial<AoConfig>): void {
+    this.aoConfig = { ...this.aoConfig, ...partial };
+    this.syncAoPassFromConfig();
+  }
+
+  public setEnabled(enabled: boolean): void {
+    this.updateConfig({ enabled });
+  }
+
+  public setIntensity(intensity: number): void {
+    this.updateConfig({ intensity });
+  }
+
+  public setRadius(radius: number): void {
+    this.updateConfig({ radius });
+  }
+
+  public setDistanceFallOff(distanceFallOff: number): void {
+    this.updateConfig({ distanceFallOff });
+  }
+
+  public setSamples(samples: AoSamplingQuality): void {
+    this.updateConfig({ samples });
+  }
+
+  public setHalfResolution(halfResolution: boolean): void {
+    this.updateConfig({ halfResolution });
+  }
+
+  public setContactShadowsEnabled(contactShadowsEnabled: boolean): void {
+    this.updateConfig({ contactShadowsEnabled });
+  }
+
+  public setContactStrength(contactStrength: number): void {
+    this.updateConfig({ contactStrength });
+  }
+
+  public setDebugView(debugView: AoDebugViewMode): void {
+    this.updateConfig({ debugView });
+  }
+
+  public getConfig(): AoConfig {
+    return { ...this.aoConfig };
+  }
+
+  // --- DOF & Focus Controls (WEB04D) ---
+  public applyDofPreset(presetId: DofPresetId): void {
+    const def = DOF_PRESETS[presetId];
+    if (!def) return;
+    this.updateDofConfig({
+      ...DEFAULT_DOF_CONFIG,
+      presetId,
+      ...def.config,
+    });
+  }
+
+  public resetPostProcessing(presetId: 'web04c-baseline' | 'web04d-candidate'): void {
+    this.applyPreset(ACTIVE_DEFAULT_AO_PRESET);
+    this.setDebugView('final');
+    this.applyQualityTier(this.qualityTier);
+    this.applyDofPreset(presetId);
+    this.dofConfig.enabled = this.dofConfig.enabled && QUALITY_DOF_DEFAULTS[this.qualityTier].enabled;
+    this.focusController.snapToCurrentTarget(this.activeCamera);
+  }
+
+  public updateDofConfig(partial: Partial<DofConfig>): void {
+    this.dofConfig = { ...this.dofConfig, ...partial };
+    if (this.qualityTier === 'low') this.dofConfig.enabled = false;
+    if (this.qualityTier !== 'high') this.dofConfig.samples = QUALITY_DOF_DEFAULTS[this.qualityTier].samples;
+    if (partial.autoFocus !== undefined) {
+      this.focusController.setAutoFocus(partial.autoFocus);
+    }
+    if (partial.focusTargetId !== undefined) {
+      this.focusController.setFocusTarget(partial.focusTargetId, false);
+    }
+    if (partial.manualFocusDistanceM !== undefined) {
+      this.focusController.setManualFocusDistance(partial.manualFocusDistanceM);
+    }
+    if (partial.focusSmoothRate !== undefined) {
+      this.focusController.setSmoothRate(partial.focusSmoothRate);
+    }
+  }
+
+  public setDofEnabled(enabled: boolean): void {
+    this.updateDofConfig({ enabled });
+  }
+
+  public setDofFStop(fStop: number): void {
+    this.updateDofConfig({ fStop });
+  }
+
+  public setDofMaxBlurPx(maxBlurPx: number): void {
+    this.updateDofConfig({ maxBlurPx });
+  }
+
+  public setDofForegroundScale(foregroundBlurScale: number): void {
+    this.updateDofConfig({ foregroundBlurScale });
+  }
+
+  public setDofBackgroundScale(backgroundBlurScale: number): void {
+    this.updateDofConfig({ backgroundBlurScale });
+  }
+
+  public setDofAutoFocus(autoFocus: boolean): void {
+    this.updateDofConfig({ autoFocus });
+  }
+
+  public setDofFocusTarget(focusTargetId: string, snap = false): void {
+    this.dofConfig.focusTargetId = focusTargetId;
+    this.focusController.setFocusTarget(focusTargetId, snap);
+    if (snap) {
+      this.focusController.snapToCurrentTarget(this.activeCamera);
+    }
+  }
+
+  public setDofManualFocusDistance(distanceM: number): void {
+    this.updateDofConfig({ manualFocusDistanceM: distanceM, autoFocus: false });
+  }
+
+  public setDofDebugView(debugView: DofDebugViewMode): void {
+    this.updateDofConfig({ debugView });
+  }
+
+  public getDofConfig(): DofConfig {
+    return { ...this.dofConfig };
+  }
+
+  public getFocusSnapshot(): FocusStateSnapshot {
+    return this.focusController.getSnapshot();
+  }
+
+  public exportConfig(): Record<string, unknown> {
+    const ao = this.getConfig();
+    const dof = this.getDofConfig();
+    const focus = this.getFocusSnapshot();
+
+    return {
+      schema_version: '1.1',
+      phase: 'WEB04D',
+      exported_at: new Date().toISOString(),
+      qualityTier: this.qualityTier,
+      postprocessing: {
+        hdrRenderTarget: 'WebGLRenderTarget(HalfFloatType, samples=4)',
+        order: ['RenderPass', 'WorkspaceGTAOPass', 'WorkspaceDOFPass', 'OutputPass'],
+        toneMapping: 'OutputPass -> THREE.AgXToneMapping (single pass)',
+        outputColorSpace: 'THREE.SRGBColorSpace',
+        exposure: this.renderer.toneMappingExposure,
+        depthSource: 'GTAO opaque perspective depth; transparent shells use the opaque scene behind them',
+      },
+      ao: {
+        presetId: ao.presetId,
+        enabled: ao.enabled,
+        intensity: Number(ao.intensity.toFixed(3)),
+        radius: Number(ao.radius.toFixed(3)),
+        distanceExponent: Number(ao.distanceExponent.toFixed(3)),
+        thickness: Number(ao.thickness.toFixed(3)),
+        distanceFallOff: Number(ao.distanceFallOff.toFixed(3)),
+        samples: ao.samples,
+        halfResolution: ao.halfResolution,
+        denoiseSamples: ao.denoiseSamples,
+        denoiseRadius: ao.denoiseRadius,
+        directLightProtection: Number(ao.directLightProtection.toFixed(3)),
+        contactShadowsEnabled: ao.contactShadowsEnabled,
+        contactStrength: Number(ao.contactStrength.toFixed(3)),
+        contactRadius: Number(ao.contactRadius.toFixed(4)),
+        contactThickness: Number(ao.contactThickness.toFixed(4)),
+      },
+      depthOfField: {
+        presetId: dof.presetId,
+        enabled: dof.enabled,
+        fStop: Number(dof.fStop.toFixed(2)),
+        focalLengthMm: dof.focalLengthMm,
+        effectiveSensorHeightMm: Number((2 * dof.focalLengthMm / this.activeCamera.projectionMatrix.elements[5]).toFixed(4)),
+        maxBlurPx: Number(dof.maxBlurPx.toFixed(2)),
+        foregroundBlurScale: Number(dof.foregroundBlurScale.toFixed(2)),
+        backgroundBlurScale: Number(dof.backgroundBlurScale.toFixed(2)),
+        focusDeadzoneM: Number(dof.focusDeadzoneM.toFixed(3)),
+        samples: dof.samples,
+        focusSmoothRate: dof.focusSmoothRate,
+        debugView: dof.debugView,
+        focus,
+      },
+    };
+  }
+
+  private syncAoPassFromConfig(): void {
+    this.gtaoPass.enabled = this.aoConfig.enabled;
+    this.gtaoPass.setHalfResolution(this.aoConfig.halfResolution);
+    this.gtaoPass.updateGtaoMaterial({
+      radius: this.aoConfig.radius,
+      distanceExponent: this.aoConfig.distanceExponent,
+      thickness: this.aoConfig.thickness,
+      distanceFallOff: this.aoConfig.distanceFallOff,
+      scale: 1.0,
+      samples: this.aoConfig.samples,
+      screenSpaceRadius: false,
+    });
+    this.gtaoPass.updatePdMaterial({
+      lumaPhi: 10,
+      depthPhi: 2.2,
+      normalPhi: 3.0,
+      radius: this.aoConfig.denoiseRadius,
+      radiusExponent: 1.8,
+      rings: 2,
+      samples: this.aoConfig.denoiseSamples,
+    });
+    this.gtaoPass.setContactParams(
+      this.aoConfig.contactShadowsEnabled,
+      this.aoConfig.contactStrength,
+      this.aoConfig.contactRadius,
+      this.aoConfig.contactThickness,
+    );
+    this.gtaoPass.setCompositeParams(
+      this.aoConfig.intensity,
+      this.aoConfig.directLightProtection,
+      this.aoConfig.debugView === 'ao-only',
+    );
+  }
+
+  public dispose(): void {
+    this.gtaoPass.dispose();
+    this.dofPass.dispose();
+    this.outputPass.dispose();
+    this.composer.dispose();
+  }
+}

@@ -1,0 +1,2737 @@
+{
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "camera": {
+    "cameraName": "Camera_R04C_A_|_Reference_Match",
+    "positionThreeJs": [
+      -0.525422,
+      0.835136,
+      1.20041
+    ],
+    "quaternionXyzw": [
+      0.08312,
+      -0.255986,
+      0.022098,
+      0.962847
+    ],
+    "vfovDeg16x9": 41.284046,
+    "near": 0.025,
+    "far": 30,
+    "maxPositionDeltaM": 0,
+    "maxQuaternionDelta": 0.000001,
+    "matchedApprovedSpec": true
+  },
+  "focus": {
+    "autoFocus": true,
+    "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+    "targetResolved": true,
+    "targetWorldPosition": [
+      -0.12,
+      1.025,
+      0.174
+    ],
+    "opticalAxisFocusDepthM": 1.10861,
+    "euclideanDistanceM": 1.119791,
+    "smoothedFocusDepthM": 1.10861,
+    "manualFocusDistanceM": 1.10861,
+    "prefersReducedMotion": false
+  },
+  "measurements": [
+    {
+      "label": "WEB04C baseline",
+      "moving": false,
+      "frameIntervals": 240,
+      "fps": 49.29,
+      "medianFrameMs": 23.2,
+      "p95FrameMs": 47.1,
+      "medianRollingGpuTimeMs": 13.3,
+      "gpuTimerSupported": true,
+      "drawCalls": 2066,
+      "triangles": 1510390,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04c-baseline",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04C baseline",
+      "moving": true,
+      "frameIntervals": 99,
+      "fps": 20.03,
+      "medianFrameMs": 46.6,
+      "p95FrameMs": 77.8,
+      "medianRollingGpuTimeMs": 48.35,
+      "gpuTimerSupported": true,
+      "drawCalls": 2110,
+      "triangles": 1533820,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04c-baseline",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04D High",
+      "moving": false,
+      "frameIntervals": 98,
+      "fps": 19.95,
+      "medianFrameMs": 46.4,
+      "p95FrameMs": 77.4,
+      "medianRollingGpuTimeMs": 50.41,
+      "gpuTimerSupported": true,
+      "drawCalls": 2067,
+      "triangles": 1510391,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04D High",
+      "moving": true,
+      "frameIntervals": 91,
+      "fps": 18.61,
+      "medianFrameMs": 47.4,
+      "p95FrameMs": 78.1,
+      "medianRollingGpuTimeMs": 53.36,
+      "gpuTimerSupported": true,
+      "drawCalls": 2108,
+      "triangles": 1533077,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF off",
+      "moving": false,
+      "frameIntervals": 97,
+      "fps": 19.74,
+      "medianFrameMs": 46.9,
+      "p95FrameMs": 78.4,
+      "medianRollingGpuTimeMs": 46.94,
+      "gpuTimerSupported": true,
+      "drawCalls": 2066,
+      "triangles": 1510390,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF on",
+      "moving": false,
+      "frameIntervals": 95,
+      "fps": 19.36,
+      "medianFrameMs": 46.6,
+      "p95FrameMs": 78.4,
+      "medianRollingGpuTimeMs": 48.8,
+      "gpuTimerSupported": true,
+      "drawCalls": 2067,
+      "triangles": 1510391,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF off (repeat)",
+      "moving": false,
+      "frameIntervals": 97,
+      "fps": 19.77,
+      "medianFrameMs": 47.1,
+      "p95FrameMs": 77.5,
+      "medianRollingGpuTimeMs": 47.69,
+      "gpuTimerSupported": true,
+      "drawCalls": 2066,
+      "triangles": 1510390,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF on (repeat)",
+      "moving": false,
+      "frameIntervals": 98,
+      "fps": 19.88,
+      "medianFrameMs": 46.9,
+      "p95FrameMs": 77,
+      "medianRollingGpuTimeMs": 47.95,
+      "gpuTimerSupported": true,
+      "drawCalls": 2067,
+      "triangles": 1510391,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Low",
+      "moving": false,
+      "frameIntervals": 139,
+      "fps": 28.37,
+      "medianFrameMs": 31.4,
+      "p95FrameMs": 47.1,
+      "medianRollingGpuTimeMs": 31.4,
+      "gpuTimerSupported": true,
+      "drawCalls": 1133,
+      "triangles": 836961,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "low",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    }
+  ],
+  "mediumDefault": {
+    "presetId": "web04d-candidate",
+    "fStop": 4,
+    "maxBlurPx": 7.5,
+    "foregroundBlurScale": 1.7,
+    "backgroundBlurScale": 1.45,
+    "focusDeadzoneM": 0.075,
+    "samples": 16,
+    "enabled": false,
+    "focalLengthMm": 26.877253,
+    "autoFocus": true,
+    "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+    "manualFocusDistanceM": 1.10861,
+    "focusSmoothRate": 8,
+    "debugView": "final"
+  },
+  "restoration": {
+    "heroKeyboardCar": [
+      0,
+      0,
+      0
+    ],
+    "controllerCount": 70,
+    "maxControllerDelta": 0
+  },
+  "resized": {
+    "focus": {
+      "autoFocus": true,
+      "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+      "targetResolved": true,
+      "targetWorldPosition": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "opticalAxisFocusDepthM": 1.10861,
+      "euclideanDistanceM": 1.119791,
+      "smoothedFocusDepthM": 1.10861,
+      "manualFocusDistanceM": 1.10861,
+      "prefersReducedMotion": false
+    },
+    "renderer": {
+      "width": 1280,
+      "height": 900,
+      "pixelRatio": 1,
+      "drawingBufferWidth": 1280,
+      "drawingBufferHeight": 900,
+      "maxAnisotropy": 16,
+      "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "shadowFilterMode": "pcf"
+    },
+    "fov": 50.43062578511285
+  },
+  "controls": {
+    "off": false,
+    "on": true,
+    "depth": "depth",
+    "focus": "focus-plane",
+    "manual": {
+      "autoFocus": false,
+      "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+      "targetResolved": true,
+      "targetWorldPosition": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "opticalAxisFocusDepthM": 1.10861,
+      "euclideanDistanceM": 1.119791,
+      "smoothedFocusDepthM": 0.7,
+      "manualFocusDistanceM": 0.7,
+      "prefersReducedMotion": true
+    },
+    "target": {
+      "autoFocus": true,
+      "focusTargetId": "CTRL_MechanicalKeyboard",
+      "targetResolved": true,
+      "targetWorldPosition": [
+        -0.097379,
+        0.744,
+        0.575245
+      ],
+      "opticalAxisFocusDepthM": 0.728407,
+      "euclideanDistanceM": 0.763124,
+      "smoothedFocusDepthM": 0.728407,
+      "manualFocusDistanceM": 1.10861,
+      "prefersReducedMotion": true
+    }
+  },
+  "motionTrace": [
+    {
+      "ms": 215,
+      "opticalM": 1.119791,
+      "smoothedM": 1.109478,
+      "expectedDepthM": 1.119791247563891
+    },
+    {
+      "ms": 230,
+      "opticalM": 1.115857,
+      "smoothedM": 1.112991,
+      "expectedDepthM": 1.1158572542226726
+    },
+    {
+      "ms": 246,
+      "opticalM": 1.115288,
+      "smoothedM": 1.113254,
+      "expectedDepthM": 1.115287560393706
+    },
+    {
+      "ms": 261,
+      "opticalM": 1.114647,
+      "smoothedM": 1.11342,
+      "expectedDepthM": 1.1146474850505923
+    },
+    {
+      "ms": 276,
+      "opticalM": 1.114028,
+      "smoothedM": 1.113488,
+      "expectedDepthM": 1.1140275350047761
+    },
+    {
+      "ms": 292,
+      "opticalM": 1.113337,
+      "smoothedM": 1.11347,
+      "expectedDepthM": 1.1133368102298222
+    },
+    {
+      "ms": 310,
+      "opticalM": 1.112599,
+      "smoothedM": 1.113368,
+      "expectedDepthM": 1.1125989189900698
+    },
+    {
+      "ms": 324,
+      "opticalM": 1.111685,
+      "smoothedM": 1.113137,
+      "expectedDepthM": 1.1116847998389152
+    },
+    {
+      "ms": 340,
+      "opticalM": 1.110967,
+      "smoothedM": 1.112914,
+      "expectedDepthM": 1.1109665203683812
+    },
+    {
+      "ms": 355,
+      "opticalM": 1.110108,
+      "smoothedM": 1.112581,
+      "expectedDepthM": 1.1101080320588042
+    },
+    {
+      "ms": 369,
+      "opticalM": 1.109247,
+      "smoothedM": 1.112202,
+      "expectedDepthM": 1.1092471098398007
+    },
+    {
+      "ms": 378,
+      "opticalM": 1.108418,
+      "smoothedM": 1.111804,
+      "expectedDepthM": 1.108418377195537
+    },
+    {
+      "ms": 388,
+      "opticalM": 1.107858,
+      "smoothedM": 1.111521,
+      "expectedDepthM": 1.1078579482248112
+    },
+    {
+      "ms": 399,
+      "opticalM": 1.107247,
+      "smoothedM": 1.111202,
+      "expectedDepthM": 1.1072472807488092
+    },
+    {
+      "ms": 407,
+      "opticalM": 1.106571,
+      "smoothedM": 1.110825,
+      "expectedDepthM": 1.1065709978738094
+    },
+    {
+      "ms": 413,
+      "opticalM": 1.106063,
+      "smoothedM": 1.110533,
+      "expectedDepthM": 1.1060629778222122
+    },
+    {
+      "ms": 420,
+      "opticalM": 1.105613,
+      "smoothedM": 1.110273,
+      "expectedDepthM": 1.1056129634231733
+    },
+    {
+      "ms": 427,
+      "opticalM": 1.105136,
+      "smoothedM": 1.109993,
+      "expectedDepthM": 1.1051360595231579
+    },
+    {
+      "ms": 435,
+      "opticalM": 1.104693,
+      "smoothedM": 1.109721,
+      "expectedDepthM": 1.104693195095915
+    },
+    {
+      "ms": 442,
+      "opticalM": 1.104133,
+      "smoothedM": 1.109374,
+      "expectedDepthM": 1.1041329981517423
+    },
+    {
+      "ms": 450,
+      "opticalM": 1.103663,
+      "smoothedM": 1.109072,
+      "expectedDepthM": 1.1036626976118655
+    },
+    {
+      "ms": 458,
+      "opticalM": 1.103086,
+      "smoothedM": 1.108701,
+      "expectedDepthM": 1.1030858136004684
+    },
+    {
+      "ms": 475,
+      "opticalM": 1.102442,
+      "smoothedM": 1.108271,
+      "expectedDepthM": 1.1024415475841678
+    },
+    {
+      "ms": 485,
+      "opticalM": 1.101181,
+      "smoothedM": 1.107369,
+      "expectedDepthM": 1.101181003998403
+    },
+    {
+      "ms": 496,
+      "opticalM": 1.100437,
+      "smoothedM": 1.106846,
+      "expectedDepthM": 1.100436717732689
+    },
+    {
+      "ms": 505,
+      "opticalM": 1.099633,
+      "smoothedM": 1.10627,
+      "expectedDepthM": 1.0996329640007265
+    },
+    {
+      "ms": 525,
+      "opticalM": 1.098902,
+      "smoothedM": 1.105737,
+      "expectedDepthM": 1.0989022389002046
+    },
+    {
+      "ms": 537,
+      "opticalM": 1.097342,
+      "smoothedM": 1.10453,
+      "expectedDepthM": 1.097342076055331
+    },
+    {
+      "ms": 545,
+      "opticalM": 1.096345,
+      "smoothedM": 1.103775,
+      "expectedDepthM": 1.096344851357889
+    },
+    {
+      "ms": 556,
+      "opticalM": 1.09565,
+      "smoothedM": 1.103253,
+      "expectedDepthM": 1.095650265227294
+    },
+    {
+      "ms": 564,
+      "opticalM": 1.094734,
+      "smoothedM": 1.102554,
+      "expectedDepthM": 1.0947338028376534
+    },
+    {
+      "ms": 585,
+      "opticalM": 1.093985,
+      "smoothedM": 1.101978,
+      "expectedDepthM": 1.09398525770882
+    },
+    {
+      "ms": 592,
+      "opticalM": 1.092213,
+      "smoothedM": 1.100521,
+      "expectedDepthM": 1.092212523686436
+    },
+    {
+      "ms": 615,
+      "opticalM": 1.09156,
+      "smoothedM": 1.100012,
+      "expectedDepthM": 1.0915601466714668
+    },
+    {
+      "ms": 622,
+      "opticalM": 1.089447,
+      "smoothedM": 1.098223,
+      "expectedDepthM": 1.0894465212321467
+    },
+    {
+      "ms": 632,
+      "opticalM": 1.088778,
+      "smoothedM": 1.097694,
+      "expectedDepthM": 1.0887783421999835
+    },
+    {
+      "ms": 642,
+      "opticalM": 1.087888,
+      "smoothedM": 1.096976,
+      "expectedDepthM": 1.0878880456192597
+    },
+    {
+      "ms": 663,
+      "opticalM": 1.086902,
+      "smoothedM": 1.096165,
+      "expectedDepthM": 1.0869022642453827
+    },
+    {
+      "ms": 678,
+      "opticalM": 1.084848,
+      "smoothedM": 1.094392,
+      "expectedDepthM": 1.084847819980893
+    },
+    {
+      "ms": 697,
+      "opticalM": 1.083452,
+      "smoothedM": 1.093217,
+      "expectedDepthM": 1.083452420102731
+    },
+    {
+      "ms": 714,
+      "opticalM": 1.081473,
+      "smoothedM": 1.091497,
+      "expectedDepthM": 1.081473490385203
+    },
+    {
+      "ms": 729,
+      "opticalM": 1.079745,
+      "smoothedM": 1.09001,
+      "expectedDepthM": 1.0797445585294951
+    },
+    {
+      "ms": 742,
+      "opticalM": 1.078228,
+      "smoothedM": 1.088703,
+      "expectedDepthM": 1.078228092039252
+    },
+    {
+      "ms": 757,
+      "opticalM": 1.076913,
+      "smoothedM": 1.087564,
+      "expectedDepthM": 1.0769129359924956
+    },
+    {
+      "ms": 772,
+      "opticalM": 1.075287,
+      "smoothedM": 1.086141,
+      "expectedDepthM": 1.0752869262684106
+    },
+    {
+      "ms": 784,
+      "opticalM": 1.073641,
+      "smoothedM": 1.084692,
+      "expectedDepthM": 1.0736411572226254
+    },
+    {
+      "ms": 796,
+      "opticalM": 1.072389,
+      "smoothedM": 1.083611,
+      "expectedDepthM": 1.072388893458781
+    },
+    {
+      "ms": 813,
+      "opticalM": 1.071137,
+      "smoothedM": 1.082505,
+      "expectedDepthM": 1.0711370958167454
+    },
+    {
+      "ms": 823,
+      "opticalM": 1.069257,
+      "smoothedM": 1.080802,
+      "expectedDepthM": 1.0692573938439265
+    },
+    {
+      "ms": 844,
+      "opticalM": 1.068182,
+      "smoothedM": 1.079879,
+      "expectedDepthM": 1.068181733194683
+    },
+    {
+      "ms": 853,
+      "opticalM": 1.065774,
+      "smoothedM": 1.07764,
+      "expectedDepthM": 1.0657744303406456
+    },
+    {
+      "ms": 875,
+      "opticalM": 1.064792,
+      "smoothedM": 1.076786,
+      "expectedDepthM": 1.0647916337701067
+    },
+    {
+      "ms": 883,
+      "opticalM": 1.062262,
+      "smoothedM": 1.074413,
+      "expectedDepthM": 1.0622624322054528
+    },
+    {
+      "ms": 903,
+      "opticalM": 1.061298,
+      "smoothedM": 1.07357,
+      "expectedDepthM": 1.06129779011168
+    },
+    {
+      "ms": 911,
+      "opticalM": 1.058962,
+      "smoothedM": 1.071391,
+      "expectedDepthM": 1.0589619276884885
+    },
+    {
+      "ms": 936,
+      "opticalM": 1.058054,
+      "smoothedM": 1.070584,
+      "expectedDepthM": 1.0580541523195262
+    },
+    {
+      "ms": 945,
+      "opticalM": 1.055171,
+      "smoothedM": 1.067831,
+      "expectedDepthM": 1.0551714964509051
+    },
+    {
+      "ms": 966,
+      "opticalM": 1.054122,
+      "smoothedM": 1.066888,
+      "expectedDepthM": 1.054121675641655
+    },
+    {
+      "ms": 976,
+      "opticalM": 1.051619,
+      "smoothedM": 1.064517,
+      "expectedDepthM": 1.0516193737946293
+    },
+    {
+      "ms": 993,
+      "opticalM": 1.050427,
+      "smoothedM": 1.063423,
+      "expectedDepthM": 1.0504273220647806
+    },
+    {
+      "ms": 1005,
+      "opticalM": 1.048369,
+      "smoothedM": 1.061498,
+      "expectedDepthM": 1.0483686088319806
+    },
+    {
+      "ms": 1022,
+      "opticalM": 1.046987,
+      "smoothedM": 1.060223,
+      "expectedDepthM": 1.0469866997604342
+    },
+    {
+      "ms": 1037,
+      "opticalM": 1.04484,
+      "smoothedM": 1.05816,
+      "expectedDepthM": 1.044840037764941
+    },
+    {
+      "ms": 1052,
+      "opticalM": 1.043097,
+      "smoothedM": 1.056542,
+      "expectedDepthM": 1.0430973085395954
+    },
+    {
+      "ms": 1060,
+      "opticalM": 1.041216,
+      "smoothedM": 1.054744,
+      "expectedDepthM": 1.0412161696617401
+    },
+    {
+      "ms": 1085,
+      "opticalM": 1.040341,
+      "smoothedM": 1.053938,
+      "expectedDepthM": 1.040340710467012
+    },
+    {
+      "ms": 1092,
+      "opticalM": 1.037233,
+      "smoothedM": 1.050866,
+      "expectedDepthM": 1.0372332411378182
+    },
+    {
+      "ms": 1117,
+      "opticalM": 1.036391,
+      "smoothedM": 1.050089,
+      "expectedDepthM": 1.0363908765571717
+    },
+    {
+      "ms": 1124,
+      "opticalM": 1.033384,
+      "smoothedM": 1.047105,
+      "expectedDepthM": 1.0333840176364393
+    },
+    {
+      "ms": 1148,
+      "opticalM": 1.032467,
+      "smoothedM": 1.046252,
+      "expectedDepthM": 1.0324665034724916
+    },
+    {
+      "ms": 1156,
+      "opticalM": 1.029517,
+      "smoothedM": 1.043318,
+      "expectedDepthM": 1.029517291608542
+    },
+    {
+      "ms": 1179,
+      "opticalM": 1.028538,
+      "smoothedM": 1.042401,
+      "expectedDepthM": 1.0285383553034184
+    },
+    {
+      "ms": 1187,
+      "opticalM": 1.025713,
+      "smoothedM": 1.039586,
+      "expectedDepthM": 1.0257132668487994
+    },
+    {
+      "ms": 1208,
+      "opticalM": 1.024797,
+      "smoothedM": 1.038724,
+      "expectedDepthM": 1.024796857472582
+    },
+    {
+      "ms": 1216,
+      "opticalM": 1.0221,
+      "smoothedM": 1.03603,
+      "expectedDepthM": 1.0221000976389167
+    },
+    {
+      "ms": 1240,
+      "opticalM": 1.021174,
+      "smoothedM": 1.035143,
+      "expectedDepthM": 1.0211742441445126
+    },
+    {
+      "ms": 1248,
+      "opticalM": 1.01833,
+      "smoothedM": 1.032284,
+      "expectedDepthM": 1.0183298999229828
+    },
+    {
+      "ms": 1269,
+      "opticalM": 1.017396,
+      "smoothedM": 1.031394,
+      "expectedDepthM": 1.0173963494900489
+    },
+    {
+      "ms": 1276,
+      "opticalM": 1.014797,
+      "smoothedM": 1.028772,
+      "expectedDepthM": 1.0147971511651248
+    },
+    {
+      "ms": 1301,
+      "opticalM": 1.013929,
+      "smoothedM": 1.027941,
+      "expectedDepthM": 1.0139294408273363
+    },
+    {
+      "ms": 1308,
+      "opticalM": 1.011,
+      "smoothedM": 1.024937,
+      "expectedDepthM": 1.0110004186987334
+    },
+    {
+      "ms": 1328,
+      "opticalM": 1.01014,
+      "smoothedM": 1.024109,
+      "expectedDepthM": 1.010139826514476
+    },
+    {
+      "ms": 1336,
+      "opticalM": 1.007771,
+      "smoothedM": 1.021693,
+      "expectedDepthM": 1.0077709753067492
+    },
+    {
+      "ms": 1358,
+      "opticalM": 1.006835,
+      "smoothedM": 1.020794,
+      "expectedDepthM": 1.006834796507655
+    },
+    {
+      "ms": 1365,
+      "opticalM": 1.004171,
+      "smoothedM": 1.018045,
+      "expectedDepthM": 1.0041710074286132
+    },
+    {
+      "ms": 1388,
+      "opticalM": 1.003339,
+      "smoothedM": 1.017222,
+      "expectedDepthM": 1.0033388163491266
+    },
+    {
+      "ms": 1395,
+      "opticalM": 1.000729,
+      "smoothedM": 1.014516,
+      "expectedDepthM": 1.0007290402054203
+    },
+    {
+      "ms": 1418,
+      "opticalM": 0.999872,
+      "smoothedM": 1.013674,
+      "expectedDepthM": 0.9998723914018168
+    },
+    {
+      "ms": 1425,
+      "opticalM": 0.997263,
+      "smoothedM": 1.01096,
+      "expectedDepthM": 0.99726276914351
+    },
+    {
+      "ms": 1448,
+      "opticalM": 0.996475,
+      "smoothedM": 1.010182,
+      "expectedDepthM": 0.9964752141196156
+    },
+    {
+      "ms": 1454,
+      "opticalM": 0.993893,
+      "smoothedM": 1.007466,
+      "expectedDepthM": 0.9938927788247811
+    },
+    {
+      "ms": 1477,
+      "opticalM": 0.993151,
+      "smoothedM": 1.00673,
+      "expectedDepthM": 0.9931511542990258
+    },
+    {
+      "ms": 1484,
+      "opticalM": 0.9906,
+      "smoothedM": 1.00403,
+      "expectedDepthM": 0.9905996213430825
+    },
+    {
+      "ms": 1508,
+      "opticalM": 0.989827,
+      "smoothedM": 1.003256,
+      "expectedDepthM": 0.9898266194200378
+    },
+    {
+      "ms": 1515,
+      "opticalM": 0.987246,
+      "smoothedM": 1.000501,
+      "expectedDepthM": 0.9872455783611446
+    },
+    {
+      "ms": 1537,
+      "opticalM": 0.986391,
+      "smoothedM": 0.999637,
+      "expectedDepthM": 0.9863905025705623
+    },
+    {
+      "ms": 1545,
+      "opticalM": 0.984055,
+      "smoothedM": 0.997144,
+      "expectedDepthM": 0.984055098682862
+    },
+    {
+      "ms": 1567,
+      "opticalM": 0.983281,
+      "smoothedM": 0.996347,
+      "expectedDepthM": 0.9832812084315218
+    },
+    {
+      "ms": 1574,
+      "opticalM": 0.980933,
+      "smoothedM": 0.993818,
+      "expectedDepthM": 0.98093298419543
+    },
+    {
+      "ms": 1597,
+      "opticalM": 0.980249,
+      "smoothedM": 0.99313,
+      "expectedDepthM": 0.9802488930249549
+    },
+    {
+      "ms": 1605,
+      "opticalM": 0.977843,
+      "smoothedM": 0.9905,
+      "expectedDepthM": 0.9778429020603703
+    },
+    {
+      "ms": 1628,
+      "opticalM": 0.977095,
+      "smoothedM": 0.98974,
+      "expectedDepthM": 0.9770951212881729
+    },
+    {
+      "ms": 1636,
+      "opticalM": 0.974792,
+      "smoothedM": 0.987208,
+      "expectedDepthM": 0.9747921451589922
+    },
+    {
+      "ms": 1657,
+      "opticalM": 0.973986,
+      "smoothedM": 0.986378,
+      "expectedDepthM": 0.9739862910337647
+    },
+    {
+      "ms": 1664,
+      "opticalM": 0.971932,
+      "smoothedM": 0.984115,
+      "expectedDepthM": 0.9719319535129288
+    },
+    {
+      "ms": 1687,
+      "opticalM": 0.971225,
+      "smoothedM": 0.983374,
+      "expectedDepthM": 0.9712249359710119
+    },
+    {
+      "ms": 1694,
+      "opticalM": 0.969099,
+      "smoothedM": 0.981013,
+      "expectedDepthM": 0.9690987075512025
+    },
+    {
+      "ms": 1717,
+      "opticalM": 0.968469,
+      "smoothedM": 0.980349,
+      "expectedDepthM": 0.9684688672290038
+    },
+    {
+      "ms": 1724,
+      "opticalM": 0.966364,
+      "smoothedM": 0.977998,
+      "expectedDepthM": 0.9663643036239484
+    },
+    {
+      "ms": 1748,
+      "opticalM": 0.965764,
+      "smoothedM": 0.97736,
+      "expectedDepthM": 0.9657641767919407
+    },
+    {
+      "ms": 1756,
+      "opticalM": 0.963619,
+      "smoothedM": 0.974914,
+      "expectedDepthM": 0.9636186093854953
+    },
+    {
+      "ms": 1779,
+      "opticalM": 0.962929,
+      "smoothedM": 0.974171,
+      "expectedDepthM": 0.9629290056756636
+    },
+    {
+      "ms": 1786,
+      "opticalM": 0.960985,
+      "smoothedM": 0.971964,
+      "expectedDepthM": 0.9609853150133146
+    },
+    {
+      "ms": 1808,
+      "opticalM": 0.960422,
+      "smoothedM": 0.971353,
+      "expectedDepthM": 0.9604218693134389
+    },
+    {
+      "ms": 1814,
+      "opticalM": 0.958659,
+      "smoothedM": 0.969321,
+      "expectedDepthM": 0.9586586334689857
+    },
+    {
+      "ms": 1837,
+      "opticalM": 0.958117,
+      "smoothedM": 0.968736,
+      "expectedDepthM": 0.9581171359944779
+    },
+    {
+      "ms": 1843,
+      "opticalM": 0.956348,
+      "smoothedM": 0.966679,
+      "expectedDepthM": 0.9563482434156743
+    },
+    {
+      "ms": 1867,
+      "opticalM": 0.955868,
+      "smoothedM": 0.966148,
+      "expectedDepthM": 0.9558680045001214
+    },
+    {
+      "ms": 1874,
+      "opticalM": 0.954118,
+      "smoothedM": 0.964078,
+      "expectedDepthM": 0.9541182247009857
+    },
+    {
+      "ms": 1897,
+      "opticalM": 0.953624,
+      "smoothedM": 0.963533,
+      "expectedDepthM": 0.9536242650880693
+    },
+    {
+      "ms": 1903,
+      "opticalM": 0.951967,
+      "smoothedM": 0.961558,
+      "expectedDepthM": 0.951967458114793
+    },
+    {
+      "ms": 1926,
+      "opticalM": 0.951533,
+      "smoothedM": 0.961058,
+      "expectedDepthM": 0.951532883852214
+    },
+    {
+      "ms": 1933,
+      "opticalM": 0.950021,
+      "smoothedM": 0.95924,
+      "expectedDepthM": 0.9500211261141408
+    },
+    {
+      "ms": 1955,
+      "opticalM": 0.949531,
+      "smoothedM": 0.958682,
+      "expectedDepthM": 0.9495313151145417
+    },
+    {
+      "ms": 1963,
+      "opticalM": 0.948142,
+      "smoothedM": 0.956988,
+      "expectedDepthM": 0.9481419037873907
+    },
+    {
+      "ms": 1984,
+      "opticalM": 0.947699,
+      "smoothedM": 0.956468,
+      "expectedDepthM": 0.9476985026596131
+    },
+    {
+      "ms": 1990,
+      "opticalM": 0.946426,
+      "smoothedM": 0.954895,
+      "expectedDepthM": 0.9464259700984226
+    },
+    {
+      "ms": 2015,
+      "opticalM": 0.946049,
+      "smoothedM": 0.95444,
+      "expectedDepthM": 0.9460493847642579
+    },
+    {
+      "ms": 2021,
+      "opticalM": 0.944653,
+      "smoothedM": 0.952672,
+      "expectedDepthM": 0.9446526681473969
+    },
+    {
+      "ms": 2046,
+      "opticalM": 0.944314,
+      "smoothedM": 0.952261,
+      "expectedDepthM": 0.9443137240693467
+    },
+    {
+      "ms": 2052,
+      "opticalM": 0.943071,
+      "smoothedM": 0.950656,
+      "expectedDepthM": 0.9430709977523408
+    },
+    {
+      "ms": 2073,
+      "opticalM": 0.942738,
+      "smoothedM": 0.950242,
+      "expectedDepthM": 0.9427378652580916
+    },
+    {
+      "ms": 2080,
+      "opticalM": 0.941724,
+      "smoothedM": 0.948908,
+      "expectedDepthM": 0.9417237525279378
+    },
+    {
+      "ms": 2103,
+      "opticalM": 0.941425,
+      "smoothedM": 0.948534,
+      "expectedDepthM": 0.9414250507712087
+    },
+    {
+      "ms": 2110,
+      "opticalM": 0.940415,
+      "smoothedM": 0.947164,
+      "expectedDepthM": 0.9404145048748833
+    },
+    {
+      "ms": 2134,
+      "opticalM": 0.940105,
+      "smoothedM": 0.946764,
+      "expectedDepthM": 0.9401048287608982
+    },
+    {
+      "ms": 2140,
+      "opticalM": 0.939168,
+      "smoothedM": 0.945452,
+      "expectedDepthM": 0.939167804126056
+    },
+    {
+      "ms": 2163,
+      "opticalM": 0.938934,
+      "smoothedM": 0.945137,
+      "expectedDepthM": 0.9389344666280302
+    },
+    {
+      "ms": 2170,
+      "opticalM": 0.938119,
+      "smoothedM": 0.943967,
+      "expectedDepthM": 0.9381191564812676
+    },
+    {
+      "ms": 2192,
+      "opticalM": 0.937888,
+      "smoothedM": 0.943635,
+      "expectedDepthM": 0.9378879046899486
+    },
+    {
+      "ms": 2198,
+      "opticalM": 0.937201,
+      "smoothedM": 0.94261,
+      "expectedDepthM": 0.937201337266764
+    },
+    {
+      "ms": 2221,
+      "opticalM": 0.93701,
+      "smoothedM": 0.942322,
+      "expectedDepthM": 0.9370096184196826
+    },
+    {
+      "ms": 2228,
+      "opticalM": 0.93639,
+      "smoothedM": 0.941341,
+      "expectedDepthM": 0.9363896636579024
+    },
+    {
+      "ms": 2250,
+      "opticalM": 0.936207,
+      "smoothedM": 0.941054,
+      "expectedDepthM": 0.9362074119016356
+    },
+    {
+      "ms": 2257,
+      "opticalM": 0.93569,
+      "smoothedM": 0.940177,
+      "expectedDepthM": 0.9356898782880689
+    },
+    {
+      "ms": 2279,
+      "opticalM": 0.935559,
+      "smoothedM": 0.939954,
+      "expectedDepthM": 0.935558626174757
+    },
+    {
+      "ms": 2286,
+      "opticalM": 0.935127,
+      "smoothedM": 0.939155,
+      "expectedDepthM": 0.9351268697960522
+    },
+    {
+      "ms": 2308,
+      "opticalM": 0.935018,
+      "smoothedM": 0.938952,
+      "expectedDepthM": 0.9350179365856633
+    },
+    {
+      "ms": 2315,
+      "opticalM": 0.934684,
+      "smoothedM": 0.938252,
+      "expectedDepthM": 0.9346844579195844
+    },
+    {
+      "ms": 2337,
+      "opticalM": 0.934592,
+      "smoothedM": 0.93805,
+      "expectedDepthM": 0.9345921034185249
+    },
+    {
+      "ms": 2344,
+      "opticalM": 0.934357,
+      "smoothedM": 0.937456,
+      "expectedDepthM": 0.9343572243078061
+    },
+    {
+      "ms": 2366,
+      "opticalM": 0.934296,
+      "smoothedM": 0.937282,
+      "expectedDepthM": 0.9342959637315134
+    },
+    {
+      "ms": 2372,
+      "opticalM": 0.934155,
+      "smoothedM": 0.936788,
+      "expectedDepthM": 0.9341554671675176
+    },
+    {
+      "ms": 2395,
+      "opticalM": 0.934126,
+      "smoothedM": 0.936653,
+      "expectedDepthM": 0.9341259279086167
+    },
+    {
+      "ms": 2402,
+      "opticalM": 0.934071,
+      "smoothedM": 0.936222,
+      "expectedDepthM": 0.934070726863034
+    },
+    {
+      "ms": 2423,
+      "opticalM": 0.934069,
+      "smoothedM": 0.936107,
+      "expectedDepthM": 0.9340689000321138
+    },
+    {
+      "ms": 2431,
+      "opticalM": 0.934108,
+      "smoothedM": 0.935788,
+      "expectedDepthM": 0.9341083830424646
+    },
+    {
+      "ms": 2452,
+      "opticalM": 0.934139,
+      "smoothedM": 0.93569,
+      "expectedDepthM": 0.9341388006478555
+    },
+    {
+      "ms": 2458,
+      "opticalM": 0.934264,
+      "smoothedM": 0.93547,
+      "expectedDepthM": 0.9342639107495078
+    },
+    {
+      "ms": 2482,
+      "opticalM": 0.934315,
+      "smoothedM": 0.935413,
+      "expectedDepthM": 0.9343150099448726
+    },
+    {
+      "ms": 2489,
+      "opticalM": 0.934559,
+      "smoothedM": 0.935264,
+      "expectedDepthM": 0.9345594001107889
+    },
+    {
+      "ms": 2510,
+      "opticalM": 0.934645,
+      "smoothedM": 0.93523,
+      "expectedDepthM": 0.9346450674929407
+    },
+    {
+      "ms": 2517,
+      "opticalM": 0.934948,
+      "smoothedM": 0.935187,
+      "expectedDepthM": 0.9349480576844441
+    },
+    {
+      "ms": 2538,
+      "opticalM": 0.935063,
+      "smoothedM": 0.93518,
+      "expectedDepthM": 0.9350631741840796
+    },
+    {
+      "ms": 2545,
+      "opticalM": 0.935451,
+      "smoothedM": 0.935222,
+      "expectedDepthM": 0.9354507939290351
+    },
+    {
+      "ms": 2566,
+      "opticalM": 0.935588,
+      "smoothedM": 0.935241,
+      "expectedDepthM": 0.935587782430376
+    },
+    {
+      "ms": 2573,
+      "opticalM": 0.936064,
+      "smoothedM": 0.935369,
+      "expectedDepthM": 0.9360635759150994
+    },
+    {
+      "ms": 2596,
+      "opticalM": 0.936217,
+      "smoothedM": 0.935411,
+      "expectedDepthM": 0.936217343200532
+    },
+    {
+      "ms": 2603,
+      "opticalM": 0.936852,
+      "smoothedM": 0.935662,
+      "expectedDepthM": 0.936852068962635
+    },
+    {
+      "ms": 2623,
+      "opticalM": 0.93705,
+      "smoothedM": 0.935736,
+      "expectedDepthM": 0.9370504063223997
+    },
+    {
+      "ms": 2631,
+      "opticalM": 0.93766,
+      "smoothedM": 0.936019,
+      "expectedDepthM": 0.9376601435884593
+    },
+    {
+      "ms": 2651,
+      "opticalM": 0.937904,
+      "smoothedM": 0.936129,
+      "expectedDepthM": 0.9379044371963247
+    },
+    {
+      "ms": 2658,
+      "opticalM": 0.938638,
+      "smoothedM": 0.936522,
+      "expectedDepthM": 0.9386376986241968
+    },
+    {
+      "ms": 2680,
+      "opticalM": 0.93886,
+      "smoothedM": 0.936632,
+      "expectedDepthM": 0.9388603392224633
+    },
+    {
+      "ms": 2687,
+      "opticalM": 0.939714,
+      "smoothedM": 0.937133,
+      "expectedDepthM": 0.9397143541031747
+    },
+    {
+      "ms": 2708,
+      "opticalM": 0.939986,
+      "smoothedM": 0.937282,
+      "expectedDepthM": 0.9399855298060633
+    },
+    {
+      "ms": 2715,
+      "opticalM": 0.940893,
+      "smoothedM": 0.93785,
+      "expectedDepthM": 0.9408931487127483
+    },
+    {
+      "ms": 2738,
+      "opticalM": 0.941199,
+      "smoothedM": 0.93803,
+      "expectedDepthM": 0.9411992030767679
+    },
+    {
+      "ms": 2745,
+      "opticalM": 0.942247,
+      "smoothedM": 0.938731,
+      "expectedDepthM": 0.9422471307930338
+    },
+    {
+      "ms": 2766,
+      "opticalM": 0.942596,
+      "smoothedM": 0.938944,
+      "expectedDepthM": 0.9425955503007653
+    },
+    {
+      "ms": 2773,
+      "opticalM": 0.943678,
+      "smoothedM": 0.939692,
+      "expectedDepthM": 0.9436775534905555
+    },
+    {
+      "ms": 2795,
+      "opticalM": 0.944033,
+      "smoothedM": 0.939922,
+      "expectedDepthM": 0.9440326677690536
+    },
+    {
+      "ms": 2801,
+      "opticalM": 0.945196,
+      "smoothedM": 0.940755,
+      "expectedDepthM": 0.9451959184207722
+    },
+    {
+      "ms": 2824,
+      "opticalM": 0.945565,
+      "smoothedM": 0.941003,
+      "expectedDepthM": 0.9455652710604721
+    },
+    {
+      "ms": 2831,
+      "opticalM": 0.946855,
+      "smoothedM": 0.941959,
+      "expectedDepthM": 0.9468554702227225
+    },
+    {
+      "ms": 2851,
+      "opticalM": 0.94728,
+      "smoothedM": 0.942257,
+      "expectedDepthM": 0.9472798406626609
+    },
+    {
+      "ms": 2858,
+      "opticalM": 0.948529,
+      "smoothedM": 0.943197,
+      "expectedDepthM": 0.9485290487895375
+    },
+    {
+      "ms": 2879,
+      "opticalM": 0.948978,
+      "smoothedM": 0.943512,
+      "expectedDepthM": 0.9489784219785466
+    },
+    {
+      "ms": 2886,
+      "opticalM": 0.950352,
+      "smoothedM": 0.944579,
+      "expectedDepthM": 0.9503516012608297
+    },
+    {
+      "ms": 2908,
+      "opticalM": 0.950799,
+      "smoothedM": 0.944899,
+      "expectedDepthM": 0.950799351518975
+    },
+    {
+      "ms": 2915,
+      "opticalM": 0.952337,
+      "smoothedM": 0.946124,
+      "expectedDepthM": 0.9523368443048748
+    },
+    {
+      "ms": 2936,
+      "opticalM": 0.95283,
+      "smoothedM": 0.946484,
+      "expectedDepthM": 0.9528299991706155
+    },
+    {
+      "ms": 2943,
+      "opticalM": 0.954353,
+      "smoothedM": 0.947712,
+      "expectedDepthM": 0.9543526063822205
+    },
+    {
+      "ms": 2965,
+      "opticalM": 0.954847,
+      "smoothedM": 0.948079,
+      "expectedDepthM": 0.9548473259312273
+    },
+    {
+      "ms": 2972,
+      "opticalM": 0.95654,
+      "smoothedM": 0.949467,
+      "expectedDepthM": 0.9565401089782806
+    },
+    {
+      "ms": 2994,
+      "opticalM": 0.957058,
+      "smoothedM": 0.949863,
+      "expectedDepthM": 0.9570579194795481
+    },
+    {
+      "ms": 3001,
+      "opticalM": 0.958795,
+      "smoothedM": 0.95131,
+      "expectedDepthM": 0.9587948360578169
+    },
+    {
+      "ms": 3023,
+      "opticalM": 0.9594,
+      "smoothedM": 0.951781,
+      "expectedDepthM": 0.9593996646626333
+    },
+    {
+      "ms": 3030,
+      "opticalM": 0.961135,
+      "smoothedM": 0.953228,
+      "expectedDepthM": 0.9611353251196959
+    },
+    {
+      "ms": 3052,
+      "opticalM": 0.961714,
+      "smoothedM": 0.95369,
+      "expectedDepthM": 0.9617136915989748
+    },
+    {
+      "ms": 3058,
+      "opticalM": 0.963567,
+      "smoothedM": 0.955264,
+      "expectedDepthM": 0.9635666494224553
+    },
+    {
+      "ms": 3080,
+      "opticalM": 0.964149,
+      "smoothedM": 0.955721,
+      "expectedDepthM": 0.9641490637509974
+    },
+    {
+      "ms": 3086,
+      "opticalM": 0.966086,
+      "smoothedM": 0.957394,
+      "expectedDepthM": 0.9660860517212024
+    },
+    {
+      "ms": 3109,
+      "opticalM": 0.966653,
+      "smoothedM": 0.957849,
+      "expectedDepthM": 0.9666525772283419
+    },
+    {
+      "ms": 3116,
+      "opticalM": 0.9687,
+      "smoothedM": 0.959629,
+      "expectedDepthM": 0.968699886826202
+    },
+    {
+      "ms": 3138,
+      "opticalM": 0.969341,
+      "smoothedM": 0.960143,
+      "expectedDepthM": 0.9693407512973744
+    },
+    {
+      "ms": 3144,
+      "opticalM": 0.971444,
+      "smoothedM": 0.96199,
+      "expectedDepthM": 0.971444119738246
+    },
+    {
+      "ms": 3168,
+      "opticalM": 0.972047,
+      "smoothedM": 0.962492,
+      "expectedDepthM": 0.9720471005194613
+    },
+    {
+      "ms": 3175,
+      "opticalM": 0.974329,
+      "smoothedM": 0.964521,
+      "expectedDepthM": 0.9743294951417638
+    },
+    {
+      "ms": 3197,
+      "opticalM": 0.975029,
+      "smoothedM": 0.965093,
+      "expectedDepthM": 0.9750291728041048
+    },
+    {
+      "ms": 3203,
+      "opticalM": 0.977196,
+      "smoothedM": 0.967022,
+      "expectedDepthM": 0.9771958921654642
+    },
+    {
+      "ms": 3225,
+      "opticalM": 0.977843,
+      "smoothedM": 0.967562,
+      "expectedDepthM": 0.9778429020664124
+    },
+    {
+      "ms": 3232,
+      "opticalM": 0.980156,
+      "smoothedM": 0.969645,
+      "expectedDepthM": 0.9801558881568163
+    },
+    {
+      "ms": 3254,
+      "opticalM": 0.980839,
+      "smoothedM": 0.970229,
+      "expectedDepthM": 0.9808394869085418
+    },
+    {
+      "ms": 3261,
+      "opticalM": 0.983133,
+      "smoothedM": 0.972294,
+      "expectedDepthM": 0.9831332685213542
+    },
+    {
+      "ms": 3283,
+      "opticalM": 0.983875,
+      "smoothedM": 0.972934,
+      "expectedDepthM": 0.9838745063436922
+    },
+    {
+      "ms": 3289,
+      "opticalM": 0.986218,
+      "smoothedM": 0.97506,
+      "expectedDepthM": 0.9862178815714165
+    },
+    {
+      "ms": 3311,
+      "opticalM": 0.986899,
+      "smoothedM": 0.975642,
+      "expectedDepthM": 0.9868986681919849
+    },
+    {
+      "ms": 3318,
+      "opticalM": 0.98932,
+      "smoothedM": 0.977867,
+      "expectedDepthM": 0.9893204705988794
+    },
+    {
+      "ms": 3340,
+      "opticalM": 0.990058,
+      "smoothedM": 0.978504,
+      "expectedDepthM": 0.9900581702862147
+    },
+    {
+      "ms": 3347,
+      "opticalM": 0.992513,
+      "smoothedM": 0.980774,
+      "expectedDepthM": 0.9925128744534413
+    },
+    {
+      "ms": 3368,
+      "opticalM": 0.99323,
+      "smoothedM": 0.981396,
+      "expectedDepthM": 0.9932296818171223
+    },
+    {
+      "ms": 3376,
+      "opticalM": 0.995736,
+      "smoothedM": 0.983739,
+      "expectedDepthM": 0.9957358333004951
+    },
+    {
+      "ms": 3397,
+      "opticalM": 0.996589,
+      "smoothedM": 0.984477,
+      "expectedDepthM": 0.9965891832683442
+    },
+    {
+      "ms": 3404,
+      "opticalM": 0.998996,
+      "smoothedM": 0.986723,
+      "expectedDepthM": 0.9989955734271821
+    },
+    {
+      "ms": 3426,
+      "opticalM": 0.99978,
+      "smoothedM": 0.987414,
+      "expectedDepthM": 0.9997799510006468
+    },
+    {
+      "ms": 3434,
+      "opticalM": 1.002311,
+      "smoothedM": 0.989798,
+      "expectedDepthM": 1.002310637367513
+    },
+    {
+      "ms": 3455,
+      "opticalM": 1.003222,
+      "smoothedM": 0.99061,
+      "expectedDepthM": 1.0032217935468701
+    },
+    {
+      "ms": 3462,
+      "opticalM": 1.005712,
+      "smoothedM": 0.992966,
+      "expectedDepthM": 1.0057123922970985
+    },
+    {
+      "ms": 3483,
+      "opticalM": 1.006645,
+      "smoothedM": 0.993804,
+      "expectedDepthM": 1.0066454975577677
+    },
+    {
+      "ms": 3490,
+      "opticalM": 1.009055,
+      "smoothedM": 0.99609,
+      "expectedDepthM": 1.0090547560877425
+    },
+    {
+      "ms": 3512,
+      "opticalM": 1.009853,
+      "smoothedM": 0.996819,
+      "expectedDepthM": 1.0098533646100223
+    },
+    {
+      "ms": 3518,
+      "opticalM": 1.012511,
+      "smoothedM": 0.999362,
+      "expectedDepthM": 1.012510622471844
+    },
+    {
+      "ms": 3540,
+      "opticalM": 1.013268,
+      "smoothedM": 1.000056,
+      "expectedDepthM": 1.0132676078977376
+    },
+    {
+      "ms": 3546,
+      "opticalM": 1.015835,
+      "smoothedM": 1.002517,
+      "expectedDepthM": 1.015835431373532
+    },
+    {
+      "ms": 3568,
+      "opticalM": 1.016621,
+      "smoothedM": 1.003243,
+      "expectedDepthM": 1.0166214376344183
+    },
+    {
+      "ms": 3575,
+      "opticalM": 1.01935,
+      "smoothedM": 1.005896,
+      "expectedDepthM": 1.0193497502122777
+    },
+    {
+      "ms": 3598,
+      "opticalM": 1.020152,
+      "smoothedM": 1.006618,
+      "expectedDepthM": 1.020152030392195
+    },
+    {
+      "ms": 3604,
+      "opticalM": 1.02288,
+      "smoothedM": 1.009286,
+      "expectedDepthM": 1.0228804246726289
+    },
+    {
+      "ms": 3627,
+      "opticalM": 1.023674,
+      "smoothedM": 1.010015,
+      "expectedDepthM": 1.0236735017759346
+    },
+    {
+      "ms": 3634,
+      "opticalM": 1.026532,
+      "smoothedM": 1.012835,
+      "expectedDepthM": 1.0265323248828324
+    },
+    {
+      "ms": 3654,
+      "opticalM": 1.027327,
+      "smoothedM": 1.01358,
+      "expectedDepthM": 1.0273272294434777
+    },
+    {
+      "ms": 3660,
+      "opticalM": 1.029799,
+      "smoothedM": 1.015989,
+      "expectedDepthM": 1.0297987596319806
+    },
+    {
+      "ms": 3683,
+      "opticalM": 1.030558,
+      "smoothedM": 1.016694,
+      "expectedDepthM": 1.030557521019046
+    },
+    {
+      "ms": 3689,
+      "opticalM": 1.033323,
+      "smoothedM": 1.019445,
+      "expectedDepthM": 1.033322858281546
+    },
+    {
+      "ms": 3712,
+      "opticalM": 1.034057,
+      "smoothedM": 1.02013,
+      "expectedDepthM": 1.0340566770248323
+    },
+    {
+      "ms": 3718,
+      "opticalM": 1.036818,
+      "smoothedM": 1.02289,
+      "expectedDepthM": 1.0368182312039655
+    },
+    {
+      "ms": 3741,
+      "opticalM": 1.037612,
+      "smoothedM": 1.023636,
+      "expectedDepthM": 1.0376115095670213
+    },
+    {
+      "ms": 3748,
+      "opticalM": 1.040414,
+      "smoothedM": 1.026467,
+      "expectedDepthM": 1.0404137019068482
+    },
+    {
+      "ms": 3770,
+      "opticalM": 1.041289,
+      "smoothedM": 1.027285,
+      "expectedDepthM": 1.041289080214115
+    },
+    {
+      "ms": 3778,
+      "opticalM": 1.043897,
+      "smoothedM": 1.02991,
+      "expectedDepthM": 1.0438966884434278
+    },
+    {
+      "ms": 3799,
+      "opticalM": 1.044852,
+      "smoothedM": 1.030825,
+      "expectedDepthM": 1.0448521219144058
+    },
+    {
+      "ms": 3807,
+      "opticalM": 1.047432,
+      "smoothedM": 1.033438,
+      "expectedDepthM": 1.0474317633790753
+    },
+    {
+      "ms": 3827,
+      "opticalM": 1.048333,
+      "smoothedM": 1.034306,
+      "expectedDepthM": 1.0483326122858463
+    },
+    {
+      "ms": 3835,
+      "opticalM": 1.050821,
+      "smoothedM": 1.036848,
+      "expectedDepthM": 1.050821112087037
+    },
+    {
+      "ms": 3855,
+      "opticalM": 1.051738,
+      "smoothedM": 1.037727,
+      "expectedDepthM": 1.0517383704110759
+    },
+    {
+      "ms": 3861,
+      "opticalM": 1.054039,
+      "smoothedM": 1.040083,
+      "expectedDepthM": 1.0540389581687228
+    },
+    {
+      "ms": 3884,
+      "opticalM": 1.05483,
+      "smoothedM": 1.040841,
+      "expectedDepthM": 1.0548298056818644
+    },
+    {
+      "ms": 3896,
+      "opticalM": 1.057541,
+      "smoothedM": 1.04367,
+      "expectedDepthM": 1.0575407094523879
+    },
+    {
+      "ms": 3914,
+      "opticalM": 1.058857,
+      "smoothedM": 1.044972,
+      "expectedDepthM": 1.0588573447830367
+    },
+    {
+      "ms": 3921,
+      "opticalM": 1.06101,
+      "smoothedM": 1.047189,
+      "expectedDepthM": 1.061009916072439
+    },
+    {
+      "ms": 3941,
+      "opticalM": 1.061815,
+      "smoothedM": 1.047986,
+      "expectedDepthM": 1.061815068275387
+    },
+    {
+      "ms": 3948,
+      "opticalM": 1.064122,
+      "smoothedM": 1.050405,
+      "expectedDepthM": 1.0641224050372768
+    },
+    {
+      "ms": 3969,
+      "opticalM": 1.064882,
+      "smoothedM": 1.051149,
+      "expectedDepthM": 1.0648822080115725
+    },
+    {
+      "ms": 3975,
+      "opticalM": 1.067189,
+      "smoothedM": 1.053575,
+      "expectedDepthM": 1.0671890108017883
+    },
+    {
+      "ms": 3998,
+      "opticalM": 1.067892,
+      "smoothedM": 1.054279,
+      "expectedDepthM": 1.0678922888284217
+    },
+    {
+      "ms": 4004,
+      "opticalM": 1.070392,
+      "smoothedM": 1.056955,
+      "expectedDepthM": 1.0703921928709426
+    },
+    {
+      "ms": 4027,
+      "opticalM": 1.071104,
+      "smoothedM": 1.057672,
+      "expectedDepthM": 1.0711043054493439
+    },
+    {
+      "ms": 4035,
+      "opticalM": 1.073652,
+      "smoothedM": 1.060411,
+      "expectedDepthM": 1.0736519061721306
+    },
+    {
+      "ms": 4055,
+      "opticalM": 1.074488,
+      "smoothedM": 1.061252,
+      "expectedDepthM": 1.0744878373991904
+    },
+    {
+      "ms": 4063,
+      "opticalM": 1.076566,
+      "smoothedM": 1.063474,
+      "expectedDepthM": 1.076566206040192
+    },
+    {
+      "ms": 4085,
+      "opticalM": 1.077374,
+      "smoothedM": 1.064304,
+      "expectedDepthM": 1.0773737769439626
+    },
+    {
+      "ms": 4091,
+      "opticalM": 1.079642,
+      "smoothedM": 1.066769,
+      "expectedDepthM": 1.0796420200004673
+    },
+    {
+      "ms": 4112,
+      "opticalM": 1.080276,
+      "smoothedM": 1.067423,
+      "expectedDepthM": 1.0802762728418802
+    },
+    {
+      "ms": 4119,
+      "opticalM": 1.082408,
+      "smoothedM": 1.06975,
+      "expectedDepthM": 1.0824077305031177
+    },
+    {
+      "ms": 4141,
+      "opticalM": 1.083086,
+      "smoothedM": 1.070457,
+      "expectedDepthM": 1.0830855264649222
+    },
+    {
+      "ms": 4148,
+      "opticalM": 1.085276,
+      "smoothedM": 1.072888,
+      "expectedDepthM": 1.085276057215497
+    },
+    {
+      "ms": 4170,
+      "opticalM": 1.086001,
+      "smoothedM": 1.073651,
+      "expectedDepthM": 1.0860014184014668
+    },
+    {
+      "ms": 4177,
+      "opticalM": 1.088086,
+      "smoothedM": 1.075971,
+      "expectedDepthM": 1.0880856905086602
+    },
+    {
+      "ms": 4199,
+      "opticalM": 1.088722,
+      "smoothedM": 1.076637,
+      "expectedDepthM": 1.088722403554463
+    },
+    {
+      "ms": 4205,
+      "opticalM": 1.09072,
+      "smoothedM": 1.078881,
+      "expectedDepthM": 1.0907201766217558
+    },
+    {
+      "ms": 4229,
+      "opticalM": 1.091272,
+      "smoothedM": 1.079471,
+      "expectedDepthM": 1.0912722389296183
+    },
+    {
+      "ms": 4236,
+      "opticalM": 1.093394,
+      "smoothedM": 1.081903,
+      "expectedDepthM": 1.093393876829493
+    },
+    {
+      "ms": 4256,
+      "opticalM": 1.094003,
+      "smoothedM": 1.082553,
+      "expectedDepthM": 1.094002567776033
+    },
+    {
+      "ms": 4263,
+      "opticalM": 1.095692,
+      "smoothedM": 1.084478,
+      "expectedDepthM": 1.0956923484088048
+    },
+    {
+      "ms": 4284,
+      "opticalM": 1.096295,
+      "smoothedM": 1.085139,
+      "expectedDepthM": 1.0962949262920212
+    },
+    {
+      "ms": 4291,
+      "opticalM": 1.098032,
+      "smoothedM": 1.087151,
+      "expectedDepthM": 1.098031569773226
+    },
+    {
+      "ms": 4312,
+      "opticalM": 1.098553,
+      "smoothedM": 1.087728,
+      "expectedDepthM": 1.098552614025832
+    },
+    {
+      "ms": 4319,
+      "opticalM": 1.100253,
+      "smoothedM": 1.089733,
+      "expectedDepthM": 1.1002525004645989
+    },
+    {
+      "ms": 4341,
+      "opticalM": 1.100765,
+      "smoothedM": 1.0903,
+      "expectedDepthM": 1.1007648657637357
+    },
+    {
+      "ms": 4348,
+      "opticalM": 1.102383,
+      "smoothedM": 1.092226,
+      "expectedDepthM": 1.102383105622082
+    },
+    {
+      "ms": 4370,
+      "opticalM": 1.102949,
+      "smoothedM": 1.092874,
+      "expectedDepthM": 1.1029491852325966
+    },
+    {
+      "ms": 4377,
+      "opticalM": 1.104473,
+      "smoothedM": 1.094715,
+      "expectedDepthM": 1.1044729823754882
+    },
+    {
+      "ms": 4399,
+      "opticalM": 1.104919,
+      "smoothedM": 1.095232,
+      "expectedDepthM": 1.1049187795948825
+    },
+    {
+      "ms": 4407,
+      "opticalM": 1.106435,
+      "smoothedM": 1.0971,
+      "expectedDepthM": 1.1064350855504574
+    },
+    {
+      "ms": 4426,
+      "opticalM": 1.106898,
+      "smoothedM": 1.097648,
+      "expectedDepthM": 1.106898415254416
+    },
+    {
+      "ms": 4435,
+      "opticalM": 1.108097,
+      "smoothedM": 1.099143,
+      "expectedDepthM": 1.108097046730714
+    },
+    {
+      "ms": 4453,
+      "opticalM": 1.108628,
+      "smoothedM": 1.099781,
+      "expectedDepthM": 1.1086282957890659
+    },
+    {
+      "ms": 4461,
+      "opticalM": 1.10973,
+      "smoothedM": 1.101177,
+      "expectedDepthM": 1.1097302747133277
+    },
+    {
+      "ms": 4482,
+      "opticalM": 1.110153,
+      "smoothedM": 1.1017,
+      "expectedDepthM": 1.1101526834645499
+    },
+    {
+      "ms": 4488,
+      "opticalM": 1.111264,
+      "smoothedM": 1.103153,
+      "expectedDepthM": 1.1112636147164001
+    },
+    {
+      "ms": 4510,
+      "opticalM": 1.111602,
+      "smoothedM": 1.103575,
+      "expectedDepthM": 1.1116024053846285
+    },
+    {
+      "ms": 4516,
+      "opticalM": 1.1127,
+      "smoothedM": 1.105047,
+      "expectedDepthM": 1.1127004769529958
+    },
+    {
+      "ms": 4539,
+      "opticalM": 1.112996,
+      "smoothedM": 1.105432,
+      "expectedDepthM": 1.1129962793053905
+    },
+    {
+      "ms": 4545,
+      "opticalM": 1.114019,
+      "smoothedM": 1.106852,
+      "expectedDepthM": 1.1140188060785499
+    },
+    {
+      "ms": 4567,
+      "opticalM": 1.114291,
+      "smoothedM": 1.107212,
+      "expectedDepthM": 1.1142907019394734
+    },
+    {
+      "ms": 4573,
+      "opticalM": 1.115179,
+      "smoothedM": 1.108482,
+      "expectedDepthM": 1.115178529571045
+    },
+    {
+      "ms": 4594,
+      "opticalM": 1.11543,
+      "smoothedM": 1.108834,
+      "expectedDepthM": 1.1154296899997487
+    },
+    {
+      "ms": 4601,
+      "opticalM": 1.116201,
+      "smoothedM": 1.109983,
+      "expectedDepthM": 1.1162011387996178
+    },
+    {
+      "ms": 4622,
+      "opticalM": 1.116413,
+      "smoothedM": 1.110294,
+      "expectedDepthM": 1.116412876395788
+    },
+    {
+      "ms": 4629,
+      "opticalM": 1.117101,
+      "smoothedM": 1.111379,
+      "expectedDepthM": 1.1171011641624082
+    },
+    {
+      "ms": 4650,
+      "opticalM": 1.117308,
+      "smoothedM": 1.111697,
+      "expectedDepthM": 1.117307683511567
+    },
+    {
+      "ms": 4658,
+      "opticalM": 1.117891,
+      "smoothedM": 1.112676,
+      "expectedDepthM": 1.1178910763228136
+    },
+    {
+      "ms": 4679,
+      "opticalM": 1.118069,
+      "smoothedM": 1.112978,
+      "expectedDepthM": 1.118069207446311
+    },
+    {
+      "ms": 4686,
+      "opticalM": 1.118547,
+      "smoothedM": 1.113854,
+      "expectedDepthM": 1.1185473437326958
+    },
+    {
+      "ms": 4709,
+      "opticalM": 1.118689,
+      "smoothedM": 1.114121,
+      "expectedDepthM": 1.1186889602381256
+    },
+    {
+      "ms": 4718,
+      "opticalM": 1.119086,
+      "smoothedM": 1.114949,
+      "expectedDepthM": 1.1190861641234178
+    },
+    {
+      "ms": 4739,
+      "opticalM": 1.119223,
+      "smoothedM": 1.115256,
+      "expectedDepthM": 1.119222905764347
+    },
+    {
+      "ms": 4747,
+      "opticalM": 1.119475,
+      "smoothedM": 1.115899,
+      "expectedDepthM": 1.1194745256373144
+    },
+    {
+      "ms": 4768,
+      "opticalM": 1.119551,
+      "smoothedM": 1.116123,
+      "expectedDepthM": 1.1195513307726512
+    },
+    {
+      "ms": 4782,
+      "opticalM": 1.119706,
+      "smoothedM": 1.116689,
+      "expectedDepthM": 1.1197059346898341
+    },
+    {
+      "ms": 4795,
+      "opticalM": 1.119765,
+      "smoothedM": 1.117015,
+      "expectedDepthM": 1.1197650797891712
+    },
+    {
+      "ms": 4803,
+      "opticalM": 1.119789,
+      "smoothedM": 1.117283,
+      "expectedDepthM": 1.1197891959135287
+    },
+    {
+      "ms": 4822,
+      "opticalM": 1.11979,
+      "smoothedM": 1.117439,
+      "expectedDepthM": 1.1197904263890488
+    },
+    {
+      "ms": 4830,
+      "opticalM": 1.119752,
+      "smoothedM": 1.117754,
+      "expectedDepthM": 1.1197517512756547
+    },
+    {
+      "ms": 4850,
+      "opticalM": 1.119714,
+      "smoothedM": 1.117883,
+      "expectedDepthM": 1.1197143539846235
+    },
+    {
+      "ms": 4858,
+      "opticalM": 1.119577,
+      "smoothedM": 1.118134,
+      "expectedDepthM": 1.119576856798412
+    },
+    {
+      "ms": 4876,
+      "opticalM": 1.119506,
+      "smoothedM": 1.118216,
+      "expectedDepthM": 1.1195059316794262
+    },
+    {
+      "ms": 4884,
+      "opticalM": 1.119294,
+      "smoothedM": 1.118365,
+      "expectedDepthM": 1.119294267295499
+    },
+    {
+      "ms": 4905,
+      "opticalM": 1.119185,
+      "smoothedM": 1.118415,
+      "expectedDepthM": 1.1191847181137151
+    }
+  ],
+  "productionBuild": true,
+  "jsonDownloadVerified": true,
+  "errors": [],
+  "notes": [],
+  "developmentCrossCheck": [
+    {
+      "label": "WEB04C baseline",
+      "moving": false,
+      "frameIntervals": 95,
+      "fps": 19.22,
+      "medianFrameMs": 47.1,
+      "p95FrameMs": 77.8,
+      "medianRollingGpuTimeMs": 51.8,
+      "gpuTimerSupported": true,
+      "drawCalls": 2066,
+      "triangles": 1510390,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04c-baseline",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04C baseline",
+      "moving": true,
+      "frameIntervals": 96,
+      "fps": 19.41,
+      "medianFrameMs": 46.8,
+      "p95FrameMs": 77.6,
+      "medianRollingGpuTimeMs": 51.67,
+      "gpuTimerSupported": true,
+      "drawCalls": 2119,
+      "triangles": 1537096,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04c-baseline",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04D High",
+      "moving": false,
+      "frameIntervals": 94,
+      "fps": 19.14,
+      "medianFrameMs": 46.8,
+      "p95FrameMs": 78.3,
+      "medianRollingGpuTimeMs": 51.86,
+      "gpuTimerSupported": true,
+      "drawCalls": 2067,
+      "triangles": 1510391,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "WEB04D High",
+      "moving": true,
+      "frameIntervals": 93,
+      "fps": 18.83,
+      "medianFrameMs": 47.1,
+      "p95FrameMs": 78.4,
+      "medianRollingGpuTimeMs": 52.99,
+      "gpuTimerSupported": true,
+      "drawCalls": 2120,
+      "triangles": 1537097,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF off",
+      "moving": false,
+      "frameIntervals": 95,
+      "fps": 19.12,
+      "medianFrameMs": 46.7,
+      "p95FrameMs": 78.2,
+      "medianRollingGpuTimeMs": 48.46,
+      "gpuTimerSupported": true,
+      "drawCalls": 2066,
+      "triangles": 1510390,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Medium DOF on",
+      "moving": false,
+      "frameIntervals": 200,
+      "fps": 40.33,
+      "medianFrameMs": 14.7,
+      "p95FrameMs": 72.9,
+      "medianRollingGpuTimeMs": 14.34,
+      "gpuTimerSupported": true,
+      "drawCalls": 2067,
+      "triangles": 1510391,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "medium",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    },
+    {
+      "label": "Low",
+      "moving": false,
+      "frameIntervals": 856,
+      "fps": 174.46,
+      "medianFrameMs": 5.5,
+      "p95FrameMs": 7.6,
+      "medianRollingGpuTimeMs": 5.49,
+      "gpuTimerSupported": true,
+      "drawCalls": 1133,
+      "triangles": 836961,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "low",
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.7,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": false,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      }
+    }
+  ],
+  "movingTargetVerification": {
+    "steps": 40,
+    "target": "CTRL_MechanicalKeyboard",
+    "opticalFocusRangeM": [
+      0.728407,
+      0.739524
+    ],
+    "maxSmoothingLagM": 0.002870999999999957,
+    "restoration": [
+      {
+        "restored": true,
+        "positionDelta": 0,
+        "quaternionDelta": 0
+      },
+      {
+        "restored": true,
+        "positionDelta": 0,
+        "quaternionDelta": 0
+      }
+    ]
+  },
+  "staticFrames": {
+    "identical": true,
+    "sha256": "5bf859eb4ed4e279eb1f7ad4f24b346f07d5381b4490592339a6382b88c5cf2b"
+  },
+  "artworkAndDofPixelChecks": {
+    "sceneDofOffOn": {
+      "referenceMeanLuma": 96.98,
+      "testLumaStdDev": 49.003,
+      "testMeanLuma": 97.48,
+      "meanAbsoluteLumaDelta": 2.05,
+      "referenceLumaStdDev": 49.742
+    },
+    "monitorCentralDofOffOn": {
+      "referenceMeanLuma": 113.784,
+      "testLumaStdDev": 37.548,
+      "testMeanLuma": 113.788,
+      "meanAbsoluteLumaDelta": 0.02,
+      "referenceLumaStdDev": 37.557
+    },
+    "artworkBeforeAfterAoOn": {
+      "referenceMeanLuma": 103.315,
+      "testLumaStdDev": 33.688,
+      "testMeanLuma": 92.318,
+      "meanAbsoluteLumaDelta": 10.997,
+      "referenceLumaStdDev": 29.292
+    },
+    "artworkAoToggleBefore": {
+      "referenceMeanLuma": 103.315,
+      "testLumaStdDev": 29.252,
+      "testMeanLuma": 103.682,
+      "meanAbsoluteLumaDelta": 0.386,
+      "referenceLumaStdDev": 29.292
+    },
+    "artworkAoToggleAfter": {
+      "referenceMeanLuma": 92.318,
+      "testLumaStdDev": 33.664,
+      "testMeanLuma": 92.668,
+      "meanAbsoluteLumaDelta": 0.377,
+      "referenceLumaStdDev": 33.688
+    },
+    "artworkGlazingHideBefore": {
+      "referenceMeanLuma": 103.315,
+      "testLumaStdDev": 31.277,
+      "testMeanLuma": 98.193,
+      "meanAbsoluteLumaDelta": 5.122,
+      "referenceLumaStdDev": 29.292
+    },
+    "artworkBeforeAfterWithoutEnvironment": {
+      "referenceMeanLuma": 101.972,
+      "testLumaStdDev": 33.775,
+      "testMeanLuma": 90.919,
+      "meanAbsoluteLumaDelta": 11.053,
+      "referenceLumaStdDev": 29.44
+    }
+  }
+}

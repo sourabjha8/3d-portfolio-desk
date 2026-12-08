@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.1",
+  "phase": "WEB04D",
+  "exported_at": "2026-12-08T10:59:41.228Z",
+  "qualityTier": "high",
+  "postprocessing": {
+    "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType, samples=4)",
+    "order": [
+      "RenderPass",
+      "WorkspaceGTAOPass",
+      "WorkspaceDOFPass",
+      "OutputPass"
+    ],
+    "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+    "outputColorSpace": "THREE.SRGBColorSpace",
+    "exposure": 0.83,
+    "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+  },
+  "ao": {
+    "presetId": "web04c-candidate",
+    "enabled": true,
+    "intensity": 0.72,
+    "radius": 0.18,
+    "distanceExponent": 1.35,
+    "thickness": 0.88,
+    "distanceFallOff": 0.92,
+    "samples": 16,
+    "halfResolution": false,
+    "denoiseSamples": 12,
+    "denoiseRadius": 4,
+    "directLightProtection": 0.5,
+    "contactShadowsEnabled": true,
+    "contactStrength": 0.62,
+    "contactRadius": 0.032,
+    "contactThickness": 0.046
+  },
+  "depthOfField": {
+    "presetId": "web04d-candidate",
+    "enabled": true,
+    "fStop": 4,
+    "focalLengthMm": 26.877253,
+    "effectiveSensorHeightMm": 20.25,
+    "maxBlurPx": 7.5,
+    "foregroundBlurScale": 1.7,
+    "backgroundBlurScale": 1.45,
+    "focusDeadzoneM": 0.075,
+    "samples": 24,
+    "focusSmoothRate": 8,
+    "debugView": "final",
+    "focus": {
+      "autoFocus": true,
+      "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+      "targetResolved": true,
+      "targetWorldPosition": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "opticalAxisFocusDepthM": 1.10861,
+      "euclideanDistanceM": 1.119791,
+      "smoothedFocusDepthM": 1.10861,
+      "manualFocusDistanceM": 1.10861,
+      "prefersReducedMotion": false
+    }
+  }
+}

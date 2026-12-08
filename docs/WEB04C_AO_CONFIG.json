@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "phase": "WEB04C",
+  "exported_at": "2026-12-08T10:02:07.927Z",
+  "algorithm": "Three.js GTAOPass (Ground Truth AO + Poisson Bilateral Denoise + Screen-Space Contact Grounding)",
+  "postprocessing": {
+    "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType, samples=4)",
+    "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass, no double tone-mapping)",
+    "outputColorSpace": "THREE.SRGBColorSpace",
+    "emissiveScreenProtection": true
+  },
+  "ao": {
+    "presetId": "web04c-candidate",
+    "enabled": true,
+    "intensity": 0.72,
+    "radius": 0.18,
+    "distanceExponent": 1.35,
+    "thickness": 0.88,
+    "distanceFallOff": 0.92,
+    "samples": 16,
+    "halfResolution": false,
+    "denoiseSamples": 12,
+    "denoiseRadius": 4,
+    "directLightProtection": 0.5
+  },
+  "dynamicContactShadows": {
+    "enabled": true,
+    "strength": 0.62,
+    "radius": 0.032,
+    "thickness": 0.046
+  }
+}

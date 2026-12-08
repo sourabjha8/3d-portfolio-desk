@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.1",
+  "phase": "WEB04C",
+  "restoreQuery": "?aspect=16x9&quality=high&preset=web04a-candidate&matPreset=web04b-candidate&aoPreset=web04c-candidate&dofPreset=web04c-baseline",
+  "exported_at": "2026-12-08T10:43:28.453Z",
+  "postprocessing": {
+    "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType, samples=4)",
+    "order": [
+      "RenderPass",
+      "WorkspaceGTAOPass",
+      "OutputPass"
+    ],
+    "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+    "outputColorSpace": "THREE.SRGBColorSpace"
+  },
+  "ao": {
+    "presetId": "web04c-candidate",
+    "enabled": true,
+    "intensity": 0.72,
+    "radius": 0.18,
+    "distanceExponent": 1.35,
+    "thickness": 0.88,
+    "distanceFallOff": 0.92,
+    "samples": 16,
+    "halfResolution": false,
+    "denoiseSamples": 12,
+    "denoiseRadius": 4,
+    "directLightProtection": 0.5,
+    "contactShadowsEnabled": true,
+    "contactStrength": 0.62,
+    "contactRadius": 0.032,
+    "contactThickness": 0.046
+  },
+  "depthOfField": {
+    "presetId": "web04c-baseline",
+    "enabled": false,
+    "fStop": 4,
+    "focalLengthMm": 26.877253,
+    "sensorHeightMm": 20.25,
+    "maxBlurPx": 0,
+    "foregroundBlurScale": 1,
+    "backgroundBlurScale": 1,
+    "focusDeadzoneM": 0.08,
+    "samples": 28,
+    "focus": {
+      "autoFocus": true,
+      "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+      "targetWorldPosition": [
+        -0.12,
+        1.025,
+        0.174
+      ],
+      "opticalAxisFocusDepthM": 1.10861,
+      "euclideanDistanceM": 1.119791,
+      "smoothedFocusDepthM": 1.10861,
+      "manualFocusDistanceM": 1.10861,
+      "prefersReducedMotion": false
+    }
+  },
+  "camera": {
+    "cameraName": "Camera_R04C_A_|_Reference_Match",
+    "positionThreeJs": [
+      -0.525422,
+      0.835136,
+      1.20041
+    ],
+    "quaternionXyzw": [
+      0.08312,
+      -0.255986,
+      0.022098,
+      0.962847
+    ],
+    "vfovDeg16x9": 41.284046,
+    "near": 0.025,
+    "far": 30,
+    "maxPositionDeltaM": 0,
+    "maxQuaternionDelta": 0.000001,
+    "matchedApprovedSpec": true
+  },
+  "renderer": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1,
+    "drawingBufferWidth": 1920,
+    "drawingBufferHeight": 1080,
+    "maxAnisotropy": 16,
+    "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "shadowFilterMode": "pcf"
+  },
+  "quality": "high",
+  "lighting": {
+    "presetId": "web04a-candidate",
+    "exposure": 0.83,
+    "environmentIntensity": 0.27,
+    "shadowFilterMode": "pcf",
+    "sunIntensity": 8.8,
+    "sunColor": "#ffd6b0",
+    "windowBounceEnabled": true,
+    "windowBounceIntensity": 7.4,
+    "windowBounceColor": "#ffe0be",
+    "windowBounceShadowRadius": 5.8,
+    "ambientFillIntensity": 0.055,
+    "frontFillIntensity": 0.82,
+    "deskBounceIntensity": 1.15,
+    "deskLampIntensity": 7.4,
+    "deskLampShadowRadius": 4.8,
+    "pegboardLampIntensity": 0.3,
+    "monitorLightBarOn": false,
+    "monitorLightBarIntensity": 4.5,
+    "shadowsEnabled": true,
+    "sunShadowBias": -0.00024,
+    "sunShadowNormalBias": 0.011,
+    "sunShadowRadius": 2.3,
+    "windowMaskEnabled": true,
+    "windowMaskDiagnosticVisible": false,
+    "upperWallSunAttenuation": 1,
+    "upperWallBounceAttenuation": 0.65
+  },
+  "exposure": 0.83,
+  "framedArtworkMaterials": {
+    "Forest Guardian | Replaceable printed image": {
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.800000011920929,
+      "opacity": 1,
+      "transparent": false,
+      "blending": 1,
+      "depthWrite": true,
+      "transmission": 0,
+      "reflectivity": 0.5,
+      "metalness": 0,
+      "toneMapped": true,
+      "premultipliedAlpha": false,
+      "specularIntensity": 0.4000000059604645,
+      "envMapIntensity": 1,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "hasArtworkMap": true,
+      "artworkMapColorSpace": "srgb"
+    },
+    "Forest Guardian | Anti-reflective glazing": {
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.16,
+      "opacity": 0.006,
+      "transparent": true,
+      "blending": 1,
+      "depthWrite": false,
+      "transmission": 0,
+      "reflectivity": 0.46747967479674796,
+      "metalness": 0,
+      "toneMapped": true,
+      "premultipliedAlpha": false,
+      "specularIntensity": 0.08,
+      "envMapIntensity": 0.15,
+      "clearcoat": 0.02,
+      "clearcoatRoughness": 0.25,
+      "hasArtworkMap": false
+    }
+  }
+}

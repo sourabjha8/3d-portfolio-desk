@@ -65,6 +65,7 @@ export class SceneLoader {
     // 4. Recreate runtime golden-hour lighting rig & dynamic window shadow mask
     const lightingManager = new LightingManager(
       scene,
+      rendererManager,
       assets.environmentPmremTexture,
       assets.shadowMaskGltf.scene,
       objectRegistry,

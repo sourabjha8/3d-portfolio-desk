@@ -11,10 +11,16 @@ export interface LoadProgressEvent {
 }
 
 export interface AssetLoadTimings {
+  meshoptReadyMs: number;
+  workspaceFetchMs: number;
+  workspaceParseAndTranscodeMs: number;
   workspaceGlbMs: number;
+  environmentFetchMs: number;
+  environmentPmremMs: number;
   environmentExrMs: number;
   shadowMaskGlbMs: number;
   attenuationMaskMs: number;
+  firstFrameCompileMs: number;
   totalMs: number;
 }
 
@@ -55,11 +61,10 @@ export class AssetLoader {
     onProgress?: (event: LoadProgressEvent) => void,
   ): Promise<LoadedWorkspaceAssets> {
     const totalStart = performance.now();
+    const meshoptStart = performance.now();
     await MeshoptDecoder.ready;
+    const meshoptReadyMs = performance.now() - meshoptStart;
 
-    // Approximate byte weights from verified WEB02E asset sizes:
-    // workspace.glb (15.82 MB), workspace-golden-hour.exr (5.60 MB),
-    // window-shadow-mask.glb (0.003 MB), upper-wall-attenuation-mask.png (0.013 MB)
     const weights = {
       workspace: 0.72,
       exr: 0.25,
@@ -88,40 +93,66 @@ export class AssetLoader {
 
     emitProgress('Loading 3D workspace & HDR environment…');
 
+    // Separate fetch vs parse/transcode for workspace.glb so load profiling is exact
     const glbStart = performance.now();
+    let workspaceFetchMs = 0;
+    let workspaceParseAndTranscodeMs = 0;
     let workspaceGlbMs = 0;
-    const workspacePromise = this.loadGLTF(ASSET_URLS.workspaceGlb, (ratio) => {
-      subProgress.workspace = ratio;
-      emitProgress(
-        ratio < 1
-          ? `Streaming workspace geometry & textures (${Math.round(ratio * 100)}%)…`
-          : 'Decoding KTX2 textures & Meshopt geometry…',
-      );
-    }).then((gltf) => {
+    const workspacePromise = this.fetchArrayBufferWithProgress(
+      ASSET_URLS.workspaceGlb,
+      (ratio) => {
+        subProgress.workspace = ratio * 0.65;
+        emitProgress(`Streaming workspace GLB (${Math.round(ratio * 100)}%)…`);
+      },
+    ).then(async (arrayBuffer) => {
+      workspaceFetchMs = performance.now() - glbStart;
+      emitProgress('Decoding Meshopt geometry & KTX2 textures…');
+      const parseStart = performance.now();
+      const gltf = await this.parseGLTF(arrayBuffer, '/models/');
+      workspaceParseAndTranscodeMs = performance.now() - parseStart;
       subProgress.workspace = 1;
       workspaceGlbMs = performance.now() - glbStart;
       return gltf;
     });
 
     const exrStart = performance.now();
+    let environmentFetchMs = 0;
+    let environmentPmremMs = 0;
     let environmentExrMs = 0;
-    const exrPromise = this.loadEXR(ASSET_URLS.environmentExr, (ratio) => {
-      subProgress.exr = ratio;
-      emitProgress('Loading golden-hour OpenEXR environment…');
-    }).then((rawExr) => {
-      subProgress.exr = 1;
+    const exrPromise = this.fetchArrayBufferWithProgress(
+      ASSET_URLS.environmentExr,
+      (ratio) => {
+        subProgress.exr = ratio * 0.8;
+      },
+    ).then((buffer) => {
+      environmentFetchMs = performance.now() - exrStart;
+      const pmremStart = performance.now();
+      const exrData = this.exrLoader.parse(buffer);
+      const rawExr = new THREE.DataTexture(
+        exrData.data,
+        exrData.width,
+        exrData.height,
+        exrData.format,
+        exrData.type,
+      );
+      rawExr.colorSpace = exrData.colorSpace ?? THREE.LinearSRGBColorSpace;
+      rawExr.minFilter = THREE.LinearFilter;
+      rawExr.magFilter = THREE.LinearFilter;
+      rawExr.generateMipmaps = false;
       rawExr.mapping = THREE.EquirectangularReflectionMapping;
+      rawExr.needsUpdate = true;
+
       const pmremRT = this.pmremGenerator.fromEquirectangular(rawExr);
       rawExr.dispose();
+      environmentPmremMs = performance.now() - pmremStart;
+      subProgress.exr = 1;
       environmentExrMs = performance.now() - exrStart;
       return pmremRT.texture;
     });
 
     const maskStart = performance.now();
     let shadowMaskGlbMs = 0;
-    const shadowMaskPromise = this.loadGLTF(ASSET_URLS.windowShadowMaskGlb, (ratio) => {
-      subProgress.shadowMask = ratio;
-    }).then((gltf) => {
+    const shadowMaskPromise = this.loadGLTF(ASSET_URLS.windowShadowMaskGlb).then((gltf) => {
       subProgress.shadowMask = 1;
       shadowMaskGlbMs = performance.now() - maskStart;
       return gltf;
@@ -164,53 +195,87 @@ export class AssetLoader {
       shadowMaskGltf,
       upperWallAttenuationTexture,
       timings: {
-        workspaceGlbMs,
-        environmentExrMs,
-        shadowMaskGlbMs,
-        attenuationMaskMs,
-        totalMs,
+        meshoptReadyMs: Number(meshoptReadyMs.toFixed(1)),
+        workspaceFetchMs: Number(workspaceFetchMs.toFixed(1)),
+        workspaceParseAndTranscodeMs: Number(workspaceParseAndTranscodeMs.toFixed(1)),
+        workspaceGlbMs: Number(workspaceGlbMs.toFixed(1)),
+        environmentFetchMs: Number(environmentFetchMs.toFixed(1)),
+        environmentPmremMs: Number(environmentPmremMs.toFixed(1)),
+        environmentExrMs: Number(environmentExrMs.toFixed(1)),
+        shadowMaskGlbMs: Number(shadowMaskGlbMs.toFixed(1)),
+        attenuationMaskMs: Number(attenuationMaskMs.toFixed(1)),
+        firstFrameCompileMs: 0,
+        totalMs: Number(totalMs.toFixed(1)),
       },
     };
   }
 
-  private loadGLTF(url: string, onRatio?: (ratio: number) => void): Promise<GLTF> {
+  private async fetchArrayBufferWithProgress(
+    url: string,
+    onRatio?: (ratio: number) => void,
+  ): Promise<ArrayBuffer> {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} while fetching "${url}"`);
+    }
+    const contentLengthHeader = response.headers.get('content-length');
+    const totalBytes = contentLengthHeader ? parseInt(contentLengthHeader, 10) : 0;
+
+    if (!response.body || !totalBytes) {
+      const buf = await response.arrayBuffer();
+      onRatio?.(1);
+      return buf;
+    }
+
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let loaded = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        chunks.push(value);
+        loaded += value.byteLength;
+        onRatio?.(Math.min(1, loaded / totalBytes));
+      }
+    }
+
+    const merged = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return merged.buffer;
+  }
+
+  private parseGLTF(buffer: ArrayBuffer, resourcePath: string): Promise<GLTF> {
     return new Promise((resolve, reject) => {
-      this.gltfLoader.load(
-        url,
+      this.gltfLoader.parse(
+        buffer,
+        resourcePath,
         (gltf) => resolve(gltf),
-        (event) => {
-          if (event.lengthComputable && event.total > 0) {
-            onRatio?.(Math.min(1, event.loaded / event.total));
-          }
-        },
-        (error) => {
+        (error) =>
           reject(
             new Error(
-              `Failed to load glTF asset "${url}": ${error instanceof Error ? error.message : String(error)}`,
+              `Failed to parse glTF binary: ${error instanceof Error ? error.message : String(error)}`,
             ),
-          );
-        },
+          ),
       );
     });
   }
 
-  private loadEXR(
-    url: string,
-    onRatio?: (ratio: number) => void,
-  ): Promise<THREE.DataTexture> {
+  private loadGLTF(url: string): Promise<GLTF> {
     return new Promise((resolve, reject) => {
-      this.exrLoader.load(
+      this.gltfLoader.load(
         url,
-        (texture) => resolve(texture),
-        (event) => {
-          if (event.lengthComputable && event.total > 0) {
-            onRatio?.(Math.min(1, event.loaded / event.total));
-          }
-        },
+        (gltf) => resolve(gltf),
+        undefined,
         (error) => {
           reject(
             new Error(
-              `Failed to load EXR environment "${url}": ${error instanceof Error ? error.message : String(error)}`,
+              `Failed to load glTF asset "${url}": ${error instanceof Error ? error.message : String(error)}`,
             ),
           );
         },

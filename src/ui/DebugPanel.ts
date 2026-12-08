@@ -1,18 +1,37 @@
 import {
+  AO_PRESETS,
+  type AoPresetId,
+  type AoSamplingQuality,
+} from '../config/aoConfig';
+import {
+  DOF_PRESETS,
+  FOCUS_TARGET_OPTIONS,
+  type DofPresetId,
+} from '../config/dofConfig';
+import {
+  MATERIAL_PRESET_BATCHES,
+  type MaterialPresetId,
+} from '../config/materialOverrides';
+import {
+  LIGHTING_PRESETS,
   TEST_OBJECT_CONTROLLERS,
+  type LightingPresetId,
   type QualityTier,
+  type ShadowFilterMode,
 } from '../config/sceneConfig';
 import type { CameraManager } from '../engine/CameraManager';
 import type { LightingManager } from '../engine/LightingManager';
 import type { MaterialManager } from '../engine/MaterialManager';
 import type { ObjectRegistry } from '../engine/ObjectRegistry';
 import type { PerformanceMonitor } from '../engine/PerformanceMonitor';
+import type { PostProcessingManager } from '../engine/PostProcessingManager';
 import type { QualityManager } from '../engine/QualityManager';
 import type { RendererManager } from '../engine/RendererManager';
 
 export interface DebugPanelDeps {
   rootEl: HTMLElement;
   rendererManager: RendererManager;
+  postProcessingManager: PostProcessingManager;
   cameraManager: CameraManager;
   lightingManager: LightingManager;
   materialManager: MaterialManager;
@@ -27,9 +46,9 @@ export class DebugPanel {
   private telemetryTimer: number | null = null;
   private collapsed = false;
 
-  // Dynamic readout elements
   private elFps!: HTMLElement;
   private elFrameTime!: HTMLElement;
+  private elGpuTime!: HTMLElement;
   private elDrawCalls!: HTMLElement;
   private elTriangles!: HTMLElement;
   private elTextures!: HTMLElement;
@@ -38,6 +57,8 @@ export class DebugPanel {
   private elResolution!: HTMLElement;
   private elMatReadout!: HTMLElement;
   private elObjStatus!: HTMLElement;
+  private elExportStatus!: HTMLElement;
+  private elFocusReadout!: HTMLElement;
 
   private activeTestLift = 0;
   private activeTestRot = 0;
@@ -64,17 +85,22 @@ export class DebugPanel {
 
   private buildDom(): void {
     const lightState = this.deps.lightingManager.getState();
-    const exposure = this.deps.rendererManager.getExposure();
+    const aoState = this.deps.postProcessingManager.getConfig();
+    const dofState = this.deps.postProcessingManager.getDofConfig();
+    const focusSnap = this.deps.postProcessingManager.getFocusSnapshot();
     const matNames = this.deps.materialManager.getInspectableMaterialNames();
     const camVer = this.deps.cameraManager.verification;
     const regVer = this.deps.objectRegistry.verification;
     const tapVer = this.deps.materialManager.tapestryVerification;
+    const presetList = Object.values(LIGHTING_PRESETS);
+    const aoPresetList = Object.values(AO_PRESETS);
+    const dofPresetList = Object.values(DOF_PRESETS);
 
     this.root.innerHTML = `
       <div class="debug-header">
         <div class="debug-brand">
           <span class="debug-dot"></span>
-          <span>WEB03 Dev Panel</span>
+          <span>WEB04D DOF &amp; Post Dev Panel</span>
         </div>
         <button id="dbg-collapse-btn" class="btn btn--small" type="button">
           ${this.collapsed ? 'Expand' : 'Collapse'}
@@ -90,8 +116,8 @@ export class DebugPanel {
                 <span id="dbg-fps" class="telemetry-value">--</span>
               </div>
               <div class="telemetry-item">
-                <span class="telemetry-label">Frame Time</span>
-                <span id="dbg-frametime" class="telemetry-value">--</span>
+                <span class="telemetry-label">JS Frame / GPU</span>
+                <span class="telemetry-value"><span id="dbg-frametime">--</span> / <span id="dbg-gputime">--</span></span>
               </div>
               <div class="telemetry-item">
                 <span class="telemetry-label">Draw Calls</span>
@@ -119,9 +145,111 @@ export class DebugPanel {
               </div>
             </div>
             <div class="telemetry-note">
-              All values above are directly measured at runtime via <code>renderer.info</code> &amp; <code>performance.now()</code>.
-              Tapestry <code>_pin_weight</code>: ${tapVer.pinnedVertexCount}/${tapVer.vertexCount} pinned (normalized=${tapVer.isNormalizedAccessor}).
+              Measured via <code>renderer.info</code>, <code>performance.now()</code> &amp; WebGL2 timer queries.
+              Tapestry <code>_pin_weight</code>: ${tapVer.pinnedVertexCount}/${tapVer.vertexCount}.
             </div>
+          </div>
+        </details>
+
+        <details class="debug-section" open>
+          <summary>Depth of Field &amp; Dynamic Focus</summary>
+          <div class="debug-section-content">
+            <select id="dbg-dof-preset-select">
+              ${dofPresetList
+                .map(
+                  (p) =>
+                    `<option value="${p.id}" ${p.id === dofState.presetId ? 'selected' : ''}>${this.escapeHtml(p.label)}</option>`,
+                )
+                .join('')}
+            </select>
+            <div class="btn-row">
+              <button id="dbg-dof-toggle-btn" class="btn btn--small ${dofState.enabled ? 'btn--active' : ''}" type="button" ${this.deps.qualityManager.getTier() === 'low' ? 'disabled' : ''}>DOF: ${dofState.enabled ? 'ON' : 'OFF'}</button>
+              <button id="dbg-dof-autofocus-btn" class="btn btn--small ${dofState.autoFocus ? 'btn--active' : ''}" type="button">Auto Focus: ${dofState.autoFocus ? 'ON' : 'OFF'}</button>
+              <button id="dbg-dof-depth-btn" class="btn btn--small ${dofState.debugView === 'depth' ? 'btn--active' : ''}" type="button">Depth View</button>
+              <button id="dbg-dof-focusplane-btn" class="btn btn--small ${dofState.debugView === 'focus-plane' ? 'btn--active' : ''}" type="button">Focus Plane</button>
+            </div>
+            <div class="control-row">
+              <span class="control-label">Focus Target</span>
+              <select id="dbg-dof-target-select">
+                ${FOCUS_TARGET_OPTIONS.map(
+                  (t) =>
+                    `<option value="${t.id}" ${t.id === dofState.focusTargetId ? 'selected' : ''}>${this.escapeHtml(t.label)}</option>`,
+                ).join('')}
+              </select>
+            </div>
+            ${this.sliderHtml('dbg-dof-focus-dist', 'Focus Distance (m)', focusSnap.smoothedFocusDepthM, 0.25, 4.0, 0.005)}
+            ${this.sliderHtml('dbg-dof-fstop', 'Aperture (f-stop)', dofState.fStop, 1.4, 16.0, 0.1)}
+            ${this.sliderHtml('dbg-dof-maxblur', 'Max Blur (px)', dofState.maxBlurPx, 0, 14, 0.2)}
+            ${this.sliderHtml('dbg-dof-fgscale', 'Foreground Blur', dofState.foregroundBlurScale, 0, 2.0, 0.05)}
+            ${this.sliderHtml('dbg-dof-bgscale', 'Background Blur', dofState.backgroundBlurScale, 0, 2.0, 0.05)}
+            <div class="btn-row">
+              <button id="dbg-dof-reset-4c-btn" class="btn btn--small" type="button">Reset WEB04C</button>
+              <button id="dbg-dof-reset-4d-btn" class="btn btn--small btn--active" type="button">Reset WEB04D</button>
+              <button id="dbg-post-export-btn" class="btn btn--small" type="button">Export Post JSON</button>
+            </div>
+            <div id="dbg-focus-readout" class="telemetry-note">
+              Optical focus: ${focusSnap.opticalAxisFocusDepthM.toFixed(4)}m (eucl ${focusSnap.euclideanDistanceM.toFixed(4)}m)
+            </div>
+          </div>
+        </details>
+
+        <details class="debug-section">
+          <summary>Ambient Occlusion &amp; Contact Shadows</summary>
+          <div class="debug-section-content">
+            <select id="dbg-ao-preset-select">
+              ${aoPresetList
+                .map(
+                  (p) =>
+                    `<option value="${p.id}" ${p.id === aoState.presetId ? 'selected' : ''}>${this.escapeHtml(p.label)}</option>`,
+                )
+                .join('')}
+            </select>
+            <div class="btn-row">
+              <button id="dbg-ao-toggle-btn" class="btn btn--small ${aoState.enabled ? 'btn--active' : ''}" type="button">AO: ${aoState.enabled ? 'ON' : 'OFF'}</button>
+              <button id="dbg-ao-halfres-btn" class="btn btn--small ${aoState.halfResolution ? 'btn--active' : ''}" type="button">Half-Res: ${aoState.halfResolution ? 'ON' : 'OFF'}</button>
+              <button id="dbg-ao-contact-btn" class="btn btn--small ${aoState.contactShadowsEnabled ? 'btn--active' : ''}" type="button">Contact: ${aoState.contactShadowsEnabled ? 'ON' : 'OFF'}</button>
+              <button id="dbg-ao-only-btn" class="btn btn--small ${aoState.debugView === 'ao-only' ? 'btn--active' : ''}" type="button">AO-Only: ${aoState.debugView === 'ao-only' ? 'ON' : 'OFF'}</button>
+            </div>
+            ${this.sliderHtml('dbg-ao-intensity', 'AO Intensity', aoState.intensity, 0, 1.4, 0.02)}
+            ${this.sliderHtml('dbg-ao-radius', 'AO Radius (m)', aoState.radius, 0.04, 0.45, 0.01)}
+            ${this.sliderHtml('dbg-ao-falloff', 'Distance Falloff', aoState.distanceFallOff, 0.2, 2.0, 0.05)}
+            ${this.sliderHtml('dbg-ao-contact-str', 'Contact Strength', aoState.contactStrength, 0, 1.0, 0.02)}
+            <div class="control-row">
+              <span class="control-label">Sampling Quality</span>
+              <select id="dbg-ao-samples">
+                ${([8, 12, 16, 24] as const)
+                  .map(
+                    (s) =>
+                      `<option value="${s}" ${aoState.samples === s ? 'selected' : ''}>${s} samples (GTAO)</option>`,
+                  )
+                  .join('')}
+              </select>
+            </div>
+            <div class="btn-row">
+              <button id="dbg-ao-reset-4b-btn" class="btn btn--small" type="button">Reset WEB04B</button>
+              <button id="dbg-ao-reset-4c-btn" class="btn btn--small btn--active" type="button">Reset WEB04C</button>
+              <button id="dbg-ao-export-btn" class="btn btn--small" type="button">Export AO JSON</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="debug-section">
+          <summary>Lighting Presets &amp; Export</summary>
+          <div class="debug-section-content">
+            <select id="dbg-preset-select">
+              ${presetList
+                .map(
+                  (p) =>
+                    `<option value="${p.id}" ${p.id === lightState.presetId ? 'selected' : ''}>${this.escapeHtml(p.label)}</option>`,
+                )
+                .join('')}
+            </select>
+            <div class="btn-row">
+              <button id="dbg-reset-web03-btn" class="btn btn--small" type="button">Reset WEB03</button>
+              <button id="dbg-reset-web04a-btn" class="btn btn--small btn--active" type="button">Reset WEB04A</button>
+              <button id="dbg-export-lighting-btn" class="btn btn--small" type="button">Export JSON</button>
+            </div>
+            <div id="dbg-export-status" class="telemetry-note">Active preset: ${this.escapeHtml(lightState.presetId)}</div>
           </div>
         </details>
 
@@ -147,16 +275,23 @@ export class DebugPanel {
         <details class="debug-section" open>
           <summary>Lighting &amp; Exposure</summary>
           <div class="debug-section-content">
-            ${this.sliderHtml('dbg-exposure', 'Exposure', exposure, 0.35, 1.6, 0.01)}
-            ${this.sliderHtml('dbg-env-int', 'Environment Intensity', lightState.environmentIntensity, 0, 1.8, 0.02)}
-            ${this.sliderHtml('dbg-sun-int', 'Sunlight Intensity', lightState.sunIntensity, 0, 8, 0.05)}
+            ${this.sliderHtml('dbg-exposure', 'Exposure', lightState.exposure, 0.35, 1.5, 0.01)}
+            ${this.sliderHtml('dbg-env-int', 'Environment Intensity', lightState.environmentIntensity, 0, 1.4, 0.01)}
+            ${this.sliderHtml('dbg-sun-int', 'Sunlight Intensity', lightState.sunIntensity, 0, 14, 0.1)}
             <div class="control-inline">
               <span class="control-label">Sunlight Color</span>
               <input id="dbg-sun-color" type="color" value="${lightState.sunColor}" />
             </div>
-            ${this.sliderHtml('dbg-ambient-int', 'Ambient Fill Intensity', lightState.ambientFillIntensity, 0, 1.5, 0.02)}
+            ${this.sliderHtml('dbg-wb-int', 'Warm Window Bounce', lightState.windowBounceIntensity, 0, 14, 0.1)}
+            <div class="control-inline">
+              <span class="control-label">Window Bounce Color</span>
+              <input id="dbg-wb-color" type="color" value="${lightState.windowBounceColor}" />
+            </div>
+            ${this.sliderHtml('dbg-ambient-int', 'Ambient Fill (Hemi)', lightState.ambientFillIntensity, 0, 1.0, 0.005)}
             ${this.sliderHtml('dbg-front-int', 'Front-Left Fill', lightState.frontFillIntensity, 0, 3.0, 0.05)}
-            ${this.sliderHtml('dbg-lamp-int', 'Desk Lamp Intensity', lightState.deskLampIntensity, 0, 12, 0.1)}
+            ${this.sliderHtml('dbg-desk-bounce-int', 'Desk Bounce Fill', lightState.deskBounceIntensity, 0, 3.0, 0.05)}
+            ${this.sliderHtml('dbg-lamp-int', 'Desk Lamp Intensity', lightState.deskLampIntensity, 0, 14, 0.1)}
+            ${this.sliderHtml('dbg-mini-lamp-int', 'Pegboard Mini Lamp', lightState.pegboardLampIntensity, 0, 2.0, 0.02)}
             <div class="control-inline">
               <span class="control-label">Monitor Light Bar (Resting OFF)</span>
               <button id="dbg-lightbar-btn" class="btn btn--small" type="button">OFF</button>
@@ -170,11 +305,22 @@ export class DebugPanel {
             <div class="btn-row">
               <button id="dbg-shadows-btn" class="btn btn--small btn--active" type="button">Shadows: ON</button>
               <button id="dbg-mask-btn" class="btn btn--small btn--active" type="button">Window Mask: ON</button>
+              <button id="dbg-mask-vis-btn" class="btn btn--small" type="button">Mask Wireframe: OFF</button>
             </div>
-            ${this.sliderHtml('dbg-shadow-bias', 'Sun Shadow Bias', lightState.sunShadowBias, -0.002, 0.0005, 0.00005)}
-            ${this.sliderHtml('dbg-shadow-nbias', 'Sun Normal Bias', lightState.sunShadowNormalBias, 0, 0.05, 0.001)}
-            ${this.sliderHtml('dbg-shadow-rad', 'Sun PCF Radius', lightState.sunShadowRadius, 0, 8, 0.2)}
-            ${this.sliderHtml('dbg-uw-atten', 'Upper Wall Sun Flag', lightState.upperWallAttenuation, 0, 1, 0.05)}
+            <div class="control-row">
+              <span class="control-label">Shadow Filtering</span>
+              <select id="dbg-shadow-filter">
+                <option value="pcf" ${lightState.shadowFilterMode === 'pcf' ? 'selected' : ''}>PCFShadowMap (Vogel-IGN)</option>
+                <option value="vsm" ${lightState.shadowFilterMode === 'vsm' ? 'selected' : ''}>VSMShadowMap (Variance Blur)</option>
+              </select>
+            </div>
+            ${this.sliderHtml('dbg-shadow-bias', 'Sun Shadow Bias', lightState.sunShadowBias, -0.0015, 0.0004, 0.00002)}
+            ${this.sliderHtml('dbg-shadow-nbias', 'Sun Normal Bias', lightState.sunShadowNormalBias, 0, 0.04, 0.001)}
+            ${this.sliderHtml('dbg-shadow-rad', 'Sun Shadow Softness', lightState.sunShadowRadius, 0, 8, 0.1)}
+            ${this.sliderHtml('dbg-wb-rad', 'Bounce Shadow Softness', lightState.windowBounceShadowRadius, 0, 10, 0.1)}
+            ${this.sliderHtml('dbg-lamp-rad', 'Desk Lamp Softness', lightState.deskLampShadowRadius, 0, 10, 0.1)}
+            ${this.sliderHtml('dbg-uw-sun-atten', 'Upper Wall Flag (Sun)', lightState.upperWallSunAttenuation, 0, 1, 0.05)}
+            ${this.sliderHtml('dbg-uw-bounce-atten', 'Upper Wall Flag (Bounce)', lightState.upperWallBounceAttenuation, 0, 1, 0.05)}
           </div>
         </details>
 
@@ -197,9 +343,22 @@ export class DebugPanel {
           </div>
         </details>
 
-        <details class="debug-section">
-          <summary>Material Inspection</summary>
+        <details class="debug-section" open>
+          <summary>Material Refinement &amp; Inspection</summary>
           <div class="debug-section-content">
+            <select id="dbg-mat-preset-select">
+              <option value="web04a-baseline">WEB04A Baseline (No WEB04B Overrides)</option>
+              <option value="batch-a">Batch A — Keyboard, Mouse, Desktop, Mat</option>
+              <option value="batch-ab">Batch A + B (+ Monitor &amp; Laptop Screens)</option>
+              <option value="batch-abc">Batch A + B + C (+ Goku, Cars, Metals)</option>
+              <option value="web04b-candidate">WEB04B Candidate (All Batches A–D)</option>
+              <option value="web04d-candidate">WEB04D Candidate (Framed Artwork)</option>
+            </select>
+            <div class="btn-row">
+              <button id="dbg-mat-reset-4a-btn" class="btn btn--small" type="button">Reset WEB04A</button>
+              <button id="dbg-mat-reset-4b-btn" class="btn btn--small btn--active" type="button">Reset WEB04B</button>
+              <button id="dbg-mat-export-btn" class="btn btn--small" type="button">Export JSON</button>
+            </div>
             <div class="control-inline">
               <span class="control-label">Lightweight Glass Override</span>
               <button id="dbg-glass-btn" class="btn btn--small" type="button">Auto</button>
@@ -207,6 +366,16 @@ export class DebugPanel {
             <select id="dbg-mat-select">
               ${matNames.map((n) => `<option value="${this.escapeHtml(n)}">${this.escapeHtml(n)}</option>`).join('')}
             </select>
+            ${this.sliderHtml('dbg-mat-rough', 'Roughness', 0.5, 0, 1, 0.01)}
+            ${this.sliderHtml('dbg-mat-metal', 'Metalness', 0, 0, 1, 0.01)}
+            ${this.sliderHtml('dbg-mat-env', 'Env Reflection', 1.0, 0, 2.0, 0.02)}
+            ${this.sliderHtml('dbg-mat-norm', 'Normal Strength', 1.0, 0, 1.5, 0.02)}
+            ${this.sliderHtml('dbg-mat-emissive', 'Emissive Intensity', 0, 0, 3.0, 0.02)}
+            ${this.sliderHtml('dbg-mat-coat', 'Clearcoat', 0, 0, 1.0, 0.01)}
+            ${this.sliderHtml('dbg-mat-sheen', 'Sheen', 0, 0, 1.0, 0.01)}
+            <div class="btn-row">
+              <button id="dbg-mat-reset-one-btn" class="btn btn--small" type="button">Reset Selected Material</button>
+            </div>
             <div id="dbg-mat-readout" class="material-readout"></div>
           </div>
         </details>
@@ -215,6 +384,7 @@ export class DebugPanel {
 
     this.elFps = this.root.querySelector('#dbg-fps')!;
     this.elFrameTime = this.root.querySelector('#dbg-frametime')!;
+    this.elGpuTime = this.root.querySelector('#dbg-gputime')!;
     this.elDrawCalls = this.root.querySelector('#dbg-drawcalls')!;
     this.elTriangles = this.root.querySelector('#dbg-triangles')!;
     this.elTextures = this.root.querySelector('#dbg-textures')!;
@@ -223,6 +393,8 @@ export class DebugPanel {
     this.elResolution = this.root.querySelector('#dbg-resolution')!;
     this.elMatReadout = this.root.querySelector('#dbg-mat-readout')!;
     this.elObjStatus = this.root.querySelector('#dbg-obj-status')!;
+    this.elExportStatus = this.root.querySelector('#dbg-export-status')!;
+    this.elFocusReadout = this.root.querySelector('#dbg-focus-readout')!;
 
     this.bindEvents();
     this.updateMaterialReadout(matNames[0] ?? '');
@@ -236,11 +408,12 @@ export class DebugPanel {
     max: number,
     step: number,
   ): string {
+    const digits = step < 0.001 ? 5 : step < 0.01 ? 3 : step < 0.08 ? 2 : 1;
     return `
       <div class="control-row">
         <div class="control-label">
           <span>${label}</span>
-          <span id="${id}-val" class="control-value">${value.toFixed(step < 0.001 ? 5 : step < 0.05 ? 2 : 1)}</span>
+          <span id="${id}-val" class="control-value">${value.toFixed(digits)}</span>
         </div>
         <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" />
       </div>
@@ -253,6 +426,45 @@ export class DebugPanel {
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  private setSliderDisplay(id: string, value: number, digits: number): void {
+    const input = this.root.querySelector<HTMLInputElement>(`#${id}`);
+    const valEl = this.root.querySelector<HTMLElement>(`#${id}-val`);
+    if (input) input.value = String(value);
+    if (valEl) valEl.textContent = value.toFixed(digits);
+  }
+
+  private syncControlsFromLightingState(): void {
+    const s = this.deps.lightingManager.getState();
+    const presetSelect = this.root.querySelector<HTMLSelectElement>('#dbg-preset-select');
+    if (presetSelect) presetSelect.value = s.presetId;
+
+    this.setSliderDisplay('dbg-exposure', s.exposure, 2);
+    this.setSliderDisplay('dbg-env-int', s.environmentIntensity, 2);
+    this.setSliderDisplay('dbg-sun-int', s.sunIntensity, 1);
+    this.setSliderDisplay('dbg-wb-int', s.windowBounceIntensity, 1);
+    this.setSliderDisplay('dbg-ambient-int', s.ambientFillIntensity, 3);
+    this.setSliderDisplay('dbg-front-int', s.frontFillIntensity, 2);
+    this.setSliderDisplay('dbg-desk-bounce-int', s.deskBounceIntensity, 2);
+    this.setSliderDisplay('dbg-lamp-int', s.deskLampIntensity, 1);
+    this.setSliderDisplay('dbg-mini-lamp-int', s.pegboardLampIntensity, 2);
+    this.setSliderDisplay('dbg-shadow-bias', s.sunShadowBias, 5);
+    this.setSliderDisplay('dbg-shadow-nbias', s.sunShadowNormalBias, 3);
+    this.setSliderDisplay('dbg-shadow-rad', s.sunShadowRadius, 1);
+    this.setSliderDisplay('dbg-wb-rad', s.windowBounceShadowRadius, 1);
+    this.setSliderDisplay('dbg-lamp-rad', s.deskLampShadowRadius, 1);
+    this.setSliderDisplay('dbg-uw-sun-atten', s.upperWallSunAttenuation, 2);
+    this.setSliderDisplay('dbg-uw-bounce-atten', s.upperWallBounceAttenuation, 2);
+
+    const sunColor = this.root.querySelector<HTMLInputElement>('#dbg-sun-color');
+    if (sunColor) sunColor.value = s.sunColor;
+    const wbColor = this.root.querySelector<HTMLInputElement>('#dbg-wb-color');
+    if (wbColor) wbColor.value = s.windowBounceColor;
+    const filterSel = this.root.querySelector<HTMLSelectElement>('#dbg-shadow-filter');
+    if (filterSel) filterSel.value = s.shadowFilterMode;
+
+    this.elExportStatus.textContent = `Active preset: ${s.presetId}`;
   }
 
   private bindSlider(
@@ -270,13 +482,283 @@ export class DebugPanel {
     return input;
   }
 
+  private syncAoControlsFromState(): void {
+    const ao = this.deps.postProcessingManager.getConfig();
+    const presetSel = this.root.querySelector<HTMLSelectElement>('#dbg-ao-preset-select');
+    if (presetSel) presetSel.value = ao.presetId;
+
+    const toggleBtn = this.root.querySelector<HTMLButtonElement>('#dbg-ao-toggle-btn');
+    if (toggleBtn) {
+      toggleBtn.textContent = `AO: ${ao.enabled ? 'ON' : 'OFF'}`;
+      toggleBtn.classList.toggle('btn--active', ao.enabled);
+    }
+    const halfBtn = this.root.querySelector<HTMLButtonElement>('#dbg-ao-halfres-btn');
+    if (halfBtn) {
+      halfBtn.textContent = `Half-Res: ${ao.halfResolution ? 'ON' : 'OFF'}`;
+      halfBtn.classList.toggle('btn--active', ao.halfResolution);
+    }
+    const contactBtn = this.root.querySelector<HTMLButtonElement>('#dbg-ao-contact-btn');
+    if (contactBtn) {
+      contactBtn.textContent = `Contact: ${ao.contactShadowsEnabled ? 'ON' : 'OFF'}`;
+      contactBtn.classList.toggle('btn--active', ao.contactShadowsEnabled);
+    }
+    const onlyBtn = this.root.querySelector<HTMLButtonElement>('#dbg-ao-only-btn');
+    if (onlyBtn) {
+      const isOnly = ao.debugView === 'ao-only';
+      onlyBtn.textContent = `AO-Only: ${isOnly ? 'ON' : 'OFF'}`;
+      onlyBtn.classList.toggle('btn--active', isOnly);
+    }
+    const samplesSel = this.root.querySelector<HTMLSelectElement>('#dbg-ao-samples');
+    if (samplesSel) samplesSel.value = String(ao.samples);
+
+    this.setSliderDisplay('dbg-ao-intensity', ao.intensity, 2);
+    this.setSliderDisplay('dbg-ao-radius', ao.radius, 2);
+    this.setSliderDisplay('dbg-ao-falloff', ao.distanceFallOff, 2);
+    this.setSliderDisplay('dbg-ao-contact-str', ao.contactStrength, 2);
+  }
+
+  private syncDofControlsFromState(): void {
+    const dof = this.deps.postProcessingManager.getDofConfig();
+    const snap = this.deps.postProcessingManager.getFocusSnapshot();
+
+    const presetSel = this.root.querySelector<HTMLSelectElement>('#dbg-dof-preset-select');
+    if (presetSel) presetSel.value = dof.presetId;
+
+    const toggleBtn = this.root.querySelector<HTMLButtonElement>('#dbg-dof-toggle-btn');
+    if (toggleBtn) {
+      toggleBtn.textContent = `DOF: ${dof.enabled ? 'ON' : 'OFF'}`;
+      toggleBtn.classList.toggle('btn--active', dof.enabled);
+      toggleBtn.disabled = this.deps.qualityManager.getTier() === 'low';
+    }
+
+    const autoBtn = this.root.querySelector<HTMLButtonElement>('#dbg-dof-autofocus-btn');
+    if (autoBtn) {
+      autoBtn.textContent = `Auto Focus: ${dof.autoFocus ? 'ON' : 'OFF'}`;
+      autoBtn.classList.toggle('btn--active', dof.autoFocus);
+    }
+
+    const depthBtn = this.root.querySelector<HTMLButtonElement>('#dbg-dof-depth-btn');
+    if (depthBtn) {
+      depthBtn.classList.toggle('btn--active', dof.debugView === 'depth');
+    }
+
+    const planeBtn = this.root.querySelector<HTMLButtonElement>('#dbg-dof-focusplane-btn');
+    if (planeBtn) {
+      planeBtn.classList.toggle('btn--active', dof.debugView === 'focus-plane');
+    }
+
+    const targetSel = this.root.querySelector<HTMLSelectElement>('#dbg-dof-target-select');
+    if (targetSel) targetSel.value = dof.focusTargetId;
+
+    this.setSliderDisplay('dbg-dof-focus-dist', dof.autoFocus ? snap.smoothedFocusDepthM : dof.manualFocusDistanceM, 3);
+    this.setSliderDisplay('dbg-dof-fstop', dof.fStop, 1);
+    this.setSliderDisplay('dbg-dof-maxblur', dof.maxBlurPx, 1);
+    this.setSliderDisplay('dbg-dof-fgscale', dof.foregroundBlurScale, 2);
+    this.setSliderDisplay('dbg-dof-bgscale', dof.backgroundBlurScale, 2);
+  }
+
   private bindEvents(): void {
-    // Collapse toggle
     const collapseBtn = this.root.querySelector<HTMLButtonElement>('#dbg-collapse-btn')!;
     collapseBtn.addEventListener('click', () => {
       this.collapsed = !this.collapsed;
       this.root.classList.toggle('collapsed', this.collapsed);
       collapseBtn.textContent = this.collapsed ? 'Expand' : 'Collapse';
+    });
+
+    // Depth of Field & Dynamic Focus controls (WEB04D)
+    const dofPresetSel = this.root.querySelector<HTMLSelectElement>('#dbg-dof-preset-select')!;
+    dofPresetSel.addEventListener('change', () => {
+      this.deps.postProcessingManager.applyDofPreset(dofPresetSel.value as DofPresetId);
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-dof-toggle-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getDofConfig().enabled;
+      this.deps.postProcessingManager.setDofEnabled(!cur);
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-dof-autofocus-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getDofConfig().autoFocus;
+      this.deps.postProcessingManager.setDofAutoFocus(!cur);
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-dof-depth-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getDofConfig().debugView;
+      this.deps.postProcessingManager.setDofDebugView(cur === 'depth' ? 'final' : 'depth');
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-dof-focusplane-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getDofConfig().debugView;
+      this.deps.postProcessingManager.setDofDebugView(
+        cur === 'focus-plane' ? 'final' : 'focus-plane',
+      );
+      this.syncDofControlsFromState();
+    });
+
+    const dofTargetSel = this.root.querySelector<HTMLSelectElement>('#dbg-dof-target-select')!;
+    dofTargetSel.addEventListener('change', () => {
+      this.deps.postProcessingManager.setDofAutoFocus(true);
+      this.deps.postProcessingManager.setDofFocusTarget(dofTargetSel.value, false);
+      this.syncDofControlsFromState();
+    });
+
+    this.bindSlider('dbg-dof-focus-dist', 3, (v) => {
+      this.deps.postProcessingManager.setDofManualFocusDistance(v);
+      this.syncDofControlsFromState();
+    });
+    this.bindSlider('dbg-dof-fstop', 1, (v) => this.deps.postProcessingManager.setDofFStop(v));
+    this.bindSlider('dbg-dof-maxblur', 1, (v) =>
+      this.deps.postProcessingManager.setDofMaxBlurPx(v),
+    );
+    this.bindSlider('dbg-dof-fgscale', 2, (v) =>
+      this.deps.postProcessingManager.setDofForegroundScale(v),
+    );
+    this.bindSlider('dbg-dof-bgscale', 2, (v) =>
+      this.deps.postProcessingManager.setDofBackgroundScale(v),
+    );
+
+    this.root.querySelector('#dbg-dof-reset-4c-btn')!.addEventListener('click', () => {
+      this.deps.postProcessingManager.resetPostProcessing('web04c-baseline');
+      this.syncAoControlsFromState();
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-dof-reset-4d-btn')!.addEventListener('click', () => {
+      this.deps.postProcessingManager.resetPostProcessing('web04d-candidate');
+      this.syncAoControlsFromState();
+      this.syncDofControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-post-export-btn')!.addEventListener('click', async () => {
+      const json = JSON.stringify(this.deps.postProcessingManager.exportConfig(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+      } catch {
+        // Ignore clipboard errors in headless/unfocused contexts
+      }
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'web04d-postprocessing-config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      console.info('[WEB04D Exported Postprocessing Config]', json);
+    });
+
+    // Ambient Occlusion & Contact Shadows controls
+    const aoPresetSel = this.root.querySelector<HTMLSelectElement>('#dbg-ao-preset-select')!;
+    aoPresetSel.addEventListener('change', () => {
+      this.deps.postProcessingManager.applyPreset(aoPresetSel.value as AoPresetId);
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-toggle-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getConfig().enabled;
+      this.deps.postProcessingManager.setEnabled(!cur);
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-halfres-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getConfig().halfResolution;
+      this.deps.postProcessingManager.setHalfResolution(!cur);
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-contact-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getConfig().contactShadowsEnabled;
+      this.deps.postProcessingManager.setContactShadowsEnabled(!cur);
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-only-btn')!.addEventListener('click', () => {
+      const cur = this.deps.postProcessingManager.getConfig().debugView;
+      this.deps.postProcessingManager.setDebugView(cur === 'ao-only' ? 'final' : 'ao-only');
+      this.syncAoControlsFromState();
+    });
+
+    this.bindSlider('dbg-ao-intensity', 2, (v) => this.deps.postProcessingManager.setIntensity(v));
+    this.bindSlider('dbg-ao-radius', 2, (v) => this.deps.postProcessingManager.setRadius(v));
+    this.bindSlider('dbg-ao-falloff', 2, (v) =>
+      this.deps.postProcessingManager.setDistanceFallOff(v),
+    );
+    this.bindSlider('dbg-ao-contact-str', 2, (v) =>
+      this.deps.postProcessingManager.setContactStrength(v),
+    );
+
+    const aoSamplesSel = this.root.querySelector<HTMLSelectElement>('#dbg-ao-samples')!;
+    aoSamplesSel.addEventListener('change', () => {
+      this.deps.postProcessingManager.setSamples(
+        parseInt(aoSamplesSel.value, 10) as AoSamplingQuality,
+      );
+    });
+
+    this.root.querySelector('#dbg-ao-reset-4b-btn')!.addEventListener('click', () => {
+      this.deps.postProcessingManager.applyPreset('web04b-baseline');
+      this.deps.postProcessingManager.setDebugView('final');
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-reset-4c-btn')!.addEventListener('click', () => {
+      this.deps.postProcessingManager.applyPreset('web04c-candidate');
+      this.deps.postProcessingManager.setDebugView('final');
+      this.syncAoControlsFromState();
+    });
+
+    this.root.querySelector('#dbg-ao-export-btn')!.addEventListener('click', async () => {
+      const json = JSON.stringify(this.deps.postProcessingManager.exportConfig(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+      } catch {
+        // Ignore clipboard errors in unfocused/headless contexts
+      }
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'web04c-ao-config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      console.info('[WEB04C Exported AO Config]', json);
+    });
+
+    // Presets, reset & export
+    const presetSelect = this.root.querySelector<HTMLSelectElement>('#dbg-preset-select')!;
+    presetSelect.addEventListener('change', () => {
+      this.deps.lightingManager.applyPreset(presetSelect.value as LightingPresetId);
+      this.syncControlsFromLightingState();
+    });
+
+    this.root.querySelector('#dbg-reset-web03-btn')!.addEventListener('click', () => {
+      this.deps.lightingManager.applyPreset('web03-baseline');
+      this.syncControlsFromLightingState();
+    });
+
+    this.root.querySelector('#dbg-reset-web04a-btn')!.addEventListener('click', () => {
+      this.deps.lightingManager.applyPreset('web04a-candidate');
+      this.syncControlsFromLightingState();
+    });
+
+    this.root.querySelector('#dbg-export-lighting-btn')!.addEventListener('click', async () => {
+      const json = JSON.stringify(this.deps.lightingManager.exportConfig(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        this.elExportStatus.textContent = 'Exported lighting JSON copied to clipboard & logged.';
+      } catch {
+        this.elExportStatus.textContent = 'Exported lighting JSON logged to DevTools console.';
+      }
+      // Trigger file download as well for easy saving
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'web04a-lighting-config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      console.info('[WEB04A Exported Lighting Config]', json);
     });
 
     // Quality presets
@@ -287,6 +769,8 @@ export class DebugPanel {
         const tier = btn.dataset.tier as QualityTier;
         this.deps.qualityManager.setTier(tier);
         tierButtons.forEach((b) => b.classList.toggle('btn--active', b === btn));
+        this.syncAoControlsFromState();
+        this.syncDofControlsFromState();
         this.refreshSelectedMaterial();
       });
     });
@@ -304,6 +788,7 @@ export class DebugPanel {
       this.deps.rendererManager.setAspectLock16x9(next);
       const { aspect } = this.deps.rendererManager.resize();
       this.deps.cameraManager.updateAspect(aspect);
+      this.deps.postProcessingManager.resize();
       syncAspectBtn();
     });
 
@@ -328,14 +813,25 @@ export class DebugPanel {
     // Lighting & exposure sliders
     this.bindSlider('dbg-exposure', 2, (v) => this.deps.rendererManager.setExposure(v));
     this.bindSlider('dbg-env-int', 2, (v) => this.deps.lightingManager.setEnvironmentIntensity(v));
-    this.bindSlider('dbg-sun-int', 2, (v) => this.deps.lightingManager.setSunIntensity(v));
-    this.bindSlider('dbg-ambient-int', 2, (v) => this.deps.lightingManager.setAmbientFillIntensity(v));
+    this.bindSlider('dbg-sun-int', 1, (v) => this.deps.lightingManager.setSunIntensity(v));
+    this.bindSlider('dbg-wb-int', 1, (v) => this.deps.lightingManager.setWindowBounceIntensity(v));
+    this.bindSlider('dbg-ambient-int', 3, (v) =>
+      this.deps.lightingManager.setAmbientFillIntensity(v),
+    );
     this.bindSlider('dbg-front-int', 2, (v) => this.deps.lightingManager.setFrontFillIntensity(v));
+    this.bindSlider('dbg-desk-bounce-int', 2, (v) =>
+      this.deps.lightingManager.setDeskBounceIntensity(v),
+    );
     this.bindSlider('dbg-lamp-int', 1, (v) => this.deps.lightingManager.setDeskLampIntensity(v));
+    this.bindSlider('dbg-mini-lamp-int', 2, (v) =>
+      this.deps.lightingManager.setPegboardLampIntensity(v),
+    );
 
-    const sunColorInput = this.root.querySelector<HTMLInputElement>('#dbg-sun-color')!;
-    sunColorInput.addEventListener('input', () => {
-      this.deps.lightingManager.setSunColor(sunColorInput.value);
+    this.root.querySelector<HTMLInputElement>('#dbg-sun-color')!.addEventListener('input', (e) => {
+      this.deps.lightingManager.setSunColor((e.target as HTMLInputElement).value);
+    });
+    this.root.querySelector<HTMLInputElement>('#dbg-wb-color')!.addEventListener('input', (e) => {
+      this.deps.lightingManager.setWindowBounceColor((e.target as HTMLInputElement).value);
     });
 
     // Monitor light bar toggle
@@ -348,7 +844,7 @@ export class DebugPanel {
       this.refreshSelectedMaterial();
     });
 
-    // Shadows & mask
+    // Shadows, filtering & window mask diagnostics
     const shadowsBtn = this.root.querySelector<HTMLButtonElement>('#dbg-shadows-btn')!;
     shadowsBtn.addEventListener('click', () => {
       const next = !this.deps.lightingManager.getState().shadowsEnabled;
@@ -365,14 +861,40 @@ export class DebugPanel {
       maskBtn.classList.toggle('btn--active', next);
     });
 
+    const maskVisBtn = this.root.querySelector<HTMLButtonElement>('#dbg-mask-vis-btn')!;
+    maskVisBtn.addEventListener('click', () => {
+      const next = !this.deps.lightingManager.getState().windowMaskDiagnosticVisible;
+      this.deps.lightingManager.setWindowMaskDiagnosticVisible(next);
+      maskVisBtn.textContent = `Mask Wireframe: ${next ? 'ON' : 'OFF'}`;
+      maskVisBtn.classList.toggle('btn--active', next);
+    });
+
+    this.root
+      .querySelector<HTMLSelectElement>('#dbg-shadow-filter')!
+      .addEventListener('change', (e) => {
+        this.deps.lightingManager.setShadowFilterMode(
+          (e.target as HTMLSelectElement).value as ShadowFilterMode,
+        );
+      });
+
     this.bindSlider('dbg-shadow-bias', 5, (v) => this.deps.lightingManager.setSunShadowBias(v));
     this.bindSlider('dbg-shadow-nbias', 3, (v) =>
       this.deps.lightingManager.setSunShadowNormalBias(v),
     );
     this.bindSlider('dbg-shadow-rad', 1, (v) => this.deps.lightingManager.setSunShadowRadius(v));
-    this.bindSlider('dbg-uw-atten', 2, (v) =>
-      this.deps.lightingManager.setUpperWallAttenuation(v),
+    this.bindSlider('dbg-wb-rad', 1, (v) =>
+      this.deps.lightingManager.setWindowBounceShadowRadius(v),
     );
+    this.bindSlider('dbg-lamp-rad', 1, (v) =>
+      this.deps.lightingManager.setDeskLampShadowRadius(v),
+    );
+    this.bindSlider('dbg-uw-sun-atten', 2, (v) =>
+      this.deps.lightingManager.setUpperWallAttenuation(v, undefined),
+    );
+    this.bindSlider('dbg-uw-bounce-atten', 2, (v) => {
+      const curSun = this.deps.lightingManager.getState().upperWallSunAttenuation;
+      this.deps.lightingManager.setUpperWallAttenuation(curSun, v);
+    });
 
     // Object movement testing
     const objSelect = this.root.querySelector<HTMLSelectElement>('#dbg-obj-select')!;
@@ -434,9 +956,82 @@ export class DebugPanel {
       this.elObjStatus.textContent = 'All 70 controllers restored to exact resting snapshot.';
     });
 
-    // Material inspection
+    // Material refinement presets, live per-material sliders, reset & export
+    const matPresetSelect = this.root.querySelector<HTMLSelectElement>('#dbg-mat-preset-select')!;
+    matPresetSelect.value = this.deps.materialManager.getActiveMaterialPreset();
+    matPresetSelect.addEventListener('change', () => {
+      const id = matPresetSelect.value as MaterialPresetId;
+      if (id in MATERIAL_PRESET_BATCHES) {
+        this.deps.materialManager.applyMaterialPreset(id);
+        this.refreshSelectedMaterial();
+      }
+    });
+
+    this.root.querySelector('#dbg-mat-reset-4a-btn')!.addEventListener('click', () => {
+      this.deps.materialManager.applyMaterialPreset('web04a-baseline');
+      matPresetSelect.value = 'web04a-baseline';
+      this.refreshSelectedMaterial();
+    });
+
+    this.root.querySelector('#dbg-mat-reset-4b-btn')!.addEventListener('click', () => {
+      this.deps.materialManager.applyMaterialPreset('web04b-candidate');
+      matPresetSelect.value = 'web04b-candidate';
+      this.refreshSelectedMaterial();
+    });
+
+    this.root.querySelector('#dbg-mat-export-btn')!.addEventListener('click', async () => {
+      const json = JSON.stringify(this.deps.materialManager.exportMaterialOverrides(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+      } catch {
+        // Clipboard unavailable in headless/unfocused context
+      }
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'web04b-material-overrides.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      console.info('[WEB04B Exported Material Overrides]', json);
+    });
+
     const matSelect = this.root.querySelector<HTMLSelectElement>('#dbg-mat-select')!;
     matSelect.addEventListener('change', () => {
+      this.updateMaterialReadout(matSelect.value);
+    });
+
+    this.bindSlider('dbg-mat-rough', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { roughness: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-metal', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { metalness: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-env', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { envMapIntensity: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-norm', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { normalScale: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-emissive', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { emissiveIntensity: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-coat', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { clearcoat: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+    this.bindSlider('dbg-mat-sheen', 2, (v) => {
+      this.deps.materialManager.updateMaterialProperty(matSelect.value, { sheen: v });
+      this.updateMaterialReadout(matSelect.value, false);
+    });
+
+    this.root.querySelector('#dbg-mat-reset-one-btn')!.addEventListener('click', () => {
+      this.deps.materialManager.resetMaterialToBaseline(matSelect.value);
       this.updateMaterialReadout(matSelect.value);
     });
 
@@ -469,21 +1064,27 @@ export class DebugPanel {
     }
   }
 
-  private updateMaterialReadout(name: string): void {
+  private updateMaterialReadout(name: string, syncSliders = true): void {
     const info = this.deps.materialManager.inspectMaterial(name);
     if (!info) {
       this.elMatReadout.textContent = 'No material selected.';
       return;
     }
+    if (syncSliders) {
+      this.setSliderDisplay('dbg-mat-rough', info.roughness ?? 0.5, 2);
+      this.setSliderDisplay('dbg-mat-metal', info.metalness ?? 0, 2);
+      this.setSliderDisplay('dbg-mat-env', info.envMapIntensity ?? 1.0, 2);
+      this.setSliderDisplay('dbg-mat-norm', info.normalScale ?? 1.0, 2);
+      this.setSliderDisplay('dbg-mat-emissive', info.emissiveIntensity ?? 0, 2);
+      this.setSliderDisplay('dbg-mat-coat', info.clearcoat ?? 0, 2);
+      this.setSliderDisplay('dbg-mat-sheen', info.sheen ?? 0, 2);
+    }
     this.elMatReadout.textContent = [
-      `Type: ${info.type} (${info.meshCount} mesh${info.meshCount === 1 ? '' : 'es'})`,
-      `Roughness: ${info.roughness ?? 'n/a'} | Metalness: ${info.metalness ?? 'n/a'}`,
-      `Transmission: ${info.transmission ?? 'n/a'} | Opacity: ${info.opacity} (transparent=${info.transparent})`,
-      `envMapIntensity: ${info.envMapIntensity ?? 'n/a'}`,
+      `Type: ${info.type} (${info.meshCount} mesh${info.meshCount === 1 ? '' : 'es'}) | Override: ${info.hasActiveOverride ? 'WEB04B' : 'Baseline'}`,
+      `Roughness: ${info.roughness ?? 'n/a'} | Metalness: ${info.metalness ?? 'n/a'} | Specular: ${info.specularIntensity ?? 'n/a'}`,
+      `Normal: ${info.normalScale ?? 'n/a'} | Coat: ${info.clearcoat ?? 'n/a'} (r=${info.clearcoatRoughness ?? 'n/a'}) | Sheen: ${info.sheen ?? 'n/a'}`,
+      `Transmission: ${info.transmission ?? 'n/a'} | Opacity: ${info.opacity} | envMap: ${info.envMapIntensity ?? 'n/a'}`,
       `Emissive: ${info.emissiveHex ?? 'n/a'} × ${info.emissiveIntensity ?? 'n/a'} | emissiveMap=${info.hasEmissiveMap}`,
-      info.isTransmissiveSpec
-        ? `Glass Mode: ${info.usingLightweightGlass ? 'Lightweight alpha-specular' : 'Physical transmission'}`
-        : 'Glass Mode: Standard opaque/PBR',
     ].join('\n');
   }
 
@@ -491,13 +1092,23 @@ export class DebugPanel {
     const update = () => {
       const m = this.deps.performanceMonitor.getMetrics();
       this.elFps.textContent = m.fps > 0 ? `${m.fps.toFixed(1)}` : '--';
-      this.elFrameTime.textContent = m.frameTimeMs > 0 ? `${m.frameTimeMs.toFixed(2)} ms` : '--';
+      this.elFrameTime.textContent = m.frameTimeMs > 0 ? `${m.frameTimeMs.toFixed(2)}ms` : '--';
+      this.elGpuTime.textContent =
+        m.gpuFrameTimeMs !== null ? `${m.gpuFrameTimeMs.toFixed(2)}ms` : 'n/a';
       this.elDrawCalls.textContent = `${m.drawCalls}`;
       this.elTriangles.textContent = m.triangles.toLocaleString();
       this.elTextures.textContent = `${m.gpuTextureCount} / ${m.sceneTextureCount}`;
       this.elLoadTime.textContent = `${Math.round(m.assetLoadMs.totalMs)} ms`;
       this.elControllers.textContent = `${m.controllerCount}/70`;
       this.elResolution.textContent = `${m.resolutionWidth}×${m.resolutionHeight} (${m.pixelRatio}×)`;
+      const focusSnap = this.deps.postProcessingManager.getFocusSnapshot();
+      const dofCfg = this.deps.postProcessingManager.getDofConfig();
+      if (this.elFocusReadout) {
+        this.elFocusReadout.textContent = `Optical focus: ${focusSnap.smoothedFocusDepthM.toFixed(4)}m (raw ${focusSnap.opticalAxisFocusDepthM.toFixed(4)}m | eucl ${focusSnap.euclideanDistanceM.toFixed(4)}m | ${focusSnap.autoFocus ? 'AUTO' : 'MANUAL'})`;
+      }
+      if (dofCfg.autoFocus) {
+        this.setSliderDisplay('dbg-dof-focus-dist', focusSnap.smoothedFocusDepthM, 3);
+      }
     };
     update();
     this.telemetryTimer = window.setInterval(update, 400);

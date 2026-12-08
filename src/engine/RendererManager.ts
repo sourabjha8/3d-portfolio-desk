@@ -1,5 +1,11 @@
 import * as THREE from 'three';
-import { INITIAL_RENDER_CONFIG, QUALITY_PRESETS, type QualityTier } from '../config/sceneConfig';
+import {
+  ACTIVE_DEFAULT_PRESET_ID,
+  LIGHTING_PRESETS,
+  QUALITY_PRESETS,
+  type QualityTier,
+  type ShadowFilterMode,
+} from '../config/sceneConfig';
 
 export interface RendererMetrics {
   width: number;
@@ -9,6 +15,7 @@ export interface RendererMetrics {
   drawingBufferHeight: number;
   maxAnisotropy: number;
   rendererLabel: string;
+  shadowFilterMode: ShadowFilterMode;
 }
 
 export class RendererManager {
@@ -18,7 +25,8 @@ export class RendererManager {
 
   private pixelRatioCap: number = QUALITY_PRESETS.high.pixelRatioCap;
   private lock16x9 = false;
-  private exposure: number = INITIAL_RENDER_CONFIG.exposure;
+  private exposure: number = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].exposure;
+  private shadowFilterMode: ShadowFilterMode = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].shadowFilter;
 
   constructor(canvas: HTMLCanvasElement, stageEl: HTMLElement) {
     this.canvas = canvas;
@@ -39,6 +47,8 @@ export class RendererManager {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = true;
+    // Manual per-frame reset so multi-pass EffectComposer telemetry reports true total draw calls
+    this.renderer.info.autoReset = false;
 
     this.resize();
   }
@@ -84,6 +94,30 @@ export class RendererManager {
 
   public getExposure(): number {
     return this.exposure;
+  }
+
+  public setShadowFilterMode(mode: ShadowFilterMode, scene?: THREE.Scene): void {
+    if (this.shadowFilterMode === mode) return;
+    this.shadowFilterMode = mode;
+    this.renderer.shadowMap.type =
+      mode === 'vsm' ? THREE.VSMShadowMap : THREE.PCFShadowMap;
+    this.renderer.shadowMap.needsUpdate = true;
+
+    // Trigger shader recompile on materials when shadow map type switches
+    if (scene) {
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            if (m) m.needsUpdate = true;
+          });
+        }
+      });
+    }
+  }
+
+  public getShadowFilterMode(): ShadowFilterMode {
+    return this.shadowFilterMode;
   }
 
   public setPixelRatioCap(cap: number): void {
@@ -136,6 +170,7 @@ export class RendererManager {
       drawingBufferHeight: Math.round(drawingSize.y),
       maxAnisotropy: this.renderer.capabilities.getMaxAnisotropy(),
       rendererLabel,
+      shadowFilterMode: this.shadowFilterMode,
     };
   }
 
