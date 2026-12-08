@@ -1,0 +1,468 @@
+{
+  "warmupMethod": "32 rAFs after preset/motion changes; >=4 seconds and >=90 measured intervals",
+  "renderer": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1,
+    "drawingBufferWidth": 1920,
+    "drawingBufferHeight": 1080,
+    "maxAnisotropy": 16,
+    "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "shadowFilterMode": "pcf"
+  },
+  "camera": {
+    "cameraName": "Camera_R04C_A_|_Reference_Match",
+    "positionThreeJs": [
+      -0.525422,
+      0.835136,
+      1.20041
+    ],
+    "quaternionXyzw": [
+      0.08312,
+      -0.255986,
+      0.022098,
+      0.962847
+    ],
+    "vfovDeg16x9": 41.284046,
+    "near": 0.025,
+    "far": 30,
+    "maxPositionDeltaM": 0,
+    "maxQuaternionDelta": 0.000001,
+    "matchedApprovedSpec": true
+  },
+  "quality": "high",
+  "focus": {
+    "autoFocus": true,
+    "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+    "targetResolved": true,
+    "targetWorldPosition": [
+      -0.12,
+      1.025,
+      0.174
+    ],
+    "opticalAxisFocusDepthM": 1.10861,
+    "euclideanDistanceM": 1.119791,
+    "smoothedFocusDepthM": 1.10861,
+    "manualFocusDistanceM": 1.10861,
+    "prefersReducedMotion": false
+  },
+  "loading": {
+    "coldBrowserCache": {
+      "wallMs": 1786,
+      "assetLoadMs": {
+        "meshoptReadyMs": 6.4,
+        "workspaceFetchMs": 331.2,
+        "workspaceParseAndTranscodeMs": 420.5,
+        "workspaceGlbMs": 751.7,
+        "environmentFetchMs": 80.2,
+        "environmentPmremMs": 169.3,
+        "environmentExrMs": 249.5,
+        "shadowMaskGlbMs": 38,
+        "attenuationMaskMs": 18,
+        "firstFrameCompileMs": 688.5,
+        "totalMs": 758.2
+      },
+      "resources": [
+        {
+          "name": "/models/workspace.glb",
+          "durationMs": 302.80000001192093,
+          "transferBytes": 16587952,
+          "bodyBytes": 16587652,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/workspace-golden-hour.exr",
+          "durationMs": 65.59999996423721,
+          "transferBytes": 5877004,
+          "bodyBytes": 5876704,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/window-shadow-mask.glb",
+          "durationMs": 5.5,
+          "transferBytes": 3268,
+          "bodyBytes": 2968,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/upper-wall-attenuation-mask.png",
+          "durationMs": 7.199999988079071,
+          "transferBytes": 13088,
+          "bodyBytes": 12788,
+          "responseStatus": 200
+        },
+        {
+          "name": "/decoders/basis/basis_transcoder.wasm",
+          "durationMs": 6.600000023841858,
+          "transferBytes": 527633,
+          "bodyBytes": 527333,
+          "responseStatus": 200
+        }
+      ]
+    },
+    "warmBrowserCache": {
+      "wallMs": 8755,
+      "assetLoadMs": {
+        "meshoptReadyMs": 2.5,
+        "workspaceFetchMs": 104.1,
+        "workspaceParseAndTranscodeMs": 487.8,
+        "workspaceGlbMs": 592,
+        "environmentFetchMs": 191.9,
+        "environmentPmremMs": 163.8,
+        "environmentExrMs": 355.7,
+        "shadowMaskGlbMs": 178.3,
+        "attenuationMaskMs": 29.3,
+        "firstFrameCompileMs": 7950.6,
+        "totalMs": 594.6
+      },
+      "resources": [
+        {
+          "name": "/models/workspace.glb",
+          "durationMs": 52.799999952316284,
+          "transferBytes": 300,
+          "bodyBytes": 16587652,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/workspace-golden-hour.exr",
+          "durationMs": 175.19999998807907,
+          "transferBytes": 300,
+          "bodyBytes": 5876704,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/window-shadow-mask.glb",
+          "durationMs": 4.699999988079071,
+          "transferBytes": 300,
+          "bodyBytes": 2968,
+          "responseStatus": 200
+        },
+        {
+          "name": "/environment/upper-wall-attenuation-mask.png",
+          "durationMs": 6.600000023841858,
+          "transferBytes": 300,
+          "bodyBytes": 0,
+          "responseStatus": 200
+        },
+        {
+          "name": "/decoders/basis/basis_transcoder.wasm",
+          "durationMs": 4.699999988079071,
+          "transferBytes": 300,
+          "bodyBytes": 527333,
+          "responseStatus": 200
+        }
+      ]
+    }
+  },
+  "aa": {
+    "canvasContextAntialias": true,
+    "maxSamples": 8,
+    "halfFloatSampleCounts": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "readSamples": 4,
+    "writeSamples": 4
+  },
+  "rendering": [
+    {
+      "label": "WEB04D A",
+      "moving": false,
+      "frames": 305,
+      "fps": 76.26,
+      "medianFrameMs": 12.8,
+      "p95FrameMs": 25.7,
+      "gpuFrameMs": 13.06,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04E C",
+      "moving": false,
+      "frames": 304,
+      "fps": 75.88,
+      "medianFrameMs": 11.8,
+      "p95FrameMs": 25.6,
+      "gpuFrameMs": 13.09,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0.3,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04E C · edge AA off",
+      "moving": false,
+      "frames": 304,
+      "fps": 75.9,
+      "medianFrameMs": 13.7,
+      "p95FrameMs": 25.9,
+      "gpuFrameMs": 13.12,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04E C · 8× MSAA, edge AA off",
+      "moving": false,
+      "frames": 285,
+      "fps": 71.34,
+      "medianFrameMs": 9.9,
+      "p95FrameMs": 26,
+      "gpuFrameMs": 13.98,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 8,
+      "edgeStrength": 0,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04E C (repeat)",
+      "moving": false,
+      "frames": 303,
+      "fps": 75.35,
+      "medianFrameMs": 15,
+      "p95FrameMs": 25.6,
+      "gpuFrameMs": 13.17,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0.3,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04D A (repeat)",
+      "moving": false,
+      "frames": 302,
+      "fps": 75.44,
+      "medianFrameMs": 10.3,
+      "p95FrameMs": 25.7,
+      "gpuFrameMs": 13.21,
+      "gpuTimerSupported": true,
+      "calls": [
+        2067,
+        2067
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0,
+      "rawFocusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 1.9653292904209252e-7,
+      "maxFocusStepM": 0
+    },
+    {
+      "label": "WEB04E C",
+      "moving": true,
+      "frames": 285,
+      "fps": 71.27,
+      "medianFrameMs": 10.9,
+      "p95FrameMs": 26.3,
+      "gpuFrameMs": 13.57,
+      "gpuTimerSupported": true,
+      "calls": [
+        2033,
+        2120
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0.3,
+      "rawFocusRangeM": [
+        1.01201,
+        1.108608
+      ],
+      "maxFocusProjectionErrorM": 4.99007509091598e-7,
+      "maxFocusStepM": 0.011439999999999895
+    },
+    {
+      "label": "WEB04D A",
+      "moving": true,
+      "frames": 293,
+      "fps": 73.18,
+      "medianFrameMs": 13,
+      "p95FrameMs": 27.1,
+      "gpuFrameMs": 13.55,
+      "gpuTimerSupported": true,
+      "calls": [
+        2033,
+        2120
+      ],
+      "resolution": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "tier": "high",
+      "msaa": 4,
+      "edgeStrength": 0,
+      "rawFocusRangeM": [
+        1.012016,
+        1.10861
+      ],
+      "maxFocusProjectionErrorM": 5.004612315673285e-7,
+      "maxFocusStepM": 0.0021860000000000213
+    }
+  ],
+  "restoration": {
+    "cameraDelta": 0,
+    "controllerDelta": 0,
+    "controllers": 70
+  },
+  "ui": {
+    "panel": "WEB04E Development Panel",
+    "resetD": {
+      "presetId": "web04d-baseline",
+      "gradeEnabled": false,
+      "contrast": 0,
+      "saturation": 1,
+      "warmth": 0,
+      "shadows": 0,
+      "highlights": 0,
+      "msaaSamples": 4,
+      "edgeStrength": 0,
+      "activeMsaaSamples": 4,
+      "activeEdgeStrength": 0,
+      "foreground": 1.7
+    },
+    "resetE": {
+      "presetId": "web04e-final",
+      "gradeEnabled": true,
+      "contrast": 0.34,
+      "saturation": 1.12,
+      "warmth": 0.025,
+      "shadows": -0.035,
+      "highlights": -0.018,
+      "msaaSamples": 4,
+      "edgeStrength": 0.3,
+      "activeMsaaSamples": 4,
+      "activeEdgeStrength": 0.3,
+      "foreground": 1.44
+    },
+    "contrast": 0.25,
+    "msaa": 2,
+    "medium": {
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.25,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "dof": false
+    },
+    "low": {
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.25,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 0,
+        "activeEdgeStrength": 0
+      },
+      "dof": false
+    }
+  },
+  "exportVerified": true,
+  "errors": [],
+  "notes": []
+}

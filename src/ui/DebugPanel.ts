@@ -19,6 +19,7 @@ import {
   type QualityTier,
   type ShadowFilterMode,
 } from '../config/sceneConfig';
+import { VISUAL_PRESETS, type HdrMsaaSamples, type VisualPresetId } from '../config/visualConfig';
 import type { CameraManager } from '../engine/CameraManager';
 import type { LightingManager } from '../engine/LightingManager';
 import type { MaterialManager } from '../engine/MaterialManager';
@@ -27,6 +28,15 @@ import type { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import type { PostProcessingManager } from '../engine/PostProcessingManager';
 import type { QualityManager } from '../engine/QualityManager';
 import type { RendererManager } from '../engine/RendererManager';
+
+const VISUAL_SLIDERS = [
+  { key: 'contrast', label: 'Midtone Contrast', min: -0.3, max: 0.8 },
+  { key: 'saturation', label: 'Saturation', min: 0.7, max: 1.35 },
+  { key: 'warmth', label: 'Cool / Warm Balance', min: -0.2, max: 0.2 },
+  { key: 'shadows', label: 'Shadow Lift', min: -0.25, max: 0.25 },
+  { key: 'highlights', label: 'Highlight Lift', min: -0.25, max: 0.25 },
+  { key: 'edgeStrength', label: 'Edge AA Strength', min: 0, max: 0.5 },
+] as const;
 
 export interface DebugPanelDeps {
   rootEl: HTMLElement;
@@ -87,6 +97,7 @@ export class DebugPanel {
     const lightState = this.deps.lightingManager.getState();
     const aoState = this.deps.postProcessingManager.getConfig();
     const dofState = this.deps.postProcessingManager.getDofConfig();
+    const visual = this.deps.postProcessingManager.getVisualConfig();
     const focusSnap = this.deps.postProcessingManager.getFocusSnapshot();
     const matNames = this.deps.materialManager.getInspectableMaterialNames();
     const camVer = this.deps.cameraManager.verification;
@@ -100,7 +111,7 @@ export class DebugPanel {
       <div class="debug-header">
         <div class="debug-brand">
           <span class="debug-dot"></span>
-          <span>WEB04D DOF &amp; Post Dev Panel</span>
+          <span>WEB04E Development Panel</span>
         </div>
         <button id="dbg-collapse-btn" class="btn btn--small" type="button">
           ${this.collapsed ? 'Expand' : 'Collapse'}
@@ -152,6 +163,34 @@ export class DebugPanel {
         </details>
 
         <details class="debug-section" open>
+          <summary>Final Color Grade &amp; Anti-aliasing</summary>
+          <div class="debug-section-content">
+            <label for="dbg-visual-preset" class="control-label">Visual Preset</label>
+            <select id="dbg-visual-preset">
+              ${Object.entries(VISUAL_PRESETS).map(([id, preset]) =>
+                `<option value="${id}">${this.escapeHtml(preset.label)}</option>`,
+              ).join('')}
+            </select>
+            <button id="dbg-grade-toggle" class="btn btn--small" type="button" aria-pressed="${visual.gradeEnabled}">Color Grade</button>
+            ${VISUAL_SLIDERS.map(({ key, label, min, max }) =>
+              this.sliderHtml(`dbg-visual-${key}`, label, visual[key], min, max, 0.005),
+            ).join('')}
+            <label for="dbg-visual-msaa" class="control-label">HDR MSAA</label>
+            <select id="dbg-visual-msaa">
+              <option value="4">4× MSAA</option>
+              <option value="2">2× MSAA</option>
+              <option value="0">Off</option>
+            </select>
+            <div id="dbg-visual-aa-state" class="telemetry-note"></div>
+            <div class="btn-row">
+              <button id="dbg-visual-reset-4d" class="btn btn--small" type="button">Reset WEB04D</button>
+              <button id="dbg-visual-reset-4e" class="btn btn--small" type="button">Reset WEB04E</button>
+              <button id="dbg-post-export-btn" class="btn btn--small" type="button">Export Visual JSON</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="debug-section">
           <summary>Depth of Field &amp; Dynamic Focus</summary>
           <div class="debug-section-content">
             <select id="dbg-dof-preset-select">
@@ -180,12 +219,11 @@ export class DebugPanel {
             ${this.sliderHtml('dbg-dof-focus-dist', 'Focus Distance (m)', focusSnap.smoothedFocusDepthM, 0.25, 4.0, 0.005)}
             ${this.sliderHtml('dbg-dof-fstop', 'Aperture (f-stop)', dofState.fStop, 1.4, 16.0, 0.1)}
             ${this.sliderHtml('dbg-dof-maxblur', 'Max Blur (px)', dofState.maxBlurPx, 0, 14, 0.2)}
-            ${this.sliderHtml('dbg-dof-fgscale', 'Foreground Blur', dofState.foregroundBlurScale, 0, 2.0, 0.05)}
+            ${this.sliderHtml('dbg-dof-fgscale', 'Foreground Blur', dofState.foregroundBlurScale, 0, 2.0, 0.01)}
             ${this.sliderHtml('dbg-dof-bgscale', 'Background Blur', dofState.backgroundBlurScale, 0, 2.0, 0.05)}
             <div class="btn-row">
               <button id="dbg-dof-reset-4c-btn" class="btn btn--small" type="button">Reset WEB04C</button>
-              <button id="dbg-dof-reset-4d-btn" class="btn btn--small btn--active" type="button">Reset WEB04D</button>
-              <button id="dbg-post-export-btn" class="btn btn--small" type="button">Export Post JSON</button>
+              <button id="dbg-dof-reset-4d-btn" class="btn btn--small" type="button">Reset WEB04D Focus</button>
             </div>
             <div id="dbg-focus-readout" class="telemetry-note">
               Optical focus: ${focusSnap.opticalAxisFocusDepthM.toFixed(4)}m (eucl ${focusSnap.euclideanDistanceM.toFixed(4)}m)
@@ -397,6 +435,7 @@ export class DebugPanel {
     this.elFocusReadout = this.root.querySelector('#dbg-focus-readout')!;
 
     this.bindEvents();
+    this.syncVisualControlsFromState();
     this.updateMaterialReadout(matNames[0] ?? '');
   }
 
@@ -515,6 +554,7 @@ export class DebugPanel {
     this.setSliderDisplay('dbg-ao-radius', ao.radius, 2);
     this.setSliderDisplay('dbg-ao-falloff', ao.distanceFallOff, 2);
     this.setSliderDisplay('dbg-ao-contact-str', ao.contactStrength, 2);
+    this.syncVisualAAStatus();
   }
 
   private syncDofControlsFromState(): void {
@@ -555,6 +595,25 @@ export class DebugPanel {
     this.setSliderDisplay('dbg-dof-maxblur', dof.maxBlurPx, 1);
     this.setSliderDisplay('dbg-dof-fgscale', dof.foregroundBlurScale, 2);
     this.setSliderDisplay('dbg-dof-bgscale', dof.backgroundBlurScale, 2);
+    this.syncVisualAAStatus();
+  }
+
+  private syncVisualAAStatus(): void {
+    const state = this.deps.postProcessingManager.getVisualConfig();
+    this.root.querySelector('#dbg-visual-aa-state')!.textContent =
+      `HDR MSAA ${state.activeMsaaSamples ? `${state.activeMsaaSamples}×` : 'off'} · Edge AA ${state.activeEdgeStrength ? state.activeEdgeStrength.toFixed(2) : 'off'}`;
+  }
+
+  private syncVisualControlsFromState(): void {
+    const state = this.deps.postProcessingManager.getVisualConfig();
+    this.root.querySelector<HTMLSelectElement>('#dbg-visual-preset')!.value = state.presetId;
+    this.root.querySelector<HTMLSelectElement>('#dbg-visual-msaa')!.value = String(state.msaaSamples);
+    const toggle = this.root.querySelector<HTMLButtonElement>('#dbg-grade-toggle')!;
+    toggle.setAttribute('aria-pressed', String(state.gradeEnabled));
+    toggle.classList.toggle('btn--active', state.gradeEnabled);
+    toggle.textContent = `Color Grade ${state.gradeEnabled ? 'On' : 'Off'}`;
+    for (const { key } of VISUAL_SLIDERS) this.setSliderDisplay(`dbg-visual-${key}`, state[key], 3);
+    this.syncVisualAAStatus();
   }
 
   private bindEvents(): void {
@@ -564,6 +623,37 @@ export class DebugPanel {
       this.root.classList.toggle('collapsed', this.collapsed);
       collapseBtn.textContent = this.collapsed ? 'Expand' : 'Collapse';
     });
+
+    const post = this.deps.postProcessingManager;
+    const visualPreset = this.root.querySelector<HTMLSelectElement>('#dbg-visual-preset')!;
+    visualPreset.addEventListener('change', () => {
+      post.applyVisualPreset(visualPreset.value as VisualPresetId);
+      this.syncVisualControlsFromState();
+      this.syncDofControlsFromState();
+    });
+    this.root.querySelector('#dbg-grade-toggle')!.addEventListener('click', () => {
+      post.updateVisualConfig({ gradeEnabled: !post.getVisualConfig().gradeEnabled });
+      this.syncVisualControlsFromState();
+    });
+    for (const { key } of VISUAL_SLIDERS) {
+      this.bindSlider(`dbg-visual-${key}`, 3, value => {
+        post.updateVisualConfig({ [key]: value });
+        if (key === 'edgeStrength') this.syncVisualAAStatus();
+      });
+    }
+    const msaa = this.root.querySelector<HTMLSelectElement>('#dbg-visual-msaa')!;
+    msaa.addEventListener('change', () => {
+      post.updateVisualConfig({ msaaSamples: Number(msaa.value) as HdrMsaaSamples });
+      this.syncVisualAAStatus();
+    });
+    const resetVisual = (preset: VisualPresetId) => {
+      post.resetVisualPreset(preset);
+      this.syncVisualControlsFromState();
+      this.syncAoControlsFromState();
+      this.syncDofControlsFromState();
+    };
+    this.root.querySelector('#dbg-visual-reset-4d')!.addEventListener('click', () => resetVisual('web04d-baseline'));
+    this.root.querySelector('#dbg-visual-reset-4e')!.addEventListener('click', () => resetVisual('web04e-final'));
 
     // Depth of Field & Dynamic Focus controls (WEB04D)
     const dofPresetSel = this.root.querySelector<HTMLSelectElement>('#dbg-dof-preset-select')!;
@@ -633,7 +723,13 @@ export class DebugPanel {
     });
 
     this.root.querySelector('#dbg-post-export-btn')!.addEventListener('click', async () => {
-      const json = JSON.stringify(this.deps.postProcessingManager.exportConfig(), null, 2);
+      const json = JSON.stringify({
+        ...post.exportConfig(),
+        camera: this.deps.cameraManager.verification,
+        renderer: this.deps.rendererManager.getMetrics(),
+        lighting: this.deps.lightingManager.getState(),
+        materials: this.deps.materialManager.exportMaterialOverrides(),
+      }, null, 2);
       try {
         await navigator.clipboard.writeText(json);
       } catch {
@@ -643,10 +739,9 @@ export class DebugPanel {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'web04d-postprocessing-config.json';
+      a.download = 'web04e-visual-config.json';
       a.click();
       URL.revokeObjectURL(url);
-      console.info('[WEB04D Exported Postprocessing Config]', json);
     });
 
     // Ambient Occlusion & Contact Shadows controls

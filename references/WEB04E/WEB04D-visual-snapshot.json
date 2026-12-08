@@ -1,0 +1,754 @@
+{
+  "wallMs": 68788,
+  "camera": {
+    "cameraName": "Camera_R04C_A_|_Reference_Match",
+    "positionThreeJs": [
+      -0.525422,
+      0.835136,
+      1.20041
+    ],
+    "quaternionXyzw": [
+      0.08312,
+      -0.255986,
+      0.022098,
+      0.962847
+    ],
+    "vfovDeg16x9": 41.284046,
+    "near": 0.025,
+    "far": 30,
+    "maxPositionDeltaM": 0,
+    "maxQuaternionDelta": 0.000001,
+    "matchedApprovedSpec": true
+  },
+  "registry": {
+    "expectedControllers": 70,
+    "foundControllers": 70,
+    "missingControllers": [],
+    "quantizedMeshNodesDetected": 34,
+    "quantizedNodesExcludedFromControllers": true,
+    "totalSceneNodes": 556,
+    "registeredKeyNodes": 96
+  },
+  "tapestry": {
+    "foundTapestryMesh": true,
+    "hasPinWeightAttribute": true,
+    "isNormalizedAccessor": true,
+    "vertexCount": 2714,
+    "pinnedVertexCount": 44,
+    "normalizedMin": 0,
+    "normalizedMax": 1,
+    "doubleSided": true,
+    "sheenWeightApplied": 0.14
+  },
+  "materials": {
+    "totalUniqueMaterials": 213,
+    "totalUniqueTextures": 128,
+    "ultrawideDisplayAccessible": true,
+    "laptopDisplayAccessible": true,
+    "lightBarDiffuserAccessible": true,
+    "deskLampDiffuserAccessible": true
+  },
+  "lighting": {
+    "presetId": "web04a-candidate",
+    "exposure": 0.83,
+    "environmentIntensity": 0.27,
+    "shadowFilterMode": "pcf",
+    "sunIntensity": 8.8,
+    "sunColor": "#ffd6b0",
+    "windowBounceEnabled": true,
+    "windowBounceIntensity": 7.4,
+    "windowBounceColor": "#ffe0be",
+    "windowBounceShadowRadius": 5.8,
+    "ambientFillIntensity": 0.055,
+    "frontFillIntensity": 0.82,
+    "deskBounceIntensity": 1.15,
+    "deskLampIntensity": 7.4,
+    "deskLampShadowRadius": 4.8,
+    "pegboardLampIntensity": 0.3,
+    "monitorLightBarOn": false,
+    "monitorLightBarIntensity": 4.5,
+    "shadowsEnabled": true,
+    "sunShadowBias": -0.00024,
+    "sunShadowNormalBias": 0.011,
+    "sunShadowRadius": 2.3,
+    "windowMaskEnabled": true,
+    "windowMaskDiagnosticVisible": false,
+    "upperWallSunAttenuation": 1,
+    "upperWallBounceAttenuation": 0.65
+  },
+  "ao": {
+    "presetId": "web04c-candidate",
+    "debugView": "final",
+    "enabled": true,
+    "intensity": 0.72,
+    "radius": 0.18,
+    "distanceExponent": 1.35,
+    "thickness": 0.88,
+    "distanceFallOff": 0.92,
+    "samples": 16,
+    "halfResolution": false,
+    "denoiseSamples": 12,
+    "denoiseRadius": 4,
+    "contactShadowsEnabled": true,
+    "contactStrength": 0.62,
+    "contactRadius": 0.032,
+    "contactThickness": 0.046,
+    "directLightProtection": 0.5
+  },
+  "dof": {
+    "presetId": "web04d-candidate",
+    "fStop": 4,
+    "maxBlurPx": 7.5,
+    "foregroundBlurScale": 1.7,
+    "backgroundBlurScale": 1.45,
+    "focusDeadzoneM": 0.075,
+    "samples": 24,
+    "enabled": true,
+    "focalLengthMm": 26.877253,
+    "autoFocus": true,
+    "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+    "manualFocusDistanceM": 1.10861,
+    "focusSmoothRate": 8,
+    "debugView": "final"
+  },
+  "focus": {
+    "autoFocus": true,
+    "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+    "targetResolved": true,
+    "targetWorldPosition": [
+      -0.12,
+      1.025,
+      0.174
+    ],
+    "opticalAxisFocusDepthM": 1.10861,
+    "euclideanDistanceM": 1.119791,
+    "smoothedFocusDepthM": 1.10861,
+    "manualFocusDistanceM": 1.10861,
+    "prefersReducedMotion": false
+  },
+  "qualityTier": "high",
+  "renderer": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1,
+    "drawingBufferWidth": 1920,
+    "drawingBufferHeight": 1080,
+    "maxAnisotropy": 16,
+    "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "shadowFilterMode": "pcf"
+  },
+  "performance": {
+    "fps": 11.2,
+    "frameTimeMs": 89.65,
+    "gpuFrameTimeMs": 44.7,
+    "gpuTimerSupported": true,
+    "drawCalls": 2067,
+    "triangles": 1510391,
+    "gpuTextureCount": 135,
+    "gpuGeometryCount": 306,
+    "sceneTextureCount": 128,
+    "assetLoadMs": {
+      "meshoptReadyMs": 10.7,
+      "workspaceFetchMs": 6914.2,
+      "workspaceParseAndTranscodeMs": 3124.9,
+      "workspaceGlbMs": 10039.2,
+      "environmentFetchMs": 2926.3,
+      "environmentPmremMs": 1912.5,
+      "environmentExrMs": 4838.8,
+      "shadowMaskGlbMs": 304.1,
+      "attenuationMaskMs": 300.7,
+      "firstFrameCompileMs": 50135,
+      "totalMs": 10055.2
+    },
+    "controllerCount": 70,
+    "resolutionWidth": 1920,
+    "resolutionHeight": 1080,
+    "pixelRatio": 1
+  },
+  "futureSequences": [
+    {
+      "id": "sequence-01-intro-camera",
+      "implemented": false
+    },
+    {
+      "id": "sequence-02-hero-rest-typography",
+      "implemented": false
+    },
+    {
+      "id": "sequence-03-scroll-dispersal",
+      "implemented": false
+    },
+    {
+      "id": "sequence-04-monitor-closeup",
+      "implemented": false
+    },
+    {
+      "id": "sequence-05-lightbar-about",
+      "implemented": false
+    },
+    {
+      "id": "sequence-06-projects-transition",
+      "implemented": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "/models/workspace.glb",
+      "durationMs": 6788.100000023842,
+      "transferBytes": 16587952,
+      "bodyBytes": 16587652,
+      "responseStatus": 200
+    },
+    {
+      "name": "/environment/workspace-golden-hour.exr",
+      "durationMs": 2889.300000011921,
+      "transferBytes": 5877004,
+      "bodyBytes": 5876704,
+      "responseStatus": 200
+    },
+    {
+      "name": "/environment/window-shadow-mask.glb",
+      "durationMs": 264,
+      "transferBytes": 3268,
+      "bodyBytes": 2968,
+      "responseStatus": 200
+    },
+    {
+      "name": "/environment/upper-wall-attenuation-mask.png",
+      "durationMs": 288.30000001192093,
+      "transferBytes": 13088,
+      "bodyBytes": 12788,
+      "responseStatus": 200
+    },
+    {
+      "name": "/decoders/basis/basis_transcoder.wasm",
+      "durationMs": 239,
+      "transferBytes": 527633,
+      "bodyBytes": 527333,
+      "responseStatus": 200
+    }
+  ],
+  "config": {
+    "schema_version": "1.1",
+    "phase": "WEB04D",
+    "exported_at": "2026-12-08T11:14:32.808Z",
+    "qualityTier": "high",
+    "postprocessing": {
+      "hdrRenderTarget": "WebGLRenderTarget(HalfFloatType, samples=4)",
+      "order": [
+        "RenderPass",
+        "WorkspaceGTAOPass",
+        "WorkspaceDOFPass",
+        "OutputPass"
+      ],
+      "toneMapping": "OutputPass -> THREE.AgXToneMapping (single pass)",
+      "outputColorSpace": "THREE.SRGBColorSpace",
+      "exposure": 0.83,
+      "depthSource": "GTAO opaque perspective depth; transparent shells use the opaque scene behind them"
+    },
+    "ao": {
+      "presetId": "web04c-candidate",
+      "enabled": true,
+      "intensity": 0.72,
+      "radius": 0.18,
+      "distanceExponent": 1.35,
+      "thickness": 0.88,
+      "distanceFallOff": 0.92,
+      "samples": 16,
+      "halfResolution": false,
+      "denoiseSamples": 12,
+      "denoiseRadius": 4,
+      "directLightProtection": 0.5,
+      "contactShadowsEnabled": true,
+      "contactStrength": 0.62,
+      "contactRadius": 0.032,
+      "contactThickness": 0.046
+    },
+    "depthOfField": {
+      "presetId": "web04d-candidate",
+      "enabled": true,
+      "fStop": 4,
+      "focalLengthMm": 26.877253,
+      "effectiveSensorHeightMm": 20.25,
+      "maxBlurPx": 7.5,
+      "foregroundBlurScale": 1.7,
+      "backgroundBlurScale": 1.45,
+      "focusDeadzoneM": 0.075,
+      "samples": 24,
+      "focusSmoothRate": 8,
+      "debugView": "final",
+      "focus": {
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "targetResolved": true,
+        "targetWorldPosition": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "opticalAxisFocusDepthM": 1.10861,
+        "euclideanDistanceM": 1.119791,
+        "smoothedFocusDepthM": 1.10861,
+        "manualFocusDistanceM": 1.10861,
+        "prefersReducedMotion": false
+      }
+    }
+  },
+  "material": {
+    "schema_version": "1.0",
+    "phase": "WEB04B",
+    "exported_at": "2026-12-08T11:14:32.813Z",
+    "active_preset": "web04d-candidate",
+    "override_count": 72,
+    "overrides": {
+      "Keyboard | Warm off-white PBT": {
+        "roughness": 0.56,
+        "normalScale": 0.22,
+        "specularIntensity": 0.38,
+        "envMapIntensity": 0.82
+      },
+      "Keyboard | Lavender PBT": {
+        "colorMultiplyHex": "#e2d4ec",
+        "roughness": 0.54,
+        "normalScale": 0.22,
+        "specularIntensity": 0.38,
+        "envMapIntensity": 0.66
+      },
+      "Keyboard | Deep-violet PBT": {
+        "colorMultiplyHex": "#dec8ec",
+        "roughness": 0.5,
+        "normalScale": 0.22,
+        "specularIntensity": 0.4,
+        "envMapIntensity": 0.68
+      },
+      "Keyboard | Satin violet chassis": {
+        "colorMultiplyHex": "#d4bee2",
+        "roughness": 0.48,
+        "clearcoat": 0.06,
+        "clearcoatRoughness": 0.36,
+        "specularIntensity": 0.44,
+        "envMapIntensity": 0.7
+      },
+      "Keyboard | Anodized switch plate": {
+        "roughness": 0.52,
+        "metalness": 0.22,
+        "envMapIntensity": 0.5
+      },
+      "Keyboard | Plum chassis seam": {
+        "roughness": 0.6,
+        "envMapIntensity": 0.45
+      },
+      "Keyboard | Plum legends": {
+        "roughness": 0.72,
+        "envMapIntensity": 0.45
+      },
+      "Keyboard | Warm white legends": {
+        "roughness": 0.68,
+        "envMapIntensity": 0.62
+      },
+      "Mouse | Matte charcoal polymer": {
+        "roughness": 0.5,
+        "normalScale": 0.22,
+        "clearcoat": 0.04,
+        "clearcoatRoughness": 0.4,
+        "specularIntensity": 0.54,
+        "envMapIntensity": 0.92
+      },
+      "Mouse | Satin graphite controls": {
+        "roughness": 0.34,
+        "envMapIntensity": 0.95
+      },
+      "Mouse | Lower graphite frame": {
+        "roughness": 0.48,
+        "envMapIntensity": 0.65
+      },
+      "Desk | Natural oiled oak": {
+        "colorMultiplyHex": "#dbc5af",
+        "roughness": 0.82,
+        "normalScale": 0.6,
+        "clearcoat": 0.16,
+        "clearcoatRoughness": 0.35,
+        "specularIntensity": 0.54,
+        "envMapIntensity": 1,
+        "textureAnisotropy": 16
+      },
+      "Desk Mat | Matte self-healing green surface": {
+        "colorMultiplyHex": "#a4b2a5",
+        "roughness": 0.84,
+        "normalScale": 0.16,
+        "specularIntensity": 0.28,
+        "envMapIntensity": 0.42,
+        "textureAnisotropy": 16
+      },
+      "Desk Mat | Dark green PVC edge": {
+        "colorMultiplyHex": "#b2beb3",
+        "roughness": 0.74,
+        "envMapIntensity": 0.45
+      },
+      "Display | Ultrawide Monitor Content": {
+        "colorMultiplyHex": "#000000",
+        "emissiveIntensity": 0.9,
+        "roughness": 0.26,
+        "clearcoat": 0.02,
+        "clearcoatRoughness": 0.28,
+        "specularIntensity": 0.06,
+        "envMapIntensity": 0.06,
+        "textureAnisotropy": 16
+      },
+      "Display | Laptop Content": {
+        "colorMultiplyHex": "#000000",
+        "emissiveIntensity": 0.92,
+        "roughness": 0.26,
+        "clearcoat": 0.04,
+        "clearcoatRoughness": 0.26,
+        "specularIntensity": 0.12,
+        "envMapIntensity": 0.12,
+        "textureAnisotropy": 16
+      },
+      "Mat_0": {
+        "roughness": 0.54,
+        "specularIntensity": 0.34,
+        "envMapIntensity": 0.62
+      },
+      "Mat_7": {
+        "roughness": 0.54,
+        "specularIntensity": 0.34,
+        "envMapIntensity": 0.62
+      },
+      "Mat_8": {
+        "roughness": 0.54,
+        "specularIntensity": 0.34,
+        "envMapIntensity": 0.62
+      },
+      "Mat_1": {
+        "roughness": 0.72,
+        "specularIntensity": 0.3,
+        "envMapIntensity": 0.55
+      },
+      "Mat_2": {
+        "roughness": 0.72,
+        "specularIntensity": 0.3,
+        "envMapIntensity": 0.55
+      },
+      "Mat_3": {
+        "roughness": 0.72,
+        "specularIntensity": 0.3,
+        "envMapIntensity": 0.55
+      },
+      "Mat_6": {
+        "roughness": 0.72,
+        "specularIntensity": 0.3,
+        "envMapIntensity": 0.55
+      },
+      "Mat_12": {
+        "roughness": 0.72,
+        "specularIntensity": 0.3,
+        "envMapIntensity": 0.55
+      },
+      "Mat_4": {
+        "roughness": 0.86,
+        "specularIntensity": 0.24,
+        "envMapIntensity": 0.45
+      },
+      "Mat_5": {
+        "roughness": 0.86,
+        "specularIntensity": 0.24,
+        "envMapIntensity": 0.45
+      },
+      "Mat_9": {
+        "roughness": 0.86,
+        "specularIntensity": 0.24,
+        "envMapIntensity": 0.45
+      },
+      "Mat_10": {
+        "roughness": 0.86,
+        "specularIntensity": 0.24,
+        "envMapIntensity": 0.45
+      },
+      "Mat_11": {
+        "roughness": 0.86,
+        "specularIntensity": 0.24,
+        "envMapIntensity": 0.45
+      },
+      "material.001": {
+        "roughness": 0.44,
+        "specularIntensity": 0.55,
+        "envMapIntensity": 0.95
+      },
+      "Goku | Black round display base": {
+        "roughness": 0.26,
+        "clearcoat": 0.18,
+        "clearcoatRoughness": 0.24,
+        "envMapIntensity": 1
+      },
+      "Yellow supercar | Paint_Silver": {
+        "roughness": 0.2,
+        "metalness": 0.28,
+        "clearcoat": 0.65,
+        "clearcoatRoughness": 0.06,
+        "envMapIntensity": 1.95
+      },
+      "Yellow supercar | Carbon": {
+        "roughness": 0.32,
+        "metalness": 0.18,
+        "normalScale": 0.42,
+        "clearcoat": 0.65,
+        "clearcoatRoughness": 0.14,
+        "envMapIntensity": 1
+      },
+      "Yellow supercar | Glass": {
+        "roughness": 0.07,
+        "metalness": 0.1,
+        "envMapIntensity": 1.25
+      },
+      "Yellow supercar | Wheel_Metal_Atlas": {
+        "envMapIntensity": 1.75
+      },
+      "Yellow supercar | Wheel_FR_Tire_Atlas": {
+        "roughness": 0.92,
+        "normalScale": 0.5,
+        "envMapIntensity": 0.45
+      },
+      "Yellow supercar | Wheel_RR_Tire_Atlas": {
+        "roughness": 0.92,
+        "normalScale": 0.5,
+        "envMapIntensity": 0.45
+      },
+      "Yellow supercar | Opaque_Atlas": {
+        "normalScale": 0.5,
+        "envMapIntensity": 0.9,
+        "textureAnisotropy": 16
+      },
+      "Cased sports car | Paint_Racing_Blue": {
+        "roughness": 0.2,
+        "metalness": 0.16,
+        "clearcoat": 0.6,
+        "clearcoatRoughness": 0.07,
+        "envMapIntensity": 1.75
+      },
+      "Cased sports car | Carbon": {
+        "roughness": 0.32,
+        "normalScale": 0.42,
+        "clearcoat": 0.65,
+        "clearcoatRoughness": 0.14,
+        "envMapIntensity": 1
+      },
+      "Cased sports car | Wheel_Metal_Atlas": {
+        "envMapIntensity": 1.7
+      },
+      "Vintage racer | paint": {
+        "roughness": 0.2,
+        "metalness": 0.16,
+        "clearcoat": 0.6,
+        "clearcoatRoughness": 0.07,
+        "envMapIntensity": 1.75
+      },
+      "Vintage racer | accent": {
+        "roughness": 0.24,
+        "clearcoat": 0.48,
+        "clearcoatRoughness": 0.08,
+        "envMapIntensity": 1.4
+      },
+      "Vintage racer | alloy": {
+        "roughness": 0.24,
+        "metalness": 0.82,
+        "envMapIntensity": 1.6
+      },
+      "Vintage racer | rubber": {
+        "roughness": 0.92,
+        "envMapIntensity": 0.4
+      },
+      "Light bar | Brushed warm aluminum": {
+        "roughness": 0.76,
+        "metalness": 0.9,
+        "anisotropy": 0.52,
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.22,
+        "envMapIntensity": 1.55
+      },
+      "Desk lamp | Matte black coated aluminum": {
+        "roughness": 0.34,
+        "metalness": 0.62,
+        "normalScale": 0.3,
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.22,
+        "envMapIntensity": 1.3
+      },
+      "Desk lamp | Graphite stem and fittings": {
+        "roughness": 0.3,
+        "metalness": 0.72,
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.2,
+        "envMapIntensity": 1.3
+      },
+      "Laptop | Bead-blasted graphite aluminum": {
+        "roughness": 0.36,
+        "metalness": 0.76,
+        "normalScale": 0.25,
+        "clearcoat": 0.06,
+        "clearcoatRoughness": 0.28,
+        "envMapIntensity": 1.45
+      },
+      "Laptop | Machined aluminum edge": {
+        "roughness": 0.22,
+        "metalness": 0.84,
+        "envMapIntensity": 1.55
+      },
+      "Astronaut | Polished gold visor": {
+        "roughness": 0.15,
+        "metalness": 0.9,
+        "envMapIntensity": 1.85
+      },
+      "Shelf helmet | Smoky olive enamel": {
+        "metalness": 0.46,
+        "clearcoat": 0.44,
+        "clearcoatRoughness": 0.09,
+        "envMapIntensity": 1.65
+      },
+      "Shelf helmet | Smoke-tinted visor": {
+        "roughness": 0.16,
+        "metalness": 0.64,
+        "clearcoat": 0.46,
+        "clearcoatRoughness": 0.08,
+        "envMapIntensity": 1.7
+      },
+      "Shelf charm | Deep red lacquer": {
+        "roughness": 0.3,
+        "metalness": 0.36,
+        "clearcoat": 0.44,
+        "clearcoatRoughness": 0.09,
+        "envMapIntensity": 1.45
+      },
+      "Over-ear | Brushed aluminium slider": {
+        "roughness": 0.32,
+        "normalScale": 0.35,
+        "anisotropy": 0.3,
+        "envMapIntensity": 1.4
+      },
+      "Over-ear | Protein leather over memory foam": {
+        "roughness": 0.56,
+        "normalScale": 0.55,
+        "sheen": 0.14,
+        "sheenRoughness": 0.62,
+        "envMapIntensity": 0.75
+      },
+      "Pegboard | Exposed birch core": {
+        "colorMultiplyHex": "#30251c",
+        "roughness": 0.96,
+        "normalScale": 0.28,
+        "specularIntensity": 0.08,
+        "envMapIntensity": 0.12
+      },
+      "Pegboard | Warm laminated birch": {
+        "colorMultiplyHex": "#f2eae2",
+        "normalScale": 0.55,
+        "specularIntensity": 0.46,
+        "envMapIntensity": 0.72,
+        "textureAnisotropy": 16
+      },
+      "Pegboard | Recess and fastener slots": {
+        "roughness": 0.84,
+        "envMapIntensity": 0.22
+      },
+      "Pegboard accessories | Dark coated steel": {
+        "roughness": 0.42,
+        "metalness": 0.45,
+        "envMapIntensity": 1
+      },
+      "Trailing plant | Dark waxy green": {
+        "clearcoat": 0.14,
+        "clearcoatRoughness": 0.24,
+        "sheen": 0.16,
+        "sheenRoughness": 0.64,
+        "normalScale": 0.65,
+        "envMapIntensity": 0.85
+      },
+      "Trailing plant | Deep mature green": {
+        "clearcoat": 0.14,
+        "clearcoatRoughness": 0.24,
+        "sheen": 0.16,
+        "sheenRoughness": 0.64,
+        "normalScale": 0.65,
+        "envMapIntensity": 0.85
+      },
+      "Trailing plant | Pale golden-green": {
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.26,
+        "sheen": 0.18,
+        "sheenRoughness": 0.62,
+        "normalScale": 0.65,
+        "envMapIntensity": 0.85
+      },
+      "Trailing plant | Tender lime growth": {
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.26,
+        "sheen": 0.18,
+        "sheenRoughness": 0.62,
+        "normalScale": 0.65,
+        "envMapIntensity": 0.85
+      },
+      "Trailing plant | Warm olive": {
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.25,
+        "sheen": 0.16,
+        "sheenRoughness": 0.64,
+        "normalScale": 0.65,
+        "envMapIntensity": 0.85
+      },
+      "Tapestry | Printed matte cotton": {
+        "normalScale": 0.58,
+        "sheen": 0.14,
+        "sheenRoughness": 0.74,
+        "specularIntensity": 0.38,
+        "envMapIntensity": 0.78,
+        "textureAnisotropy": 16
+      },
+      "Display case | Optically clear PMMA": {
+        "roughness": 0.014,
+        "clearcoat": 0.42,
+        "clearcoatRoughness": 0.02,
+        "envMapIntensity": 1.15
+      },
+      "Display case | Polished clear seams": {
+        "roughness": 0.03,
+        "clearcoat": 0.62,
+        "clearcoatRoughness": 0.025,
+        "envMapIntensity": 1.4
+      },
+      "TWS | Clear molded polycarbonate": {
+        "roughness": 0.065,
+        "clearcoat": 0.58,
+        "clearcoatRoughness": 0.03,
+        "envMapIntensity": 1.8
+      },
+      "TWS | Neutral smoked cap resin": {
+        "roughness": 0.075,
+        "clearcoat": 0.64,
+        "clearcoatRoughness": 0.03,
+        "envMapIntensity": 1.9
+      },
+      "TWS | Transparent stem polymer": {
+        "roughness": 0.065,
+        "clearcoat": 0.44,
+        "clearcoatRoughness": 0.035,
+        "envMapIntensity": 1.5
+      },
+      "Forest Guardian | Replaceable printed image": {
+        "specularIntensity": 0.08
+      }
+    }
+  },
+  "aa": {
+    "canvasContextAntialias": true,
+    "maxSamples": 8,
+    "halfFloatSampleCounts": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "readSamples": 4,
+    "writeSamples": 4
+  },
+  "restoreQuery": "?aspect=16x9&quality=high&visualPreset=web04d-baseline"
+}

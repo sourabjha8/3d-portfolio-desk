@@ -10,6 +10,7 @@ import {
   type LightingPresetId,
   type QualityTier,
 } from '../config/sceneConfig';
+import { VISUAL_PRESETS, type VisualPresetId } from '../config/visualConfig';
 import { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import { PostProcessingManager } from '../engine/PostProcessingManager';
 import { QualityManager } from '../engine/QualityManager';
@@ -130,6 +131,11 @@ export class WorkspaceApp {
         this.postProcessingManager,
         initialTier,
       );
+
+      const requestedVisualPreset = params.get('visualPreset') as VisualPresetId | null;
+      if (requestedVisualPreset && Object.hasOwn(VISUAL_PRESETS, requestedVisualPreset)) {
+        this.postProcessingManager.applyVisualPreset(requestedVisualPreset);
+      }
 
       // Optional AO / DOF preset overrides via URL query
       const requestedAoPreset = params.get('aoPreset') as AoPresetId | null;
@@ -265,6 +271,7 @@ export class WorkspaceApp {
       lighting: this.runtime.lightingManager.getState(),
       ao: this.postProcessingManager?.getConfig() ?? null,
       dof: this.postProcessingManager?.getDofConfig() ?? null,
+      visual: this.postProcessingManager?.getVisualConfig() ?? null,
       focus: this.postProcessingManager?.getFocusSnapshot() ?? null,
       qualityTier: this.qualityManager.getTier(),
       renderer: this.rendererManager.getMetrics(),

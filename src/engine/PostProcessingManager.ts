@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {
   ACTIVE_DEFAULT_AO_PRESET,
@@ -20,17 +19,16 @@ import {
   type DofPresetId,
 } from '../config/dofConfig';
 import type { QualityTier } from '../config/sceneConfig';
+import { DEFAULT_VISUAL_PRESET, VISUAL_PRESETS, type VisualConfig, type VisualPresetId } from '../config/visualConfig';
 import { FocusController, type FocusStateSnapshot } from './FocusController';
 import type { ObjectRegistry } from './ObjectRegistry';
 import { WorkspaceDOFPass } from './WorkspaceDOFPass';
 import { WorkspaceGTAOPass } from './WorkspaceGTAOPass';
+import { WorkspaceOutputPass } from './WorkspaceOutputPass';
 
 /**
- * Maintainable postprocessing pipeline manager.
- * - Renders into a 16-bit HalfFloat linear HDR MSAA (4x) target so AgX tone mapping
- *   and sRGB output conversion are applied ONCE in OutputPass (zero double tone-mapping).
- * - Order: RenderPass -> WorkspaceGTAOPass -> WorkspaceDOFPass (reuses G-buffer depth) -> OutputPass.
- * - Bypasses straight to renderer.render() when both AO and DOF are disabled (Low tier).
+ * Composes GTAO and optical blur in linear HDR. The output pass performs edge
+ * antialiasing, AgX, the display-linear grade and the final sRGB transfer.
  */
 export class PostProcessingManager {
   private readonly renderer: THREE.WebGLRenderer;
@@ -39,13 +37,18 @@ export class PostProcessingManager {
   private readonly renderPass: RenderPass;
   private readonly gtaoPass: WorkspaceGTAOPass;
   private readonly dofPass: WorkspaceDOFPass;
-  private readonly outputPass: OutputPass;
+  private readonly outputPass: WorkspaceOutputPass;
+  private readonly supportedHdrSamples: number[];
 
   public readonly focusController: FocusController;
 
   private activeCamera: THREE.PerspectiveCamera;
   private aoConfig: AoConfig;
   private dofConfig: DofConfig;
+  private visualConfig: VisualConfig = {
+    presetId: DEFAULT_VISUAL_PRESET,
+    ...VISUAL_PRESETS[DEFAULT_VISUAL_PRESET].config,
+  };
   private qualityTier: QualityTier = 'high';
   private lastFrameTimeMs = 0;
 
@@ -59,6 +62,8 @@ export class PostProcessingManager {
     this.renderer = renderer;
     this.scene = scene;
     this.activeCamera = initialCamera;
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    this.supportedHdrSamples = Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES));
 
     const drawingSize = new THREE.Vector2();
     renderer.getDrawingBufferSize(drawingSize);
@@ -67,7 +72,7 @@ export class PostProcessingManager {
 
     const composerTarget = new THREE.WebGLRenderTarget(width, height, {
       type: THREE.HalfFloatType,
-      samples: 4,
+      samples: this.getActiveMsaaSamples(),
     });
 
     this.composer = new EffectComposer(renderer, composerTarget);
@@ -83,7 +88,7 @@ export class PostProcessingManager {
     this.dofPass = new WorkspaceDOFPass(this.gtaoPass.getSceneDepthTexture());
     this.composer.addPass(this.dofPass);
 
-    this.outputPass = new OutputPass();
+    this.outputPass = new WorkspaceOutputPass(this.gtaoPass.getSceneDepthTexture());
     this.composer.addPass(this.outputPass);
 
     this.focusController = new FocusController(workspaceRoot, registry);
@@ -97,7 +102,10 @@ export class PostProcessingManager {
     };
 
     // Initialize WEB04D DOF configuration
-    this.dofConfig = { ...DEFAULT_DOF_CONFIG };
+    this.dofConfig = {
+      ...DEFAULT_DOF_CONFIG,
+      foregroundBlurScale: VISUAL_PRESETS[DEFAULT_VISUAL_PRESET].foregroundBlurScale,
+    };
     this.focusController.snapToCurrentTarget(initialCamera);
 
     this.syncAoPassFromConfig();
@@ -135,8 +143,11 @@ export class PostProcessingManager {
       (!needsAo || this.aoConfig.debugView === 'final')
     );
 
-    // Zero-overhead bypass when neither AO nor DOF is active
-    if (!needsAo && !needsDof) {
+    const isDiagnostic = this.dofConfig.debugView !== 'final' || (needsAo && this.aoConfig.debugView !== 'final');
+    const displayGrade = this.visualConfig.gradeEnabled && !isDiagnostic;
+    const edgeStrength = this.getActiveEdgeStrength();
+
+    if (!needsAo && !needsDof && !displayGrade) {
       this.renderer.render(this.scene, camera);
       return;
     }
@@ -150,6 +161,7 @@ export class PostProcessingManager {
     if (needsDof) {
       this.dofPass.update(camera, focusDepthM, this.dofConfig);
     }
+    this.outputPass.update(camera, this.visualConfig, displayGrade, edgeStrength);
 
     this.composer.render();
   }
@@ -180,6 +192,51 @@ export class PostProcessingManager {
     this.dofConfig.enabled = dofTier.enabled && this.dofConfig.presetId !== 'web04c-baseline';
     this.dofConfig.samples = dofTier.samples;
     this.dofConfig.debugView = 'final';
+    this.syncMsaaSamples();
+  }
+
+  public applyVisualPreset(presetId: VisualPresetId): void {
+    const preset = VISUAL_PRESETS[presetId];
+    this.updateVisualConfig({ presetId, ...preset.config });
+    this.setDofForegroundScale(preset.foregroundBlurScale);
+  }
+
+  public resetVisualPreset(presetId: VisualPresetId): void {
+    this.resetPostProcessing('web04d-candidate');
+    this.applyVisualPreset(presetId);
+  }
+
+  public updateVisualConfig(values: Partial<VisualConfig>): void {
+    this.visualConfig = { ...this.visualConfig, ...values };
+    if (values.msaaSamples !== undefined) this.syncMsaaSamples();
+  }
+
+  public getVisualConfig() {
+    return {
+      ...this.visualConfig,
+      activeMsaaSamples: this.getActiveMsaaSamples(),
+      activeEdgeStrength: this.getActiveEdgeStrength(),
+    };
+  }
+
+  private getActiveMsaaSamples(): number {
+    if (this.qualityTier === 'low') return 0;
+    return Math.max(0, ...this.supportedHdrSamples.filter(count => count >= 2 && count <= this.visualConfig.msaaSamples));
+  }
+
+  private syncMsaaSamples(): void {
+    const samples = this.getActiveMsaaSamples();
+    for (const target of [this.composer.renderTarget1, this.composer.renderTarget2]) {
+      if (target.samples === samples) continue;
+      target.samples = samples;
+      target.dispose(); // Three.js allocates fresh color/depth attachments on the next render.
+    }
+  }
+
+  private getActiveEdgeStrength(): number {
+    return this.qualityTier === 'high' && this.aoConfig.enabled && !this.aoConfig.halfResolution &&
+      this.aoConfig.debugView === 'final' && this.dofConfig.debugView === 'final'
+      ? this.visualConfig.edgeStrength : 0;
   }
 
   public updateConfig(partial: Partial<AoConfig>): void {
@@ -319,18 +376,20 @@ export class PostProcessingManager {
     const focus = this.getFocusSnapshot();
 
     return {
-      schema_version: '1.1',
-      phase: 'WEB04D',
+      schema_version: '1.2',
+      phase: 'WEB04E',
       exported_at: new Date().toISOString(),
       qualityTier: this.qualityTier,
       postprocessing: {
-        hdrRenderTarget: 'WebGLRenderTarget(HalfFloatType, samples=4)',
-        order: ['RenderPass', 'WorkspaceGTAOPass', 'WorkspaceDOFPass', 'OutputPass'],
+        hdrRenderTarget: 'WebGLRenderTarget(HalfFloatType)',
+        order: ['RenderPass', 'WorkspaceGTAOPass', 'WorkspaceDOFPass', 'WorkspaceOutputPass'],
+        outputPassOrder: ['HDR edge AA', 'AgX tone mapping', 'display-linear grade', 'sRGB output transfer'],
         toneMapping: 'OutputPass -> THREE.AgXToneMapping (single pass)',
         outputColorSpace: 'THREE.SRGBColorSpace',
         exposure: this.renderer.toneMappingExposure,
         depthSource: 'GTAO opaque perspective depth; transparent shells use the opaque scene behind them',
       },
+      visual: this.getVisualConfig(),
       ao: {
         presetId: ao.presetId,
         enabled: ao.enabled,
