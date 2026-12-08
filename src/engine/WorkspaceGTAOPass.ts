@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { GTAOShader } from 'three/examples/jsm/shaders/GTAOShader.js';
+import type { PerformanceMonitor } from './PerformanceMonitor';
 
 /**
  * Custom linear-HDR luminance-aware + emissive-screen-safe AO composite shader.
@@ -41,7 +42,7 @@ const WORKSPACE_AO_COMPOSITE_SHADER = {
     void main() {
       vec4 sceneColor = texture2D( tScene, vUv );
       float macroAo = clamp( texture2D( tAo, vUv ).r, 0.0, 1.0 );
-      float contactAo = clamp( texture2D( tContact, vUv ).r, 0.0, 1.0 );
+      float contactAo = uContactEnabled > 0.5 ? clamp( texture2D( tContact, vUv ).r, 0.0, 1.0 ) : 1.0;
 
       // Screen mask = 0.0 on emissive monitor/laptop display panels, 1.0 everywhere else
       float nonScreenMask = texture2D( tScreenMask, vUv ).r;
@@ -79,7 +80,8 @@ const WORKSPACE_AO_COMPOSITE_SHADER = {
  */
 export class WorkspaceGTAOPass extends GTAOPass {
   private readonly excludedObjects: THREE.Object3D[] = [];
-  private readonly displayPanelMeshes: THREE.Mesh[] = [];
+  private readonly displayPanelMeshes: { source: THREE.Mesh; proxy: THREE.Mesh }[] = [];
+  private readonly displayMaskScene = new THREE.Scene();
   private readonly displayMaskMaterial: THREE.MeshBasicMaterial;
   private readonly screenMaskTarget: THREE.WebGLRenderTarget;
   private readonly contactRenderTarget: THREE.WebGLRenderTarget;
@@ -103,9 +105,6 @@ export class WorkspaceGTAOPass extends GTAOPass {
     this.fullHeight = height;
     this.normalMaterial.side = THREE.DoubleSide;
 
-    // Collect excluded objects (window shadow mask + transparent/transmissive glass) and display panels
-    this.collectSpecialSceneObjects(scene);
-
     // 1-byte screen mask target sharing the G-buffer depth texture so foreground occluders win depth test
     this.screenMaskTarget = new THREE.WebGLRenderTarget(width, height, {
       minFilter: THREE.LinearFilter,
@@ -125,6 +124,7 @@ export class WorkspaceGTAOPass extends GTAOPass {
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
     });
+    this.collectSpecialSceneObjects(scene);
 
     // Tight-radius dynamic contact shadow AO pass reusing the exact same depth/normal G-buffer
     this.contactRenderTarget = new THREE.WebGLRenderTarget(width, height, {
@@ -209,7 +209,10 @@ export class WorkspaceGTAOPass extends GTAOPass {
         }
         const isDisplay = mats.some((m) => m && displayMatNames.has(m.name));
         if (isDisplay) {
-          this.displayPanelMeshes.push(obj);
+          const proxy = new THREE.Mesh(obj.geometry, this.displayMaskMaterial);
+          proxy.matrixAutoUpdate = false;
+          this.displayMaskScene.add(proxy);
+          this.displayPanelMeshes.push({ source: obj, proxy });
         }
       }
     });
@@ -298,6 +301,9 @@ export class WorkspaceGTAOPass extends GTAOPass {
     renderer: THREE.WebGLRenderer,
     writeBuffer: THREE.WebGLRenderTarget,
     readBuffer: THREE.WebGLRenderTarget,
+    _deltaTime: number,
+    _maskActive: boolean,
+    monitor?: PerformanceMonitor,
   ): void {
     const cam = this.camera as THREE.PerspectiveCamera;
 
@@ -310,6 +316,7 @@ export class WorkspaceGTAOPass extends GTAOPass {
       obj.visible = false;
     }
 
+    monitor?.beginStage('Depth');
     renderer.shadowMap.autoUpdate = false;
     try {
       const normalRt = (this as unknown as { normalRenderTarget: THREE.WebGLRenderTarget })
@@ -322,7 +329,9 @@ export class WorkspaceGTAOPass extends GTAOPass {
       }
       renderer.shadowMap.autoUpdate = prevShadowAutoUpdate;
     }
+    monitor?.endStage('Depth');
 
+    monitor?.beginStage('AO');
     // 2. Main medium-scale GTAO pass
     this.gtaoMaterial.uniforms.cameraNear.value = cam.near;
     this.gtaoMaterial.uniforms.cameraFar.value = cam.far;
@@ -338,9 +347,11 @@ export class WorkspaceGTAOPass extends GTAOPass {
       cam.projectionMatrixInverse,
     );
     this._renderQuadPass(renderer, this.pdMaterial, this.pdRenderTarget, 0xffffff, 1.0);
+    monitor?.endStage('AO');
 
     // 4. Optional tight-radius Dynamic Micro-Contact AO pass (reuses exact G-buffer, 0 extra mesh draws)
     if (this.contactShadowsEnabled) {
+      monitor?.beginStage('Contact');
       this.contactMaterial.uniforms.cameraNear.value = cam.near;
       this.contactMaterial.uniforms.cameraFar.value = cam.far;
       this.contactMaterial.uniforms.cameraProjectionMatrix.value.copy(cam.projectionMatrix);
@@ -355,6 +366,7 @@ export class WorkspaceGTAOPass extends GTAOPass {
         0xffffff,
         1.0,
       );
+      monitor?.endStage('Contact');
     }
 
     // 5. Luminance-aware + emissive-screen-safe linear HDR composite
@@ -365,11 +377,13 @@ export class WorkspaceGTAOPass extends GTAOPass {
       : this.pdRenderTarget.texture;
     this.compositeMaterial.uniforms.tScreenMask.value = this.screenMaskTarget.texture;
 
+    monitor?.beginStage('AO composite');
     this._renderQuadPass(
       renderer,
       this.compositeMaterial,
       this.renderToScreen ? null : writeBuffer,
     );
+    monitor?.endStage('AO composite');
   }
 
   private _renderGBufferPass(
@@ -411,17 +425,15 @@ export class WorkspaceGTAOPass extends GTAOPass {
     // Clear ONLY color (keep the G-buffer depth intact so foreground occluders win depth test!)
     renderer.clear(true, false, false);
 
-    const tempScene = new THREE.Scene();
-    for (const panelMesh of this.displayPanelMeshes) {
-      const proxy = new THREE.Mesh(panelMesh.geometry, this.displayMaskMaterial);
-      proxy.matrixAutoUpdate = false;
-      panelMesh.updateWorldMatrix(true, false);
-      proxy.matrix.copy(panelMesh.matrixWorld);
-      proxy.matrixWorld.copy(panelMesh.matrixWorld);
-      tempScene.add(proxy);
+    for (const { source, proxy } of this.displayPanelMeshes) {
+      source.updateWorldMatrix(true, false);
+      proxy.matrix.copy(source.matrixWorld);
+      proxy.matrixWorldNeedsUpdate = true;
+      proxy.visible = source.visible;
+      for (let parent = source.parent; parent && proxy.visible; parent = parent.parent) proxy.visible = parent.visible;
     }
 
-    renderer.render(tempScene, this.camera);
+    renderer.render(this.displayMaskScene, this.camera);
 
     renderer.autoClear = autoClear;
     renderer.setClearColor(clearColor, clearAlpha);

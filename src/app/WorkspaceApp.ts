@@ -1,3 +1,4 @@
+import { Mesh } from 'three';
 import { AnimationDirector } from '../animations/AnimationDirector';
 import { AO_PRESETS, type AoPresetId } from '../config/aoConfig';
 import { DOF_PRESETS, type DofPresetId } from '../config/dofConfig';
@@ -7,6 +8,7 @@ import {
 } from '../config/materialOverrides';
 import {
   LIGHTING_PRESETS,
+  QUALITY_PRESETS,
   type LightingPresetId,
   type QualityTier,
 } from '../config/sceneConfig';
@@ -14,8 +16,11 @@ import { VISUAL_PRESETS, type VisualPresetId } from '../config/visualConfig';
 import { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import { PostProcessingManager } from '../engine/PostProcessingManager';
 import { QualityManager } from '../engine/QualityManager';
+import { measureRendering, type RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
 import { RendererManager } from '../engine/RendererManager';
+import { RigidMeshInstances } from '../engine/RigidMeshInstances';
 import { SceneLoader, type LoadedWorkspaceRuntime } from '../engine/SceneLoader';
+import { ShadowCache } from '../engine/ShadowCache';
 import { DebugPanel } from '../ui/DebugPanel';
 import { OverlayUI } from '../ui/OverlayUI';
 
@@ -29,6 +34,7 @@ export interface WorkspaceAppDebugHandle {
   setQuality: (tier: QualityTier) => void;
   setAspectLock16x9: (locked: boolean) => void;
   getDiagnostics: () => Record<string, unknown>;
+  runBenchmark: (moving: boolean) => Promise<RenderingBenchmarkResult>;
 }
 
 declare global {
@@ -47,6 +53,10 @@ export class WorkspaceApp {
   private performanceMonitor: PerformanceMonitor | null = null;
   private animationDirector: AnimationDirector | null = null;
   private debugPanel: DebugPanel | null = null;
+  private readonly shadowCache = new ShadowCache();
+  private benchmark: AbortController | null = null;
+  private uniqueSceneTriangles = 0;
+  private instances: RigidMeshInstances | null = null;
 
   private rafId: number | null = null;
   private readonly handleResizeBound: () => void;
@@ -57,17 +67,7 @@ export class WorkspaceApp {
   }
 
   public async start(): Promise<void> {
-    // 1. Graceful WebGL fallback check before initializing Three.js
-    const webglCheck = RendererManager.checkWebGLSupport();
-    if (!webglCheck.supported) {
-      this.overlayUI.showError(
-        'WebGL Not Supported',
-        webglCheck.reason ??
-          'This interactive 3D workspace requires WebGL, which is unavailable on this device or browser.',
-      );
-      return;
-    }
-
+    const startTime = performance.now();
     const canvas = document.getElementById('workspace-canvas') as HTMLCanvasElement | null;
     const stageEl = document.getElementById('canvas-stage');
     const debugRoot = document.getElementById('debug-panel-root');
@@ -83,9 +83,11 @@ export class WorkspaceApp {
     try {
       this.overlayUI.updateProgress(0.02, 'Initializing WebGL2 renderer…');
       this.rendererManager = new RendererManager(canvas, stageEl);
+      canvas.addEventListener('webglcontextlost', this.handleContextLost);
 
       // Optional 16:9 exact composition lock via URL query (?aspect=16x9)
       const params = new URLSearchParams(window.location.search);
+      const debug = import.meta.env.DEV || params.get('debug') === '1';
       if (params.get('aspect') === '16x9') {
         this.rendererManager.setAspectLock16x9(true);
       }
@@ -97,13 +99,17 @@ export class WorkspaceApp {
           this.overlayUI.updateProgress(progress, stage);
         },
       );
+      const countedGeometry = new Set<number>();
+      this.runtime.workspaceRoot.traverse(object => {
+        if (!(object instanceof Mesh) || countedGeometry.has(object.geometry.id)) return;
+        countedGeometry.add(object.geometry.id);
+        this.uniqueSceneTriangles += Math.floor((object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3);
+      });
 
       // Determine initial quality tier (URL override supported for validation)
-      const requestedTier = params.get('quality');
+      const requestedTier = params.get('quality') === 'medium' ? 'balanced' : params.get('quality');
       const initialTier: QualityTier =
-        requestedTier === 'low' || requestedTier === 'medium' || requestedTier === 'high'
-          ? requestedTier
-          : 'high';
+        requestedTier && Object.hasOwn(QUALITY_PRESETS, requestedTier) ? requestedTier as QualityTier : 'balanced';
 
       // Optional lighting/material preset overrides via URL query
       const requestedPreset = params.get('preset') as LightingPresetId | null;
@@ -131,6 +137,10 @@ export class WorkspaceApp {
         this.postProcessingManager,
         initialTier,
       );
+      this.qualityManager.setAdaptive(!requestedTier || requestedTier === 'auto');
+      this.instances = new RigidMeshInstances(this.runtime.scene, this.runtime.workspaceRoot);
+      this.instances.setEnabled(initialTier !== 'ultra');
+      this.qualityManager.onChange(tier => this.instances?.setEnabled(tier !== 'ultra'));
 
       const requestedVisualPreset = params.get('visualPreset') as VisualPresetId | null;
       if (requestedVisualPreset && Object.hasOwn(VISUAL_PRESETS, requestedVisualPreset)) {
@@ -152,6 +162,7 @@ export class WorkspaceApp {
         this.runtime.timings,
         this.runtime.objectRegistry.verification.foundControllers,
         this.runtime.materialManager.totalUniqueTextures,
+        debug,
       );
 
       // Initialize future animation director (scaffolds only; no production animations executed)
@@ -163,7 +174,7 @@ export class WorkspaceApp {
       });
 
       // Development-only debug panel (enabled in Vite dev mode or when ?debug=1)
-      if (import.meta.env.DEV || params.get('debug') === '1') {
+      if (debug) {
         this.debugPanel = new DebugPanel({
           rootEl: debugRoot,
           rendererManager: this.rendererManager,
@@ -174,6 +185,8 @@ export class WorkspaceApp {
           objectRegistry: this.runtime.objectRegistry,
           qualityManager: this.qualityManager,
           performanceMonitor: this.performanceMonitor,
+          runBenchmark: moving => this.runBenchmark(moving),
+          uniqueSceneTriangles: this.uniqueSceneTriangles,
         });
       }
 
@@ -184,13 +197,15 @@ export class WorkspaceApp {
       this.runtime.timings.firstFrameCompileMs = Number(
         (performance.now() - firstCompileStart).toFixed(1),
       );
+      this.runtime.timings.timeToFirstFrameMs = Number((performance.now() - startTime).toFixed(1));
 
       window.addEventListener('resize', this.handleResizeBound);
       this.startRenderLoop();
       this.overlayUI.hideLoading();
+      this.runtime.timings.timeToInteractiveMs = Number((performance.now() - startTime).toFixed(1));
 
       // Expose clean diagnostic handle in dev mode for automated browser verification
-      if (import.meta.env.DEV || params.get('debug') === '1') {
+      if (debug) {
         window.__WORKSPACE_APP__ = {
           runtime: this.runtime,
           rendererManager: this.rendererManager,
@@ -204,13 +219,13 @@ export class WorkspaceApp {
             this.handleResize();
           },
           getDiagnostics: () => this.collectDiagnostics(),
+          runBenchmark: moving => this.runBenchmark(moving),
         };
       }
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Unexpected error while loading the 3D scene.';
-      console.error('[WorkspaceApp] Initialization failed:', error);
-      this.overlayUI.showError('Failed to Load 3D Workspace', message);
+      this.showFallback('3D workspace unavailable', message);
     }
   }
 
@@ -225,10 +240,12 @@ export class WorkspaceApp {
     if (!this.rendererManager || !this.runtime) return;
     this.runtime.cameraManager.update();
     const activeCam = this.runtime.cameraManager.getActiveCamera();
+    this.instances?.update();
+    this.shadowCache.update(this.rendererManager.renderer, this.runtime.scene, activeCam);
     this.rendererManager.renderer.info.reset();
     this.performanceMonitor?.beginGpuFrame();
     if (this.postProcessingManager) {
-      this.postProcessingManager.render(activeCam);
+      this.postProcessingManager.render(activeCam, this.performanceMonitor ?? undefined);
     } else {
       this.rendererManager.renderer.render(this.runtime.scene, activeCam);
     }
@@ -236,12 +253,47 @@ export class WorkspaceApp {
   }
 
   private startRenderLoop(): void {
+    let previous = 0;
     const tick = (now: number) => {
-      this.rafId = window.requestAnimationFrame(tick);
-      this.renderSingleFrame();
-      this.performanceMonitor?.recordFrame(now);
+      try {
+        this.renderSingleFrame();
+        this.performanceMonitor?.recordFrame(now);
+        if (previous && this.qualityManager?.observeFrame(now, now - previous)) {
+          this.showFallback('Showing the static workspace', 'Interactive 3D could not maintain a responsive frame rate.');
+          return;
+        }
+        previous = now;
+        this.rafId = window.requestAnimationFrame(tick);
+      } catch (error) {
+        this.showFallback('3D workspace unavailable', error instanceof Error ? error.message : 'Rendering stopped.');
+      }
     };
     this.rafId = window.requestAnimationFrame(tick);
+  }
+
+  private readonly handleContextLost = () => {
+    this.showFallback('3D workspace unavailable', 'The browser lost the graphics context.');
+  };
+
+  private showFallback(title: string, message: string): void {
+    if (this.rafId !== null) window.cancelAnimationFrame(this.rafId);
+    this.rafId = null;
+    this.benchmark?.abort();
+    this.debugPanel?.dispose();
+    this.overlayUI.showError(title, message);
+  }
+
+  private async runBenchmark(moving: boolean): Promise<RenderingBenchmarkResult> {
+    if (this.benchmark || !this.runtime || !this.postProcessingManager || !this.performanceMonitor) return null;
+    const controller = new AbortController();
+    this.benchmark = controller;
+    this.qualityManager?.setAdaptivePaused(true);
+    try {
+      return await measureRendering(this.runtime, this.postProcessingManager, this.performanceMonitor, moving, controller.signal);
+    } finally {
+      this.benchmark = null;
+      this.qualityManager?.setAdaptivePaused(false);
+    }
   }
 
   private collectDiagnostics(): Record<string, unknown> {
@@ -274,6 +326,11 @@ export class WorkspaceApp {
       visual: this.postProcessingManager?.getVisualConfig() ?? null,
       focus: this.postProcessingManager?.getFocusSnapshot() ?? null,
       qualityTier: this.qualityManager.getTier(),
+      adaptiveQuality: this.qualityManager.isAdaptive(),
+      uniqueSceneTriangles: this.uniqueSceneTriangles,
+      instancing: this.instances?.getStats(),
+      activeTransmissionMaterials: this.runtime.materialManager.getActiveTransmissionMaterials(),
+      stageMetrics: this.performanceMonitor.getStageMetrics(),
       renderer: this.rendererManager.getMetrics(),
       performance: this.performanceMonitor.getMetrics(),
       futureSequences: this.animationDirector?.listSequences().map((s) => ({
@@ -289,10 +346,14 @@ export class WorkspaceApp {
       this.rafId = null;
     }
     window.removeEventListener('resize', this.handleResizeBound);
+    this.rendererManager?.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
+    this.benchmark?.abort();
     this.debugPanel?.dispose();
     this.animationDirector?.dispose();
     this.postProcessingManager?.dispose();
+    this.performanceMonitor?.dispose();
     this.runtime?.cameraManager.dispose();
+    this.instances?.dispose();
     this.sceneLoader?.dispose();
     this.rendererManager?.dispose();
   }

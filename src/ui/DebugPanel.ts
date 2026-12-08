@@ -1,19 +1,24 @@
 import {
+  QUALITY_AO_DEFAULTS,
   AO_PRESETS,
   type AoPresetId,
   type AoSamplingQuality,
 } from '../config/aoConfig';
 import {
+  QUALITY_DOF_DEFAULTS,
   DOF_PRESETS,
   FOCUS_TARGET_OPTIONS,
   type DofPresetId,
 } from '../config/dofConfig';
 import {
+  ACTIVE_DEFAULT_MATERIAL_PRESET,
   MATERIAL_PRESET_BATCHES,
   type MaterialPresetId,
 } from '../config/materialOverrides';
 import {
+  ACTIVE_DEFAULT_PRESET_ID,
   LIGHTING_PRESETS,
+  QUALITY_PRESETS,
   TEST_OBJECT_CONTROLLERS,
   type LightingPresetId,
   type QualityTier,
@@ -28,6 +33,7 @@ import type { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import type { PostProcessingManager } from '../engine/PostProcessingManager';
 import type { QualityManager } from '../engine/QualityManager';
 import type { RendererManager } from '../engine/RendererManager';
+import type { RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
 
 const VISUAL_SLIDERS = [
   { key: 'contrast', label: 'Midtone Contrast', min: -0.3, max: 0.8 },
@@ -48,12 +54,15 @@ export interface DebugPanelDeps {
   objectRegistry: ObjectRegistry;
   qualityManager: QualityManager;
   performanceMonitor: PerformanceMonitor;
+  runBenchmark: (moving: boolean) => Promise<RenderingBenchmarkResult>;
+  uniqueSceneTriangles: number;
 }
 
 export class DebugPanel {
   private readonly deps: DebugPanelDeps;
   private readonly root: HTMLElement;
   private telemetryTimer: number | null = null;
+  private unsubscribeQuality: (() => void) | null = null;
   private collapsed = false;
 
   private elFps!: HTMLElement;
@@ -111,7 +120,7 @@ export class DebugPanel {
       <div class="debug-header">
         <div class="debug-brand">
           <span class="debug-dot"></span>
-          <span>WEB04E Development Panel</span>
+          <span>WEB05 Development Panel</span>
         </div>
         <button id="dbg-collapse-btn" class="btn btn--small" type="button">
           ${this.collapsed ? 'Expand' : 'Collapse'}
@@ -135,7 +144,7 @@ export class DebugPanel {
                 <span id="dbg-drawcalls" class="telemetry-value">--</span>
               </div>
               <div class="telemetry-item">
-                <span class="telemetry-label">Triangles</span>
+                <span class="telemetry-label">Submitted / unique triangles</span>
                 <span id="dbg-triangles" class="telemetry-value">--</span>
               </div>
               <div class="telemetry-item">
@@ -156,7 +165,8 @@ export class DebugPanel {
               </div>
             </div>
             <div class="telemetry-note">
-              Measured via <code>renderer.info</code>, <code>performance.now()</code> &amp; WebGL2 timer queries.
+              <label><input id="dbg-profile-stages" type="checkbox"> Profile rendering stages</label>
+              <pre id="dbg-stage-times" hidden></pre>
               Tapestry <code>_pin_weight</code>: ${tapVer.pinnedVertexCount}/${tapVer.vertexCount}.
             </div>
           </div>
@@ -185,7 +195,7 @@ export class DebugPanel {
             <div class="btn-row">
               <button id="dbg-visual-reset-4d" class="btn btn--small" type="button">Reset WEB04D</button>
               <button id="dbg-visual-reset-4e" class="btn btn--small" type="button">Reset WEB04E</button>
-              <button id="dbg-post-export-btn" class="btn btn--small" type="button">Export Visual JSON</button>
+              <button id="dbg-post-export-btn" class="btn btn--small" type="button">Export Rendering JSON</button>
             </div>
           </div>
         </details>
@@ -295,11 +305,21 @@ export class DebugPanel {
           <summary>Quality &amp; Camera</summary>
           <div class="debug-section-content">
             <div class="btn-row" id="dbg-quality-row">
-              <button class="btn btn--small btn--active" data-tier="high" type="button">High</button>
-              <button class="btn btn--small" data-tier="medium" type="button">Medium</button>
-              <button class="btn btn--small" data-tier="low" type="button">Low</button>
+              ${Object.values(QUALITY_PRESETS).map(({ tier, label }) =>
+                `<button class="btn btn--small" data-tier="${tier}" type="button">${label}</button>`).join('')}
               <button id="dbg-aspect-btn" class="btn btn--small" type="button">16:9 Lock: OFF</button>
             </div>
+            <label><input id="dbg-adaptive" type="checkbox"> Adaptive quality</label>
+            <div class="btn-row">
+              <label><input id="dbg-cache-shadows" type="checkbox"> Reuse shadow maps</label>
+              <label><input id="dbg-environment" type="checkbox" checked> HDR reflections</label>
+            </div>
+            <div class="btn-row">
+              <button id="dbg-reference-reset" class="btn btn--small" type="button">Reset to WEB04E</button>
+              <button id="dbg-static-bench" class="btn btn--small" type="button">Benchmark Static</button>
+              <button id="dbg-motion-bench" class="btn btn--small" type="button">Benchmark Motion</button>
+            </div>
+            <div id="dbg-benchmark-result" class="telemetry-note" role="status"></div>
             <div class="btn-row">
               <button id="dbg-cam-mode-btn" class="btn btn--small" type="button">Inspect Camera: OFF</button>
               <button id="dbg-cam-reset-btn" class="btn btn--small" type="button">Reset Hero Camera</button>
@@ -725,6 +745,11 @@ export class DebugPanel {
     this.root.querySelector('#dbg-post-export-btn')!.addEventListener('click', async () => {
       const json = JSON.stringify({
         ...post.exportConfig(),
+        qualityPresets: QUALITY_PRESETS,
+        qualityAoDefaults: QUALITY_AO_DEFAULTS,
+        qualityDofDefaults: QUALITY_DOF_DEFAULTS,
+        adaptiveQuality: this.deps.qualityManager.isAdaptive(),
+        activeQuality: this.deps.qualityManager.getPresetConfig(),
         camera: this.deps.cameraManager.verification,
         renderer: this.deps.rendererManager.getMetrics(),
         lighting: this.deps.lightingManager.getState(),
@@ -739,7 +764,7 @@ export class DebugPanel {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'web04e-visual-config.json';
+      a.download = 'web05-rendering-config.json';
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -859,15 +884,74 @@ export class DebugPanel {
     // Quality presets
     const qualityRow = this.root.querySelector<HTMLElement>('#dbg-quality-row')!;
     const tierButtons = qualityRow.querySelectorAll<HTMLButtonElement>('button[data-tier]');
+    const adaptive = this.root.querySelector<HTMLInputElement>('#dbg-adaptive')!;
+    const referenceReset = this.root.querySelector<HTMLButtonElement>('#dbg-reference-reset')!;
+    const cacheShadows = this.root.querySelector<HTMLInputElement>('#dbg-cache-shadows')!;
+    const environment = this.root.querySelector<HTMLInputElement>('#dbg-environment')!;
+    const shadows = this.deps.rendererManager.renderer.shadowMap;
+    const refreshQuality = () => {
+      const quality = this.deps.qualityManager;
+      adaptive.checked = quality.isAdaptive();
+      cacheShadows.checked = !shadows.autoUpdate;
+      tierButtons.forEach(button => button.classList.toggle('btn--active', button.dataset.tier === quality.getTier()));
+      this.syncAoControlsFromState();
+      this.syncDofControlsFromState();
+      this.syncVisualControlsFromState();
+      this.refreshSelectedMaterial();
+    };
+    adaptive.addEventListener('change', () => this.deps.qualityManager.setAdaptive(adaptive.checked));
+    cacheShadows.addEventListener('change', () => {
+      shadows.autoUpdate = !cacheShadows.checked;
+      shadows.needsUpdate = true;
+    });
+    environment.addEventListener('change', () => this.deps.lightingManager.setEnvironmentEnabled(environment.checked));
+    this.unsubscribeQuality = this.deps.qualityManager.onChange(refreshQuality);
+    refreshQuality();
     tierButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const tier = btn.dataset.tier as QualityTier;
         this.deps.qualityManager.setTier(tier);
-        tierButtons.forEach((b) => b.classList.toggle('btn--active', b === btn));
-        this.syncAoControlsFromState();
-        this.syncDofControlsFromState();
-        this.refreshSelectedMaterial();
       });
+    });
+    referenceReset.addEventListener('click', () => {
+      this.deps.qualityManager.setTier('ultra');
+      this.deps.lightingManager.setShadowsEnabled(true);
+      this.deps.lightingManager.applyPreset(ACTIVE_DEFAULT_PRESET_ID);
+      this.deps.lightingManager.setMonitorLightBar(false);
+      this.deps.lightingManager.setEnvironmentEnabled(true);
+      environment.checked = true;
+      this.deps.materialManager.setForceLightweightTransmission(false);
+      this.deps.materialManager.applyMaterialPreset(ACTIVE_DEFAULT_MATERIAL_PRESET);
+      this.deps.cameraManager.resetToHeroCamera();
+      this.deps.postProcessingManager.resetVisualPreset('web04e-final');
+      this.syncControlsFromLightingState();
+      refreshQuality();
+    });
+    const staticBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-static-bench')!;
+    const motionBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-motion-bench')!;
+    const benchmarkResult = this.root.querySelector<HTMLElement>('#dbg-benchmark-result')!;
+    const benchmarkControls = [staticBenchmark, motionBenchmark, referenceReset, adaptive, ...tierButtons];
+    const runBenchmark = async (moving: boolean) => {
+      benchmarkControls.forEach(control => { control.disabled = true; });
+      benchmarkResult.textContent = moving ? 'Measuring camera and object motion…' : 'Measuring static rendering…';
+      try {
+        const result = await this.deps.runBenchmark(moving);
+        const ms = (value: number | null) => value === null ? 'n/a' : `${value.toFixed(1)} ms`;
+        benchmarkResult.textContent = result
+          ? `${result.fps.toFixed(1)} FPS · median ${ms(result.medianMs)} · P95 ${ms(result.p95Ms)} · GPU ${ms(result.gpuMs)} · ${result.drawCalls.join('–')} draws · ${result.frames} frames`
+          : 'Benchmark interrupted';
+      } catch {
+        benchmarkResult.textContent = 'Benchmark could not complete';
+      } finally {
+        benchmarkControls.forEach(control => { control.disabled = false; });
+      }
+    };
+    staticBenchmark.addEventListener('click', () => void runBenchmark(false));
+    motionBenchmark.addEventListener('click', () => void runBenchmark(true));
+    const profiling = this.root.querySelector<HTMLInputElement>('#dbg-profile-stages')!;
+    profiling.addEventListener('change', () => {
+      this.deps.performanceMonitor.setStageProfiling(profiling.checked);
+      this.root.querySelector<HTMLElement>('#dbg-stage-times')!.hidden = !profiling.checked;
     });
 
     // 16:9 viewport lock
@@ -1185,17 +1269,23 @@ export class DebugPanel {
 
   private startTelemetryUpdates(): void {
     const update = () => {
+      if (this.root.classList.contains('hidden') || this.collapsed || document.hidden) return;
       const m = this.deps.performanceMonitor.getMetrics();
       this.elFps.textContent = m.fps > 0 ? `${m.fps.toFixed(1)}` : '--';
       this.elFrameTime.textContent = m.frameTimeMs > 0 ? `${m.frameTimeMs.toFixed(2)}ms` : '--';
       this.elGpuTime.textContent =
         m.gpuFrameTimeMs !== null ? `${m.gpuFrameTimeMs.toFixed(2)}ms` : 'n/a';
       this.elDrawCalls.textContent = `${m.drawCalls}`;
-      this.elTriangles.textContent = m.triangles.toLocaleString();
+      this.elTriangles.textContent = `${m.triangles.toLocaleString()} / ${this.deps.uniqueSceneTriangles.toLocaleString()}`;
       this.elTextures.textContent = `${m.gpuTextureCount} / ${m.sceneTextureCount}`;
       this.elLoadTime.textContent = `${Math.round(m.assetLoadMs.totalMs)} ms`;
       this.elControllers.textContent = `${m.controllerCount}/70`;
       this.elResolution.textContent = `${m.resolutionWidth}×${m.resolutionHeight} (${m.pixelRatio}×)`;
+      const stages = this.root.querySelector<HTMLElement>('#dbg-stage-times')!;
+      if (!stages.hidden) {
+        stages.textContent = this.deps.performanceMonitor.getStageMetrics().map(({ stage, drawCalls, gpuMs }) =>
+          `${stage} · ${drawCalls} draws · ${gpuMs === null ? 'GPU n/a' : `${gpuMs.toFixed(2)} ms GPU`}`).join('\n');
+      }
       const focusSnap = this.deps.postProcessingManager.getFocusSnapshot();
       const dofCfg = this.deps.postProcessingManager.getDofConfig();
       if (this.elFocusReadout) {
@@ -1210,6 +1300,8 @@ export class DebugPanel {
   }
 
   public dispose(): void {
+    this.unsubscribeQuality?.();
+    this.root.classList.add('hidden');
     if (this.telemetryTimer !== null) {
       window.clearInterval(this.telemetryTimer);
       this.telemetryTimer = null;

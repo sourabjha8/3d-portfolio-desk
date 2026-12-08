@@ -54,6 +54,7 @@ export class LightingManager {
   private readonly scene: THREE.Scene;
   private readonly rendererManager: RendererManager;
   private readonly materialManager: MaterialManager;
+  private readonly environmentTexture: THREE.Texture;
   private readonly windowShadowMaskGroup: THREE.Object3D;
   private readonly shadowOnlyMaskMaterial: THREE.MeshBasicMaterial;
   private readonly diagnosticMaskMaterial: THREE.MeshBasicMaterial;
@@ -68,7 +69,7 @@ export class LightingManager {
   private windowMaskDiagnosticVisible = false;
   private upperWallSunAttenuation = 1.0;
   private upperWallBounceAttenuation = 0.88;
-  private currentTier: QualityTier = 'high';
+  private currentTier: QualityTier = 'ultra';
 
   constructor(
     scene: THREE.Scene,
@@ -81,6 +82,7 @@ export class LightingManager {
     this.scene = scene;
     this.rendererManager = rendererManager;
     this.materialManager = materialManager;
+    this.environmentTexture = envPmremTexture;
 
     // 1. OpenEXR PMREM Environment (exact 1:1 orientation alignment per WEB02D)
     this.scene.environment = envPmremTexture;
@@ -101,8 +103,8 @@ export class LightingManager {
     this.sunLight.target.position.copy(sunTargetPos);
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(
-      QUALITY_PRESETS.high.sunShadowMapSize,
-      QUALITY_PRESETS.high.sunShadowMapSize,
+      QUALITY_PRESETS.ultra.sunShadowMapSize,
+      QUALITY_PRESETS.ultra.sunShadowMapSize,
     );
     this.sunLight.shadow.camera.near = sunGeom.near;
     this.sunLight.shadow.camera.far = sunGeom.far;
@@ -137,8 +139,8 @@ export class LightingManager {
     this.windowBounceLight.target.position.set(...wbGeom.target);
     this.windowBounceLight.castShadow = true;
     this.windowBounceLight.shadow.mapSize.set(
-      QUALITY_PRESETS.high.windowBounceShadowMapSize,
-      QUALITY_PRESETS.high.windowBounceShadowMapSize,
+      QUALITY_PRESETS.ultra.windowBounceShadowMapSize,
+      QUALITY_PRESETS.ultra.windowBounceShadowMapSize,
     );
     this.windowBounceLight.shadow.camera.near = 0.2;
     this.windowBounceLight.shadow.camera.far = 5.0;
@@ -228,10 +230,10 @@ export class LightingManager {
     const geom = VERIFIED_LIGHT_GEOMETRY.deskLamp;
     const spot = new THREE.SpotLight('#ffa959', 7.2, 2.25, 0.92, 0.92, 2.0);
     spot.name = 'Desk lamp practical';
-    spot.castShadow = QUALITY_PRESETS.high.deskLampCastShadow;
+    spot.castShadow = QUALITY_PRESETS.ultra.deskLampCastShadow;
     spot.shadow.mapSize.set(
-      QUALITY_PRESETS.high.deskLampShadowMapSize,
-      QUALITY_PRESETS.high.deskLampShadowMapSize,
+      QUALITY_PRESETS.ultra.deskLampShadowMapSize,
+      QUALITY_PRESETS.ultra.deskLampShadowMapSize,
     );
     spot.shadow.camera.near = 0.05;
     spot.shadow.camera.far = 2.6;
@@ -389,6 +391,10 @@ export class LightingManager {
     this.scene.environmentIntensity = this.baseEnvIntensity * this.qualityEnvMultiplier;
   }
 
+  public setEnvironmentEnabled(enabled: boolean): void {
+    this.scene.environment = enabled ? this.environmentTexture : null;
+  }
+
   public setSunIntensity(value: number): void {
     this.sunLight.intensity = value;
   }
@@ -521,6 +527,9 @@ export class LightingManager {
   public applyQualityTier(tier: QualityTier): void {
     this.currentTier = tier;
     const preset = QUALITY_PRESETS[tier];
+    const shadowMap = this.rendererManager.renderer.shadowMap;
+    shadowMap.autoUpdate = !preset.cacheShadows;
+    shadowMap.needsUpdate = true;
     this.qualityEnvMultiplier = preset.envIntensityMultiplier;
     this.scene.environmentIntensity = this.baseEnvIntensity * this.qualityEnvMultiplier;
 

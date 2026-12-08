@@ -131,11 +131,15 @@ export interface QualityDofDefaults {
 }
 
 export const QUALITY_DOF_DEFAULTS: Record<QualityTier, QualityDofDefaults> = {
-  high: {
+  ultra: {
     enabled: true,
     samples: 24,
   },
-  medium: {
+  high: {
+    enabled: true,
+    samples: 16,
+  },
+  balanced: {
     enabled: false,
     samples: 16,
   },

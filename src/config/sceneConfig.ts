@@ -1,4 +1,4 @@
-export type QualityTier = 'high' | 'medium' | 'low';
+export type QualityTier = 'ultra' | 'high' | 'balanced' | 'low';
 export type ShadowFilterMode = 'pcf' | 'vsm';
 export type LightingPresetId =
   | 'web03-baseline'
@@ -10,6 +10,10 @@ export interface QualityPresetConfig {
   tier: QualityTier;
   label: string;
   pixelRatioCap: number;
+  maxRenderPixels: number;
+  hdrMsaaSamples: 0 | 2 | 4;
+  transmissionResolutionScale: number;
+  cacheShadows: boolean;
   sunShadowMapSize: number;
   windowBounceShadowMapSize: number;
   windowBounceCastShadow: boolean;
@@ -505,10 +509,14 @@ export const LIGHTING_PRESETS: Record<LightingPresetId, LightingPresetConfig> = 
 export const ACTIVE_DEFAULT_PRESET_ID: LightingPresetId = 'web04a-candidate';
 
 export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
-  high: {
-    tier: 'high',
-    label: 'High',
+  ultra: {
+    tier: 'ultra',
+    label: 'Ultra',
     pixelRatioCap: 2.0,
+    maxRenderPixels: Infinity,
+    hdrMsaaSamples: 4,
+    transmissionResolutionScale: 1,
+    cacheShadows: false,
     sunShadowMapSize: 2048,
     windowBounceShadowMapSize: 1024,
     windowBounceCastShadow: true,
@@ -519,10 +527,14 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
     maxAnisotropyCap: 8,
     envIntensityMultiplier: 1.0,
   },
-  medium: {
-    tier: 'medium',
-    label: 'Medium',
-    pixelRatioCap: 1.5,
+  high: {
+    tier: 'high',
+    label: 'High',
+    pixelRatioCap: 1,
+    maxRenderPixels: 1920 * 1080,
+    hdrMsaaSamples: 2,
+    transmissionResolutionScale: 0.5,
+    cacheShadows: true,
     sunShadowMapSize: 1024,
     windowBounceShadowMapSize: 512,
     windowBounceCastShadow: true,
@@ -533,11 +545,33 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
     maxAnisotropyCap: 4,
     envIntensityMultiplier: 1.0,
   },
+  balanced: {
+    tier: 'balanced',
+    label: 'Balanced',
+    pixelRatioCap: 0.75,
+    maxRenderPixels: 1440 * 810,
+    hdrMsaaSamples: 2,
+    transmissionResolutionScale: 0.5,
+    cacheShadows: true,
+    sunShadowMapSize: 1024,
+    windowBounceShadowMapSize: 512,
+    windowBounceCastShadow: true,
+    deskLampShadowMapSize: 512,
+    deskLampCastShadow: true,
+    lightBarCastShadow: false,
+    usePhysicalTransmission: false,
+    maxAnisotropyCap: 4,
+    envIntensityMultiplier: 1.0,
+  },
   low: {
     tier: 'low',
     label: 'Low',
-    pixelRatioCap: 1.0,
-    sunShadowMapSize: 1024,
+    pixelRatioCap: 0.55,
+    maxRenderPixels: 1024 * 576,
+    hdrMsaaSamples: 0,
+    transmissionResolutionScale: 0.5,
+    cacheShadows: true,
+    sunShadowMapSize: 512,
     windowBounceShadowMapSize: 512,
     windowBounceCastShadow: false,
     deskLampShadowMapSize: 512,
@@ -600,7 +634,7 @@ export const TRANSMISSIVE_MATERIAL_SPECS: TransmissiveMaterialSpec[] = [
     attenuationColor: '#f8feff',
     attenuationDistance: 0.5,
     opacity: 1.0,
-    lightweightOpacity: 0.16,
+    lightweightOpacity: 0.065,
     lightweightRoughness: 0.05,
   },
   {
@@ -614,7 +648,7 @@ export const TRANSMISSIVE_MATERIAL_SPECS: TransmissiveMaterialSpec[] = [
     attenuationColor: '#ddf0f5',
     attenuationDistance: 0.2,
     opacity: 1.0,
-    lightweightOpacity: 0.32,
+    lightweightOpacity: 0.18,
     lightweightRoughness: 0.08,
   },
   {

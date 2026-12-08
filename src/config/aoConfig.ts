@@ -146,19 +146,26 @@ export interface QualityAoOverrides {
 }
 
 export const QUALITY_AO_DEFAULTS: Record<QualityTier, QualityAoOverrides> = {
-  high: {
+  ultra: {
     enabled: true,
     halfResolution: false,
     samples: 16,
     denoiseSamples: 12,
     contactShadowsEnabled: true,
   },
-  medium: {
+  high: {
     enabled: true,
     halfResolution: true,
     samples: 8,
     denoiseSamples: 8,
     contactShadowsEnabled: true,
+  },
+  balanced: {
+    enabled: true,
+    halfResolution: true,
+    samples: 8,
+    denoiseSamples: 8,
+    contactShadowsEnabled: false,
   },
   low: {
     enabled: false,

@@ -86,7 +86,6 @@ interface MaterialBaselineSnapshot {
 interface TransmissiveRuntimeRecord {
   material: THREE.MeshPhysicalMaterial;
   spec: TransmissiveMaterialSpec;
-  meshes: THREE.Mesh[];
   usingLightweight: boolean;
 }
 
@@ -96,6 +95,10 @@ export class MaterialManager {
   private readonly baselinesByName = new Map<string, MaterialBaselineSnapshot>();
   private readonly activeOverrides = new Map<string, MaterialOverrideSpec>();
   private readonly transmissiveRecords = new Map<string, TransmissiveRuntimeRecord>();
+  private readonly transmissionVariants: {
+    record: TransmissiveRuntimeRecord;
+    original: THREE.MeshPhysicalMaterial;
+  }[] = [];
   private readonly allTextures = new Set<THREE.Texture>();
 
   private ultrawideDisplayMat: THREE.MeshPhysicalMaterial | THREE.MeshStandardMaterial | null = null;
@@ -453,11 +456,21 @@ export class MaterialManager {
       const record: TransmissiveRuntimeRecord = {
         material: mat,
         spec,
-        meshes,
         usingLightweight: false,
       };
       this.transmissiveRecords.set(spec.name, record);
       this.applyTransmissiveMode(record, this.shouldUseLightweight(spec));
+
+      // GLTFLoader can clone a named material for a different vertex layout.
+      // One remaining transmission variant still triggers an opaque-scene redraw.
+      const variants = new Set(meshes.flatMap(mesh => Array.isArray(mesh.material) ? mesh.material : [mesh.material]));
+      for (const variant of variants) {
+        if (variant === mat || variant.name !== spec.name || !(variant instanceof THREE.MeshPhysicalMaterial)) continue;
+        this.transmissionVariants.push({
+          record: { material: variant, spec, usingLightweight: false },
+          original: variant.clone(),
+        });
+      }
     }
   }
 
@@ -767,13 +780,15 @@ float evalUpperWallFlag( vec2 hitXY, float strength ) {
             const target = Math.max(
               1,
               Math.min(
-                tier === 'high' ? spec.textureAnisotropy : Math.min(8, spec.textureAnisotropy),
+                tier === 'ultra' || tier === 'high' ? spec.textureAnisotropy : Math.min(8, spec.textureAnisotropy),
                 this.maxGpuAnisotropy,
               ),
             );
             for (const tex of this.getTexturesForMaterial(mat)) {
-              tex.anisotropy = target;
-              tex.needsUpdate = true;
+              if (tex.anisotropy !== target) {
+                tex.anisotropy = target;
+                tex.needsUpdate = true;
+              }
             }
           }
         }
@@ -791,15 +806,34 @@ float evalUpperWallFlag( vec2 hitXY, float strength ) {
     return this.forceLightweightTransmission;
   }
 
+  public getActiveTransmissionMaterials(): string[] {
+    const primary = [...this.transmissiveRecords.values()];
+    return primary.concat(this.transmissionVariants.map(variant => variant.record))
+      .filter(record => record.material.transmission > 0)
+      .map(record => record.material.name);
+  }
+
   private refreshTransmissiveMaterials(): void {
     for (const record of this.transmissiveRecords.values()) {
       this.applyTransmissiveMode(record, this.shouldUseLightweight(record.spec));
+    }
+    for (const { record, original } of this.transmissionVariants) {
+      const lightweight = this.shouldUseLightweight(record.spec);
+      if (lightweight === record.usingLightweight) continue;
+      if (lightweight) {
+        this.applyTransmissiveMode(record, true);
+      } else {
+        record.material.copy(original);
+        record.material.needsUpdate = true;
+        record.usingLightweight = false;
+      }
     }
   }
 
   private applyTextureAnisotropy(cap: number): void {
     const target = Math.max(1, Math.min(cap, this.maxGpuAnisotropy));
     for (const tex of this.allTextures) {
+      if (tex.anisotropy === target) continue;
       tex.anisotropy = target;
       tex.needsUpdate = true;
     }

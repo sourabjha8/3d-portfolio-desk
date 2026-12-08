@@ -23,7 +23,9 @@ export class RendererManager {
   public readonly canvas: HTMLCanvasElement;
   public readonly stageEl: HTMLElement;
 
-  private pixelRatioCap: number = QUALITY_PRESETS.high.pixelRatioCap;
+  private pixelRatioCap: number = QUALITY_PRESETS.balanced.pixelRatioCap;
+  private maxRenderPixels: number = QUALITY_PRESETS.balanced.maxRenderPixels;
+  private readonly size = new THREE.Vector2();
   private lock16x9 = false;
   private exposure: number = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].exposure;
   private shadowFilterMode: ShadowFilterMode = LIGHTING_PRESETS[ACTIVE_DEFAULT_PRESET_ID].shadowFilter;
@@ -51,30 +53,6 @@ export class RendererManager {
     this.renderer.info.autoReset = false;
 
     this.resize();
-  }
-
-  public static checkWebGLSupport(): { supported: boolean; reason?: string } {
-    try {
-      const testCanvas = document.createElement('canvas');
-      const gl2 = testCanvas.getContext('webgl2');
-      if (gl2) {
-        return { supported: true };
-      }
-      const gl1 =
-        testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
-      if (gl1) {
-        return { supported: true };
-      }
-      return {
-        supported: false,
-        reason: 'Your browser or GPU does not support WebGL rendering.',
-      };
-    } catch (error) {
-      return {
-        supported: false,
-        reason: error instanceof Error ? error.message : 'WebGL context creation failed.',
-      };
-    }
   }
 
   public setAspectLock16x9(locked: boolean): void {
@@ -128,6 +106,8 @@ export class RendererManager {
   public applyQualityTier(tier: QualityTier): void {
     const preset = QUALITY_PRESETS[tier];
     this.pixelRatioCap = preset.pixelRatioCap;
+    this.maxRenderPixels = preset.maxRenderPixels;
+    this.renderer.transmissionResolutionScale = preset.transmissionResolutionScale;
     this.resize();
   }
 
@@ -135,10 +115,10 @@ export class RendererManager {
     const rect = this.stageEl.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width || window.innerWidth));
     const height = Math.max(1, Math.round(rect.height || window.innerHeight));
-    const dpr = Math.min(window.devicePixelRatio || 1, this.pixelRatioCap);
-
-    this.renderer.setPixelRatio(dpr);
-    this.renderer.setSize(width, height, false);
+    const dpr = Math.min(window.devicePixelRatio || 1, this.pixelRatioCap, Math.sqrt(this.maxRenderPixels / (width * height)));
+    if (this.renderer.getPixelRatio() !== dpr) this.renderer.setPixelRatio(dpr);
+    this.renderer.getSize(this.size);
+    if (this.size.x !== width || this.size.y !== height) this.renderer.setSize(width, height, false);
 
     return { width, height, aspect: width / height };
   }

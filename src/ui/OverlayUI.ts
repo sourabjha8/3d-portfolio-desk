@@ -7,6 +7,7 @@ export class OverlayUI {
   private readonly errorTitle: HTMLElement;
   private readonly errorMessage: HTMLElement;
   private readonly errorRetry: HTMLButtonElement;
+  private readonly fallbackImage: HTMLImageElement;
 
   constructor() {
     this.loadingOverlay = this.requireElement('loading-overlay');
@@ -17,6 +18,7 @@ export class OverlayUI {
     this.errorTitle = this.requireElement('error-title');
     this.errorMessage = this.requireElement('error-message');
     this.errorRetry = this.requireElement('error-retry') as HTMLButtonElement;
+    this.fallbackImage = this.requireElement('workspace-fallback') as HTMLImageElement;
 
     this.errorRetry.addEventListener('click', () => {
       window.location.reload();
@@ -44,6 +46,9 @@ export class OverlayUI {
 
   public showError(title: string, message: string): void {
     this.loadingOverlay.classList.add('hidden');
+    this.requireElement('workspace-canvas').classList.add('hidden');
+    this.fallbackImage.src = `${import.meta.env.BASE_URL}environment/workspace-fallback.webp`;
+    this.fallbackImage.classList.remove('hidden');
     this.errorTitle.textContent = title;
     this.errorMessage.textContent = message;
     this.errorOverlay.classList.remove('hidden');

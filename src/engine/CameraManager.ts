@@ -28,6 +28,8 @@ export class CameraManager {
   private readonly focusTargetWorld: THREE.Vector3;
 
   private mode: CameraMode = 'hero';
+  private diagnosticCamera: THREE.PerspectiveCamera | null = null;
+  private readonly benchmarkCamera = new THREE.PerspectiveCamera();
   private aspect: number = HERO_CAMERA_SPEC.aspect16x9;
 
   constructor(
@@ -184,10 +186,27 @@ export class CameraManager {
     this.inspectionCamera.aspect = aspect;
     this.inspectionCamera.fov = responsiveVfov;
     this.inspectionCamera.updateProjectionMatrix();
+    if (this.diagnosticCamera) {
+      this.diagnosticCamera.aspect = aspect;
+      this.diagnosticCamera.fov = responsiveVfov;
+      this.diagnosticCamera.updateProjectionMatrix();
+    }
   }
 
   public getActiveCamera(): THREE.PerspectiveCamera {
-    return this.mode === 'hero' ? this.heroCamera : this.inspectionCamera;
+    return this.diagnosticCamera ?? (this.mode === 'hero' ? this.heroCamera : this.inspectionCamera);
+  }
+
+  public setDiagnosticCamera(camera: THREE.PerspectiveCamera | null): void {
+    this.diagnosticCamera = camera;
+  }
+
+  public prepareBenchmarkCamera(): THREE.PerspectiveCamera {
+    const camera = this.getActiveCamera();
+    this.benchmarkCamera.copy(camera, false);
+    camera.getWorldPosition(this.benchmarkCamera.position);
+    camera.getWorldQuaternion(this.benchmarkCamera.quaternion);
+    return this.benchmarkCamera;
   }
 
   public getMode(): CameraMode {

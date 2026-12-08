@@ -1,0 +1,1857 @@
+{
+  "method": {
+    "browser": "Headless Chrome 158, ANGLE D3D11",
+    "power": "Windows Acer scheme, AC offline",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "browserDevicePixelRatio": 1,
+    "warmupFrames": {
+      "baseline": 12,
+      "optimizedAndEffectProbes": 16
+    },
+    "minimumMeasurement": "20 requestAnimationFrame intervals and 1.25 seconds",
+    "gpu": "Disjoint timer queries, rolling statistics on completed samples. Stage queries rotate across separate frames.",
+    "motion": "Four desktop objects with lift and rotation, camera pan and approach, and monitor light bar on."
+  },
+  "renderer": {
+    "width": 1920,
+    "height": 1080,
+    "pixelRatio": 1,
+    "drawingBufferWidth": 1920,
+    "drawingBufferHeight": 1080,
+    "maxAnisotropy": 16,
+    "rendererLabel": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "shadowFilterMode": "pcf"
+  },
+  "WEB04E": {
+    "loading": {
+      "cold": {
+        "wallMs": 17592,
+        "meshoptReadyMs": 9,
+        "workspaceFetchMs": 1458.3,
+        "workspaceParseAndTranscodeMs": 658.5,
+        "workspaceGlbMs": 2116.8,
+        "environmentFetchMs": 356.2,
+        "environmentPmremMs": 735.1,
+        "environmentExrMs": 1091.3,
+        "shadowMaskGlbMs": 48.4,
+        "attenuationMaskMs": 38.2,
+        "firstFrameCompileMs": 12765.3,
+        "totalMs": 2126.2
+      },
+      "warm": {
+        "wallMs": 16926,
+        "meshoptReadyMs": 5.4,
+        "workspaceFetchMs": 1187.4,
+        "workspaceParseAndTranscodeMs": 751.2,
+        "workspaceGlbMs": 1938.7,
+        "environmentFetchMs": 302.2,
+        "environmentPmremMs": 672.2,
+        "environmentExrMs": 974.4,
+        "shadowMaskGlbMs": 90.3,
+        "attenuationMaskMs": 74,
+        "firstFrameCompileMs": 13809.5,
+        "totalMs": 1944.3
+      }
+    },
+    "rendering": [
+      {
+        "name": "WEB04E full",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.55,
+        "medianMs": 87.2,
+        "p95Ms": 216.8,
+        "gpuMs": 132.31,
+        "calls": [
+          2067,
+          2067
+        ],
+        "triangles": [
+          1510391,
+          1510391
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "stages": null
+      },
+      {
+        "name": "WEB04E full motion",
+        "moving": true,
+        "frames": 20,
+        "fps": 5.22,
+        "medianMs": 146.3,
+        "p95Ms": 325.6,
+        "gpuMs": 150.94,
+        "calls": [
+          2243,
+          2248
+        ],
+        "triangles": [
+          1698022,
+          1701082
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          0.991884,
+          1.091482
+        ],
+        "stages": null
+      }
+    ],
+    "discardedProbeNote": "The initial WEB04E toggle sequence produced shader errors and then zero rendered draws. Its independent effect rows were discarded and rerun on the production WEB05 build in a fresh browser."
+  },
+  "WEB05": {
+    "loading": {
+      "cold": {
+        "wallMs": 19112,
+        "meshoptReadyMs": 4.9,
+        "workspaceFetchMs": 1134.2,
+        "workspaceParseAndTranscodeMs": 916.5,
+        "workspaceGlbMs": 2050.8,
+        "environmentFetchMs": 190.6,
+        "environmentPmremMs": 689.9,
+        "environmentExrMs": 880.5,
+        "shadowMaskGlbMs": 45.4,
+        "attenuationMaskMs": 45.6,
+        "firstFrameCompileMs": 14142.6,
+        "totalMs": 2055.9,
+        "timeToFirstFrameMs": 18800.8,
+        "timeToInteractiveMs": 18801
+      },
+      "warm": {
+        "wallMs": 4594,
+        "meshoptReadyMs": 2.7,
+        "workspaceFetchMs": 621.1,
+        "workspaceParseAndTranscodeMs": 942.3,
+        "workspaceGlbMs": 1563.7,
+        "environmentFetchMs": 226.1,
+        "environmentPmremMs": 330,
+        "environmentExrMs": 556.1,
+        "shadowMaskGlbMs": 133.3,
+        "attenuationMaskMs": 61.1,
+        "firstFrameCompileMs": 2093.1,
+        "totalMs": 1566.5,
+        "timeToFirstFrameMs": 4218.6,
+        "timeToInteractiveMs": 4218.8
+      }
+    },
+    "rendering": [
+      {
+        "name": "ultra static",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.51,
+        "medianMs": 106.8,
+        "p95Ms": 243.1,
+        "gpuMs": 131.01,
+        "calls": [
+          2067,
+          2067
+        ],
+        "triangles": [
+          1510391,
+          1510391
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1702,
+            "gpuMs": 69.65
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 971,
+            "gpuMs": 15.03
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 359,
+            "gpuMs": 9.92
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 40.4
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 8.44
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 6.87
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": null
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 4.38
+          }
+        ]
+      },
+      {
+        "name": "ultra motion",
+        "moving": true,
+        "frames": 20,
+        "fps": 7.37,
+        "medianMs": 101,
+        "p95Ms": 247,
+        "gpuMs": 137.02,
+        "calls": [
+          2240,
+          2247
+        ],
+        "triangles": [
+          1697734,
+          1700650
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          0.976455,
+          1.072052
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1856,
+            "gpuMs": 68.13
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 1097,
+            "gpuMs": 15.1
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 378,
+            "gpuMs": 11.48
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 24.97
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 7.1
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 6.91
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 6.39
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 2.41
+          }
+        ]
+      },
+      {
+        "name": "high static",
+        "moving": false,
+        "frames": 20,
+        "fps": 15,
+        "medianMs": 53.8,
+        "p95Ms": 134.4,
+        "gpuMs": 52.71,
+        "calls": [
+          841,
+          841
+        ],
+        "triangles": [
+          816261,
+          816261
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 561,
+            "gpuMs": 59.67
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 274,
+            "gpuMs": 2
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 5.36
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 1.85
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": null
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 7.21
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 2.79
+          }
+        ]
+      },
+      {
+        "name": "high motion",
+        "moving": true,
+        "frames": 20,
+        "fps": 10.27,
+        "medianMs": 99.8,
+        "p95Ms": 122,
+        "gpuMs": 62.09,
+        "calls": [
+          1610,
+          1616
+        ],
+        "triangles": [
+          1535393,
+          1536665
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          0.976455,
+          1.072052
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1313,
+            "gpuMs": 74.75
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 728,
+            "gpuMs": 6.22
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 291,
+            "gpuMs": 1.53
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 7.88
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 2.4
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 4.1
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 8.29
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 2.32
+          }
+        ]
+      },
+      {
+        "name": "balanced static",
+        "moving": false,
+        "frames": 43,
+        "fps": 33.03,
+        "medianMs": 25.1,
+        "p95Ms": 78.4,
+        "gpuMs": 26.83,
+        "calls": [
+          573,
+          573
+        ],
+        "triangles": [
+          548741,
+          548741
+        ],
+        "size": [
+          1440,
+          810
+        ],
+        "dpr": 0.75,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 295,
+            "gpuMs": 16.92
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 274,
+            "gpuMs": 1.07
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 5.14
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 2.06
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 1.51
+          }
+        ]
+      },
+      {
+        "name": "balanced motion",
+        "moving": true,
+        "frames": 25,
+        "fps": 19.45,
+        "medianMs": 50.4,
+        "p95Ms": 72.2,
+        "gpuMs": 34.43,
+        "calls": [
+          1325,
+          1329
+        ],
+        "triangles": [
+          1258163,
+          1259011
+        ],
+        "size": [
+          1440,
+          810
+        ],
+        "dpr": 0.75,
+        "focus": [
+          0.964404,
+          1.072052
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1030,
+            "gpuMs": 35.37
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 728,
+            "gpuMs": 4.79
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 291,
+            "gpuMs": 1.47
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 2.87
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 1.94
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 1.31
+          }
+        ]
+      },
+      {
+        "name": "low static",
+        "moving": false,
+        "frames": 119,
+        "fps": 94.44,
+        "medianMs": 10.1,
+        "p95Ms": 16.5,
+        "gpuMs": 7.29,
+        "calls": [
+          296,
+          296
+        ],
+        "triangles": [
+          280217,
+          280217
+        ],
+        "size": [
+          1024,
+          576
+        ],
+        "dpr": 0.5333333333333333,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 295,
+            "gpuMs": 6.06
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 0.43
+          }
+        ]
+      },
+      {
+        "name": "low motion",
+        "moving": true,
+        "frames": 46,
+        "fps": 36.57,
+        "medianMs": 27,
+        "p95Ms": 45.9,
+        "gpuMs": 22.53,
+        "calls": [
+          619,
+          621
+        ],
+        "triangles": [
+          575278,
+          575702
+        ],
+        "size": [
+          1024,
+          576
+        ],
+        "dpr": 0.5333333333333333,
+        "focus": [
+          0.961369,
+          1.072052
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 620,
+            "gpuMs": 11.55
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 316,
+            "gpuMs": 1.39
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 0.54
+          }
+        ]
+      }
+    ],
+    "validation": {
+      "camera": {
+        "cameraName": "Camera_R04C_A_|_Reference_Match",
+        "positionThreeJs": [
+          -0.525422,
+          0.835136,
+          1.20041
+        ],
+        "quaternionXyzw": [
+          0.08312,
+          -0.255986,
+          0.022098,
+          0.962847
+        ],
+        "vfovDeg16x9": 41.284046,
+        "near": 0.025,
+        "far": 30,
+        "maxPositionDeltaM": 0,
+        "maxQuaternionDelta": 1e-06,
+        "matchedApprovedSpec": true
+      },
+      "instances": {
+        "enabled": true,
+        "batches": 26,
+        "sources": 113
+      },
+      "uniqueSceneTriangles": 277591,
+      "transmission": [],
+      "panel": "\n          \n          WEB05 Development Panel\n        ",
+      "controllers": 70,
+      "cache": {
+        "rest": 0,
+        "cameraOnly": 0,
+        "movingCaster": 729,
+        "restored": 0,
+        "restIdentical": true
+      },
+      "debugMotion": {
+        "result": {
+          "fps": 47.47507558531781,
+          "medianMs": 21.60000000000582,
+          "p95Ms": 34.39999999999418,
+          "gpuMs": 20.29,
+          "drawCalls": [
+            549,
+            612
+          ],
+          "frames": 190
+        },
+        "restored": true,
+        "restoredLight": true
+      },
+      "exportVerified": true,
+      "errors": []
+    },
+    "smoke": {
+      "adjusted": "low",
+      "locked": true,
+      "cubeController": "CTRL_PuzzleCube",
+      "cubeBatchCount": 15,
+      "cubeSlotsMoved": true,
+      "cubeSlotsRestored": true,
+      "restIdentical": true,
+      "upsample": {
+        "bilinear": {
+          "fps": 40.01600640256101,
+          "medianMs": 25.200000000000728,
+          "p95Ms": 35.30000000000018,
+          "gpuMs": 19.8
+        },
+        "bilateral": {
+          "fps": 37.85369546701994,
+          "medianMs": 25.899999999999636,
+          "p95Ms": 33.5,
+          "gpuMs": 29.39
+        }
+      },
+      "cold": {
+        "wallMs": 17813,
+        "meshoptReadyMs": 4.6,
+        "workspaceFetchMs": 864.3,
+        "workspaceParseAndTranscodeMs": 864.4,
+        "workspaceGlbMs": 1728.7,
+        "environmentFetchMs": 125.3,
+        "environmentPmremMs": 615.8,
+        "environmentExrMs": 741.1,
+        "shadowMaskGlbMs": 34.5,
+        "attenuationMaskMs": 36.6,
+        "firstFrameCompileMs": 13396.8,
+        "totalMs": 1733.6,
+        "timeToFirstFrameMs": 17581.4,
+        "timeToInteractiveMs": 17581.5
+      },
+      "warm": {
+        "wallMs": 3211,
+        "meshoptReadyMs": 3.7,
+        "workspaceFetchMs": 526,
+        "workspaceParseAndTranscodeMs": 876.5,
+        "workspaceGlbMs": 1402.6,
+        "environmentFetchMs": 162.1,
+        "environmentPmremMs": 316.1,
+        "environmentExrMs": 478.2,
+        "shadowMaskGlbMs": 104.8,
+        "attenuationMaskMs": 56.2,
+        "firstFrameCompileMs": 1376.2,
+        "totalMs": 1407.1,
+        "timeToFirstFrameMs": 2870.6,
+        "timeToInteractiveMs": 2870.7
+      },
+      "fallback": true,
+      "lightBarCropMeanAbsoluteRgb": [
+        4.656509161041466,
+        5.093628069134337,
+        5.500044507084044
+      ]
+    }
+  },
+  "effectProbes": {
+    "cold": {
+      "wallMs": 19850,
+      "meshoptReadyMs": 8.3,
+      "workspaceFetchMs": 1307.5,
+      "workspaceParseAndTranscodeMs": 959.3,
+      "workspaceGlbMs": 2266.8,
+      "environmentFetchMs": 355.6,
+      "environmentPmremMs": 677.2,
+      "environmentExrMs": 1032.8,
+      "shadowMaskGlbMs": 86.6,
+      "attenuationMaskMs": 87.8,
+      "firstFrameCompileMs": 14630.7,
+      "totalMs": 2275.2,
+      "timeToFirstFrameMs": 19613.2,
+      "timeToInteractiveMs": 19613.6
+    },
+    "rendering": [
+      {
+        "name": "Ultra, effects control",
+        "moving": false,
+        "frames": 20,
+        "fps": 8.05,
+        "medianMs": 106.4,
+        "p95Ms": 192.4,
+        "gpuMs": 119.53,
+        "calls": [
+          2067,
+          2067
+        ],
+        "triangles": [
+          1510391,
+          1510391
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Ultra, cached shadows",
+        "moving": false,
+        "frames": 20,
+        "fps": 8.29,
+        "medianMs": 52.1,
+        "p95Ms": 318.1,
+        "gpuMs": 114.57,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Ultra, lightweight glass",
+        "moving": false,
+        "frames": 20,
+        "fps": 12.31,
+        "medianMs": 35.1,
+        "p95Ms": 233.5,
+        "gpuMs": 90.83,
+        "calls": [
+          745,
+          745
+        ],
+        "triangles": [
+          547815,
+          547815
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [],
+        "stages": []
+      },
+      {
+        "name": "Ultra, lower-resolution transmission",
+        "moving": false,
+        "frames": 20,
+        "fps": 9.19,
+        "medianMs": 59,
+        "p95Ms": 248.8,
+        "gpuMs": 109.13,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Ultra, cached shadow control",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.73,
+        "medianMs": 64.6,
+        "p95Ms": 284.2,
+        "gpuMs": 119.82,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "2ï¿½ MSAA, depth AA",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.15,
+        "medianMs": 72.4,
+        "p95Ms": 306.4,
+        "gpuMs": 125.92,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "0ï¿½ MSAA, depth AA",
+        "moving": false,
+        "frames": 20,
+        "fps": 8,
+        "medianMs": 61.5,
+        "p95Ms": 290.8,
+        "gpuMs": 124.51,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "0ï¿½ MSAA, no edge AA",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.98,
+        "medianMs": 51.3,
+        "p95Ms": 277.2,
+        "gpuMs": 120.4,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "4ï¿½ MSAA, no edge AA",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.68,
+        "medianMs": 74.6,
+        "p95Ms": 452.5,
+        "gpuMs": 133.1,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "4ï¿½ MSAA, no grade",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.32,
+        "medianMs": 97.4,
+        "p95Ms": 291.1,
+        "gpuMs": 140.65,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "No contact",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.3,
+        "medianMs": 52.7,
+        "p95Ms": 346.1,
+        "gpuMs": 136.56,
+        "calls": [
+          1095,
+          1095
+        ],
+        "triangles": [
+          814868,
+          814868
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "No DOF",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.62,
+        "medianMs": 68.8,
+        "p95Ms": 385.7,
+        "gpuMs": 151.86,
+        "calls": [
+          1095,
+          1095
+        ],
+        "triangles": [
+          814868,
+          814868
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "No AO or contact, DOF only",
+        "moving": false,
+        "frames": 20,
+        "fps": 8.89,
+        "medianMs": 49.1,
+        "p95Ms": 253.2,
+        "gpuMs": 103.96,
+        "calls": [
+          1090,
+          1090
+        ],
+        "triangles": [
+          814805,
+          814805
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Half AO, 8 taps and DOF 16",
+        "moving": false,
+        "frames": 20,
+        "fps": 8.15,
+        "medianMs": 50,
+        "p95Ms": 306.9,
+        "gpuMs": 116.44,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Half-resolution DOF target",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.62,
+        "medianMs": 51,
+        "p95Ms": 423.4,
+        "gpuMs": 178.03,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "GPU timer off, HUD hidden",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.83,
+        "medianMs": 40.7,
+        "p95Ms": 378.2,
+        "gpuMs": null,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "GPU timer on, HUD hidden",
+        "moving": false,
+        "frames": 20,
+        "fps": 5.95,
+        "medianMs": 50.5,
+        "p95Ms": 437,
+        "gpuMs": 147.51,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Visible HUD, stage profiling off",
+        "moving": false,
+        "frames": 20,
+        "fps": 5.56,
+        "medianMs": 58.6,
+        "p95Ms": 501.1,
+        "gpuMs": 186.77,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": []
+      },
+      {
+        "name": "Visible HUD and stage profiling",
+        "moving": false,
+        "frames": 20,
+        "fps": 7.15,
+        "medianMs": 40.1,
+        "p95Ms": 389.9,
+        "gpuMs": 151.42,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 731,
+            "gpuMs": 69.97
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 359,
+            "gpuMs": 7.57
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 38.99
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 9.05
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 6.38
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 9.03
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": null
+          }
+        ]
+      },
+      {
+        "name": "Directional shadows only",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.67,
+        "medianMs": 71.6,
+        "p95Ms": 284.9,
+        "gpuMs": 161.71,
+        "calls": [
+          1499,
+          1499
+        ],
+        "triangles": [
+          1105308,
+          1105308
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1134,
+            "gpuMs": 103.64
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 403,
+            "gpuMs": 10.91
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 359,
+            "gpuMs": 12.29
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 33.69
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 10.15
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 7.37
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 6.16
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 3.67
+          }
+        ]
+      },
+      {
+        "name": "Practical shadows only",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.8,
+        "medianMs": 54.1,
+        "p95Ms": 276.9,
+        "gpuMs": 150.01,
+        "calls": [
+          1664,
+          1664
+        ],
+        "triangles": [
+          1219952,
+          1219952
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 1299,
+            "gpuMs": 86.5
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 568,
+            "gpuMs": 5.21
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 359,
+            "gpuMs": 12.12
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 39.42
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 10.78
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 7.82
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 8.35
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 2.54
+          }
+        ]
+      },
+      {
+        "name": "All shadow maps reused",
+        "moving": false,
+        "frames": 20,
+        "fps": 6.4,
+        "medianMs": 58.5,
+        "p95Ms": 410.3,
+        "gpuMs": 142.6,
+        "calls": [
+          1096,
+          1096
+        ],
+        "triangles": [
+          814869,
+          814869
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [
+          "Display case | Optically clear PMMA",
+          "Display case | Polished clear seams",
+          "Shelf bottle | Honey brown glass",
+          "Shelf bottle | Amber liquid tint",
+          "TWS | Clear molded polycarbonate",
+          "TWS | Neutral smoked cap resin",
+          "TWS | Transparent stem polymer",
+          "TWS | Clear molded polycarbonate"
+        ],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 731,
+            "gpuMs": 56.93
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          },
+          {
+            "stage": "Depth",
+            "drawCalls": 359,
+            "gpuMs": 9.04
+          },
+          {
+            "stage": "AO",
+            "drawCalls": 2,
+            "gpuMs": 40.39
+          },
+          {
+            "stage": "Contact",
+            "drawCalls": 1,
+            "gpuMs": 10.63
+          },
+          {
+            "stage": "AO composite",
+            "drawCalls": 1,
+            "gpuMs": 7.55
+          },
+          {
+            "stage": "DOF",
+            "drawCalls": 1,
+            "gpuMs": 8.44
+          },
+          {
+            "stage": "Output",
+            "drawCalls": 1,
+            "gpuMs": 2.87
+          }
+        ]
+      },
+      {
+        "name": "Base geometry and lighting, no post or shadow maps",
+        "moving": false,
+        "frames": 40,
+        "fps": 28.02,
+        "medianMs": 14.8,
+        "p95Ms": 144.5,
+        "gpuMs": 30.98,
+        "calls": [
+          380,
+          380
+        ],
+        "triangles": [
+          279752,
+          279752
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 380,
+            "gpuMs": 22.6
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          }
+        ]
+      },
+      {
+        "name": "Base with environment removed",
+        "moving": false,
+        "frames": 45,
+        "fps": 34.23,
+        "medianMs": 15.2,
+        "p95Ms": 66.6,
+        "gpuMs": 16.94,
+        "calls": [
+          380,
+          380
+        ],
+        "triangles": [
+          279752,
+          279752
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "focus": [
+          1.10861,
+          1.10861
+        ],
+        "transmission": [],
+        "stages": [
+          {
+            "stage": "Scene",
+            "drawCalls": 380,
+            "gpuMs": 27.64
+          },
+          {
+            "stage": "Shadows",
+            "drawCalls": 0,
+            "gpuMs": null
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+}

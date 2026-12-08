@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {
   ACTIVE_DEFAULT_AO_PRESET,
@@ -18,10 +17,11 @@ import {
   type DofDebugViewMode,
   type DofPresetId,
 } from '../config/dofConfig';
-import type { QualityTier } from '../config/sceneConfig';
+import { QUALITY_PRESETS, type QualityTier } from '../config/sceneConfig';
 import { DEFAULT_VISUAL_PRESET, VISUAL_PRESETS, type VisualConfig, type VisualPresetId } from '../config/visualConfig';
 import { FocusController, type FocusStateSnapshot } from './FocusController';
 import type { ObjectRegistry } from './ObjectRegistry';
+import type { PerformanceMonitor } from './PerformanceMonitor';
 import { WorkspaceDOFPass } from './WorkspaceDOFPass';
 import { WorkspaceGTAOPass } from './WorkspaceGTAOPass';
 import { WorkspaceOutputPass } from './WorkspaceOutputPass';
@@ -33,7 +33,10 @@ import { WorkspaceOutputPass } from './WorkspaceOutputPass';
 export class PostProcessingManager {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene: THREE.Scene;
-  private readonly composer: EffectComposer;
+  private readonly sceneTarget: THREE.WebGLRenderTarget;
+  private readonly aoTarget: THREE.WebGLRenderTarget;
+  private readonly dofTarget: THREE.WebGLRenderTarget;
+  private readonly drawingSize = new THREE.Vector2();
   private readonly renderPass: RenderPass;
   private readonly gtaoPass: WorkspaceGTAOPass;
   private readonly dofPass: WorkspaceDOFPass;
@@ -49,7 +52,7 @@ export class PostProcessingManager {
     presetId: DEFAULT_VISUAL_PRESET,
     ...VISUAL_PRESETS[DEFAULT_VISUAL_PRESET].config,
   };
-  private qualityTier: QualityTier = 'high';
+  private qualityTier: QualityTier = 'ultra';
   private lastFrameTimeMs = 0;
 
   constructor(
@@ -70,26 +73,22 @@ export class PostProcessingManager {
     const width = Math.max(1, Math.round(drawingSize.x));
     const height = Math.max(1, Math.round(drawingSize.y));
 
-    const composerTarget = new THREE.WebGLRenderTarget(width, height, {
+    this.sceneTarget = new THREE.WebGLRenderTarget(width, height, {
       type: THREE.HalfFloatType,
       samples: this.getActiveMsaaSamples(),
+      resolveDepthBuffer: false,
     });
-
-    this.composer = new EffectComposer(renderer, composerTarget);
-    this.composer.setPixelRatio(1);
-    this.composer.setSize(width, height);
+    this.aoTarget = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.dofTarget = this.aoTarget.clone();
 
     this.renderPass = new RenderPass(scene, initialCamera);
-    this.composer.addPass(this.renderPass);
 
     this.gtaoPass = new WorkspaceGTAOPass(scene, initialCamera, width, height);
-    this.composer.addPass(this.gtaoPass);
 
     this.dofPass = new WorkspaceDOFPass(this.gtaoPass.getSceneDepthTexture());
-    this.composer.addPass(this.dofPass);
 
     this.outputPass = new WorkspaceOutputPass(this.gtaoPass.getSceneDepthTexture());
-    this.composer.addPass(this.outputPass);
+    this.outputPass.renderToScreen = true;
 
     this.focusController = new FocusController(workspaceRoot, registry);
 
@@ -109,6 +108,7 @@ export class PostProcessingManager {
     this.focusController.snapToCurrentTarget(initialCamera);
 
     this.syncAoPassFromConfig();
+    this.resize();
   }
 
   public setCamera(camera: THREE.PerspectiveCamera): void {
@@ -119,15 +119,18 @@ export class PostProcessingManager {
   }
 
   public resize(): void {
-    const drawingSize = new THREE.Vector2();
-    this.renderer.getDrawingBufferSize(drawingSize);
-    const width = Math.max(1, Math.round(drawingSize.x));
-    const height = Math.max(1, Math.round(drawingSize.y));
-
-    this.composer.setSize(width, height);
+    this.renderer.getDrawingBufferSize(this.drawingSize);
+    const width = Math.max(1, this.drawingSize.x);
+    const height = Math.max(1, this.drawingSize.y);
+    this.sceneTarget.setSize(width, height);
+    this.aoTarget.setSize(width, height);
+    this.dofTarget.setSize(width, height);
+    this.gtaoPass.setSize(width, height);
+    this.dofPass.setSize(width, height);
+    this.outputPass.setSize(width, height);
   }
 
-  public render(camera: THREE.PerspectiveCamera): void {
+  public render(camera: THREE.PerspectiveCamera, monitor?: PerformanceMonitor): void {
     this.setCamera(camera);
 
     const now = performance.now();
@@ -148,22 +151,37 @@ export class PostProcessingManager {
     const edgeStrength = this.getActiveEdgeStrength();
 
     if (!needsAo && !needsDof && !displayGrade) {
+      monitor?.beginStage('Scene');
       this.renderer.render(this.scene, camera);
+      monitor?.endStage('Scene');
       return;
     }
 
-    // If AO is OFF while DOF/depth visualization is ON, render just the lightweight depth G-buffer
-    if (!needsAo && needsDof) {
+    monitor?.beginStage('Scene');
+    this.renderPass.render(this.renderer, this.aoTarget, this.sceneTarget, dt, false);
+    monitor?.endStage('Scene');
+
+    let input = this.sceneTarget;
+    if (needsAo) {
+      this.gtaoPass.render(this.renderer, this.aoTarget, input, dt, false, monitor);
+      input = this.aoTarget;
+    } else if (needsDof) {
+      monitor?.beginStage('Depth');
       this.gtaoPass.renderDepthOnly(this.renderer);
+      monitor?.endStage('Depth');
     }
 
-    this.dofPass.enabled = needsDof;
     if (needsDof) {
       this.dofPass.update(camera, focusDepthM, this.dofConfig);
+      monitor?.beginStage('DOF');
+      this.dofPass.render(this.renderer, this.dofTarget, input);
+      monitor?.endStage('DOF');
+      input = this.dofTarget;
     }
     this.outputPass.update(camera, this.visualConfig, displayGrade, edgeStrength);
-
-    this.composer.render();
+    monitor?.beginStage('Output');
+    this.outputPass.render(this.renderer, this.aoTarget, input, dt, false);
+    monitor?.endStage('Output');
   }
 
   // --- AO Controls (WEB04C preserved) ---
@@ -192,12 +210,13 @@ export class PostProcessingManager {
     this.dofConfig.enabled = dofTier.enabled && this.dofConfig.presetId !== 'web04c-baseline';
     this.dofConfig.samples = dofTier.samples;
     this.dofConfig.debugView = 'final';
+    this.visualConfig.msaaSamples = QUALITY_PRESETS[tier].hdrMsaaSamples;
     this.syncMsaaSamples();
   }
 
   public applyVisualPreset(presetId: VisualPresetId): void {
     const preset = VISUAL_PRESETS[presetId];
-    this.updateVisualConfig({ presetId, ...preset.config });
+    this.updateVisualConfig({ presetId, ...preset.config, msaaSamples: QUALITY_PRESETS[this.qualityTier].hdrMsaaSamples });
     this.setDofForegroundScale(preset.foregroundBlurScale);
   }
 
@@ -220,21 +239,18 @@ export class PostProcessingManager {
   }
 
   private getActiveMsaaSamples(): number {
-    if (this.qualityTier === 'low') return 0;
     return Math.max(0, ...this.supportedHdrSamples.filter(count => count >= 2 && count <= this.visualConfig.msaaSamples));
   }
 
   private syncMsaaSamples(): void {
     const samples = this.getActiveMsaaSamples();
-    for (const target of [this.composer.renderTarget1, this.composer.renderTarget2]) {
-      if (target.samples === samples) continue;
-      target.samples = samples;
-      target.dispose(); // Three.js allocates fresh color/depth attachments on the next render.
-    }
+    if (this.sceneTarget.samples === samples) return;
+    this.sceneTarget.samples = samples;
+    this.sceneTarget.dispose();
   }
 
   private getActiveEdgeStrength(): number {
-    return this.qualityTier === 'high' && this.aoConfig.enabled && !this.aoConfig.halfResolution &&
+    return this.aoConfig.enabled && !this.aoConfig.halfResolution &&
       this.aoConfig.debugView === 'final' && this.dofConfig.debugView === 'final'
       ? this.visualConfig.edgeStrength : 0;
   }
@@ -307,7 +323,6 @@ export class PostProcessingManager {
   public updateDofConfig(partial: Partial<DofConfig>): void {
     this.dofConfig = { ...this.dofConfig, ...partial };
     if (this.qualityTier === 'low') this.dofConfig.enabled = false;
-    if (this.qualityTier !== 'high') this.dofConfig.samples = QUALITY_DOF_DEFAULTS[this.qualityTier].samples;
     if (partial.autoFocus !== undefined) {
       this.focusController.setAutoFocus(partial.autoFocus);
     }
@@ -377,7 +392,7 @@ export class PostProcessingManager {
 
     return {
       schema_version: '1.2',
-      phase: 'WEB04E',
+      phase: 'WEB05',
       exported_at: new Date().toISOString(),
       qualityTier: this.qualityTier,
       postprocessing: {
@@ -464,6 +479,8 @@ export class PostProcessingManager {
     this.gtaoPass.dispose();
     this.dofPass.dispose();
     this.outputPass.dispose();
-    this.composer.dispose();
+    this.sceneTarget.dispose();
+    this.aoTarget.dispose();
+    this.dofTarget.dispose();
   }
 }

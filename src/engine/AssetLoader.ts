@@ -21,6 +21,8 @@ export interface AssetLoadTimings {
   shadowMaskGlbMs: number;
   attenuationMaskMs: number;
   firstFrameCompileMs: number;
+  timeToFirstFrameMs?: number;
+  timeToInteractiveMs?: number;
   totalMs: number;
 }
 
