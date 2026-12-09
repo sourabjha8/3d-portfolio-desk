@@ -1,0 +1,32 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "rgbPsnrDbAgainstCycles": {
+    "Canvas 2D WebP": 40.178,
+    "Live Three.js High": 19.18
+  },
+  "samePathTemporalTest": {
+    "24": {
+      "count": 13,
+      "size": [
+        960,
+        540
+      ],
+      "intervalMs": 41.667,
+      "averageWebpBytesQ89": 86379,
+      "totalWebpBytesQ89": 1122928
+    },
+    "30": {
+      "count": 16,
+      "size": [
+        960,
+        540
+      ],
+      "intervalMs": 33.333,
+      "averageWebpBytesQ89": 78192,
+      "totalWebpBytesQ89": 1251074
+    }
+  }
+}

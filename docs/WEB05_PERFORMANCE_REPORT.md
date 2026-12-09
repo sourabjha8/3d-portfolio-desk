@@ -1,8 +1,45 @@
 # WEB05 — Real-time rendering performance
 
-The production default starts at **Balanced** and measures frame cadence before changing quality. **Ultra** recovers the approved WEB04E grade, optics, lighting, materials and camera. Use `?quality=ultra&aspect=16x9&hud=0` for a clean reference or **Reset to WEB04E** in the development panel. [Approved WEB04E configuration](WEB04E_FINAL_VISUAL_CONFIG.json)
+**High is the optimized cinematic default.** The foreground comparison showed that Balanced's alpha-blended acrylic lost definition around the display-case edges. High keeps physical refraction for the acrylic case and main TWS shell, contact shadows, and photographic depth of field. It uses half-resolution AO and refraction buffers and retains native device pixels for the main color, focus depth, and output. Balanced and Low remain available as explicit choices. Quality changes leave the main drawing-buffer size fixed. [Native rendering sizing](WEB05C_NATIVE_SHARPNESS_REPORT.md)
 
-## Matched browser benchmark
+**Ultra** recovers the approved WEB04E grade, optics, lighting, materials and camera. Use `?quality=ultra&aspect=16x9&hud=0` or **Reset to WEB04E** in the development panel. **Reset to Optimized Cinematic** restores the High settings. [Approved WEB04E configuration](WEB04E_FINAL_VISUAL_CONFIG.json) · [Current rendering configuration](../references/WEB05/foreground-rendering-config.json)
+
+## Foreground RTX 3050 benchmark
+
+Production Chrome 158 ran in a focused, visible Windows tab on an **RTX 3050 6 GB Laptop GPU** through ANGLE D3D11. The laptop was plugged in under the Windows Balanced power plan. All rows use **1920 × 1080 native output, DPR 1**, 16:9 lock, and a hidden panel. Frame-rate limiting was disabled for the benchmark. Each motion path warmed its scene and light states before a measurement window of at least four seconds. GPU times are medians of available elapsed timer-query samples.
+
+| Preset | Scenario | Avg FPS | Median / P95 (ms) | GPU (ms) | Draw calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| WEB04E reference · Ultra | Static | 66.75 | 14.1 / 29.0 | 14.77 | 2,067 |
+| WEB04E reference · Ultra | E · Combined | 24.46 | 11.9 / 31.4 | 15.73 | 2,005–2,195 |
+| Optimized · High | Static | 183.07 | 5.3 / 7.3 | 5.14 | 563 |
+| Optimized · High | A · Opening camera move | 151.75 | 6.3 / 9.2 | 6.21 | 807–855 |
+| Optimized · High | B · Moving desk objects | 137.24 | 7.1 / 8.9 | 6.89 | 1,567–1,569 |
+| Optimized · High | C · Monitor approach and focus | 151.71 | 6.2 / 12.0 | 6.26 | 664–840 |
+| Optimized · High | D · Monitor light bar | 191.17 | 4.8 / 9.0 | 4.80 | 563 |
+| Optimized · High | E · Combined | 135.96 | 7.1 / 9.4 | 6.89 | 1,338–1,569 |
+| Balanced | Static | 247.73 | 3.8 / 6.0 | 3.48 | 298 |
+| Balanced | E · Combined | 173.51 | 5.4 / 9.4 | 5.37 | 1,148–1,303 |
+
+High met the 60 FPS and sub-12 ms GPU targets in the warmed RTX 3050 motion windows. An earlier High combined window reached 93.36 FPS on the same machine. The historical Iris Xe runs below remained slower, and cold shader initialization can still interrupt startup. Static High submitted **547,453 triangles and 563 draws**, down from **1,510,391 triangles and 2,067 draws** in Ultra. The scene itself contains **277,591 unique triangles**. The additional submissions come from drawing surfaces into multiple targets, including light shadows, the refraction background and the AO depth buffer. The WEB03, WEB04E and current counters were collected in different runs, which explains some variation from the values in the brief.
+
+The per-pass profiler sampled the static Ultra scene at **7.55 ms GPU** including shadows and refraction. Its separate samples measured **0.72 ms shadows, 0.35 ms depth, 5.14 ms GTAO and denoise, 0.71 ms contact, 0.17 ms AO composite, 0.51 ms DOF, and 0.64 ms output**. High reused its stationary shadow and AO inputs. Its sampled scene stage was **3.68 ms GPU**, DOF **0.36 ms**, and output **0.13 ms**. Stage queries sample different frames. The original factor-by-factor transmission, shadow, MSAA, edge AA, grading and CPU probes are recorded below and in the historical JSON.
+
+High's camera-only runs issued **zero shadow draws**, while moving casters triggered up to **729 per update**. During the monitor approach, optical-axis focus moved from **1.10861 m to 0.94861 m**. Each scenario restored the hero camera, the light bar and all **70 controllers** exactly. Chrome logged zero errors or warnings. The production build, both reset controls, and JSON download passed. [Foreground timing and per-pass samples](../references/WEB05/foreground-validation.json)
+
+### Visual verification
+
+The matched browser captures use the same 16:9 hero camera, native output, locked viewport, hidden panel, and color grade. The monitor wallpaper and thin pegboard structures retain their detail in High. AA, contact softness, and transparent refraction show smaller differences in the close-ups. Balanced retains the wallpaper at native resolution, with visibly simplified acrylic. This is why High is the default. [WEB04E reference](../references/WEB05/foreground-web04e-reference.png) · [High hero](../references/WEB05/foreground-web05-optimized.png) · [Side by side](../references/WEB05/foreground-reference-vs-optimized.png) · [Nine 100% material crops](../references/WEB05/foreground-detail-comparison.png)
+
+### Telemetry, cache validation and idle behavior
+
+- The live panel reports a 120-frame history, rolling median and P95, isolated GPU stage timers where supported, CSS and drawing-buffer sizes, shadow submissions and update counts, and instancing counts. GPU timer results are asynchronous, and a disjoint event drops every pending sample in that group. Each complete frame resets renderer counters once before the scene and all effect passes. FPS reports callback cadence. GPU time is a separate measurement, and neither metric measures display presentation.
+- The five diagnostic motions test camera opening, moving props, focus on approach, light-bar illumination and the combined load. A separate scene test verified that replacing a geometry buffer, changing its index or draw range, and moving a caster invalidate both shadow and AO depth reuse. A camera move invalidates view depth and leaves the world-space shadow cache valid.
+- The render loop stays continuous. Static frames reuse shadow maps, depth and occlusion results where valid. Fully stopping the render loop would require reliable invalidation for direct object, material, viewport, focus and timeline changes when GSAP is wired in. The static results measure rendering work with the loop active.
+
+## Historical WEB05 browser benchmark
+
+The tables below describe the original WEB05 optimization batches from before native device-pixel output was locked and High became the default. They retain the original settings and captures for reproducing the earlier comparisons.
 
 Headless Chrome 158 used the hardware-accelerated Intel Iris Xe through ANGLE D3D11 on this Windows laptop. The active Acer power scheme was on battery. Both builds used a 1920 × 1080 CSS viewport, browser DPR 1, the locked hero composition and the same localhost asset files. Lower presets reduce only the internal drawing buffer. The older RTX 3050 and early WEB03/WEB04A figures came from separate sessions.
 

@@ -1,0 +1,155 @@
+{
+  "desktop": {
+    "webpQuality": 89,
+    "frames": 109,
+    "totalBytes": 21811790,
+    "averageBytes": 200108.2,
+    "smallestBytes": 181376,
+    "largestBytes": 214938,
+    "posterBytes": 219806,
+    "videoBytes": 9879626,
+    "videoKeyframeInterval": 6,
+    "videoFirstFrameRgbPsnrDb": 38.541
+  },
+  "portrait": null,
+  "resolutionAndQualitySamples": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "quality": 82,
+      "averageFrameBytes": 138500,
+      "averageRgbPsnrDb": 37.802,
+      "samples": {
+        "000-00.png": {
+          "bytes": 130926,
+          "rgbPsnrDb": 38.422
+        },
+        "076-00.png": {
+          "bytes": 146400,
+          "rgbPsnrDb": 37.302
+        },
+        "108-00.png": {
+          "bytes": 138174,
+          "rgbPsnrDb": 37.682
+        }
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "quality": 89,
+      "averageFrameBytes": 195862.7,
+      "averageRgbPsnrDb": 39.304,
+      "samples": {
+        "000-00.png": {
+          "bytes": 185088,
+          "rgbPsnrDb": 39.866
+        },
+        "076-00.png": {
+          "bytes": 206666,
+          "rgbPsnrDb": 38.82
+        },
+        "108-00.png": {
+          "bytes": 195834,
+          "rgbPsnrDb": 39.227
+        }
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "quality": 94,
+      "averageFrameBytes": 295477.3,
+      "averageRgbPsnrDb": 40.685,
+      "samples": {
+        "000-00.png": {
+          "bytes": 280332,
+          "rgbPsnrDb": 41.454
+        },
+        "076-00.png": {
+          "bytes": 310172,
+          "rgbPsnrDb": 40.088
+        },
+        "108-00.png": {
+          "bytes": 295928,
+          "rgbPsnrDb": 40.514
+        }
+      }
+    },
+    {
+      "size": [
+        2560,
+        1440
+      ],
+      "quality": 82,
+      "averageFrameBytes": 196878,
+      "averageRgbPsnrDb": 38.946,
+      "samples": {
+        "000-00.png": {
+          "bytes": 183922,
+          "rgbPsnrDb": 39.582
+        },
+        "076-00.png": {
+          "bytes": 210198,
+          "rgbPsnrDb": 38.411
+        },
+        "108-00.png": {
+          "bytes": 196514,
+          "rgbPsnrDb": 38.844
+        }
+      }
+    },
+    {
+      "size": [
+        2560,
+        1440
+      ],
+      "quality": 89,
+      "averageFrameBytes": 283681.3,
+      "averageRgbPsnrDb": 40.536,
+      "samples": {
+        "000-00.png": {
+          "bytes": 271958,
+          "rgbPsnrDb": 41.263
+        },
+        "076-00.png": {
+          "bytes": 299280,
+          "rgbPsnrDb": 39.939
+        },
+        "108-00.png": {
+          "bytes": 279806,
+          "rgbPsnrDb": 40.406
+        }
+      }
+    },
+    {
+      "size": [
+        2560,
+        1440
+      ],
+      "quality": 94,
+      "averageFrameBytes": 433662.7,
+      "averageRgbPsnrDb": 41.98,
+      "samples": {
+        "000-00.png": {
+          "bytes": 407346,
+          "rgbPsnrDb": 42.635
+        },
+        "076-00.png": {
+          "bytes": 460028,
+          "rgbPsnrDb": 41.364
+        },
+        "108-00.png": {
+          "bytes": 433614,
+          "rgbPsnrDb": 41.942
+        }
+      }
+    }
+  ]
+}

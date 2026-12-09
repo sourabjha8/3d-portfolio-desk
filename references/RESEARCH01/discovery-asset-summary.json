@@ -1,0 +1,122 @@
+{
+  "method": "Passive Chrome DevTools Protocol Network events from a separate first-load desktop run. Transfer uses encodedDataLength from completed requests. JavaScript markers indicate that strings were present in publicly delivered scripts.",
+  "requestCount": 863,
+  "byMime": {
+    "text/html": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 16932
+    },
+    "text/css": {
+      "requests": 2,
+      "encodedBytesOnCompletion": 10480
+    },
+    "application/font-sfnt": {
+      "requests": 2,
+      "encodedBytesOnCompletion": 160174
+    },
+    "font/ttf": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 258917
+    },
+    "image/webp": {
+      "requests": 754,
+      "encodedBytesOnCompletion": 49526582
+    },
+    "image/png": {
+      "requests": 49,
+      "encodedBytesOnCompletion": 2763457
+    },
+    "text/javascript": {
+      "requests": 3,
+      "encodedBytesOnCompletion": 357426
+    },
+    "application/json": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 825
+    },
+    "image/svg+xml": {
+      "requests": 36,
+      "encodedBytesOnCompletion": 681015
+    },
+    "application/javascript": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 985
+    },
+    "video/mp4": {
+      "requests": 10,
+      "encodedBytesOnCompletion": 516895
+    },
+    "text/plain": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 365
+    },
+    "image/x-icon": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 8188
+    },
+    "unclassified": {
+      "requests": 1,
+      "encodedBytesOnCompletion": 0
+    }
+  },
+  "sequences": {
+    "hero": {
+      "requests": 421,
+      "completedRequests": 421,
+      "frameRange": [
+        0,
+        420
+      ],
+      "encodedBytesOnCompletion": 27452517,
+      "requestPhases": [
+        "initial"
+      ],
+      "firstFrame": "https://files.poly.app/assets/landingpage/ec628e3/public/images/hero-sequence/desktop/0.webp"
+    },
+    "footer": {
+      "requests": 215,
+      "completedRequests": 215,
+      "frameRange": [
+        0,
+        214
+      ],
+      "encodedBytesOnCompletion": 15675843,
+      "requestPhases": [
+        "initial"
+      ],
+      "firstFrame": "https://files.poly.app/assets/landingpage/ec628e3/public/images/footer-sequence/desktop/0.webp"
+    }
+  },
+  "publicScriptSignatures": [
+    {
+      "url": "https://poly.app/_nuxt/CbkqsHZt.js",
+      "flags": [
+        "webglRenderer",
+        "webGPU",
+        "gsap",
+        "scrollTrigger",
+        "lenis",
+        "meshopt",
+        "draco",
+        "ktx2",
+        "lightMap",
+        "heroPhrases",
+        "lightmapsCustom"
+      ],
+      "assets": [
+        "draco_decoder.wasm",
+        "basis_transcoder.wasm"
+      ],
+      "bytes": 1292193
+    },
+    {
+      "url": "https://poly.app/_nuxt/Dre0wz6j.js",
+      "flags": [
+        "scrollTrigger",
+        "heroPhrases"
+      ],
+      "assets": [],
+      "bytes": 201192
+    }
+  ]
+}

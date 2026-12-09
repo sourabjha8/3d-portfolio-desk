@@ -1,11 +1,11 @@
-import { QUALITY_PRESETS, type QualityPresetConfig, type QualityTier } from '../config/sceneConfig';
+import { DEFAULT_QUALITY_TIER, QUALITY_PRESETS, type QualityPresetConfig, type QualityTier } from '../config/sceneConfig';
 import type { LightingManager } from './LightingManager';
 import type { MaterialManager } from './MaterialManager';
 import type { PostProcessingManager } from './PostProcessingManager';
 import type { RendererManager } from './RendererManager';
 
 export class QualityManager {
-  private currentTier: QualityTier = 'balanced';
+  private currentTier: QualityTier = DEFAULT_QUALITY_TIER;
   private web05Reference = false;
   private readonly rendererManager: RendererManager;
   private readonly lightingManager: LightingManager;
@@ -18,7 +18,7 @@ export class QualityManager {
     lightingManager: LightingManager,
     materialManager: MaterialManager,
     postProcessingManager: PostProcessingManager,
-    initialTier: QualityTier = 'balanced',
+    initialTier: QualityTier = DEFAULT_QUALITY_TIER,
   ) {
     this.rendererManager = rendererManager;
     this.lightingManager = lightingManager;

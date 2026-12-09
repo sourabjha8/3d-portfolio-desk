@@ -1,0 +1,1804 @@
+{
+  "environment": {
+    "renderer": {
+      "width": 1920,
+      "height": 1080,
+      "windowSize": [
+        1920,
+        1080
+      ],
+      "canvasClientSize": [
+        1920,
+        1080
+      ],
+      "canvasCssSize": [
+        1920,
+        1080
+      ],
+      "canvasBackingSize": [
+        1920,
+        1080
+      ],
+      "nativeDeviceSize": [
+        1920,
+        1080
+      ],
+      "nativeOutput": true,
+      "viewportScale": 1,
+      "pixelRatio": 1.0000000149011612,
+      "devicePixelRatio": 1.0000000149011612,
+      "drawingBufferWidth": 1920,
+      "drawingBufferHeight": 1080,
+      "maxAnisotropy": 16,
+      "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "shadowFilterMode": "pcf"
+    },
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "tab": "visible",
+    "focused": true,
+    "powerScheme": "Windows Balanced",
+    "acPower": "online",
+    "launch": "Dedicated foreground Chrome, native hardware ANGLE D3D11, frame-rate cap disabled"
+  },
+  "method": "Matched 1920×1080 native drawing buffers, 16:9 hero lock, HUD hidden, 1.5 s warmup and at least 4 s measured",
+  "defaultTier": "high",
+  "passes": [
+    {
+      "tier": "ultra",
+      "scenario": "static",
+      "mode": "static",
+      "fps": 66.74666266686664,
+      "medianMs": 14.100000000000364,
+      "p95Ms": 29,
+      "gpuMs": 14.772224,
+      "gpuSamples": 151,
+      "shadowUpdates": 267,
+      "maxShadowDraws": 971,
+      "focusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "drawCalls": [
+        2067,
+        2067
+      ],
+      "frames": 267,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "ultra",
+      "scenario": "combined",
+      "mode": "combined",
+      "fps": 24.462694391053653,
+      "medianMs": 11.899999999997817,
+      "p95Ms": 31.399999999997817,
+      "gpuMs": 15.732736,
+      "gpuSamples": 51,
+      "shadowUpdates": 98,
+      "maxShadowDraws": 1099,
+      "focusRangeM": [
+        0.991572,
+        1.10861
+      ],
+      "drawCalls": [
+        2005,
+        2195
+      ],
+      "frames": 98,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "balanced",
+      "scenario": "static",
+      "mode": "static",
+      "fps": 247.7314201434893,
+      "medianMs": 3.7999999999992724,
+      "p95Ms": 6,
+      "gpuMs": 3.482624,
+      "gpuSamples": 592,
+      "shadowUpdates": 0,
+      "maxShadowDraws": 0,
+      "focusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "drawCalls": [
+        298,
+        298
+      ],
+      "frames": 991,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "balanced",
+      "scenario": "combined",
+      "mode": "combined",
+      "fps": 173.50709007389628,
+      "medianMs": 5.400000000001455,
+      "p95Ms": 9.39999999999418,
+      "gpuMs": 5.368832,
+      "gpuSamples": 508,
+      "shadowUpdates": 695,
+      "maxShadowDraws": 729,
+      "focusRangeM": [
+        0.94861,
+        1.10861
+      ],
+      "drawCalls": [
+        1148,
+        1303
+      ],
+      "frames": 695,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "static",
+      "mode": "static",
+      "fps": 183.07150528234965,
+      "medianMs": 5.299999999995634,
+      "p95Ms": 7.30000000000291,
+      "gpuMs": 5.140384,
+      "gpuSamples": 653,
+      "shadowUpdates": 0,
+      "maxShadowDraws": 0,
+      "focusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "drawCalls": [
+        563,
+        563
+      ],
+      "frames": 733,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "opening",
+      "mode": "opening",
+      "fps": 151.75340072382377,
+      "medianMs": 6.299999999995634,
+      "p95Ms": 9.19999999999709,
+      "gpuMs": 6.207488,
+      "gpuSamples": 394,
+      "shadowUpdates": 0,
+      "maxShadowDraws": 0,
+      "focusRangeM": [
+        1.10861,
+        1.125748
+      ],
+      "drawCalls": [
+        807,
+        855
+      ],
+      "frames": 608,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "objects",
+      "mode": "objects",
+      "fps": 137.23970702197326,
+      "medianMs": 7.100000000005821,
+      "p95Ms": 8.89999999999418,
+      "gpuMs": 6.893568,
+      "gpuSamples": 529,
+      "shadowUpdates": 549,
+      "maxShadowDraws": 729,
+      "focusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "drawCalls": [
+        1567,
+        1569
+      ],
+      "frames": 549,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "approach",
+      "mode": "approach",
+      "fps": 151.71207198200477,
+      "medianMs": 6.200000000004366,
+      "p95Ms": 12,
+      "gpuMs": 6.258432,
+      "gpuSamples": 344,
+      "shadowUpdates": 0,
+      "maxShadowDraws": 0,
+      "focusRangeM": [
+        0.94861,
+        1.10861
+      ],
+      "drawCalls": [
+        664,
+        840
+      ],
+      "frames": 607,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "lightbar",
+      "mode": "lightbar",
+      "fps": 191.1687532798555,
+      "medianMs": 4.80000000000291,
+      "p95Ms": 9,
+      "gpuMs": 4.800512,
+      "gpuSamples": 434,
+      "shadowUpdates": 0,
+      "maxShadowDraws": 0,
+      "focusRangeM": [
+        1.10861,
+        1.10861
+      ],
+      "drawCalls": [
+        563,
+        563
+      ],
+      "frames": 765,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    },
+    {
+      "tier": "high",
+      "scenario": "combined",
+      "mode": "combined",
+      "fps": 135.9592122363292,
+      "medianMs": 7.100000000005821,
+      "p95Ms": 9.39999999999418,
+      "gpuMs": 6.888448,
+      "gpuSamples": 523,
+      "shadowUpdates": 544,
+      "maxShadowDraws": 729,
+      "focusRangeM": [
+        0.948611,
+        1.10861
+      ],
+      "drawCalls": [
+        1338,
+        1569
+      ],
+      "frames": 544,
+      "output": [
+        1920,
+        1080
+      ],
+      "dpr": 1.0000000149011612,
+      "restored": true,
+      "activeTab": true
+    }
+  ],
+  "profiles": {
+    "ultra": [
+      {
+        "stage": "Scene",
+        "drawCalls": 1702,
+        "gpuMs": 7.55,
+        "cpuMs": 9.5
+      },
+      {
+        "stage": "Shadows",
+        "drawCalls": 971,
+        "gpuMs": 0.72,
+        "cpuMs": 3.6
+      },
+      {
+        "stage": "Depth",
+        "drawCalls": 359,
+        "gpuMs": 0.35,
+        "cpuMs": 0.9
+      },
+      {
+        "stage": "AO",
+        "drawCalls": 2,
+        "gpuMs": 5.14,
+        "cpuMs": 0.2
+      },
+      {
+        "stage": "Contact",
+        "drawCalls": 1,
+        "gpuMs": 0.71,
+        "cpuMs": 0
+      },
+      {
+        "stage": "AO composite",
+        "drawCalls": 1,
+        "gpuMs": 0.17,
+        "cpuMs": 0
+      },
+      {
+        "stage": "DOF",
+        "drawCalls": 1,
+        "gpuMs": 0.51,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "Output",
+        "drawCalls": 1,
+        "gpuMs": 0.64,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Scene updates",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Shadow validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Depth validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Target switches",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.2
+      },
+      {
+        "stage": "GPU timer polling",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.1
+      }
+    ],
+    "balanced": [
+      {
+        "stage": "Scene",
+        "drawCalls": 295,
+        "gpuMs": 2.53,
+        "cpuMs": 3.8
+      },
+      {
+        "stage": "Shadows",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      },
+      {
+        "stage": "AO composite",
+        "drawCalls": 1,
+        "gpuMs": 0.17,
+        "cpuMs": 0
+      },
+      {
+        "stage": "DOF",
+        "drawCalls": 1,
+        "gpuMs": 0.29,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "Output",
+        "drawCalls": 1,
+        "gpuMs": 0.15,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Scene updates",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.2
+      },
+      {
+        "stage": "Shadow validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.3
+      },
+      {
+        "stage": "Depth validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.2
+      },
+      {
+        "stage": "Target switches",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "GPU timer polling",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      }
+    ],
+    "high": [
+      {
+        "stage": "Scene",
+        "drawCalls": 560,
+        "gpuMs": 3.68,
+        "cpuMs": 4.2
+      },
+      {
+        "stage": "Shadows",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      },
+      {
+        "stage": "AO composite",
+        "drawCalls": 1,
+        "gpuMs": 0.14,
+        "cpuMs": 0
+      },
+      {
+        "stage": "DOF",
+        "drawCalls": 1,
+        "gpuMs": 0.36,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "Output",
+        "drawCalls": 1,
+        "gpuMs": 0.13,
+        "cpuMs": 0
+      },
+      {
+        "stage": "Scene updates",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "Shadow validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.3
+      },
+      {
+        "stage": "Depth validation",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.3
+      },
+      {
+        "stage": "Target switches",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0.1
+      },
+      {
+        "stage": "GPU timer polling",
+        "drawCalls": 0,
+        "gpuMs": null,
+        "cpuMs": 0
+      }
+    ]
+  },
+  "comparison": {
+    "ultra": {
+      "camera": {
+        "cameraName": "Camera_R04C_A_|_Reference_Match",
+        "positionThreeJs": [
+          -0.525422,
+          0.835136,
+          1.20041
+        ],
+        "quaternionXyzw": [
+          0.08312,
+          -0.255986,
+          0.022098,
+          0.962847
+        ],
+        "vfovDeg16x9": 41.284046,
+        "near": 0.025,
+        "far": 30,
+        "maxPositionDeltaM": 0,
+        "maxQuaternionDelta": 0.000001,
+        "matchedApprovedSpec": true
+      },
+      "registry": {
+        "expectedControllers": 70,
+        "foundControllers": 70,
+        "missingControllers": [],
+        "quantizedMeshNodesDetected": 34,
+        "quantizedNodesExcludedFromControllers": true,
+        "totalSceneNodes": 556,
+        "registeredKeyNodes": 96
+      },
+      "tapestry": {
+        "foundTapestryMesh": true,
+        "hasPinWeightAttribute": true,
+        "isNormalizedAccessor": true,
+        "vertexCount": 2714,
+        "pinnedVertexCount": 44,
+        "normalizedMin": 0,
+        "normalizedMax": 1,
+        "doubleSided": true,
+        "sheenWeightApplied": 0.14
+      },
+      "materials": {
+        "totalUniqueMaterials": 213,
+        "totalUniqueTextures": 128,
+        "ultrawideDisplayAccessible": true,
+        "laptopDisplayAccessible": true,
+        "lightBarDiffuserAccessible": true,
+        "deskLampDiffuserAccessible": true
+      },
+      "lighting": {
+        "presetId": "web04a-candidate",
+        "exposure": 0.83,
+        "environmentIntensity": 0.27,
+        "shadowFilterMode": "pcf",
+        "sunIntensity": 8.8,
+        "sunColor": "#ffd6b0",
+        "windowBounceEnabled": true,
+        "windowBounceIntensity": 7.4,
+        "windowBounceColor": "#ffe0be",
+        "windowBounceShadowRadius": 5.8,
+        "ambientFillIntensity": 0.055,
+        "frontFillIntensity": 0.82,
+        "deskBounceIntensity": 1.15,
+        "deskLampIntensity": 7.4,
+        "deskLampShadowRadius": 4.8,
+        "pegboardLampIntensity": 0.3,
+        "monitorLightBarOn": false,
+        "monitorLightBarIntensity": 4.5,
+        "shadowsEnabled": true,
+        "sunShadowBias": -0.00024,
+        "sunShadowNormalBias": 0.011,
+        "sunShadowRadius": 2.3,
+        "windowMaskEnabled": true,
+        "windowMaskDiagnosticVisible": false,
+        "upperWallSunAttenuation": 1,
+        "upperWallBounceAttenuation": 0.65
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 16,
+        "halfResolution": false,
+        "denoiseSamples": 12,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": true,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 24,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 4,
+        "fxaa": false,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 4,
+        "activeEdgeStrength": 0.3
+      },
+      "focus": {
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "targetResolved": true,
+        "targetWorldPosition": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "opticalAxisFocusDepthM": 1.10861,
+        "euclideanDistanceM": 1.119791,
+        "smoothedFocusDepthM": 1.10861,
+        "manualFocusDistanceM": 1.10861,
+        "prefersReducedMotion": false
+      },
+      "qualityTier": "ultra",
+      "adaptiveQuality": false,
+      "renderBuffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "aoComposite": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "fxaaInput": null,
+        "finalOutput": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          1920,
+          1080
+        ],
+        "denoisedOcclusion": [
+          1920,
+          1080
+        ],
+        "contactOcclusion": [
+          1920,
+          1080
+        ],
+        "displayMask": [
+          1920,
+          1080
+        ],
+        "reuseDepth": false
+      },
+      "web05Reference": false,
+      "uniqueSceneTriangles": 277591,
+      "instancing": {
+        "enabled": false,
+        "batches": 26,
+        "sources": 113
+      },
+      "activeTransmissionMaterials": [
+        "Display case | Optically clear PMMA",
+        "Display case | Polished clear seams",
+        "Shelf bottle | Honey brown glass",
+        "Shelf bottle | Amber liquid tint",
+        "TWS | Clear molded polycarbonate",
+        "TWS | Neutral smoked cap resin",
+        "TWS | Transparent stem polymer",
+        "TWS | Clear molded polycarbonate"
+      ],
+      "stageMetrics": [],
+      "frameTiming": {
+        "history": [
+          7,
+          7.200000000000728,
+          42,
+          5.799999999999272,
+          26.5,
+          21.200000000000728,
+          0.5999999999994543,
+          9,
+          8.900000000000546,
+          11.099999999999454,
+          8.5,
+          10.600000000000364,
+          10.199999999999818,
+          9.5,
+          9.300000000000182,
+          9.599999999999454,
+          7.300000000000182,
+          10.900000000000546,
+          7.5,
+          7.599999999999454,
+          7,
+          9.199999999999818,
+          9,
+          9,
+          8,
+          8,
+          9.400000000000546,
+          13.899999999999636,
+          14.800000000000182,
+          32,
+          1.199999999999818,
+          15.600000000000364,
+          15.5,
+          17.300000000000182,
+          15.599999999999454,
+          33.5,
+          18.300000000000182,
+          0.3000000000001819,
+          17.599999999999454,
+          17,
+          15.400000000000546,
+          17.899999999999636,
+          14.800000000000182,
+          15.399999999999636,
+          33.20000000000073,
+          0.1999999999998181,
+          16,
+          15.699999999999818,
+          16,
+          17.699999999999818,
+          15.600000000000364,
+          16.699999999999818,
+          32.19999999999982,
+          1.300000000000182,
+          32.399999999999636,
+          0.6000000000003638,
+          16.199999999999818,
+          32.80000000000018,
+          1,
+          15,
+          16.199999999999818,
+          17.300000000000182,
+          32.19999999999982,
+          0.4000000000005457,
+          16.5,
+          15.599999999999454,
+          16.900000000000546,
+          17.799999999999272,
+          15.200000000000728,
+          17.099999999999454,
+          14.400000000000546,
+          33.5,
+          1,
+          31.599999999999454,
+          0.6000000000003638,
+          17.5,
+          14.099999999999454,
+          16.200000000000728,
+          16.799999999999272,
+          17.600000000000364,
+          15.899999999999636,
+          16.100000000000364,
+          32.600000000000364,
+          0.8999999999996362,
+          15.300000000000182,
+          31.5,
+          1,
+          33.099999999999454,
+          0.5,
+          15.5,
+          16.800000000000182,
+          16.5,
+          34.19999999999982,
+          0.5,
+          16.400000000000546,
+          16.699999999999818,
+          16,
+          17.100000000000364,
+          33.19999999999891,
+          1.3000000000010914,
+          16.299999999999272,
+          15,
+          17,
+          16.100000000000364,
+          15.100000000000364,
+          17.100000000000364,
+          67,
+          14,
+          26.299999999999272,
+          5,
+          24.299999999999272,
+          14.100000000000364,
+          80,
+          11.700000000000728,
+          27.5,
+          8.399999999999636,
+          24.200000000000728,
+          12.5,
+          27,
+          2.7999999999992724
+        ],
+        "medianMs": 15.599999999999454,
+        "p95Ms": 33.20000000000073
+      },
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "windowSize": [
+          1920,
+          1080
+        ],
+        "canvasClientSize": [
+          1920,
+          1080
+        ],
+        "canvasCssSize": [
+          1920,
+          1080
+        ],
+        "canvasBackingSize": [
+          1920,
+          1080
+        ],
+        "nativeDeviceSize": [
+          1920,
+          1080
+        ],
+        "nativeOutput": true,
+        "viewportScale": 1,
+        "pixelRatio": 1.0000000149011612,
+        "devicePixelRatio": 1.0000000149011612,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "performance": {
+        "fps": 51.5,
+        "frameTimeMs": 19.4,
+        "gpuFrameTimeMs": 16.48,
+        "gpuTimerSupported": true,
+        "drawCalls": 2067,
+        "triangles": 1510391,
+        "gpuTextureCount": 136,
+        "gpuGeometryCount": 306,
+        "sceneTextureCount": 128,
+        "assetLoadMs": {
+          "meshoptReadyMs": 2.1,
+          "workspaceFetchMs": 293.7,
+          "workspaceParseAndTranscodeMs": 407.3,
+          "workspaceGlbMs": 701,
+          "environmentFetchMs": 91,
+          "environmentPmremMs": 159.4,
+          "environmentExrMs": 250.4,
+          "shadowMaskGlbMs": 65.7,
+          "attenuationMaskMs": 73.6,
+          "firstFrameCompileMs": 1998.3,
+          "totalMs": 703.2,
+          "timeToFirstFrameMs": 2747.3,
+          "timeToInteractiveMs": 2747.5
+        },
+        "controllerCount": 70,
+        "resolutionWidth": 1920,
+        "resolutionHeight": 1080,
+        "pixelRatio": 1,
+        "submissionMs": 27.2,
+        "targetSwitches": 0,
+        "shadowDraws": 971,
+        "shadowUpdates": 156
+      },
+      "futureSequences": [
+        {
+          "id": "sequence-01-intro-camera",
+          "implemented": false
+        },
+        {
+          "id": "sequence-02-hero-rest-typography",
+          "implemented": false
+        },
+        {
+          "id": "sequence-03-scroll-dispersal",
+          "implemented": false
+        },
+        {
+          "id": "sequence-04-monitor-closeup",
+          "implemented": false
+        },
+        {
+          "id": "sequence-05-lightbar-about",
+          "implemented": false
+        },
+        {
+          "id": "sequence-06-projects-transition",
+          "implemented": false
+        }
+      ]
+    },
+    "balanced": {
+      "camera": {
+        "cameraName": "Camera_R04C_A_|_Reference_Match",
+        "positionThreeJs": [
+          -0.525422,
+          0.835136,
+          1.20041
+        ],
+        "quaternionXyzw": [
+          0.08312,
+          -0.255986,
+          0.022098,
+          0.962847
+        ],
+        "vfovDeg16x9": 41.284046,
+        "near": 0.025,
+        "far": 30,
+        "maxPositionDeltaM": 0,
+        "maxQuaternionDelta": 0.000001,
+        "matchedApprovedSpec": true
+      },
+      "registry": {
+        "expectedControllers": 70,
+        "foundControllers": 70,
+        "missingControllers": [],
+        "quantizedMeshNodesDetected": 34,
+        "quantizedNodesExcludedFromControllers": true,
+        "totalSceneNodes": 556,
+        "registeredKeyNodes": 96
+      },
+      "tapestry": {
+        "foundTapestryMesh": true,
+        "hasPinWeightAttribute": true,
+        "isNormalizedAccessor": true,
+        "vertexCount": 2714,
+        "pinnedVertexCount": 44,
+        "normalizedMin": 0,
+        "normalizedMax": 1,
+        "doubleSided": true,
+        "sheenWeightApplied": 0.14
+      },
+      "materials": {
+        "totalUniqueMaterials": 213,
+        "totalUniqueTextures": 128,
+        "ultrawideDisplayAccessible": true,
+        "laptopDisplayAccessible": true,
+        "lightBarDiffuserAccessible": true,
+        "deskLampDiffuserAccessible": true
+      },
+      "lighting": {
+        "presetId": "web04a-candidate",
+        "exposure": 0.83,
+        "environmentIntensity": 0.27,
+        "shadowFilterMode": "pcf",
+        "sunIntensity": 8.8,
+        "sunColor": "#ffd6b0",
+        "windowBounceEnabled": true,
+        "windowBounceIntensity": 7.4,
+        "windowBounceColor": "#ffe0be",
+        "windowBounceShadowRadius": 5.8,
+        "ambientFillIntensity": 0.055,
+        "frontFillIntensity": 0.82,
+        "deskBounceIntensity": 1.15,
+        "deskLampIntensity": 7.4,
+        "deskLampShadowRadius": 4.8,
+        "pegboardLampIntensity": 0.3,
+        "monitorLightBarOn": false,
+        "monitorLightBarIntensity": 4.5,
+        "shadowsEnabled": true,
+        "sunShadowBias": -0.00024,
+        "sunShadowNormalBias": 0.011,
+        "sunShadowRadius": 2.3,
+        "windowMaskEnabled": true,
+        "windowMaskDiagnosticVisible": false,
+        "upperWallSunAttenuation": 1,
+        "upperWallBounceAttenuation": 0.65
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": false,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 0.9,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 12,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "fxaa": false,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "focus": {
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "targetResolved": true,
+        "targetWorldPosition": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "opticalAxisFocusDepthM": 1.10861,
+        "euclideanDistanceM": 1.119791,
+        "smoothedFocusDepthM": 1.10861,
+        "manualFocusDistanceM": 1.10861,
+        "prefersReducedMotion": false
+      },
+      "qualityTier": "balanced",
+      "adaptiveQuality": false,
+      "renderBuffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "aoComposite": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "fxaaInput": null,
+        "finalOutput": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "denoisedOcclusion": [
+          960,
+          540
+        ],
+        "contactOcclusion": [
+          960,
+          540
+        ],
+        "displayMask": [
+          1920,
+          1080
+        ],
+        "reuseDepth": true
+      },
+      "web05Reference": false,
+      "uniqueSceneTriangles": 277591,
+      "instancing": {
+        "enabled": true,
+        "batches": 26,
+        "sources": 113
+      },
+      "activeTransmissionMaterials": [],
+      "stageMetrics": [],
+      "frameTiming": {
+        "history": [
+          3,
+          2.6999999999970896,
+          3.5,
+          2.7000000000007276,
+          3.400000000001455,
+          2.899999999997817,
+          3.400000000001455,
+          4.5,
+          4.099999999998545,
+          3,
+          3.100000000002183,
+          2.599999999998545,
+          3.100000000002183,
+          2.7999999999992724,
+          2.399999999997817,
+          3,
+          2.8000000000029104,
+          3,
+          2.899999999997817,
+          2.7999999999992724,
+          3.2000000000007276,
+          2.7000000000007276,
+          3.2999999999992724,
+          2.900000000001455,
+          3.099999999998545,
+          2.5,
+          2.900000000001455,
+          3.5,
+          4.5,
+          2.7999999999992724,
+          2.7999999999992724,
+          3.400000000001455,
+          2.7999999999992724,
+          3.7000000000007276,
+          4.399999999997817,
+          4.100000000002183,
+          4.399999999997817,
+          2.900000000001455,
+          3,
+          2.7999999999992724,
+          2.5,
+          3.900000000001455,
+          3,
+          3.2000000000007276,
+          2.599999999998545,
+          3.400000000001455,
+          2.899999999997817,
+          2.600000000002183,
+          3.599999999998545,
+          3.2000000000007276,
+          4.799999999999272,
+          3.7000000000007276,
+          4.399999999997817,
+          4.200000000000728,
+          3.600000000002183,
+          3.1999999999970896,
+          3,
+          3.100000000002183,
+          2.599999999998545,
+          3.2000000000007276,
+          3,
+          2.2999999999992724,
+          2.600000000002183,
+          2.399999999997817,
+          2.100000000002183,
+          2.399999999997817,
+          2.7000000000007276,
+          3.2000000000007276,
+          4.799999999999272,
+          4.799999999999272,
+          3.900000000001455,
+          2.899999999997817,
+          2.7000000000007276,
+          3.2000000000007276,
+          3,
+          3.400000000001455,
+          2.5,
+          2.399999999997817,
+          2.900000000001455,
+          2.7999999999992724,
+          3.400000000001455,
+          2.6999999999970896,
+          2.600000000002183,
+          2.5,
+          2.7999999999992724,
+          3.5,
+          4.099999999998545,
+          4.30000000000291,
+          3.399999999997817,
+          4.200000000000728,
+          3.099999999998545,
+          3.2000000000007276,
+          2.400000000001455,
+          2.7999999999992724,
+          3.7000000000007276,
+          4.200000000000728,
+          2.899999999997817,
+          3.100000000002183,
+          2.599999999998545,
+          3.2000000000007276,
+          3.7999999999992724,
+          4.299999999999272,
+          4.200000000000728,
+          7,
+          5.099999999998545,
+          4.900000000001455,
+          6.5,
+          4.900000000001455,
+          5.099999999998545,
+          3.400000000001455,
+          4.19999999999709,
+          3.900000000001455,
+          2.2999999999992724,
+          3.2999999999992724,
+          5.30000000000291,
+          3.899999999997817,
+          2.7999999999992724,
+          4.80000000000291,
+          6,
+          5.099999999998545
+        ],
+        "medianMs": 3.100000000002183,
+        "p95Ms": 5.099999999998545
+      },
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "windowSize": [
+          1920,
+          1080
+        ],
+        "canvasClientSize": [
+          1920,
+          1080
+        ],
+        "canvasCssSize": [
+          1920,
+          1080
+        ],
+        "canvasBackingSize": [
+          1920,
+          1080
+        ],
+        "nativeDeviceSize": [
+          1920,
+          1080
+        ],
+        "nativeOutput": true,
+        "viewportScale": 1,
+        "pixelRatio": 1.0000000149011612,
+        "devicePixelRatio": 1.0000000149011612,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "performance": {
+        "fps": 280.1,
+        "frameTimeMs": 3.57,
+        "gpuFrameTimeMs": 3.81,
+        "gpuTimerSupported": true,
+        "drawCalls": 298,
+        "triangles": 280219,
+        "gpuTextureCount": 138,
+        "gpuGeometryCount": 306,
+        "sceneTextureCount": 128,
+        "assetLoadMs": {
+          "meshoptReadyMs": 2.1,
+          "workspaceFetchMs": 293.7,
+          "workspaceParseAndTranscodeMs": 407.3,
+          "workspaceGlbMs": 701,
+          "environmentFetchMs": 91,
+          "environmentPmremMs": 159.4,
+          "environmentExrMs": 250.4,
+          "shadowMaskGlbMs": 65.7,
+          "attenuationMaskMs": 73.6,
+          "firstFrameCompileMs": 1998.3,
+          "totalMs": 703.2,
+          "timeToFirstFrameMs": 2747.3,
+          "timeToInteractiveMs": 2747.5
+        },
+        "controllerCount": 70,
+        "resolutionWidth": 1920,
+        "resolutionHeight": 1080,
+        "pixelRatio": 1,
+        "submissionMs": 4.3,
+        "targetSwitches": 0,
+        "shadowDraws": 0,
+        "shadowUpdates": 724
+      },
+      "futureSequences": [
+        {
+          "id": "sequence-01-intro-camera",
+          "implemented": false
+        },
+        {
+          "id": "sequence-02-hero-rest-typography",
+          "implemented": false
+        },
+        {
+          "id": "sequence-03-scroll-dispersal",
+          "implemented": false
+        },
+        {
+          "id": "sequence-04-monitor-closeup",
+          "implemented": false
+        },
+        {
+          "id": "sequence-05-lightbar-about",
+          "implemented": false
+        },
+        {
+          "id": "sequence-06-projects-transition",
+          "implemented": false
+        }
+      ]
+    },
+    "high": {
+      "camera": {
+        "cameraName": "Camera_R04C_A_|_Reference_Match",
+        "positionThreeJs": [
+          -0.525422,
+          0.835136,
+          1.20041
+        ],
+        "quaternionXyzw": [
+          0.08312,
+          -0.255986,
+          0.022098,
+          0.962847
+        ],
+        "vfovDeg16x9": 41.284046,
+        "near": 0.025,
+        "far": 30,
+        "maxPositionDeltaM": 0,
+        "maxQuaternionDelta": 0.000001,
+        "matchedApprovedSpec": true
+      },
+      "registry": {
+        "expectedControllers": 70,
+        "foundControllers": 70,
+        "missingControllers": [],
+        "quantizedMeshNodesDetected": 34,
+        "quantizedNodesExcludedFromControllers": true,
+        "totalSceneNodes": 556,
+        "registeredKeyNodes": 96
+      },
+      "tapestry": {
+        "foundTapestryMesh": true,
+        "hasPinWeightAttribute": true,
+        "isNormalizedAccessor": true,
+        "vertexCount": 2714,
+        "pinnedVertexCount": 44,
+        "normalizedMin": 0,
+        "normalizedMax": 1,
+        "doubleSided": true,
+        "sheenWeightApplied": 0.14
+      },
+      "materials": {
+        "totalUniqueMaterials": 213,
+        "totalUniqueTextures": 128,
+        "ultrawideDisplayAccessible": true,
+        "laptopDisplayAccessible": true,
+        "lightBarDiffuserAccessible": true,
+        "deskLampDiffuserAccessible": true
+      },
+      "lighting": {
+        "presetId": "web04a-candidate",
+        "exposure": 0.83,
+        "environmentIntensity": 0.27,
+        "shadowFilterMode": "pcf",
+        "sunIntensity": 8.8,
+        "sunColor": "#ffd6b0",
+        "windowBounceEnabled": true,
+        "windowBounceIntensity": 7.4,
+        "windowBounceColor": "#ffe0be",
+        "windowBounceShadowRadius": 5.8,
+        "ambientFillIntensity": 0.055,
+        "frontFillIntensity": 0.82,
+        "deskBounceIntensity": 1.15,
+        "deskLampIntensity": 7.4,
+        "deskLampShadowRadius": 4.8,
+        "pegboardLampIntensity": 0.3,
+        "monitorLightBarOn": false,
+        "monitorLightBarIntensity": 4.5,
+        "shadowsEnabled": true,
+        "sunShadowBias": -0.00024,
+        "sunShadowNormalBias": 0.011,
+        "sunShadowRadius": 2.3,
+        "windowMaskEnabled": true,
+        "windowMaskDiagnosticVisible": false,
+        "upperWallSunAttenuation": 1,
+        "upperWallBounceAttenuation": 0.65
+      },
+      "ao": {
+        "presetId": "web04c-candidate",
+        "debugView": "final",
+        "enabled": true,
+        "intensity": 0.72,
+        "radius": 0.18,
+        "distanceExponent": 1.35,
+        "thickness": 0.88,
+        "distanceFallOff": 0.92,
+        "samples": 8,
+        "halfResolution": true,
+        "denoiseSamples": 8,
+        "denoiseRadius": 4,
+        "contactShadowsEnabled": true,
+        "contactStrength": 0.62,
+        "contactRadius": 0.032,
+        "contactThickness": 0.046,
+        "directLightProtection": 0.5
+      },
+      "dof": {
+        "presetId": "web04d-candidate",
+        "fStop": 4,
+        "maxBlurPx": 7.5,
+        "foregroundBlurScale": 1.44,
+        "backgroundBlurScale": 1.45,
+        "focusDeadzoneM": 0.075,
+        "samples": 16,
+        "enabled": true,
+        "focalLengthMm": 26.877253,
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "manualFocusDistanceM": 1.10861,
+        "focusSmoothRate": 8,
+        "debugView": "final"
+      },
+      "visual": {
+        "presetId": "web04e-final",
+        "gradeEnabled": true,
+        "contrast": 0.34,
+        "saturation": 1.12,
+        "warmth": 0.025,
+        "shadows": -0.035,
+        "highlights": -0.018,
+        "msaaSamples": 2,
+        "fxaa": false,
+        "edgeStrength": 0.3,
+        "activeMsaaSamples": 2,
+        "activeEdgeStrength": 0
+      },
+      "focus": {
+        "autoFocus": true,
+        "focusTargetId": "Focus_R04C_Monitor_Left_Center",
+        "targetResolved": true,
+        "targetWorldPosition": [
+          -0.12,
+          1.025,
+          0.174
+        ],
+        "opticalAxisFocusDepthM": 1.10861,
+        "euclideanDistanceM": 1.119791,
+        "smoothedFocusDepthM": 1.10861,
+        "manualFocusDistanceM": 1.10861,
+        "prefersReducedMotion": false
+      },
+      "qualityTier": "high",
+      "adaptiveQuality": false,
+      "renderBuffers": {
+        "hdrColor": [
+          1920,
+          1080
+        ],
+        "aoComposite": [
+          1920,
+          1080
+        ],
+        "dofColor": [
+          1920,
+          1080
+        ],
+        "fxaaInput": null,
+        "finalOutput": [
+          1920,
+          1080
+        ],
+        "depth": [
+          1920,
+          1080
+        ],
+        "occlusion": [
+          960,
+          540
+        ],
+        "denoisedOcclusion": [
+          960,
+          540
+        ],
+        "contactOcclusion": [
+          960,
+          540
+        ],
+        "displayMask": [
+          1920,
+          1080
+        ],
+        "reuseDepth": true
+      },
+      "web05Reference": false,
+      "uniqueSceneTriangles": 277591,
+      "instancing": {
+        "enabled": true,
+        "batches": 26,
+        "sources": 113
+      },
+      "activeTransmissionMaterials": [
+        "Display case | Optically clear PMMA",
+        "Display case | Polished clear seams",
+        "TWS | Clear molded polycarbonate",
+        "TWS | Neutral smoked cap resin",
+        "TWS | Clear molded polycarbonate"
+      ],
+      "stageMetrics": [],
+      "frameTiming": {
+        "history": [
+          4.700000000004366,
+          4.899999999994179,
+          7.5,
+          5.400000000001455,
+          5.80000000000291,
+          5.5,
+          5.19999999999709,
+          4.200000000004366,
+          4.299999999995634,
+          4.900000000001455,
+          5.599999999998545,
+          4.5,
+          4.200000000004366,
+          6.899999999994179,
+          4.700000000004366,
+          4.799999999995634,
+          4.30000000000291,
+          4.19999999999709,
+          4,
+          4.600000000005821,
+          5.299999999995634,
+          4.099999999998545,
+          4.100000000005821,
+          4.5,
+          3.6999999999970896,
+          4,
+          3.599999999998545,
+          5.200000000004366,
+          4.399999999994179,
+          4.200000000004366,
+          4.099999999998545,
+          6.30000000000291,
+          6.299999999995634,
+          6.099999999998545,
+          6.100000000005821,
+          4.299999999995634,
+          4,
+          3.7000000000043656,
+          5.299999999995634,
+          4.700000000004366,
+          5.099999999998545,
+          5,
+          5.900000000001455,
+          9.19999999999709,
+          7.099999999998545,
+          5.200000000004366,
+          4.799999999995634,
+          5.900000000001455,
+          5.30000000000291,
+          4.69999999999709,
+          4.5,
+          5,
+          4.400000000001455,
+          4.599999999998545,
+          4.5,
+          4.30000000000291,
+          4.5,
+          3.599999999998545,
+          4.799999999995634,
+          4.100000000005821,
+          4.5,
+          4.599999999998545,
+          4.19999999999709,
+          4,
+          4.099999999998545,
+          4.200000000004366,
+          4.900000000001455,
+          4.299999999995634,
+          4.099999999998545,
+          4.80000000000291,
+          3.8000000000029104,
+          4.399999999994179,
+          5.100000000005821,
+          4.899999999994179,
+          4.30000000000291,
+          5.19999999999709,
+          5.100000000005821,
+          4.599999999998545,
+          5.400000000001455,
+          5.399999999994179,
+          5.80000000000291,
+          7.099999999998545,
+          4.700000000004366,
+          5.099999999998545,
+          6.5,
+          5.69999999999709,
+          5,
+          4.80000000000291,
+          6.099999999998545,
+          5.400000000001455,
+          4.69999999999709,
+          4.5,
+          4.599999999998545,
+          4.80000000000291,
+          4.80000000000291,
+          5,
+          5,
+          4.19999999999709,
+          4.19999999999709,
+          3.900000000001455,
+          5.200000000004366,
+          5.299999999995634,
+          5,
+          6.099999999998545,
+          7.700000000004366,
+          5.19999999999709,
+          4.5,
+          4.900000000001455,
+          4.900000000001455,
+          4.5,
+          4.599999999998545,
+          5.599999999998545,
+          7.400000000001455,
+          8.30000000000291,
+          6.69999999999709,
+          6.099999999998545,
+          4.700000000004366,
+          5,
+          5.399999999994179,
+          5.900000000001455
+        ],
+        "medianMs": 4.80000000000291,
+        "p95Ms": 7.099999999998545
+      },
+      "renderer": {
+        "width": 1920,
+        "height": 1080,
+        "windowSize": [
+          1920,
+          1080
+        ],
+        "canvasClientSize": [
+          1920,
+          1080
+        ],
+        "canvasCssSize": [
+          1920,
+          1080
+        ],
+        "canvasBackingSize": [
+          1920,
+          1080
+        ],
+        "nativeDeviceSize": [
+          1920,
+          1080
+        ],
+        "nativeOutput": true,
+        "viewportScale": 1,
+        "pixelRatio": 1.0000000149011612,
+        "devicePixelRatio": 1.0000000149011612,
+        "drawingBufferWidth": 1920,
+        "drawingBufferHeight": 1080,
+        "maxAnisotropy": 16,
+        "rendererLabel": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadowFilterMode": "pcf"
+      },
+      "performance": {
+        "fps": 200.5,
+        "frameTimeMs": 4.99,
+        "gpuFrameTimeMs": 4.61,
+        "gpuTimerSupported": true,
+        "drawCalls": 563,
+        "triangles": 547453,
+        "gpuTextureCount": 139,
+        "gpuGeometryCount": 306,
+        "sceneTextureCount": 128,
+        "assetLoadMs": {
+          "meshoptReadyMs": 2.1,
+          "workspaceFetchMs": 293.7,
+          "workspaceParseAndTranscodeMs": 407.3,
+          "workspaceGlbMs": 701,
+          "environmentFetchMs": 91,
+          "environmentPmremMs": 159.4,
+          "environmentExrMs": 250.4,
+          "shadowMaskGlbMs": 65.7,
+          "attenuationMaskMs": 73.6,
+          "firstFrameCompileMs": 1998.3,
+          "totalMs": 703.2,
+          "timeToFirstFrameMs": 2747.3,
+          "timeToInteractiveMs": 2747.5
+        },
+        "controllerCount": 70,
+        "resolutionWidth": 1920,
+        "resolutionHeight": 1080,
+        "pixelRatio": 1,
+        "submissionMs": 9.3,
+        "targetSwitches": 0,
+        "shadowDraws": 0,
+        "shadowUpdates": 1433
+      },
+      "futureSequences": [
+        {
+          "id": "sequence-01-intro-camera",
+          "implemented": false
+        },
+        {
+          "id": "sequence-02-hero-rest-typography",
+          "implemented": false
+        },
+        {
+          "id": "sequence-03-scroll-dispersal",
+          "implemented": false
+        },
+        {
+          "id": "sequence-04-monitor-closeup",
+          "implemented": false
+        },
+        {
+          "id": "sequence-05-lightbar-about",
+          "implemented": false
+        },
+        {
+          "id": "sequence-06-projects-transition",
+          "implemented": false
+        }
+      ]
+    }
+  },
+  "panel": {
+    "stats": "High · Median 4.8 ms · P95 7.8 ms · Shadow draws 0 (2960 updates) · 26 batches / 113 sources",
+    "width": 284,
+    "scenarios": [
+      "opening",
+      "objects",
+      "approach",
+      "lightbar",
+      "combined"
+    ]
+  },
+  "reset": [
+    "ultra",
+    "high"
+  ],
+  "exportVerified": true,
+  "errors": [],
+  "notes": []
+}

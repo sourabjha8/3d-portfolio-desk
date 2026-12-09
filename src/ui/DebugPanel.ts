@@ -33,7 +33,8 @@ import type { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import type { PostProcessingManager } from '../engine/PostProcessingManager';
 import type { QualityManager } from '../engine/QualityManager';
 import type { RendererManager } from '../engine/RendererManager';
-import type { RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
+import { MOTION_SCENARIOS, type RenderingBenchmarkMode, type RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
+import type { RigidMeshInstances } from '../engine/RigidMeshInstances';
 
 const VISUAL_SLIDERS = [
   { key: 'contrast', label: 'Midtone Contrast', min: -0.3, max: 0.8 },
@@ -54,7 +55,8 @@ export interface DebugPanelDeps {
   objectRegistry: ObjectRegistry;
   qualityManager: QualityManager;
   performanceMonitor: PerformanceMonitor;
-  runBenchmark: (moving: boolean) => Promise<RenderingBenchmarkResult>;
+  runBenchmark: (mode: RenderingBenchmarkMode) => Promise<RenderingBenchmarkResult>;
+  getInstancingStats: () => ReturnType<RigidMeshInstances['getStats']> | undefined;
   uniqueSceneTriangles: number;
 }
 
@@ -132,11 +134,11 @@ export class DebugPanel {
           <div class="debug-section-content">
             <div class="telemetry-grid">
               <div class="telemetry-item">
-                <span class="telemetry-label">FPS (measured)</span>
+                <span class="telemetry-label">Frame cadence (FPS)</span>
                 <span id="dbg-fps" class="telemetry-value">--</span>
               </div>
               <div class="telemetry-item">
-                <span class="telemetry-label">JS Frame / GPU</span>
+                <span class="telemetry-label">Frame interval / GPU</span>
                 <span class="telemetry-value"><span id="dbg-frametime">--</span> / <span id="dbg-gputime">--</span></span>
               </div>
               <div class="telemetry-item">
@@ -164,6 +166,8 @@ export class DebugPanel {
                 <span id="dbg-resolution" class="telemetry-value">--</span>
               </div>
             </div>
+            <div id="dbg-render-stats" class="telemetry-note"></div>
+            <canvas id="dbg-frame-history" width="284" height="44" aria-label="Recent frame intervals with a 16.7 millisecond reference line"></canvas>
             <pre id="dbg-native-sizes" class="telemetry-note"></pre>
             <div class="telemetry-note">
               <label><input id="dbg-profile-stages" type="checkbox"> Profile rendering stages</label>
@@ -319,8 +323,16 @@ export class DebugPanel {
             </div>
             <div class="btn-row">
               <button id="dbg-reference-reset" class="btn btn--small" type="button">Reset to WEB04E</button>
+              <button id="dbg-optimized-reset" class="btn btn--small" type="button">Reset to Optimized Cinematic</button>
               <button id="dbg-web05-reset" class="btn btn--small" type="button">WEB05 Effects at Native</button>
               <button id="dbg-static-bench" class="btn btn--small" type="button">Benchmark Static</button>
+            </div>
+            <div class="control-row">
+              <label class="control-label" for="dbg-motion-scenario">Diagnostic motion</label>
+              <select id="dbg-motion-scenario">
+                ${Object.entries(MOTION_SCENARIOS).map(([value, label]) =>
+                  `<option value="${value}"${value === 'combined' ? ' selected' : ''}>${label}</option>`).join('')}
+              </select>
               <button id="dbg-motion-bench" class="btn btn--small" type="button">Benchmark Motion</button>
             </div>
             <div id="dbg-benchmark-result" class="telemetry-note" role="status"></div>
@@ -755,6 +767,7 @@ export class DebugPanel {
         qualityDofDefaults: QUALITY_DOF_DEFAULTS,
         adaptiveQuality: false,
         activeQuality: this.deps.qualityManager.getPresetConfig(),
+        instancing: this.deps.getInstancingStats(),
         camera: this.deps.cameraManager.verification,
         renderer: this.deps.rendererManager.getMetrics(),
         lighting: this.deps.lightingManager.getState(),
@@ -890,6 +903,7 @@ export class DebugPanel {
     const qualityRow = this.root.querySelector<HTMLElement>('#dbg-quality-row')!;
     const tierButtons = qualityRow.querySelectorAll<HTMLButtonElement>('button[data-tier]');
     const referenceReset = this.root.querySelector<HTMLButtonElement>('#dbg-reference-reset')!;
+    const optimizedReset = this.root.querySelector<HTMLButtonElement>('#dbg-optimized-reset')!;
     const web05Reset = this.root.querySelector<HTMLButtonElement>('#dbg-web05-reset')!;
     const ratioStatus = this.root.querySelector<HTMLElement>('#dbg-ratio-status')!;
     const cacheShadows = this.root.querySelector<HTMLInputElement>('#dbg-cache-shadows')!;
@@ -918,11 +932,11 @@ export class DebugPanel {
         this.deps.qualityManager.setTier(tier);
       });
     });
-    const restoreReference = (web05: boolean) => {
-      if (web05) {
+    const restoreReference = (tier: 'ultra' | 'high' | 'web05') => {
+      if (tier === 'web05') {
         this.deps.qualityManager.useWeb05Reference();
       } else {
-        this.deps.qualityManager.setTier('ultra');
+        this.deps.qualityManager.setTier(tier);
       }
       this.deps.lightingManager.setShadowsEnabled(true);
       this.deps.lightingManager.applyPreset(ACTIVE_DEFAULT_PRESET_ID);
@@ -936,17 +950,19 @@ export class DebugPanel {
       this.syncControlsFromLightingState();
       refreshQuality();
     };
-    referenceReset.addEventListener('click', () => restoreReference(false));
-    web05Reset.addEventListener('click', () => restoreReference(true));
+    referenceReset.addEventListener('click', () => restoreReference('ultra'));
+    optimizedReset.addEventListener('click', () => restoreReference('high'));
+    web05Reset.addEventListener('click', () => restoreReference('web05'));
     const staticBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-static-bench')!;
     const motionBenchmark = this.root.querySelector<HTMLButtonElement>('#dbg-motion-bench')!;
+    const motionScenario = this.root.querySelector<HTMLSelectElement>('#dbg-motion-scenario')!;
     const benchmarkResult = this.root.querySelector<HTMLElement>('#dbg-benchmark-result')!;
-    const benchmarkControls = [staticBenchmark, motionBenchmark, referenceReset, web05Reset, ...tierButtons];
-    const runBenchmark = async (moving: boolean) => {
+    const benchmarkControls = [staticBenchmark, motionBenchmark, motionScenario, referenceReset, optimizedReset, web05Reset, ...tierButtons];
+    const runBenchmark = async (mode: RenderingBenchmarkMode) => {
       benchmarkControls.forEach(control => { control.disabled = true; });
-      benchmarkResult.textContent = moving ? 'Measuring camera and object motion…' : 'Measuring static rendering…';
+      benchmarkResult.textContent = mode === 'static' ? 'Measuring static rendering…' : `Measuring ${MOTION_SCENARIOS[mode]}…`;
       try {
-        const result = await this.deps.runBenchmark(moving);
+        const result = await this.deps.runBenchmark(mode);
         const ms = (value: number | null) => value === null ? 'n/a' : `${value.toFixed(1)} ms`;
         benchmarkResult.textContent = result
           ? `${result.fps.toFixed(1)} FPS · median ${ms(result.medianMs)} · P95 ${ms(result.p95Ms)} · GPU ${ms(result.gpuMs)} · ${result.drawCalls.join('–')} draws · ${result.frames} frames`
@@ -957,8 +973,8 @@ export class DebugPanel {
         benchmarkControls.forEach(control => { control.disabled = false; });
       }
     };
-    staticBenchmark.addEventListener('click', () => void runBenchmark(false));
-    motionBenchmark.addEventListener('click', () => void runBenchmark(true));
+    staticBenchmark.addEventListener('click', () => void runBenchmark('static'));
+    motionBenchmark.addEventListener('click', () => void runBenchmark(motionScenario.value as keyof typeof MOTION_SCENARIOS));
     const profiling = this.root.querySelector<HTMLInputElement>('#dbg-profile-stages')!;
     profiling.addEventListener('change', () => {
       this.deps.performanceMonitor.setStageProfiling(profiling.checked);
@@ -1279,6 +1295,9 @@ export class DebugPanel {
   }
 
   private startTelemetryUpdates(): void {
+    const stats = this.root.querySelector<HTMLElement>('#dbg-render-stats')!;
+    const chart = this.root.querySelector<HTMLCanvasElement>('#dbg-frame-history')!;
+    const context = chart.getContext('2d');
     const update = () => {
       if (this.root.classList.contains('hidden') || this.collapsed || document.hidden) return;
       const m = this.deps.performanceMonitor.getMetrics();
@@ -1291,6 +1310,29 @@ export class DebugPanel {
       this.elTextures.textContent = `${m.gpuTextureCount} / ${m.sceneTextureCount}`;
       this.elLoadTime.textContent = `${Math.round(m.assetLoadMs.totalMs)} ms`;
       this.elControllers.textContent = `${m.controllerCount}/70`;
+      const timing = this.deps.performanceMonitor.getFrameTiming();
+      const ms = (value: number | null) => value === null ? '—' : `${value.toFixed(1)} ms`;
+      const bins = this.deps.getInstancingStats();
+      stats.textContent = `${this.deps.qualityManager.getPresetConfig().label} · Median ${ms(timing.medianMs)} · P95 ${ms(timing.p95Ms)} · Shadow draws ${m.shadowDraws} (${m.shadowUpdates} updates) · ${bins?.enabled ? `${bins.batches} batches / ${bins.sources} sources` : 'Instancing off'}`;
+      if (context && timing.history.length > 1) {
+        const { width, height } = chart;
+        const max = Math.max(33.3, ...timing.history);
+        const y = (value: number) => (height - 2) * (1 - value / max) + 1;
+        context.clearRect(0, 0, width, height);
+        context.strokeStyle = '#776452';
+        context.beginPath();
+        context.moveTo(0, y(1000 / 60));
+        context.lineTo(width, y(1000 / 60));
+        context.stroke();
+        context.strokeStyle = '#edbe91';
+        context.beginPath();
+        timing.history.forEach((value, i) => {
+          const x = i * (width - 1) / (timing.history.length - 1);
+          if (i === 0) context.moveTo(x, y(value));
+          else context.lineTo(x, y(value));
+        });
+        context.stroke();
+      }
       const renderer = this.deps.rendererManager;
       const resolution = renderer.getMetrics();
       const sizes = this.deps.postProcessingManager.getBufferSizes();

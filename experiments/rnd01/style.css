@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  --ink: #231c17;
+  --paper: #f5e8d5;
+  --accent: #efae70;
+  --line: rgb(245 232 213 / 28%);
+  --inset: clamp(1.1rem, 4vw, 4rem);
+  font-family: "Trebuchet MS", sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html[data-inspect] { scrollbar-width: none; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+
+.site-header {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.45rem var(--inset);
+  text-shadow: 0 2px 18px #21130d, 0 1px 4px #21130d;
+}
+
+.site-header a { text-decoration: none; }
+.wordmark { font: 700 italic 1.45rem Georgia, serif; letter-spacing: -.05em; }
+.site-header nav a, .next, .stage-controls button { font-size: .9rem; }
+
+.sequence { min-height: 290svh; position: relative; background: #483528; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 360px; isolation: isolate; overflow: clip; }
+.visual, .visual > *, .visual img, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.visual img, .visual video { object-fit: cover; }
+.visual img { display: block; }
+.veil {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(24 13 8 / 24%), transparent 40%),
+    linear-gradient(0deg, rgb(24 13 8 / 49%), transparent 16%, transparent 69%, rgb(24 13 8 / 45%));
+}
+.caption {
+  position: absolute;
+  left: 27%;
+  top: clamp(5rem, 9vh, 8rem);
+  max-width: 65%;
+  text-shadow: 0 2px 18px rgb(20 13 8 / 63%);
+}
+.kicker { color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 .9rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.07em; }
+h1 { font-size: clamp(2.5rem, 5.5vw, 7rem); line-height: .88; margin: 0; }
+.intro { font-size: clamp(.92rem, 1.4vw, 1.16rem); margin: 1.15rem 0 0; }
+.stage.is-scrubbing .caption { opacity: 0; pointer-events: none; }
+.caption { transition: opacity 220ms ease; }
+.stage-controls {
+  position: absolute;
+  left: var(--inset);
+  right: var(--inset);
+  bottom: 2rem;
+  display: flex;
+  gap: 1.1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.stage-controls button, .next {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgb(35 28 23 / 88%);
+  color: var(--paper);
+  padding: .7rem .95rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+.stage-controls button { font-family: inherit; cursor: pointer; }
+.stage-controls button span { margin-left: .35rem; }
+.next { margin-left: auto; }
+.next span { margin-left: .35rem; }
+.track { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.track > div { width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+.work {
+  padding: clamp(3rem, 12vw, 9rem) var(--inset);
+  max-width: 83rem;
+  margin: auto;
+  min-height: 85svh;
+  scroll-margin-top: 1rem;
+}
+.work-copy { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 2rem; }
+.work h2 { font-size: clamp(2.6rem, 7vw, 7rem); line-height: .92; margin: 0; }
+.work p:not(.kicker) { max-width: 38ch; line-height: 1.55; color: #e1cfb7; }
+.work details { border-block: 1px solid var(--line); margin-top: 3rem; padding: 1rem 0; }
+.work summary { cursor: pointer; }
+.work details a { color: var(--accent); }
+
+.is-static .sequence { min-height: 100svh; }
+.is-static .track { display: none; }
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .veil { background: linear-gradient(0deg, rgb(24 13 8 / 70%), transparent 24%, transparent 57%, rgb(24 13 8 / 56%)); }
+  .caption { left: var(--inset); top: 5.8rem; max-width: calc(100% - 2 * var(--inset)); }
+  h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
+  .work-copy { grid-template-columns: 1fr; gap: .5rem; }
+  .work { min-height: 75svh; }
+  .site-header { padding-top: 1rem; }
+  .stage-controls { bottom: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence { min-height: 100svh; }
+  .caption { transition: none; }
+  .track { display: none; }
+}

@@ -87,7 +87,12 @@ export class WorkspaceGTAOPass extends GTAOPass {
   private readonly depthInputs = new Map<THREE.Mesh, {
     world: THREE.Matrix4;
     geometry: number;
+    position: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | undefined;
     positionVersion: number;
+    index: THREE.BufferAttribute | null;
+    indexVersion: number;
+    drawStart: number;
+    drawCount: number;
     instanceVersion: number;
     visibleMaterials: number;
     seen: number;
@@ -345,22 +350,31 @@ export class WorkspaceGTAOPass extends GTAOPass {
     this.cameraLayers = camera.layers.mask;
     this.scene.traverseVisible(object => {
       if (!(object instanceof THREE.Mesh) || !object.layers.test(camera.layers)) return;
-      const geometry = object.geometry.id;
-      const positionVersion = object.geometry.attributes.position?.version ?? 0;
+      const geometry = object.geometry;
+      const position = geometry.attributes.position;
+      const positionVersion = position instanceof THREE.InterleavedBufferAttribute
+        ? position.data.version : (position?.version ?? 0);
+      const index = geometry.index;
+      const indexVersion = index?.version ?? 0;
+      const { start: drawStart, count: drawCount } = geometry.drawRange;
       const instanceVersion = object instanceof THREE.InstancedMesh ? object.instanceMatrix.version : 0;
       const visibleMaterials = Array.isArray(object.material)
         ? object.material.reduce((mask, material) => (mask * 2 + Number(material.visible)), 0)
         : Number(object.material.visible);
       const input = this.depthInputs.get(object);
-      if (!input || !input.world.equals(object.matrixWorld) || input.geometry !== geometry ||
-          input.positionVersion !== positionVersion || input.instanceVersion !== instanceVersion ||
+      if (!input || !input.world.equals(object.matrixWorld) || input.geometry !== geometry.id ||
+          input.position !== position || input.positionVersion !== positionVersion || input.index !== index ||
+          input.indexVersion !== indexVersion || input.drawStart !== drawStart || input.drawCount !== drawCount ||
+          input.instanceVersion !== instanceVersion ||
           input.visibleMaterials !== visibleMaterials) {
         dirty = true;
         if (input) {
           input.world.copy(object.matrixWorld);
-          Object.assign(input, { geometry, positionVersion, instanceVersion, visibleMaterials });
+          Object.assign(input, { geometry: geometry.id, position, positionVersion, index, indexVersion,
+            drawStart, drawCount, instanceVersion, visibleMaterials });
         } else {
-          this.depthInputs.set(object, { world: object.matrixWorld.clone(), geometry, positionVersion, instanceVersion, visibleMaterials, seen: frame });
+          this.depthInputs.set(object, { world: object.matrixWorld.clone(), geometry: geometry.id,
+            position, positionVersion, index, indexVersion, drawStart, drawCount, instanceVersion, visibleMaterials, seen: frame });
         }
       }
       if (input) input.seen = frame;

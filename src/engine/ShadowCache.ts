@@ -2,7 +2,13 @@ import * as THREE from 'three';
 
 interface ShadowInput {
   world: THREE.Matrix4;
-  version: number;
+  geometry: THREE.BufferGeometry;
+  position: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | undefined;
+  positionVersion: number;
+  index: THREE.BufferAttribute | null;
+  indexVersion: number;
+  drawStart: number;
+  drawCount: number;
   skeletonFrame: number;
   instanceVersion: number;
   cast: boolean;
@@ -38,6 +44,8 @@ export class ShadowCache {
           shadow.camera.projectionMatrix.elements, vsm ? shadow.radius : 0,
           object instanceof THREE.SpotLight ? object.angle : 0,
           object instanceof THREE.SpotLight ? object.distance : 0,
+          shadow.camera instanceof THREE.PerspectiveCamera ? shadow.camera.near : 0,
+          object instanceof THREE.SpotLight ? object.shadow.focus : 0,
         ].join('|');
         const previous = this.lights.get(object);
         if (previous?.key !== key || shadow.needsUpdate) this.dirty = true;
@@ -49,22 +57,38 @@ export class ShadowCache {
         }
       } else if (object instanceof THREE.Mesh && (object.castShadow || (vsm && object.receiveShadow))) {
         if ((object.layers.mask & mask) === 0) return;
-        const version = object.geometry.attributes.position?.version ?? 0;
+        const geometry = object.geometry;
+        const position = geometry.attributes.position;
+        const positionVersion = position instanceof THREE.InterleavedBufferAttribute
+          ? position.data.version : (position?.version ?? 0);
+        const index = geometry.index;
+        const indexVersion = index?.version ?? 0;
+        const { start: drawStart, count: drawCount } = geometry.drawRange;
         const instanceVersion = object instanceof THREE.InstancedMesh ? object.instanceMatrix.version : 0;
         const skeletonFrame = object instanceof THREE.SkinnedMesh ? renderer.info.render.frame : 0;
         const input = this.inputs.get(object);
-        if (!input || !input.world.equals(object.matrixWorld) || input.version !== version ||
+        if (!input || !input.world.equals(object.matrixWorld) || input.geometry !== geometry ||
+            input.position !== position || input.positionVersion !== positionVersion ||
+            input.index !== index || input.indexVersion !== indexVersion ||
+            input.drawStart !== drawStart || input.drawCount !== drawCount ||
             input.skeletonFrame !== skeletonFrame || input.instanceVersion !== instanceVersion || input.cast !== object.castShadow) {
           this.dirty = true;
           if (input) {
             input.world.copy(object.matrixWorld);
-            input.version = version;
+            input.geometry = geometry;
+            input.position = position;
+            input.positionVersion = positionVersion;
+            input.index = index;
+            input.indexVersion = indexVersion;
+            input.drawStart = drawStart;
+            input.drawCount = drawCount;
             input.skeletonFrame = skeletonFrame;
             input.instanceVersion = instanceVersion;
             input.cast = object.castShadow;
           } else {
             this.inputs.set(object, {
-              world: object.matrixWorld.clone(), version, skeletonFrame, instanceVersion, cast: object.castShadow, lastSeen: frame,
+              world: object.matrixWorld.clone(), geometry, position, positionVersion, index, indexVersion,
+              drawStart, drawCount, skeletonFrame, instanceVersion, cast: object.castShadow, lastSeen: frame,
             });
           }
         }

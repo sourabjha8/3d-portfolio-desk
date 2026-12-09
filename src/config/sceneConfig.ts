@@ -506,6 +506,8 @@ export const LIGHTING_PRESETS: Record<LightingPresetId, LightingPresetConfig> = 
 
 export const ACTIVE_DEFAULT_PRESET_ID: LightingPresetId = 'web04a-candidate';
 
+export const DEFAULT_QUALITY_TIER: QualityTier = 'high';
+
 export const QUALITY_PRESETS: Record<QualityTier, QualityPresetConfig> = {
   ultra: {
     tier: 'ultra',

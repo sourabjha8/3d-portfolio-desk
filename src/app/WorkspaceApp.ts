@@ -7,6 +7,7 @@ import {
   type MaterialPresetId,
 } from '../config/materialOverrides';
 import {
+  DEFAULT_QUALITY_TIER,
   LIGHTING_PRESETS,
   QUALITY_PRESETS,
   type LightingPresetId,
@@ -16,7 +17,7 @@ import { VISUAL_PRESETS, type VisualPresetId } from '../config/visualConfig';
 import { PerformanceMonitor } from '../engine/PerformanceMonitor';
 import { PostProcessingManager } from '../engine/PostProcessingManager';
 import { QualityManager } from '../engine/QualityManager';
-import { measureRendering, type RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
+import { measureRendering, type RenderingBenchmarkMode, type RenderingBenchmarkResult } from '../engine/RenderingBenchmark';
 import { RendererManager } from '../engine/RendererManager';
 import { RigidMeshInstances } from '../engine/RigidMeshInstances';
 import { SceneLoader, type LoadedWorkspaceRuntime } from '../engine/SceneLoader';
@@ -34,7 +35,7 @@ export interface WorkspaceAppDebugHandle {
   setQuality: (tier: QualityTier) => void;
   setAspectLock16x9: (locked: boolean) => void;
   getDiagnostics: () => Record<string, unknown>;
-  runBenchmark: (moving: boolean) => Promise<RenderingBenchmarkResult>;
+  runBenchmark: (mode: RenderingBenchmarkMode | boolean) => Promise<RenderingBenchmarkResult>;
 }
 
 declare global {
@@ -112,7 +113,7 @@ export class WorkspaceApp {
       // Determine initial quality tier (URL override supported for validation)
       const requestedTier = params.get('quality') === 'medium' ? 'balanced' : params.get('quality');
       const initialTier: QualityTier =
-        requestedTier && Object.hasOwn(QUALITY_PRESETS, requestedTier) ? requestedTier as QualityTier : 'balanced';
+        requestedTier && Object.hasOwn(QUALITY_PRESETS, requestedTier) ? requestedTier as QualityTier : DEFAULT_QUALITY_TIER;
 
       // Optional lighting/material preset overrides via URL query
       const requestedPreset = params.get('preset') as LightingPresetId | null;
@@ -189,6 +190,7 @@ export class WorkspaceApp {
           qualityManager: this.qualityManager,
           performanceMonitor: this.performanceMonitor,
           runBenchmark: moving => this.runBenchmark(moving),
+          getInstancingStats: () => this.instances?.getStats(),
           uniqueSceneTriangles: this.uniqueSceneTriangles,
         });
       }
@@ -203,6 +205,7 @@ export class WorkspaceApp {
       this.runtime.timings.timeToFirstFrameMs = Number((performance.now() - startTime).toFixed(1));
 
       window.addEventListener('resize', this.handleResizeBound);
+      document.addEventListener('visibilitychange', this.handleVisibilityChange);
       this.rendererManager.observeResolution(this.handleResizeBound);
       this.startRenderLoop();
       this.overlayUI.hideLoading();
@@ -274,7 +277,7 @@ export class WorkspaceApp {
     const tick = (now: number) => {
       try {
         this.renderSingleFrame();
-        this.performanceMonitor?.recordFrame(now);
+        if (!document.hidden) this.performanceMonitor?.recordFrame(now);
         this.rafId = window.requestAnimationFrame(tick);
       } catch (error) {
         if (this.logResolution) console.error('[WEB05C rendering]', error);
@@ -288,6 +291,11 @@ export class WorkspaceApp {
     this.showFallback('3D workspace unavailable', 'The browser lost the graphics context.');
   };
 
+  private readonly handleVisibilityChange = () => {
+    this.performanceMonitor?.resetFrameCadence();
+    if (document.hidden) this.benchmark?.abort();
+  };
+
   private showFallback(title: string, message: string): void {
     if (this.rafId !== null) window.cancelAnimationFrame(this.rafId);
     this.rafId = null;
@@ -296,12 +304,13 @@ export class WorkspaceApp {
     this.overlayUI.showError(title, message);
   }
 
-  private async runBenchmark(moving: boolean): Promise<RenderingBenchmarkResult> {
+  private async runBenchmark(mode: RenderingBenchmarkMode | boolean): Promise<RenderingBenchmarkResult> {
     if (this.benchmark || !this.runtime || !this.postProcessingManager || !this.performanceMonitor) return null;
     const controller = new AbortController();
     this.benchmark = controller;
     try {
-      return await measureRendering(this.runtime, this.postProcessingManager, this.performanceMonitor, moving, controller.signal);
+      const scenario = typeof mode === 'boolean' ? (mode ? 'combined' : 'static') : mode;
+      return await measureRendering(this.runtime, this.postProcessingManager, this.performanceMonitor, scenario, controller.signal);
     } finally {
       this.benchmark = null;
     }
@@ -344,6 +353,7 @@ export class WorkspaceApp {
       instancing: this.instances?.getStats(),
       activeTransmissionMaterials: this.runtime.materialManager.getActiveTransmissionMaterials(),
       stageMetrics: this.performanceMonitor.getStageMetrics(),
+      frameTiming: this.performanceMonitor.getFrameTiming(),
       renderer: this.rendererManager.getMetrics(),
       performance: this.performanceMonitor.getMetrics(),
       futureSequences: this.animationDirector?.listSequences().map((s) => ({
@@ -359,6 +369,7 @@ export class WorkspaceApp {
       this.rafId = null;
     }
     window.removeEventListener('resize', this.handleResizeBound);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     this.rendererManager?.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
     this.benchmark?.abort();
     this.debugPanel?.dispose();

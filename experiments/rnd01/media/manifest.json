@@ -1,0 +1,14 @@
+{
+  "desktop": {
+    "directory": "./media/desktop",
+    "count": 109,
+    "fps": 24,
+    "openEnd": 48,
+    "size": [
+      1920,
+      1080
+    ],
+    "movie": "./media/desktop.mp4"
+  },
+  "portrait": {}
+}

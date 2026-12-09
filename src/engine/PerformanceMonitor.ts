@@ -9,6 +9,7 @@ interface DisjointTimerQueryExt {
 const GPU_STAGES = ['Scene', 'Shadows', 'Depth', 'AO', 'Contact', 'AO composite', 'DOF', 'Output'] as const;
 const CPU_STAGES = ['Scene updates', 'Shadow validation', 'Depth validation', 'Target switches', 'GPU timer polling'] as const;
 const STAGES = [...GPU_STAGES, ...CPU_STAGES];
+const FRAME_HISTORY_LENGTH = 120;
 export type RenderingStage = typeof STAGES[number];
 type TimerLabel = typeof GPU_STAGES[number] | 'Frame';
 interface GpuQuery { query: WebGLQuery; label: TimerLabel }
@@ -41,6 +42,8 @@ export interface MeasuredPerformanceMetrics {
   pixelRatio: number;
   submissionMs: number;
   targetSwitches: number;
+  shadowDraws: number;
+  shadowUpdates: number;
 }
 
 export class PerformanceMonitor {
@@ -64,9 +67,17 @@ export class PerformanceMonitor {
   private readonly stageCalls = new Map<RenderingStage, number>();
   private readonly drawingSize = new THREE.Vector2();
   private restoreShadowProfiler: (() => void) | null = null;
+  private restoreTargetProfiler: (() => void) | null = null;
   private submissionStart = 0;
   private submissionMs = 0;
   private targetSwitches = 0;
+  private shadowDraws = 0;
+  private shadowUpdates = 0;
+  private latestGpuFrame: { sequence: number; ms: number } | null = null;
+  private gpuFrameSequence = 0;
+  private readonly frameHistory = new Float64Array(FRAME_HISTORY_LENGTH);
+  private historyCursor = 0;
+  private historyLength = 0;
 
   private lastTimestamp = 0;
   private accumTimeMs = 0;
@@ -97,6 +108,7 @@ export class PerformanceMonitor {
       this.gl2 = null;
       this.timerExt = null;
     }
+    if (enableGpu) this.observeShadowUpdates();
   }
 
   public beginGpuFrame(): void {
@@ -104,6 +116,7 @@ export class PerformanceMonitor {
     this.stageCalls.clear();
     this.stageCpu.clear();
     this.targetSwitches = 0;
+    this.shadowDraws = 0;
     this.beginStage('GPU timer polling');
     this.pollGpuQueries();
     this.endStage('GPU timer polling');
@@ -120,32 +133,21 @@ export class PerformanceMonitor {
 
   public setGpuTiming(enabled: boolean): void {
     this.enableGpu = enabled;
-    if (!enabled) this.gpuSamples.clear();
+    this.discardPendingGpuQueries();
+    this.gpuSamples.clear();
+    this.latestGpuFrame = null;
   }
 
   public setStageProfiling(enabled: boolean): void {
     this.profileStages = enabled;
     if (!enabled) {
-      this.restoreShadowProfiler?.();
-      this.restoreShadowProfiler = null;
+      this.restoreTargetProfiler?.();
+      this.restoreTargetProfiler = null;
       this.stageCalls.clear();
       return;
     }
-    if (this.restoreShadowProfiler) return;
-    const shadowMap = this.renderer.shadowMap;
-    const original = shadowMap.render;
-    shadowMap.render = (...args) => {
-      if (!shadowMap.enabled || (!shadowMap.autoUpdate && !shadowMap.needsUpdate) || args[0].length === 0) {
-        original.apply(shadowMap, args);
-        return;
-      }
-      this.beginStage('Shadows');
-      try {
-        original.apply(shadowMap, args);
-      } finally {
-        this.endStage('Shadows');
-      }
-    };
+    if (this.restoreTargetProfiler) return;
+    this.observeShadowUpdates();
     const setTarget = this.renderer.setRenderTarget;
     this.renderer.setRenderTarget = (...args) => {
       this.targetSwitches++;
@@ -156,10 +158,30 @@ export class PerformanceMonitor {
         this.endStage('Target switches');
       }
     };
-    this.restoreShadowProfiler = () => {
-      shadowMap.render = original;
-      this.renderer.setRenderTarget = setTarget;
+    this.restoreTargetProfiler = () => { this.renderer.setRenderTarget = setTarget; };
+  }
+
+  private observeShadowUpdates(): void {
+    if (this.restoreShadowProfiler) return;
+    const shadowMap = this.renderer.shadowMap;
+    const original = shadowMap.render;
+    shadowMap.render = (...args) => {
+      if (!shadowMap.enabled || (!shadowMap.autoUpdate && !shadowMap.needsUpdate) || args[0].length === 0) {
+        original.apply(shadowMap, args);
+        return;
+      }
+      const before = this.renderer.info.render.calls;
+      this.beginStage('Shadows');
+      try {
+        original.apply(shadowMap, args);
+      } finally {
+        this.endStage('Shadows');
+        const draws = this.renderer.info.render.calls - before;
+        this.shadowDraws += draws;
+        if (draws > 0) this.shadowUpdates++;
+      }
     };
+    this.restoreShadowProfiler = () => { shadowMap.render = original; };
   }
 
   public beginStage(stage: RenderingStage): void {
@@ -205,7 +227,13 @@ export class PerformanceMonitor {
 
   private pollGpuQueries(): void {
     if (!this.gl2 || !this.timerExt || this.pendingQueries.length === 0) return;
-    const disjoint = Boolean(this.gl2.getParameter(this.timerExt.GPU_DISJOINT_EXT));
+    if (this.gl2.getParameter(this.timerExt.GPU_DISJOINT_EXT)) {
+      // The entire pending batch may cross the disjoint event, including results not ready yet.
+      this.discardPendingGpuQueries();
+      this.latestGpuFrame = null;
+      this.gpuSamples.clear();
+      return;
+    }
 
     while (this.pendingQueries.length > 0) {
       const { query, label } = this.pendingQueries[0];
@@ -215,7 +243,7 @@ export class PerformanceMonitor {
       if (!available) break;
 
       this.pendingQueries.shift();
-      if (!disjoint && this.enableGpu) {
+      if (this.enableGpu) {
         const ns = Number(this.gl2.getQueryParameter(query, this.gl2.QUERY_RESULT));
         const ms = ns / 1_000_000;
         if (ms > 0 && Number.isFinite(ms)) {
@@ -223,6 +251,7 @@ export class PerformanceMonitor {
           samples.push(ms);
           if (samples.length > 30) samples.shift();
           this.gpuSamples.set(label, samples);
+          if (label === 'Frame') this.latestGpuFrame = { sequence: ++this.gpuFrameSequence, ms };
         }
       }
       this.gl2.deleteQuery(query);
@@ -238,8 +267,39 @@ export class PerformanceMonitor {
 
   public dispose(): void {
     this.setStageProfiling(false);
+    this.restoreShadowProfiler?.();
+    this.restoreShadowProfiler = null;
+    this.discardPendingGpuQueries();
+  }
+
+  private discardPendingGpuQueries(): void {
     for (const { query } of this.pendingQueries) this.gl2?.deleteQuery(query);
     this.pendingQueries.length = 0;
+  }
+
+  public getLatestGpuFrame(): Readonly<{ sequence: number; ms: number }> | null {
+    return this.latestGpuFrame;
+  }
+
+  public getFrameTiming() {
+    const history = Array.from({ length: this.historyLength }, (_, i) =>
+      this.frameHistory[(this.historyCursor - this.historyLength + i + FRAME_HISTORY_LENGTH) % FRAME_HISTORY_LENGTH]);
+    const sorted = [...history].sort((a, b) => a - b);
+    return {
+      history,
+      medianMs: sorted[Math.ceil(sorted.length * 0.5) - 1] ?? null,
+      p95Ms: sorted[Math.ceil(sorted.length * 0.95) - 1] ?? null,
+    };
+  }
+
+  public resetFrameCadence(): void {
+    this.lastTimestamp = 0;
+    this.accumTimeMs = 0;
+    this.accumFrames = 0;
+    this.measuredFps = 0;
+    this.measuredFrameTimeMs = 0;
+    this.historyCursor = 0;
+    this.historyLength = 0;
   }
 
   public recordFrame(nowMs: number): void {
@@ -251,7 +311,10 @@ export class PerformanceMonitor {
     const delta = nowMs - this.lastTimestamp;
     this.lastTimestamp = nowMs;
 
-    if (delta > 0 && delta < 2000) {
+    if (delta > 0 && Number.isFinite(delta)) {
+      this.frameHistory[this.historyCursor] = delta;
+      this.historyCursor = (this.historyCursor + 1) % FRAME_HISTORY_LENGTH;
+      this.historyLength = Math.min(this.historyLength + 1, FRAME_HISTORY_LENGTH);
       this.accumTimeMs += delta;
       this.accumFrames += 1;
 
@@ -284,6 +347,8 @@ export class PerformanceMonitor {
       pixelRatio: Number(this.renderer.getPixelRatio().toFixed(2)),
       submissionMs: Number(this.submissionMs.toFixed(2)),
       targetSwitches: this.targetSwitches,
+      shadowDraws: this.shadowDraws,
+      shadowUpdates: this.shadowUpdates,
     };
   }
 }

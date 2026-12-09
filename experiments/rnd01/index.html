@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#231c17">
+  <link rel="icon" href="data:,">
+  <title>Workspace · Motion study</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#workspace">Workspace.</a>
+    <nav aria-label="Main"><a href="#work">Explore work <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section id="workspace" class="sequence" aria-labelledby="title">
+      <div class="stage">
+        <div class="visual" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 680px) and (orientation: portrait)" srcset="./media/portrait-poster.webp">
+            <img id="poster" src="./media/desktop-poster.webp" alt="" fetchpriority="high" decoding="async" elementtiming="workspace-poster">
+          </picture>
+          <canvas id="scene" hidden></canvas>
+          <video id="plate" muted playsinline preload="none" hidden></video>
+        </div>
+        <div class="veil"></div>
+        <div class="caption">
+          <p class="kicker" id="section-name">A workspace study</p>
+          <h1 id="title">Made to move.</h1>
+          <p class="intro" id="scroll-copy">Scroll to explore the studio.</p>
+        </div>
+        <div class="stage-controls">
+          <button type="button" id="replay" hidden>↺ <span>Replay opening</span></button>
+          <a class="next" href="#work">What I do <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="track" aria-hidden="true"><div id="track-fill"></div></div>
+      </div>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-title" tabindex="-1">
+      <p class="kicker">What I do</p>
+      <div class="work-copy">
+        <h2 id="work-title">Digital spaces<br>with a point of view.</h2>
+        <p>I build interactive web experiences through 3D, light and motion.</p>
+      </div>
+      <details>
+        <summary>Workspace motion study</summary>
+        <p>A room authored in Blender. The camera, moving desk objects, and practical light are timed together. Scroll back through the room to watch the same lighting in reverse.</p>
+        <a href="#workspace">Return to the workspace ↑</a>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
