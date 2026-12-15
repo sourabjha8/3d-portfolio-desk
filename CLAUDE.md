@@ -2,6 +2,11 @@
 
 This workspace is for the web integration phase of the Blender portfolio. The approved static scene is R05C, which includes the extended workspace wall and right return, the desk frames, and the wall-mounted Sukuna tapestry.
 
+## Design system
+
+- Read [design.md](design.md) before making any UI or design change, including typography, colour, iconography, layout or motion. It is the source of truth for approved design decisions. Read [AGENTS.md](AGENTS.md) for the repository-wide workflow.
+- Keep approved decisions, [design tokens](design/tokens/), editable Figma artifacts and the [design changelog](design/CHANGELOG.md) in sync. Record discrepancies and get designer approval before changing approved values or finalizing open foundations.
+
 ## Scene files
 
 - `blender/MASTER_Workspace.blend` is the approved baseline copied from `R05C-tapestry.blend`. Use it for comparisons and recovery. Save authorized changes to `blender/WEB_Workspace.blend` or a new working checkpoint.
@@ -22,7 +27,9 @@ This workspace is for the web integration phase of the Blender portfolio. The ap
 
 ## Web integration handoff
 
-- Once implementation is authorized, use Three.js for the scene and GSAP for animation. Treat the approved frame as the reference rest state and keep mappings to Blender object and controller names traceable.
+- The primary cinematic workspace uses offline-rendered Blender/Cycles media. The opening plate is the lossless master render. GSAP and Lenis drive the existing HTML reveal and clipping mask independently of the media.
+- The media layer supports a responsive still, paused video scrubbing or a Canvas 2D image sequence. The MOTION02B review starts on the approved still and scrubs an offline Cycles preview as soon as scrolling starts. Camera movement leads the expansion, and props lift at full size. Final grading, delivery encoding, responsive framing and choreography require review. See [Workspace media architecture](docs/WORKSPACE_MEDIA_ARCHITECTURE.md).
+- Three.js remains an opt-in experiment for scenarios that require live scene state. Use `?workspace=webgl` for the experimental hero or `?view=scene` for full-screen diagnostics. Treat the approved frame as the reference rest state and keep mappings to the Blender controllers traceable.
 - Reserve `src/` for application code, `public/models/` and `public/textures/` for deployable runtime assets, and `docs/` for integration notes.
 - Track exported runtime models and textures used in production. Use `blender/_exports/`, `.artifacts/` or `.tmp/` for disposable export candidates and other generated intermediates. Establish how oversized runtime files will be fetched as part of deployment before changing their tracking rules.
-- Workspace preparation ends with the two Blender copies, the reference image and these instructions. Geometry optimization, animation, GLB export and website implementation require a subsequent task.
+- Preserve the approved Blender master. Keep render samples and unapproved motion studies in the local artifacts directory.

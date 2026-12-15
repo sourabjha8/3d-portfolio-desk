@@ -1,0 +1,370 @@
+body:not(.scene-only) {
+  /* DS01: Spring Wood canvas/elevated, Tom Thumb ink/brand/subtle accent. */
+  --hero-canvas: #f5f2eb;
+  --hero-surface: #f9f7f3;
+  --hero-ink: #161e15;
+  --hero-brand: #435b40;
+  --hero-accent: #e9f0e8;
+  --hero-divider: #e2d9c6;
+  --hero-gutter: clamp(16px, 3vw, 56px);
+  --workspace-rest-side: clamp(16px, 1.5625vw, 24px);
+  --workspace-rest-bottom: clamp(12px, 1.2vw, 18px);
+  --hero-expanded-inset: 16px;
+  --hero-scale-time: 840ms;
+  --hero-ease-out: cubic-bezier(.25, .46, .45, .94);
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  background: var(--hero-canvas);
+}
+
+html:has(body:not(.scene-only)) {
+  height: auto;
+  overflow: visible;
+  background: #f5f2eb;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body:not(.scene-only) #app {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  background: var(--hero-canvas);
+}
+
+body:not(.scene-only) .hero-viewport {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.hero-scroll--active::after {
+  content: '';
+  display: block;
+  height: calc(var(--hero-scroll-timeline-scale, 1.2) * clamp(1240px, 267dvh, 3430px));
+}
+
+.hero-scroll--active .hero-viewport {
+  position: sticky;
+  top: 0;
+}
+
+.hero-scroll--active .hero-header,
+.hero-scroll--active .hero-copy {
+  translate: 0 var(--hero-text-scroll, 0px);
+}
+
+body:not(.scene-only) .portfolio-hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hero-header {
+  flex: none;
+  padding: 16px var(--hero-gutter) 0;
+  /* Label / MD */
+  font: 500 14px/20px 'DM Sans', sans-serif;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 544px);
+  margin-inline: auto;
+  padding: 6px 8px 6px 18px;
+  border: 1px solid var(--hero-divider);
+  border-radius: 5px;
+  background: var(--hero-surface);
+}
+
+.hero-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.hero-nav a:focus-visible,
+.hero-workspace:focus-visible {
+  outline: 2px solid var(--hero-brand);
+  outline-offset: 4px;
+}
+
+.hero-wordmark {
+  color: var(--hero-ink);
+  /* Heading / H5 */
+  font: 600 20px/1.3 'Space Grotesk', sans-serif;
+  letter-spacing: -0.005em;
+}
+
+.hero-nav-link {
+  gap: 10px;
+  padding-inline: 12px;
+  border-radius: 3px;
+  color: var(--hero-brand);
+  background: var(--hero-accent);
+}
+
+.hero-nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-copy {
+  flex: none;
+  padding: clamp(24px, 4.17vw, 64px) var(--hero-gutter) clamp(20px, 4vw, 61px);
+  text-align: center;
+  color: var(--hero-ink);
+  font-synthesis: none;
+}
+
+.hero-copy h1 {
+  --hero-line-gap: clamp(8px, 1.7vw, 26px);
+  display: grid;
+  row-gap: var(--hero-line-gap);
+  max-width: 1000px;
+  margin: 0 auto;
+  /* Display / LG */
+  font: 500 80px/1.05 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line > span {
+  display: inline-block;
+}
+
+.hero-workspace {
+  --workspace-expansion: 0;
+  --workspace-top: 0px;
+  flex: 1;
+  min-height: 0;
+  margin-inline: var(--workspace-rest-side);
+  margin-block-end: var(--workspace-rest-bottom);
+}
+
+.canvas-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.workspace-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body:not(.scene-only) .viewport-shell {
+  overflow: clip;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* Reveal more of a fixed-size render surface without reallocating WebGL targets. */
+.hero-scroll--active .hero-workspace {
+  --workspace-rest: calc(1 - var(--workspace-expansion));
+  --workspace-edge: calc(var(--hero-expanded-inset) * var(--workspace-expansion));
+  --workspace-clip-top: calc(var(--workspace-top) * var(--workspace-rest) + var(--workspace-edge));
+  --workspace-clip-side: calc(var(--workspace-rest-side) * var(--workspace-rest) + var(--workspace-edge));
+  --workspace-clip-bottom: calc(var(--workspace-rest-bottom) * var(--workspace-rest) + var(--workspace-edge));
+}
+
+.hero-scroll--active .viewport-shell {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--workspace-clip-top) var(--workspace-clip-side) var(--workspace-clip-bottom));
+}
+
+body:not(.scene-only) .canvas-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-scroll--active .hero-workspace .canvas-stage {
+  inset: var(--hero-expanded-inset);
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-scroll--active .canvas-visual {
+  --workspace-pan: calc((var(--workspace-top) - var(--workspace-rest-bottom)) * var(--workspace-rest) / 2);
+  translate: 0 var(--workspace-pan);
+}
+
+@supports (width: round(nearest, 1.2px, 1px)) {
+  .hero-scroll--active .canvas-visual {
+    /* Align the translated render surface to device pixels while the clip moves independently. */
+    --pixel-step: var(--device-pixel, 1px);
+    --workspace-origin: var(--hero-expanded-inset);
+    translate:
+      calc(round(nearest, var(--workspace-origin), var(--pixel-step)) - var(--workspace-origin))
+      calc(round(nearest, var(--workspace-origin) + var(--workspace-pan), var(--pixel-step)) - var(--workspace-origin));
+  }
+}
+
+body:not(.scene-only) .overlay {
+  position: absolute;
+}
+
+body:not(.scene-only) .overlay--loading {
+  align-items: start;
+  padding-top: clamp(12px, 5vw, 68px);
+  background: transparent;
+  pointer-events: none;
+}
+
+.hero-scroll--active .hero-workspace .overlay--loading {
+  top: var(--workspace-clip-top);
+}
+
+body:not(.scene-only) .loading-card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body:not(.scene-only) .loading-title,
+body:not(.scene-only) .loading-meta {
+  color: var(--hero-brand);
+  font-family: 'DM Sans', sans-serif;
+}
+
+body:not(.scene-only) .loading-bar-track {
+  background: var(--hero-divider);
+}
+
+body:not(.scene-only) .loading-bar-fill {
+  background: var(--hero-brand);
+}
+
+body:not(.scene-only) #workspace-fallback {
+  display: block;
+}
+
+.scene-only .hero-header,
+.scene-only .hero-copy {
+  display: none;
+}
+
+.scene-only .portfolio-hero,
+.scene-only .hero-scroll,
+.scene-only .hero-viewport,
+.scene-only .hero-workspace {
+  height: 100%;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .hero-copy h1 {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 620px) {
+  body:not(.scene-only) {
+    --hero-expanded-inset: 10px;
+  }
+
+  .hero-copy h1 {
+    font-size: 48px;
+  }
+
+  .hero-wordmark {
+    font-size: 18px;
+  }
+
+  body:not(.scene-only) .overlay--error {
+    padding: 8px;
+  }
+
+  body:not(.scene-only) .error-card {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-height: 580px) {
+  .hero-copy {
+    padding-block: 16px;
+  }
+}
+
+@media (max-width: 420px), (max-height: 420px) {
+  .hero-copy h1 {
+    /* Display / MD mobile size keeps the headline legible in tight viewports. */
+    --hero-line-gap: 8px;
+    font-size: 40px;
+    line-height: 1.0625;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero-line--lead > span {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.scene-only) [data-intro='pending'] .canvas-visual {
+    transform: scale(0);
+  }
+
+  body:not(.scene-only) [data-intro='pending'] .hero-line > span {
+    opacity: 0;
+  }
+
+  body:not(.scene-only) [data-intro='ready'] .canvas-visual {
+    animation: hero-scale var(--hero-scale-time) var(--hero-ease-out) both;
+  }
+
+  body:not(.scene-only) [data-intro='ready'] .hero-line > span {
+    animation: hero-reveal 480ms var(--hero-ease-out) calc(var(--hero-scale-time) + var(--line-delay, 0ms)) both;
+  }
+
+  .hero-line--last {
+    --line-delay: 125ms;
+  }
+
+  @media (max-width: 350px) {
+    .hero-line--lead > span:nth-child(2) {
+      --line-delay: 125ms;
+    }
+
+    .hero-line--last {
+      --line-delay: 250ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.scene-only) .overlay--loading,
+  body:not(.scene-only) .loading-bar-fill {
+    transition: none;
+  }
+}
+
+@keyframes hero-scale {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+
+@keyframes hero-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,66 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function enableHeroExpansion(
+  onProgress: (expansion: number, dispersal: number, entryProgress: number) => void,
+  dispersalDuration = 0.78,
+): void {
+  const track = document.querySelector<HTMLElement>('.hero-scroll');
+  const viewport = track?.querySelector<HTMLElement>('.hero-viewport');
+  const workspace = viewport?.querySelector<HTMLElement>('.hero-workspace');
+  if (!track || !viewport || !workspace) return;
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const entryDuration = 0.42;
+    track.classList.add('hero-scroll--active');
+    track.style.setProperty('--hero-scroll-timeline-scale', String(entryDuration + dispersalDuration));
+
+    // Use the resting container as the starting edge of the reveal.
+    const measure = () => {
+      const top = workspace.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+      workspace.style.setProperty('--workspace-top', `${top}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(workspace);
+
+    const syncText = (trigger: ScrollTrigger) => {
+      const distance = gsap.utils.clamp(0, trigger.end - trigger.start, trigger.scroll() - trigger.start);
+      viewport.style.setProperty('--hero-text-scroll', `${-distance}px`);
+    };
+
+    const scene = { expansion: 0, dispersal: 0 };
+    gsap.timeline({
+      onUpdate: function (this: gsap.core.Timeline) {
+        workspace.style.setProperty('--workspace-expansion', String(scene.expansion));
+        onProgress(scene.expansion, scene.dispersal, Math.min(1, this.time() / entryDuration));
+      },
+      scrollTrigger: {
+        trigger: track,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,
+        onUpdate: syncText,
+        onRefresh: trigger => {
+          measure();
+          syncText(trigger);
+        },
+      },
+    })
+      .to(scene, { expansion: 1, duration: entryDuration, ease: 'sine.inOut' })
+      .to(scene, { dispersal: 1, duration: dispersalDuration, ease: 'none' });
+
+    return () => {
+      observer.disconnect();
+      track.classList.remove('hero-scroll--active');
+      track.style.removeProperty('--hero-scroll-timeline-scale');
+      workspace.style.removeProperty('--workspace-top');
+      workspace.style.removeProperty('--workspace-expansion');
+      viewport.style.removeProperty('--hero-text-scroll');
+      onProgress(0, 0, 0);
+    };
+  });
+}
