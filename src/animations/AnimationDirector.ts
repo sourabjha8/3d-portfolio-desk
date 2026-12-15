@@ -1,24 +1,29 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ALL_FUTURE_SEQUENCES } from './sequences';
+import { createSequences } from './sequences';
+import { DeskDispersal } from './sequences/DeskDispersal';
 import type { AnimationSequenceContext, AnimationSequenceModule, SequenceId } from './types';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Coordinates future GSAP + ScrollTrigger sequences across the 3D scene.
- * In WEB03 this director registers the plugin and sequence slots without activating
- * any production camera or object motion.
+ * Coordinates scroll-driven sequences across the 3D scene.
  */
 export class AnimationDirector {
   private readonly sequences = new Map<SequenceId, AnimationSequenceModule>();
   private readonly context: AnimationSequenceContext;
+  private readonly deskDispersal = new DeskDispersal();
 
   constructor(context: AnimationSequenceContext) {
     this.context = context;
-    for (const seq of ALL_FUTURE_SEQUENCES) {
+    this.deskDispersal.setup(context);
+    for (const seq of createSequences(this.deskDispersal)) {
       this.sequences.set(seq.id, seq);
     }
+  }
+
+  public setDeskDispersal(progress: number): void {
+    this.deskDispersal.setProgress(progress);
   }
 
   public listSequences(): AnimationSequenceModule[] {

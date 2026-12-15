@@ -1,4 +1,5 @@
 import { Mesh } from 'three';
+import gsap from 'gsap';
 import { AnimationDirector } from '../animations/AnimationDirector';
 import { AO_PRESETS, type AoPresetId } from '../config/aoConfig';
 import { DOF_PRESETS, type DofPresetId } from '../config/dofConfig';
@@ -46,6 +47,8 @@ declare global {
 
 export class WorkspaceApp {
   private readonly overlayUI: OverlayUI;
+  private heroExpansion = 0;
+  private deskDispersal = 0;
   private rendererManager: RendererManager | null = null;
   private postProcessingManager: PostProcessingManager | null = null;
   private sceneLoader: SceneLoader | null = null;
@@ -61,12 +64,16 @@ export class WorkspaceApp {
   private logResolution = false;
   private lastResolutionLog = '';
 
-  private rafId: number | null = null;
   private readonly handleResizeBound: () => void;
 
   constructor() {
     this.overlayUI = new OverlayUI();
     this.handleResizeBound = this.handleResize.bind(this);
+  }
+
+  public setHeroScroll(expansion: number, dispersal: number): void {
+    this.heroExpansion = expansion;
+    this.deskDispersal = dispersal;
   }
 
   public async start(): Promise<void> {
@@ -258,7 +265,9 @@ export class WorkspaceApp {
     this.rendererManager.renderer.info.reset();
     monitor?.beginGpuFrame();
     monitor?.beginStage('Scene updates');
+    this.runtime.cameraManager.setHeroExpansion(this.heroExpansion);
     this.runtime.cameraManager.update();
+    if (!this.benchmark) this.animationDirector?.setDeskDispersal(this.deskDispersal);
     const activeCam = this.runtime.cameraManager.getActiveCamera();
     this.instances?.update();
     monitor?.endStage('Scene updates');
@@ -274,18 +283,19 @@ export class WorkspaceApp {
   }
 
   private startRenderLoop(): void {
-    const tick = (now: number) => {
-      try {
-        this.renderSingleFrame();
-        if (!document.hidden) this.performanceMonitor?.recordFrame(now);
-        this.rafId = window.requestAnimationFrame(tick);
-      } catch (error) {
-        if (this.logResolution) console.error('[WEB05C rendering]', error);
-        this.showFallback('3D workspace unavailable', error instanceof Error ? error.message : 'Rendering stopped.');
-      }
-    };
-    this.rafId = window.requestAnimationFrame(tick);
+    gsap.ticker.add(this.renderTick);
   }
+
+  private readonly renderTick = () => {
+    const now = performance.now();
+    try {
+      this.renderSingleFrame();
+      if (!document.hidden) this.performanceMonitor?.recordFrame(now);
+    } catch (error) {
+      if (this.logResolution) console.error('[WEB05C rendering]', error);
+      this.showFallback('3D workspace unavailable', error instanceof Error ? error.message : 'Rendering stopped.');
+    }
+  };
 
   private readonly handleContextLost = () => {
     this.showFallback('3D workspace unavailable', 'The browser lost the graphics context.');
@@ -297,8 +307,7 @@ export class WorkspaceApp {
   };
 
   private showFallback(title: string, message: string): void {
-    if (this.rafId !== null) window.cancelAnimationFrame(this.rafId);
-    this.rafId = null;
+    gsap.ticker.remove(this.renderTick);
     this.benchmark?.abort();
     this.debugPanel?.dispose();
     this.overlayUI.showError(title, message);
@@ -364,10 +373,7 @@ export class WorkspaceApp {
   }
 
   public dispose(): void {
-    if (this.rafId !== null) {
-      window.cancelAnimationFrame(this.rafId);
-      this.rafId = null;
-    }
+    gsap.ticker.remove(this.renderTick);
     window.removeEventListener('resize', this.handleResizeBound);
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     this.rendererManager?.canvas.removeEventListener('webglcontextlost', this.handleContextLost);

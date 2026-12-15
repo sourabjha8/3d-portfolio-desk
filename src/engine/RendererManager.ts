@@ -111,7 +111,8 @@ export class RendererManager {
   }
 
   public resize(): { width: number; height: number; aspect: number } {
-    const rect = this.canvas.getBoundingClientRect();
+    // The stage stays at layout size while the hero animates the visual layer inside it.
+    const rect = this.stageEl.getBoundingClientRect();
     const width = Math.max(1, rect.width || window.innerWidth);
     const height = Math.max(1, rect.height || window.innerHeight);
     const aspect = this.lock16x9 ? 16 / 9 : width / height;
@@ -124,6 +125,7 @@ export class RendererManager {
       // when the canvas or its centered letterbox spans fractional CSS pixels.
       const cssUnits = (pixels: number) => (pixels + 1e-7) / dpr;
       this.renderer.setDrawingBufferSize(cssUnits(physicalWidth), cssUnits(physicalHeight), dpr);
+      this.stageEl.style.setProperty('--device-pixel', `${1 / dpr}px`);
     }
 
     return { width, height, aspect };
@@ -172,7 +174,7 @@ export class RendererManager {
   private handleRatioChange = () => {};
 
   public getMetrics(): RendererMetrics {
-    const rect = this.canvas.getBoundingClientRect();
+    const rect = this.stageEl.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const nativeDeviceSize = this.getNativeDeviceSize(rect, dpr);
     const gl = this.renderer.getContext();

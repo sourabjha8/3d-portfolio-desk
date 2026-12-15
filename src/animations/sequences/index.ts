@@ -1,4 +1,5 @@
 import type { AnimationSequenceContext, AnimationSequenceModule } from '../types';
+import { DeskDispersal } from './DeskDispersal';
 
 /**
  * Future animation sequence scaffolds (WEB03 architectural preparation only).
@@ -21,16 +22,6 @@ export const sequence02HeroRestTypography: AnimationSequenceModule = {
   id: 'sequence-02-hero-rest-typography',
   label: 'Sequence 02 — Hero Rest & Typography Reveal',
   description: 'Hero resting state and upper-wall typography reveal above the ultrawide monitor.',
-  implemented: false,
-  setup(_context: AnimationSequenceContext): void {},
-  dispose(): void {},
-};
-
-export const sequence03ScrollDispersal: AnimationSequenceModule = {
-  id: 'sequence-03-scroll-dispersal',
-  label: 'Sequence 03 — Scroll Object Dispersal',
-  description:
-    'Poly.app-inspired ScrollTrigger-controlled environmental object dispersal across all 70 CTRL_* controllers.',
   implemented: false,
   setup(_context: AnimationSequenceContext): void {},
   dispose(): void {},
@@ -64,10 +55,10 @@ export const sequence06ProjectsTransition: AnimationSequenceModule = {
   dispose(): void {},
 };
 
-export const ALL_FUTURE_SEQUENCES: AnimationSequenceModule[] = [
+export const createSequences = (deskDispersal: DeskDispersal): AnimationSequenceModule[] => [
   sequence01IntroCamera,
   sequence02HeroRestTypography,
-  sequence03ScrollDispersal,
+  deskDispersal,
   sequence04MonitorCloseup,
   sequence05LightbarAbout,
   sequence06ProjectsTransition,

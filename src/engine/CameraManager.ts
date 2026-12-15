@@ -26,6 +26,10 @@ export class CameraManager {
   private readonly heroRestQuaternion: THREE.Quaternion;
   private readonly heroRestVfov16x9: number;
   private readonly focusTargetWorld: THREE.Vector3;
+  private readonly entryCamera: THREE.PerspectiveCamera;
+  private readonly entryEndPosition: THREE.Vector3;
+  private readonly entryEndQuaternion: THREE.Quaternion;
+  private heroExpansion = 0;
 
   private mode: CameraMode = 'hero';
   private diagnosticCamera: THREE.PerspectiveCamera | null = null;
@@ -68,6 +72,19 @@ export class CameraManager {
     if (focusObj) {
       focusObj.getWorldPosition(this.focusTargetWorld);
     }
+
+    // Track toward the monitor and slightly right. Preserve the exported camera as the rest pose.
+    this.entryCamera = new THREE.PerspectiveCamera().copy(this.heroCamera, false);
+    this.entryCamera.name = 'Immersive_Entry_Camera';
+    const startAim = this.focusTargetWorld.clone().sub(this.heroRestPosition).normalize();
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.heroRestQuaternion);
+    this.entryEndPosition = this.heroRestPosition.clone()
+      .addScaledVector(startAim, 0.16)
+      .addScaledVector(right, 0.09);
+    const endAim = this.focusTargetWorld.clone().sub(this.entryEndPosition).normalize();
+    this.entryEndQuaternion = new THREE.Quaternion()
+      .setFromUnitVectors(startAim, endAim)
+      .multiply(this.heroRestQuaternion);
 
     // Verify exported camera matches the approved WEB02E / WEB02D spec
     const specPos = new THREE.Vector3(...HERO_CAMERA_SPEC.positionThreeJs);
@@ -183,6 +200,10 @@ export class CameraManager {
     this.heroCamera.fov = responsiveVfov;
     this.heroCamera.updateProjectionMatrix();
 
+    this.entryCamera.aspect = aspect;
+    this.entryCamera.fov = responsiveVfov;
+    this.entryCamera.updateProjectionMatrix();
+
     this.inspectionCamera.aspect = aspect;
     this.inspectionCamera.fov = responsiveVfov;
     this.inspectionCamera.updateProjectionMatrix();
@@ -194,7 +215,17 @@ export class CameraManager {
   }
 
   public getActiveCamera(): THREE.PerspectiveCamera {
-    return this.diagnosticCamera ?? (this.mode === 'hero' ? this.heroCamera : this.inspectionCamera);
+    if (this.diagnosticCamera) return this.diagnosticCamera;
+    if (this.mode === 'inspect') return this.inspectionCamera;
+    return this.heroExpansion > 0 ? this.entryCamera : this.heroCamera;
+  }
+
+  public setHeroExpansion(progress: number): void {
+    if (this.heroExpansion === progress) return;
+    this.heroExpansion = progress;
+    this.entryCamera.position.lerpVectors(this.heroRestPosition, this.entryEndPosition, progress);
+    this.entryCamera.quaternion.slerpQuaternions(this.heroRestQuaternion, this.entryEndQuaternion, progress);
+    this.entryCamera.updateMatrixWorld();
   }
 
   public setDiagnosticCamera(camera: THREE.PerspectiveCamera | null): void {
