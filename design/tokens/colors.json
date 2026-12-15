@@ -1,0 +1,171 @@
+{
+  "type": "color",
+  "primitiveCollection": "Colour — Primitives",
+  "semanticCollection": "Colour — Semantic",
+  "primitives": {
+    "Tom Thumb": {
+      "50": "#F6F8F5",
+      "100": "#E9F0E8",
+      "200": "#D4E0D2",
+      "300": "#B1C7AE",
+      "400": "#86A682",
+      "500": "#658760",
+      "600": "#4F6E4B",
+      "700": "#435B40",
+      "800": "#364734",
+      "900": "#2D3B2C",
+      "950": "#161E15"
+    },
+    "Spring Wood": {
+      "50": "#F9F7F3",
+      "100": "#F5F2EB",
+      "200": "#E2D9C6",
+      "300": "#CFBFA2",
+      "400": "#BBA07C",
+      "500": "#AD8A62",
+      "600": "#A07956",
+      "700": "#856249",
+      "800": "#6D503F",
+      "900": "#594335",
+      "950": "#2F221B"
+    }
+  },
+  "semantic": {
+    "color.brand.primary": {
+      "alias": "{Color/Tom Thumb/700}",
+      "usage": "Brand, primary actions, links",
+      "status": "APPROVED"
+    },
+    "color.action.primary.default": {
+      "alias": "{Color/Tom Thumb/700}",
+      "usage": "Primary button",
+      "status": "TEST REQUIRED"
+    },
+    "color.action.primary.hover": {
+      "alias": "{Color/Tom Thumb/800}",
+      "usage": "Hover",
+      "status": "TEST REQUIRED"
+    },
+    "color.action.primary.pressed": {
+      "alias": "{Color/Tom Thumb/900}",
+      "usage": "Pressed",
+      "status": "TEST REQUIRED"
+    },
+    "color.surface.accent-subtle": {
+      "alias": "{Color/Tom Thumb/100}",
+      "usage": "Subtle accents",
+      "status": "TEST REQUIRED"
+    },
+    "color.surface.canvas": {
+      "alias": "{Color/Spring Wood/100}",
+      "usage": "Main page background",
+      "status": "APPROVED"
+    },
+    "color.surface.elevated": {
+      "alias": "{Color/Spring Wood/50}",
+      "usage": "Raised/light surfaces",
+      "status": "TEST REQUIRED"
+    },
+    "color.border.subtle": {
+      "alias": "{Color/Spring Wood/200}",
+      "usage": "Decorative dividers, subtle borders",
+      "status": "TEST REQUIRED"
+    },
+    "color.text.primary": {
+      "alias": "{Color/Tom Thumb/950}",
+      "usage": "Main text",
+      "status": "TEST REQUIRED"
+    },
+    "color.text.secondary": {
+      "alias": "{Color/Spring Wood/800}",
+      "usage": "Supporting text",
+      "status": "TEST REQUIRED"
+    },
+    "color.surface.immersive": {
+      "alias": "{Color/Tom Thumb/950}",
+      "usage": "Dark immersive section",
+      "status": "TEST REQUIRED"
+    },
+    "color.text.inverse": {
+      "alias": "{Color/Spring Wood/50}",
+      "usage": "Text on dark surfaces",
+      "status": "TEST REQUIRED"
+    },
+    "color.icon.default": {
+      "alias": "{Color/Tom Thumb/950}",
+      "usage": "Default outline icons",
+      "status": "TEST REQUIRED"
+    },
+    "color.icon.accent": {
+      "alias": "{Color/Tom Thumb/700}",
+      "usage": "Accent outline icons",
+      "status": "TEST REQUIRED"
+    },
+    "color.icon.inverse": {
+      "alias": "{Color/Spring Wood/50}",
+      "usage": "Outline icons on dark surfaces",
+      "status": "TEST REQUIRED"
+    },
+    "color.action.primary.foreground": {
+      "alias": "{Color/Spring Wood/50}",
+      "usage": "Proposed text/icon on primary button",
+      "status": "PROPOSED"
+    }
+  },
+  "contrastChecks": [
+    {
+      "foreground": "Tom Thumb/950",
+      "background": "Spring Wood/100",
+      "sourceRatio": 15.26,
+      "computedRatio": 15.26
+    },
+    {
+      "foreground": "Tom Thumb/700",
+      "background": "Spring Wood/100",
+      "sourceRatio": 6.69,
+      "computedRatio": 6.69
+    },
+    {
+      "foreground": "Spring Wood/800",
+      "background": "Spring Wood/100",
+      "sourceRatio": 6.55,
+      "computedRatio": 6.55
+    },
+    {
+      "foreground": "Spring Wood/50",
+      "background": "Tom Thumb/700",
+      "sourceRatio": 6.99,
+      "computedRatio": 6.99
+    },
+    {
+      "foreground": "Spring Wood/50",
+      "background": "Tom Thumb/800",
+      "sourceRatio": 9.31,
+      "computedRatio": 9.31
+    },
+    {
+      "foreground": "Spring Wood/50",
+      "background": "Tom Thumb/900",
+      "sourceRatio": 11.07,
+      "computedRatio": 11.07
+    },
+    {
+      "foreground": "Spring Wood/50",
+      "background": "Tom Thumb/950",
+      "sourceRatio": 15.95,
+      "computedRatio": 15.95
+    },
+    {
+      "foreground": "Tom Thumb/700",
+      "background": "Tom Thumb/100",
+      "sourceRatio": 6.44,
+      "computedRatio": 6.44
+    },
+    {
+      "foreground": "Spring Wood/200",
+      "background": "Spring Wood/100",
+      "sourceRatio": 1.25,
+      "computedRatio": 1.25
+    }
+  ]
+}

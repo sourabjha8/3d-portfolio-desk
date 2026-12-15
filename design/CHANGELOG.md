@@ -1,0 +1,10 @@
+# Design-system changelog
+
+| Date | Version | Decision | Status | Artifacts |
+| --- | --- | --- | --- | --- |
+| 2026-12-13 | 1.0 | Record the approved palettes, type scale, icon rules and storyboard in the repository. Add agent guidance, machine-readable tokens and documentation specimens. | Foundations approved. Semantic component pairings require testing and layout, components and motion remain open. | [Design source](../design.md) · [Tokens](tokens/) · [Specimens](references/specimens.html) |
+| 2026-12-14 | 1.0 | Adapt the Designesto hero to the live portfolio with an inset canvas and existing typography styles. | Web preview proposal. | [Design source](../design.md#51-hero-layout-in-the-web-preview--proposed) · [Hero styles](../src/styles/hero.css) |
+| 2026-12-15 | 1.0 | Present the full-quality Blender opening still in the existing hero mask. | Offline presentation implemented. Motion delivery remains open. | [Workspace media architecture](../docs/WORKSPACE_MEDIA_ARCHITECTURE.md) |
+| 2026-12-15 | 1.0 | Add the Controlled Weightlessness review preview after expansion. | Camera and prop paths are proposals for review. | [MOTION02 animation report](../docs/MOTION02_ANIMATION_REPORT.md) |
+| 2026-12-15 | 1.0 | Start the camera with expansion and delay prop lift until full size. | Revised timing for review. | [MOTION02 scroll timing](../docs/MOTION02_ANIMATION_REPORT.md#scroll-timing-revision) |
+| 2026-12-15 | 1.0 | Give the desk props a collective release and a suspended final composition. | Physics-informed preview for review. | [MOTION02B](../docs/MOTION02_ANIMATION_REPORT.md#motion02b--physical-weightlessness) |

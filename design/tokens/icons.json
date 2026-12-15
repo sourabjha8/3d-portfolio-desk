@@ -1,0 +1,123 @@
+{
+  "status": "APPROVED",
+  "library": "Iconoir",
+  "sourceVersion": "v7.11.0",
+  "license": "MIT",
+  "sourceGrid": [
+    24,
+    24
+  ],
+  "defaultSize": {
+    "value": 24,
+    "unit": "px"
+  },
+  "defaultVisibleStroke": {
+    "value": 1.5,
+    "unit": "px"
+  },
+  "defaultFill": "none",
+  "preferredHitArea": {
+    "width": {
+      "value": 44,
+      "unit": "px"
+    },
+    "height": {
+      "value": 44,
+      "unit": "px"
+    }
+  },
+  "sizes": {
+    "Icon / XS": {
+      "visibleSize": {
+        "value": 16,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "usage": "Inline text, metadata"
+    },
+    "Icon / SM": {
+      "visibleSize": {
+        "value": 20,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "usage": "Navigation, buttons"
+    },
+    "Icon / MD": {
+      "visibleSize": {
+        "value": 24,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "usage": "Default interface"
+    },
+    "Icon / LG": {
+      "visibleSize": {
+        "value": 32,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "usage": "Prominent actions"
+    },
+    "Icon / XL": {
+      "visibleSize": {
+        "value": 48,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "usage": "Editorial/directional"
+    },
+    "Icon / XXL": {
+      "visibleSize": {
+        "value": 64,
+        "unit": "px"
+      },
+      "targetVisibleStroke": {
+        "min": 1.5,
+        "max": 2.0,
+        "unit": "px"
+      },
+      "usage": "Large graphical elements"
+    }
+  },
+  "colourTokens": [
+    "color.icon.default",
+    "color.icon.accent",
+    "color.icon.inverse"
+  ],
+  "specimenInventory": {
+    "status": "PROPOSED",
+    "glyphs": [
+      "arrow-down",
+      "arrow-right",
+      "arrow-up-right",
+      "nav-arrow-down",
+      "nav-arrow-left",
+      "nav-arrow-right",
+      "nav-arrow-up",
+      "menu",
+      "xmark",
+      "expand",
+      "plus",
+      "minus",
+      "mail",
+      "link",
+      "download"
+    ]
+  }
+}

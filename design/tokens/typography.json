@@ -1,0 +1,669 @@
+{
+  "status": "APPROVED",
+  "desktopReferenceWidth": {
+    "value": 1440,
+    "unit": "px"
+  },
+  "families": {
+    "primary": {
+      "family": "Space Grotesk",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "defaultWeight": 500
+    },
+    "secondary": {
+      "family": "DM Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "defaultWeight": 400
+    },
+    "expressive": {
+      "family": "Instrument Serif",
+      "weights": [
+        400
+      ],
+      "styles": [
+        "normal",
+        "italic"
+      ]
+    }
+  },
+  "desktopStyles": {
+    "Display / XL": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 112,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 104,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -4.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Display / LG": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 80,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 84,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -3.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Display / MD": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 64,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 68,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -3.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Heading / H1": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 48,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 54,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -2.5,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Heading / H2": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 36,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 42,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -2.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Heading / H3": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 28,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 34,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -1.5,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Heading / H4": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 24,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 30,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -1.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Heading / H5": {
+      "family": "Space Grotesk",
+      "size": {
+        "value": 20,
+        "unit": "px"
+      },
+      "weight": 600,
+      "lineHeight": {
+        "value": 26,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -0.5,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Body / XL": {
+      "family": "DM Sans",
+      "size": {
+        "value": 20,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 30,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Body / LG": {
+      "family": "DM Sans",
+      "size": {
+        "value": 18,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 28,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Body / MD": {
+      "family": "DM Sans",
+      "size": {
+        "value": 16,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 26,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Body / SM": {
+      "family": "DM Sans",
+      "size": {
+        "value": 14,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 20,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Label / LG": {
+      "family": "DM Sans",
+      "size": {
+        "value": 16,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 24,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Label / MD": {
+      "family": "DM Sans",
+      "size": {
+        "value": 14,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 20,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Label / SM": {
+      "family": "DM Sans",
+      "size": {
+        "value": 12,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 16,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 1.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Caption": {
+      "family": "DM Sans",
+      "size": {
+        "value": 12,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 18,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Overline": {
+      "family": "DM Sans",
+      "size": {
+        "value": 12,
+        "unit": "px"
+      },
+      "weight": 500,
+      "lineHeight": {
+        "value": 16,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 8.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Expressive / XL / Regular": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 112,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 108,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -1.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Expressive / XL / Italic": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 112,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 108,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": -1.0,
+        "unit": "%"
+      },
+      "fontStyle": "italic"
+    },
+    "Expressive / LG / Regular": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 80,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 84,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Expressive / LG / Italic": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 80,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 84,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "italic"
+    },
+    "Expressive / MD / Regular": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 64,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 68,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Expressive / MD / Italic": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 64,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 68,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "italic"
+    },
+    "Expressive / SM / Regular": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 48,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 54,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "normal"
+    },
+    "Expressive / SM / Italic": {
+      "family": "Instrument Serif",
+      "size": {
+        "value": 48,
+        "unit": "px"
+      },
+      "weight": 400,
+      "lineHeight": {
+        "value": 54,
+        "unit": "px"
+      },
+      "letterSpacing": {
+        "value": 0.0,
+        "unit": "%"
+      },
+      "fontStyle": "italic"
+    }
+  },
+  "responsiveSizes": {
+    "Display / XL": {
+      "desktop": {
+        "value": 112,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 80,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "Display / LG": {
+      "desktop": {
+        "value": 80,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 64,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "Display / MD": {
+      "desktop": {
+        "value": 64,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 48,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "Heading / H1": {
+      "desktop": {
+        "value": 48,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 40,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "Heading / H2": {
+      "desktop": {
+        "value": 36,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 32,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "Heading / H3": {
+      "desktop": {
+        "value": 28,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 24,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "Heading / H4": {
+      "desktop": {
+        "value": 24,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 20,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "Heading / H5": {
+      "desktop": {
+        "value": 20,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 20,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 18,
+        "unit": "px"
+      }
+    },
+    "Body / XL": {
+      "desktop": {
+        "value": 20,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 20,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 18,
+        "unit": "px"
+      }
+    },
+    "Body / LG": {
+      "desktop": {
+        "value": 18,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 18,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "Body / MD": {
+      "desktop": {
+        "value": 16,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 16,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "Body / SM": {
+      "desktop": {
+        "value": 14,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 14,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "Label / MD": {
+      "desktop": {
+        "value": 14,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 14,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "Caption": {
+      "desktop": {
+        "value": 12,
+        "unit": "px"
+      },
+      "tablet": {
+        "value": 12,
+        "unit": "px"
+      },
+      "mobile": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  },
+  "open": [
+    "Breakpoint widths",
+    "Responsive line heights and tracking",
+    "Responsive Label / LG, Label / SM and Overline sizes",
+    "Responsive expressive sizes"
+  ]
+}

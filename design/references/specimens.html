@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS01 · Portfolio Design System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 400 16px/26px "DM Sans", sans-serif; font-synthesis: none }
+    main { max-width: 1120px; margin: auto; padding: 48px clamp(20px, 5vw, 64px) }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; font-weight: 500; line-height: 1.08 }
+    h1 { font-size: clamp(48px, 8vw, 80px); letter-spacing: -.03em; margin: 18px 0 }
+    h2 { font-size: 36px; letter-spacing: -.02em }
+    section { margin: 56px 0; border-top: 1px solid var(--border) }
+    a { color: inherit; text-underline-offset: .2em }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px }
+    .palette, .icons { display: grid; grid-template-columns: repeat(auto-fit,minmax(74px,1fr)); gap: 12px }
+    .swatch-chip { display: block; height: 72px; margin-bottom: 6px; border: 1px solid var(--border) }
+    .swatch strong, .swatch code { display: block; font-size: 12px; line-height: 18px }
+    .sample { margin: 0; overflow-wrap: anywhere }
+    .meta { display: block; font-size: 12px; line-height: 18px; color: var(--secondary) }
+    .type { padding: 14px 0; border-bottom: 1px solid var(--border) }
+    .glyph { min-height: 92px; padding: 8px; display: grid; justify-items: center; align-content: center; gap: 5px; text-align: center }
+    .glyph svg { display: block }
+    .hit { width: 44px; height: 44px; display: grid; place-items: center; outline: 1px dashed currentColor }
+    .contrast, .table { overflow-x: auto }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 }
+    th,td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--border) }
+    th:first-child,td:first-child { padding-left: 0 }
+    .immersive { background: var(--immersive); color: var(--inverse); padding: 24px; margin: 0 }
+    .immersive img { width: 100%; height: auto; display: block; margin-top: 12px }
+    .immersive em { font: italic 400 48px/54px "Instrument Serif", Georgia, serif }
+  </style>
+  <script type="module" src="./specimens.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p>DS01 · Foundations v1.0</p>
+      <h1>Sourab Jha<br>Portfolio Design System</h1>
+      <p>Editorial minimalism × Experimental motion × Cinematic realism</p>
+      <nav aria-label="Specimens">
+        <a href="#colour">Colour</a><a href="#type">Typography</a><a href="#icons">Iconography</a>
+        <a href="#principles">Visual principles</a><a href="../explorations/README.md">Pending foundations</a>
+      </nav>
+    </header>
+    <p id="status" role="status">Loading design tokens…</p>
+    <section id="colour"><h2>Colour</h2><div id="palettes"></div><div class="table" id="aliases"></div><div class="contrast" id="contrast"></div></section>
+    <section id="type"><h2>Typography</h2><div id="styles"></div><h3>Responsive font sizes</h3>
+      <p>Sizes are approved. Responsive leading, tracking, breakpoints and unlisted sizes are open.</p>
+      <div class="table" id="responsive"></div></section>
+    <section id="icons"><h2>Iconography</h2><p>Proposed specimen inventory</p><div class="icons" id="inventory"></div><h3>Visible size and stroke</h3>
+      <div class="icons" id="sizes"></div><p class="glyph" id="hit-area"></p></section>
+    <section id="principles"><h2>Visual principles</h2>
+      <p>Spring Wood canvas, Tom Thumb accents and Space Grotesk headlines provide a quiet editorial foundation. DM Sans carries the reading and interface roles.</p>
+      <figure class="immersive"><em>Into the workspace</em><figcaption>Instrument Serif emphasis and an immersive surface. Specimen only.</figcaption>
+        <img src="../../references/R05C-hero-preview.png" alt="Approved photorealistic workspace reference" loading="lazy">
+      </figure>
+    </section>
+    <footer><a href="../CHANGELOG.md">Changelog</a> · <a href="../../design.md">Approved source</a></footer>
+  </main>
+</body>
+</html>
