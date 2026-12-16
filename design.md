@@ -236,6 +236,14 @@ MOTION02B keeps the grounded expansion and uses a shared release with independen
 
 The overhead transition begins on the final Controlled Weightlessness frame. The camera cranes forward and upward as its attention moves from the monitor to the green desk mat. Floating props continue their motion around the camera. The sequence settles directly overhead with the mat centred and the workspace still at full size. Case study content remains a later stage. [Cinematic Descent implementation](docs/CINEMATIC_DESCENT.md)
 
+### 5.4 Workbench Focus · Sequence 04A
+
+The camera continues from the Cinematic Descent endpoint and dollies straight toward the mat at 90 degrees. The centered overhead hold gives the mat approximately 94–96% of the desktop viewport width and leaves a narrow border of wood to either side. The camera settles before the case study stage. [Workbench Focus implementation](docs/WORKBENCH_FOCUS.md)
+
+### 5.5 The Designer’s Canvas · Sequence 04B
+
+The static study appears on the final Workbench Focus frame. Live typography sits on the dark grid beside a separately mounted project image. A stacked layout fits narrow portrait displays. The preview uses the supplied Vitto Money and Calmify screens and reserves the third slot. The layout is a proposal. [Project data](src/workspace/projects.ts)
+
 ## 6. Rendering and asset context
 
 - The full-quality Blender/Cycles master workspace is the visual source. Preserve it and the existing object controllers.

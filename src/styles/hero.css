@@ -207,6 +207,27 @@ body:not(.scene-only) .canvas-stage {
   translate: 0 var(--workspace-pan);
 }
 
+@media (min-width: 900px) {
+  .hero-scroll--active .canvas-visual:has(> video.workspace-media) {
+    container-type: size;
+  }
+
+  .canvas-visual[data-workbench-focus]:has(> video.workspace-media:not(.hidden)) #workspace-poster {
+    opacity: 0;
+  }
+
+  .hero-scroll--active video.workspace-media {
+    /* Ease from the full-height crop to a width fit on taller desktop viewports. */
+    --workbench-block-gutter: calc(max(0px, 100% - 56.25cqw) * var(--workbench-framing, 0));
+    /* Beyond 3:1, keep some wood above and below the entire mat. */
+    --workbench-inline-gutter: calc(max(0px, 100% - 300cqh) * var(--workbench-framing, 0));
+    inset-block-start: calc(var(--workbench-block-gutter) / 2);
+    inset-inline-start: calc(var(--workbench-inline-gutter) / 2);
+    height: calc(100% - var(--workbench-block-gutter));
+    width: calc(100% - var(--workbench-inline-gutter));
+  }
+}
+
 @supports (width: round(nearest, 1.2px, 1px)) {
   .hero-scroll--active .canvas-visual {
     /* Align the translated render surface to device pixels while the clip moves independently. */

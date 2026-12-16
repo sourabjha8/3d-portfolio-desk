@@ -5,6 +5,7 @@ import { enableHeroExpansion } from './animations/heroExpansion';
 import { enableSmoothNavigation } from './ui/smoothNavigation';
 import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
+import { mountDesignerCanvas } from './workspace/designerCanvas';
 
 const params = new URLSearchParams(location.search);
 const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
@@ -27,20 +28,28 @@ if (visual && hero) {
 function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const fullSizeFrame = 48;
   const weightlessnessEndFrame = 144;
-  const lastFrame = 264;
+  const descentEndFrame = 264;
+  const lastFrame = 324;
   const media = mountWorkspaceMedia(visual, hero, [{
     media: 'all',
     motion: {
       kind: 'video', type: 'video/mp4',
-      src: `${import.meta.env.BASE_URL}workspace/cinematic-descent.mp4`,
+      src: `${import.meta.env.BASE_URL}workspace/workbench-focus.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
     },
   }]);
-  enableHeroExpansion((_expansion, dispersal, entryProgress, descent) => {
+  const showCanvas = mountDesignerCanvas(visual);
+  enableHeroExpansion((_expansion, dispersal, entryProgress, descent, focus) => {
     const position = entryProgress * fullSizeFrame
       + dispersal * (weightlessnessEndFrame - fullSizeFrame)
-      + descent * (lastFrame - weightlessnessEndFrame);
+      + descent * (descentEndFrame - weightlessnessEndFrame)
+      + focus * (lastFrame - descentEndFrame);
     media.seek(position / lastFrame);
-  }, 1.08, 1.15);
+    const framingProgress = focus ** 3 * (10 + focus * (-15 + 6 * focus));
+    visual.toggleAttribute('data-workbench-focus', focus > 0);
+    visual.style.setProperty('--workbench-framing', String(framingProgress));
+    // Use the same frame rounding as video playback so a fractional scroll endpoint can still reveal the study.
+    showCanvas(Math.round(position) === lastFrame);
+  }, 1.08, 1.15, 0.64);
   enableSmoothNavigation(enableSmoothScroll());
 }
