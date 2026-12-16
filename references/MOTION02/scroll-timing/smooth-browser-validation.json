@@ -1,0 +1,130 @@
+{
+  "started": {
+    "time": 0.114583,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 114,
+    "expansion": 0.031143,
+    "clip": "inset(372.645px 22.2976px 17.2401px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "expanding": {
+    "time": 0.510416,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 503,
+    "expansion": 0.497354,
+    "clip": "inset(201.029px 19.2672px 16.6434px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "boundary": {
+    "time": 1.010416,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1008,
+    "expansion": 0.999995,
+    "clip": "inset(16.0018px 16px 16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "floated": {
+    "time": 1.739583,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1959,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "ending": {
+    "time": 3.010416,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 3604,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "held": {
+    "time": 3.010416,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 3605,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "reverse": {
+    "time": 0.78125,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 781,
+    "expansion": 0.878901,
+    "clip": "inset(60.5777px 16.7871px 16.155px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "reset": {
+    "time": 0.010416,
+    "duration": 3.020833,
+    "paused": true,
+    "seeking": true,
+    "visible": false,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 0,
+    "expansion": 0,
+    "clip": "inset(384.109px 22.5px 17.28px)",
+    "webgl": 0,
+    "webglRequests": 0
+  }
+}

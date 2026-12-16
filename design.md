@@ -232,6 +232,10 @@ The MOTION02 preview proposes the specific dolly path, timings, tilts and exits.
 
 MOTION02B keeps the grounded expansion and uses a shared release with independent momentum, drift and rotation. The centred composition holds the props at several depths around the stationary monitor. The release strength, drift and final arrangement remain preview decisions. [MOTION02B review](docs/MOTION02_ANIMATION_REPORT.md#motion02b--physical-weightlessness)
 
+### 5.3 Cinematic Descent
+
+The overhead transition begins on the final Controlled Weightlessness frame. The camera cranes forward and upward as its attention moves from the monitor to the green desk mat. Floating props continue their motion around the camera. The sequence settles directly overhead with the mat centred and the workspace still at full size. Case study content remains a later stage. [Cinematic Descent implementation](docs/CINEMATIC_DESCENT.md)
+
 ## 6. Rendering and asset context
 
 - The full-quality Blender/Cycles master workspace is the visual source. Preserve it and the existing object controllers.

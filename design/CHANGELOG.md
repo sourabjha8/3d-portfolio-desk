@@ -8,3 +8,4 @@
 | 2026-12-15 | 1.0 | Add the Controlled Weightlessness review preview after expansion. | Camera and prop paths are proposals for review. | [MOTION02 animation report](../docs/MOTION02_ANIMATION_REPORT.md) |
 | 2026-12-15 | 1.0 | Start the camera with expansion and delay prop lift until full size. | Revised timing for review. | [MOTION02 scroll timing](../docs/MOTION02_ANIMATION_REPORT.md#scroll-timing-revision) |
 | 2026-12-15 | 1.0 | Give the desk props a collective release and a suspended final composition. | Physics-informed preview for review. | [MOTION02B](../docs/MOTION02_ANIMATION_REPORT.md#motion02b--physical-weightlessness) |
+| 2026-12-16 | 1.0 | Continue from the suspended composition into a centred overhead view of the desk mat. | Cinematic Descent preview. | [Implementation](../docs/CINEMATIC_DESCENT.md) |

@@ -1,0 +1,12 @@
+{
+  "frames": 49,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "gop": 6,
+  "samples": 8,
+  "fileBytes": 6249412,
+  "encodedOpeningMeanRgbDifference": 1.9275186471193415
+}

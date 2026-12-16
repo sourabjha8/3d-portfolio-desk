@@ -26,18 +26,21 @@ if (visual && hero) {
 
 function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const fullSizeFrame = 48;
-  const lastFrame = 144;
+  const weightlessnessEndFrame = 144;
+  const lastFrame = 264;
   const media = mountWorkspaceMedia(visual, hero, [{
     media: 'all',
     motion: {
       kind: 'video', type: 'video/mp4',
-      src: `${import.meta.env.BASE_URL}workspace/motion02b-preview.mp4`,
+      src: `${import.meta.env.BASE_URL}workspace/cinematic-descent.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
     },
   }]);
-  enableHeroExpansion((_expansion, dispersal, entryProgress) => {
-    const position = entryProgress * fullSizeFrame + dispersal * (lastFrame - fullSizeFrame);
+  enableHeroExpansion((_expansion, dispersal, entryProgress, descent) => {
+    const position = entryProgress * fullSizeFrame
+      + dispersal * (weightlessnessEndFrame - fullSizeFrame)
+      + descent * (lastFrame - weightlessnessEndFrame);
     media.seek(position / lastFrame);
-  }, 1.08);
+  }, 1.08, 1.15);
   enableSmoothNavigation(enableSmoothScroll());
 }

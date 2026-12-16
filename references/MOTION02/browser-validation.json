@@ -1,0 +1,114 @@
+{
+  "poster": {
+    "time": 0,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": false,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 981,
+    "expansion": 0.998048,
+    "clip": "inset(16.7185px 16.0127px 16.0025px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "early": {
+    "time": 0.407984,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1384,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "late": {
+    "time": 1.287995,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 2192,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "end": {
+    "time": 2.040667,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 2884,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "held": {
+    "time": 2.040667,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 2884,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "reverse": {
+    "time": 0.407984,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1384,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "reversePoster": {
+    "time": 0,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": true,
+    "visible": false,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 952,
+    "expansion": 0.992042,
+    "clip": "inset(18.9294px 16.0517px 16.0102px)",
+    "webgl": 0,
+    "webglRequests": 0
+  }
+}

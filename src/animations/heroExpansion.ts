@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export function enableHeroExpansion(
-  onProgress: (expansion: number, dispersal: number, entryProgress: number) => void,
+  onProgress: (expansion: number, dispersal: number, entryProgress: number, descent: number) => void,
   dispersalDuration = 0.78,
+  descentDuration = 0,
 ): void {
   const track = document.querySelector<HTMLElement>('.hero-scroll');
   const viewport = track?.querySelector<HTMLElement>('.hero-viewport');
@@ -15,7 +16,7 @@ export function enableHeroExpansion(
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const entryDuration = 0.42;
     track.classList.add('hero-scroll--active');
-    track.style.setProperty('--hero-scroll-timeline-scale', String(entryDuration + dispersalDuration));
+    track.style.setProperty('--hero-scroll-timeline-scale', String(entryDuration + dispersalDuration + descentDuration));
 
     // Use the resting container as the starting edge of the reveal.
     const measure = () => {
@@ -32,11 +33,11 @@ export function enableHeroExpansion(
       viewport.style.setProperty('--hero-text-scroll', `${-distance}px`);
     };
 
-    const scene = { expansion: 0, dispersal: 0 };
-    gsap.timeline({
+    const scene = { expansion: 0, dispersal: 0, descent: 0 };
+    const timeline = gsap.timeline({
       onUpdate: function (this: gsap.core.Timeline) {
         workspace.style.setProperty('--workspace-expansion', String(scene.expansion));
-        onProgress(scene.expansion, scene.dispersal, Math.min(1, this.time() / entryDuration));
+        onProgress(scene.expansion, scene.dispersal, Math.min(1, this.time() / entryDuration), scene.descent);
       },
       scrollTrigger: {
         trigger: track,
@@ -52,6 +53,9 @@ export function enableHeroExpansion(
     })
       .to(scene, { expansion: 1, duration: entryDuration, ease: 'sine.inOut' })
       .to(scene, { dispersal: 1, duration: dispersalDuration, ease: 'none' });
+    if (descentDuration > 0) {
+      timeline.to(scene, { descent: 1, duration: descentDuration, ease: 'none' });
+    }
 
     return () => {
       observer.disconnect();
@@ -60,7 +64,7 @@ export function enableHeroExpansion(
       workspace.style.removeProperty('--workspace-top');
       workspace.style.removeProperty('--workspace-expansion');
       viewport.style.removeProperty('--hero-text-scroll');
-      onProgress(0, 0, 0);
+      onProgress(0, 0, 0, 0);
     };
   });
 }

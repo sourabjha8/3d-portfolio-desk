@@ -1,0 +1,66 @@
+{
+  "gliding": {
+    "time": 0.007188,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": true,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1016,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "forward": {
+    "time": 0.534322,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1500,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "reversed": {
+    "time": 0.349172,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 1330,
+    "expansion": 1,
+    "clip": "inset(16px)",
+    "webgl": 0,
+    "webglRequests": 0
+  },
+  "returned": {
+    "time": 0,
+    "duration": 2.041667,
+    "paused": true,
+    "seeking": false,
+    "visible": false,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scrollY": 0,
+    "expansion": 0,
+    "clip": "inset(384.109px 22.5px 17.28px)",
+    "webgl": 0,
+    "webglRequests": 0
+  }
+}
