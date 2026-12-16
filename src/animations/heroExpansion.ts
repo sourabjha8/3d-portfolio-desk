@@ -8,6 +8,7 @@ export function enableHeroExpansion(
   dispersalDuration = 0.78,
   descentDuration = 0,
   focusDuration = 0,
+  appendSequence?: (timeline: gsap.core.Timeline) => void,
 ): void {
   const track = document.querySelector<HTMLElement>('.hero-scroll');
   const viewport = track?.querySelector<HTMLElement>('.hero-viewport');
@@ -17,8 +18,6 @@ export function enableHeroExpansion(
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const entryDuration = 0.42;
     track.classList.add('hero-scroll--active');
-    const duration = entryDuration + dispersalDuration + descentDuration + focusDuration;
-    track.style.setProperty('--hero-scroll-timeline-scale', String(duration));
 
     // Use the resting container as the starting edge of the reveal.
     const measure = () => {
@@ -61,6 +60,8 @@ export function enableHeroExpansion(
     if (focusDuration > 0) {
       timeline.to(scene, { focus: 1, duration: focusDuration, ease: 'none' });
     }
+    appendSequence?.(timeline);
+    track.style.setProperty('--hero-scroll-timeline-scale', String(timeline.duration()));
 
     return () => {
       observer.disconnect();
