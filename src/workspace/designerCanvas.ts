@@ -63,44 +63,96 @@ function createStudy(project: Project, showExample: boolean) {
   return article;
 }
 
-export function mountDesignerCanvas(visual: HTMLElement) {
+export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void) {
   const preview = import.meta.env.DEV && new URLSearchParams(location.search).get('project');
-  const index = Math.max(0, projects.findIndex(project => project.id === preview));
   const canvas = document.createElement('section');
   canvas.className = 'designer-canvas';
   canvas.setAttribute('aria-label', 'Selected work');
-  const backdrop = document.createElement('img');
-  backdrop.className = 'designer-canvas-backdrop';
-  backdrop.alt = '';
-  backdrop.decoding = 'async';
-  backdrop.fetchPriority = 'low';
-  backdrop.addEventListener('load', () => canvas.classList.add('designer-canvas--ready'), { once: true });
-  backdrop.src = `${import.meta.env.BASE_URL}projects/workbench.png`;
-  canvas.append(backdrop, createStudy(projects[index], preview === 'vitto-money'));
-  canvas.hidden = true;
-  visual.append(canvas);
+  const studies = projects
+    .filter(project => project.name || project.id === preview)
+    .map(project => createStudy(project, preview === project.id && preview === 'vitto-money'));
+  const pages = studies.map(study => {
+    const page = document.createElement('div');
+    page.className = 'study-page';
+    page.append(study);
+    return page;
+  });
+  canvas.append(...pages);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const track = visual.closest('.hero-scroll')!;
-  let atEnd = false;
-  function sync() {
-    const standalone = reduced.matches;
-    if (standalone && canvas.parentElement === visual) track.after(canvas);
-    if (!standalone && canvas.parentElement !== visual) visual.append(canvas);
-    // The authored final frame is also available as a still, so seeking can't hold up the study.
-    canvas.hidden = !standalone && !atEnd;
+  function placeCanvas() {
+    if (reduced.matches) track.after(canvas);
+    else visual.append(canvas);
   }
-  reduced.addEventListener('change', sync);
-  sync();
+  reduced.addEventListener('change', placeCanvas);
+  placeCanvas();
 
-  if (import.meta.env.DEV && preview) {
-    window.addEventListener('load', () => requestAnimationFrame(() => {
-      window.scrollTo(0, document.documentElement.scrollHeight);
-    }), { once: true });
+  // One reusable texture at the supplied artwork resolution. Preserve the entire
+  // thumbnail, extending its solid outer edges to the wider tablet aspect.
+  const display = document.createElement('canvas');
+  display.height = 329;
+  display.width = 578;
+  const ctx = display.getContext('2d')!;
+  const images = studies.map(study => study.querySelector<HTMLImageElement>('.study-surface img'));
+  const slide = { position: 0 };
+  let lastPixel = 0;
+  function paint(force = false) {
+    const { width, height } = display;
+    const pixel = Math.round(slide.position * height);
+    if (!force && lastPixel === pixel) return;
+    lastPixel = pixel;
+    ctx.clearRect(0, 0, width, height);
+    images.forEach((image, index) => {
+      const y = (index+1)*height - pixel;
+      if (!image?.naturalWidth || Math.abs(y) >= height) return;
+      const w = Math.round(image.naturalWidth * height / image.naturalHeight);
+      const x = Math.round((width-w)/2);
+      if (x > 0) {
+        ctx.drawImage(image,0,0,1,image.naturalHeight,0,y,x,height);
+        ctx.drawImage(image,image.naturalWidth-1,0,1,image.naturalHeight,x+w,y,width-x-w,height);
+      }
+      ctx.drawImage(image,x,y,w,height);
+    });
+    display.toggleAttribute('data-active', pixel > 0);
+    invalidate();
   }
-  return (focused: boolean) => {
-    if (atEnd === focused) return;
-    atEnd = focused;
-    sync();
-  };
+  for (const image of images) image?.addEventListener('load', () => paint(true), {once:true});
+
+  function append(timeline: GSAPTimeline) {
+    let start = timeline.duration();
+    slide.position = 0;
+    paint();
+    timeline.fromTo(canvas, { autoAlpha: 0 }, { autoAlpha: 1, duration: .06 }, start);
+    for (const [index, study] of studies.entries()) {
+      const rows = study.querySelectorAll('.study-copy > *');
+      timeline.to(slide, {
+        position: index + 1, duration: .45, ease: 'power2.out', onUpdate: () => paint(),
+      }, start);
+      timeline.fromTo(study, { autoAlpha: 0 }, { autoAlpha: 1, duration: .12 }, start);
+      if (rows.length) {
+        timeline.fromTo(rows, { autoAlpha: 0, y: -12 },
+          { autoAlpha: 1, y: 0, stagger: { amount: .14 }, duration: .23, ease: 'power2.out' }, start + .06);
+      }
+      timeline.addLabel(study.dataset.project!, start + .5);
+      if (study === studies.at(-1)) break;
+
+      const exit = start + .61;
+      if (rows.length) {
+        timeline.to(rows, { autoAlpha: 0, stagger: { amount: .1 }, duration: .14, ease: 'power1.out' }, exit);
+      }
+      timeline.to(study, { autoAlpha: 0, duration: .12 }, exit + .13);
+      start = exit + .08;
+    }
+    // Leave a short settled endpoint even when scroll positions round down.
+    timeline.to({}, { duration: .06 }, start + .45);
+
+    if (import.meta.env.DEV && preview && preview in timeline.labels) {
+      window.addEventListener('load', () => requestAnimationFrame(() => {
+        const trigger = timeline.scrollTrigger;
+        if (trigger) window.scrollTo(0, trigger.labelToScroll(preview));
+      }), { once: true });
+    }
+  }
+  return { display, append, canvas };
 }

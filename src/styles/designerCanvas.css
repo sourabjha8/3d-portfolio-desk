@@ -7,23 +7,32 @@
   font-family: 'DM Sans', sans-serif;
 }
 
-.designer-canvas--ready {
-  background: var(--hero-canvas);
+.canvas-visual > .designer-canvas {
+  overflow: clip;
+  pointer-events: none;
 }
 
-.designer-canvas-backdrop {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.canvas-visual .study-copy {
+  pointer-events: auto;
+}
+
+/* Keep the actual video behind the work. Only static playback needs a still. */
+.canvas-visual:not(:has(> video.workspace-media:not(.hidden))) > .designer-canvas,
+.hero-scroll + .designer-canvas .study-page {
+  background: var(--hero-canvas) url('/projects/workbench.png') center / cover no-repeat;
 }
 
 .hero-scroll + .designer-canvas {
   position: relative;
   margin: 16px;
+  container-type: normal;
+}
+
+.hero-scroll + .designer-canvas .study-page {
+  position: relative;
+  container: workbench / size;
   height: calc(100dvh - 32px);
+  margin-bottom: 16px;
 }
 
 /* The final frame projects the mat at 97.6% width with a 3.06:1 aspect ratio. */
@@ -180,13 +189,6 @@
   background-repeat: no-repeat;
 }
 
-@media (min-width: 900px) {
-  .designer-canvas-backdrop {
-    width: min(100%, 300cqh);
-    height: min(100%, 56.25cqw);
-  }
-}
-
 @container workbench (width < 840px) {
   .study { width: 95cqw; padding-inline: 4cqw; }
   .study-copy { max-height: max(31cqw, 46cqh); gap: 6px; }
@@ -215,4 +217,50 @@
   .study h2 { font-size: min(12cqw, 5cqh); }
   .study p { font-size: clamp(13px, 1.8cqh, 18px); }
   .study-surface { width: min(84cqw, 34cqh); padding: 1.5cqw; }
+}
+
+/* The projected screen handles the artwork. Keep its alternative text in the
+   document and retain the printed layout for static and non-WebGL playback. */
+.canvas-visual:has(> .tablet-layer) .study-surface {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.canvas-visual:has(> .tablet-layer) .study {
+  width: min(97.6cqw, 292.8cqh);
+  aspect-ratio: 3.06;
+  height: auto;
+  padding-inline: min(5.8cqw, 17.4cqh);
+  grid-template-columns: 43% 1fr;
+  grid-template-rows: 1fr;
+  justify-items: start;
+}
+
+.canvas-visual:has(> .tablet-layer) .study h2 {
+  font-size: 6.65cqw;
+}
+
+@container workbench (width < 760px) and (aspect-ratio < 1.2) {
+  .canvas-visual:has(> .tablet-layer) .study {
+    inset: 0 0 auto;
+    height: calc(50cqh - 28.125cqw);
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding-bottom: 4cqw;
+    color: var(--hero-ink);
+  }
+  .canvas-visual:has(> .tablet-layer) .study-copy {
+    max-height: 100%;
+    align-items: flex-start;
+    text-align: left;
+    text-shadow: none;
+    gap: 6px;
+  }
+  .canvas-visual:has(> .tablet-layer) .study header { color: var(--hero-brand); }
+  .canvas-visual:has(> .tablet-layer) .study h2 { font-size: 10cqw; }
+  .canvas-visual:has(> .tablet-layer) .study p { max-width: 38ch; }
 }

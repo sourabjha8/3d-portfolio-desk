@@ -6,6 +6,7 @@ import { enableSmoothNavigation } from './ui/smoothNavigation';
 import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
 import { mountDesignerCanvas } from './workspace/designerCanvas';
+import { appendBeyondWorkbench, beyondFrames, workbenchFrame } from './animations/beyondWorkbench';
 
 const params = new URLSearchParams(location.search);
 const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
@@ -29,27 +30,54 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const fullSizeFrame = 48;
   const weightlessnessEndFrame = 144;
   const descentEndFrame = 264;
-  const lastFrame = 324;
+  const departure = { progress: 0 };
+  const lastFrame = workbenchFrame + beyondFrames;
+  const getScroll = enableSmoothScroll();
+  let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
+  const studies = mountDesignerCanvas(visual, () => tablet?.updateDisplay());
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let staticGallery: AbortController | undefined;
+  async function syncReducedGallery() {
+    staticGallery?.abort();
+    if (!reduced.matches) return;
+    const controller = new AbortController();
+    staticGallery = controller;
+    const { mountReducedMotionCards } = await import('./workspace/reducedMotionCards');
+    if (!controller.signal.aborted) mountReducedMotionCards(studies.canvas, controller.signal);
+  }
+  reduced.addEventListener('change', () => void syncReducedGallery());
+  void syncReducedGallery();
+  let position = 0;
   const media = mountWorkspaceMedia(visual, hero, [{
     media: 'all',
     motion: {
       kind: 'video', type: 'video/mp4',
-      src: `${import.meta.env.BASE_URL}workspace/workbench-focus.mp4`,
+      src: `${import.meta.env.BASE_URL}workspace/beyond-workbench.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
+      async onMount(video, signal) {
+        const { mountTablet } = await import('./workspace/tabletMotion');
+        if (signal.aborted) return;
+        tablet = mountTablet(visual, video, signal, studies.display, getScroll);
+        tablet?.seek(position);
+        signal.addEventListener('abort', () => { tablet = undefined; }, {once: true});
+      },
     },
   }]);
-  const showCanvas = mountDesignerCanvas(visual);
   enableHeroExpansion((_expansion, dispersal, entryProgress, descent, focus) => {
-    const position = entryProgress * fullSizeFrame
+    if (tablet?.interactionLocked) return;
+    position = entryProgress * fullSizeFrame
       + dispersal * (weightlessnessEndFrame - fullSizeFrame)
       + descent * (descentEndFrame - weightlessnessEndFrame)
-      + focus * (lastFrame - descentEndFrame);
+      + focus * (workbenchFrame - descentEndFrame)
+      + departure.progress * beyondFrames;
     media.seek(position / lastFrame);
+    tablet?.seek(position);
     const framingProgress = focus ** 3 * (10 + focus * (-15 + 6 * focus));
     visual.toggleAttribute('data-workbench-focus', focus > 0);
     visual.style.setProperty('--workbench-framing', String(framingProgress));
-    // Use the same frame rounding as video playback so a fractional scroll endpoint can still reveal the study.
-    showCanvas(Math.round(position) === lastFrame);
-  }, 1.08, 1.15, 0.64);
-  enableSmoothNavigation(enableSmoothScroll());
+  }, 1.08, 1.15, 0.64, timeline => {
+    studies.append(timeline);
+    appendBeyondWorkbench(timeline, studies.canvas, departure);
+  });
+  enableSmoothNavigation(getScroll);
 }
