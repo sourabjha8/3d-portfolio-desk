@@ -2,7 +2,7 @@
 
 **Project:** Sourab Jha — Product Design Portfolio\
 **Status:** Foundation approved; layout and motion design in exploration\
-**Last updated:** 2026-12-13\
+**Last updated:** 2026-12-17\
 **Owner:** Sourab Jha
 **Purpose:** Living source of truth for designers, developers and AI agents working on the portfolio.
 
@@ -243,6 +243,10 @@ The camera continues from the Cinematic Descent endpoint and dollies straight to
 ### 5.5 The Designer’s Canvas · Sequence 04B
 
 The static study appears on the final Workbench Focus frame. Live typography sits on the dark grid beside a separately mounted project image. A stacked layout fits narrow portrait displays. The preview uses the supplied Vitto Money and Calmify screens and reserves the third slot. The layout is a proposal. [Project data](src/workspace/projects.ts)
+
+### 5.6 Beyond the Workbench · Motion Playground
+
+The designer approved the six-print gallery on the wooden desktop, including its three-column, two-row composition, camera perspective, artwork, colours, spacing and physical materials. Use this resting composition as the reference for future gallery interactions. The Living Cards prototype adds a tactile hover and cinematic focus interaction to Card 01, with a reversible return and a reduced-motion static view. The interaction timing and focused framing remain proposals for review. [Implementation](docs/BEYOND_WORKBENCH.md#the-living-cards)
 
 ## 6. Rendering and asset context
 
