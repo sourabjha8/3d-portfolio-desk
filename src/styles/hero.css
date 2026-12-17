@@ -207,6 +207,7 @@ body:not(.scene-only) .canvas-stage {
   translate: 0 var(--workspace-pan);
 }
 
+/* The tablet and the plate must share the same crop, including the overhead fit on phones. */
 @media (min-width: 900px) {
   .hero-scroll--active .canvas-visual:has(> video.workspace-media) {
     container-type: size;
@@ -216,7 +217,7 @@ body:not(.scene-only) .canvas-stage {
     opacity: 0;
   }
 
-  .hero-scroll--active video.workspace-media {
+  .hero-scroll--active :is(video.workspace-media, .tablet-layer) {
     /* Ease from the full-height crop to a width fit on taller desktop viewports. */
     --workbench-block-gutter: calc(max(0px, 100% - 56.25cqw) * var(--workbench-framing, 0));
     /* Beyond 3:1, keep some wood above and below the entire mat. */
@@ -225,6 +226,22 @@ body:not(.scene-only) .canvas-stage {
     inset-inline-start: calc(var(--workbench-inline-gutter) / 2);
     height: calc(100% - var(--workbench-block-gutter));
     width: calc(100% - var(--workbench-inline-gutter));
+  }
+}
+
+@media (width < 900px) {
+  .hero-scroll--active .canvas-visual:has(> .tablet-layer) {
+    container-type: size;
+  }
+
+  .canvas-visual[data-workbench-focus]:has(> .tablet-layer):has(> video:not(.hidden)) #workspace-poster {
+    opacity: 0;
+  }
+
+  .hero-scroll--active .canvas-visual:has(> .tablet-layer) > :is(video, .tablet-layer) {
+    --fit-space: calc(max(0px, 100% - 56.25cqw) * var(--workbench-framing, 0));
+    inset-block-start: calc(var(--fit-space) / 2);
+    height: calc(100% - var(--fit-space));
   }
 }
 

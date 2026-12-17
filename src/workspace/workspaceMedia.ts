@@ -1,7 +1,8 @@
 import { FrameCache } from '../../experiments/rnd01/frame-cache.mjs';
 
 export type WorkspaceMotion =
-  | { kind: 'video'; src: string; type: string; frames?: { count: number; rate: number } }
+  | { kind: 'video'; src: string; type: string; frames?: { count: number; rate: number };
+      onMount?: (video: HTMLVideoElement, signal: AbortSignal) => void }
   | { kind: 'sequence'; directory: string; width: number; height: number; count: number };
 
 export interface WorkspaceMediaVariant {
@@ -30,6 +31,7 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
   video.playsInline = true;
   video.preload = source.frames ? 'auto' : 'metadata';
   addLayer(visual, video);
+  source.onMount?.(video, events.signal);
   let progress = 0;
   let scheduledSeek = 0;
 
@@ -68,7 +70,7 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
   video.src = source.src;
   return {
     seek(next) {
-      if (events.signal.aborted) return;
+      if (events.signal.aborted || next === progress) return;
       progress = next;
       if (progress === 0) video.classList.add('hidden');
       scheduleSeek();
