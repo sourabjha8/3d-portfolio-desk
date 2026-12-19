@@ -32,10 +32,12 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const weightlessnessEndFrame = 144;
   const descentEndFrame = 264;
   const departure = { progress: 0 };
-  const monitor = { progress: 0 };
-  const lastFrame = workbenchFrame + beyondFrames + monitorFrames;
+  const monitor = { progress: 0, reveal: 0 };
+  const galleryFrame = workbenchFrame + beyondFrames;
+  const lastFrame = galleryFrame + monitorFrames;
   const getScroll = enableSmoothScroll();
   let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
+  let studio: ReturnType<typeof import('./workspace/motionStudio').mountMotionStudio> | undefined;
   const studies = mountDesignerCanvas(visual, () => tablet?.updateDisplay());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let staticGallery: AbortController | undefined;
@@ -44,8 +46,12 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     if (!reduced.matches) return;
     const controller = new AbortController();
     staticGallery = controller;
-    const { mountReducedMotionCards } = await import('./workspace/reducedMotionCards');
-    if (!controller.signal.aborted) mountReducedMotionCards(studies.canvas, controller.signal);
+    const [{ mountReducedMotionCards }, { mountStaticMotionStudio }] = await Promise.all([
+      import('./workspace/reducedMotionCards'), import('./workspace/motionStudio'),
+    ]);
+    if (controller.signal.aborted) return;
+    const gallery = mountReducedMotionCards(studies.canvas, controller.signal);
+    mountStaticMotionStudio(gallery ?? studies.canvas, controller.signal);
   }
   reduced.addEventListener('change', () => void syncReducedGallery());
   void syncReducedGallery();
@@ -57,11 +63,16 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
       src: `${import.meta.env.BASE_URL}workspace/monitor-showcase.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
       async onMount(video, signal) {
-        const { mountTablet } = await import('./workspace/tabletMotion');
+        const [{ mountTablet }, { mountMotionStudio }] = await Promise.all([
+          import('./workspace/tabletMotion'), import('./workspace/motionStudio'),
+        ]);
         if (signal.aborted) return;
-        tablet = mountTablet(visual, video, signal, studies.display, getScroll);
+        const currentStudio = mountMotionStudio(visual, video, signal, galleryFrame, lastFrame);
+        studio = currentStudio;
+        tablet = mountTablet(visual, video, signal, studies.display, getScroll, currentStudio.present);
+        currentStudio.update(monitor.progress, monitor.reveal);
         tablet?.seek(position);
-        signal.addEventListener('abort', () => { tablet = undefined; }, {once: true});
+        signal.addEventListener('abort', () => { tablet = undefined; studio = undefined; }, {once: true});
       },
     },
   }]);
@@ -75,6 +86,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
       + monitor.progress * monitorFrames;
     media.seek(position / lastFrame);
     tablet?.seek(position);
+    studio?.update(monitor.progress, monitor.reveal);
     const framingProgress = focus ** 3 * (10 + focus * (-15 + 6 * focus));
     visual.toggleAttribute('data-workbench-focus', focus > 0);
     visual.style.setProperty('--workbench-framing', String(framingProgress));

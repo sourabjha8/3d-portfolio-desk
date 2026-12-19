@@ -22,6 +22,12 @@ After the gallery holds at frame 492, the camera sweeps left around the floating
 
 [Monitor camera authoring](../blender/monitor_showcase.py) defines the curved path in Blender world coordinates and samples the existing Workbench Focus checkpoint. Its clearance check uses conservative object bounds at four substeps per frame. [The encoder](../blender/pack_monitor_showcase.py) verifies the first 493 decoded frames against the existing gallery film and appends 120 new samples at 48 fps. [Scroll timing](../src/animations/monitorShowcase.ts) includes a gallery hold and a stable monitor endpoint. Card 01 remains selectable during the gallery hold, including when returning by scrolling backwards.
 
+## Motion Studio · proposed
+
+The editorial headline appears over the existing monitor crane shot and moves upward as the camera approaches. At the final decoded frame, the studio surface and six experiment controls reveal in sequence, followed by the preview. [The studio component](../src/workspace/motionStudio.ts) fits accessible HTML controls onto the projected display plane using the measured screen corners and the same media presentation dimensions. Narrow portrait screens provide the same controls beneath the fitted monitor for reliable touch targets. The reduced-motion version presents a stationary, paused studio after the static gallery.
+
+[The experiment registry](../src/workspace/studioExperiments.ts) supports procedural Canvas 2D studies and lazy-loaded Lottie canvas playback. Orbit uses a local, expression-free Lottie sample and the other five studies use procedural motion. Only the selected study plays, and playback pauses when the studio leaves the scroll composition. The gallery, camera movement, and existing case study media remain the source of continuity.
+
 ## Camera authoring
 
 [Camera controls](../blender/beyond_workbench.py) use the final Workbench Focus checkpoint at frame 162. Positions use metres in Blender world coordinates, with Z up. The heading and inclination spline keeps the horizon level. Repeated endpoints ease the camera to rest. The aim helper specifies the arrival target on the desktop separately from the optical focus distance.

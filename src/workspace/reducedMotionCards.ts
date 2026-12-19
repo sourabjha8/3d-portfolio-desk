@@ -52,4 +52,5 @@ export function mountReducedMotionCards(section: HTMLElement, signal: AbortSigna
     renderer.dispose();
     gallery.remove();
   }, {once: true});
+  return gallery;
 }

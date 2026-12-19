@@ -16,7 +16,8 @@ function pose(object: T.Object3D, sample: number[]) {
 
 const smooth = (x: number) => x ** 3 * (10 + x * (-15 + 6 * x));
 
-export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal: AbortSignal, display: HTMLCanvasElement, getScroll: () => Lenis | undefined) {
+export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal: AbortSignal,
+  display: HTMLCanvasElement, getScroll: () => Lenis | undefined, onPresented?: (frame: number) => void) {
   const layer = document.createElement('canvas');
   layer.className = 'workspace-media tablet-layer';
   layer.setAttribute('aria-hidden', 'true');
@@ -147,6 +148,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     const departing = Math.max(requested, presented) > workbenchFrame;
     const poseFrame = requested < lift || aligned || departing ? presented : requested;
     draw(poseFrame, previous !== presented && Math.min(previous,presented) < foregroundFrames);
+    if (previous !== presented) onPresented?.(presented);
   }
   function seek(frame: number) {
     if (livingCards?.locked) return;
