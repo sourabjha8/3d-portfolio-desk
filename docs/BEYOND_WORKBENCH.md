@@ -16,6 +16,12 @@ The case studies hold frame 324. The departure starts at the end of their GSAP t
 
 Edit the scroll span, copy fade and arrival hold in [beyondWorkbench.ts](../src/animations/beyondWorkbench.ts). These timings are exploratory. They do not require a render.
 
+## Monitor showcase · proposed camera sequence
+
+After the gallery holds at frame 492, the camera sweeps left around the floating display case, rises to the monitor's centre height and dollies forward to a level, centred view. The final screen projection covers approximately 81% of the rendered width. The original bezels, light bar and surrounding room stay visible. The screen retains its existing artwork during this motion review.
+
+[Monitor camera authoring](../blender/monitor_showcase.py) defines the curved path in Blender world coordinates and samples the existing Workbench Focus checkpoint. Its clearance check uses conservative object bounds at four substeps per frame. [The encoder](../blender/pack_monitor_showcase.py) verifies the first 493 decoded frames against the existing gallery film and appends 120 new samples at 48 fps. [Scroll timing](../src/animations/monitorShowcase.ts) includes a gallery hold and a stable monitor endpoint. Card 01 remains selectable during the gallery hold, including when returning by scrolling backwards.
+
 ## Camera authoring
 
 [Camera controls](../blender/beyond_workbench.py) use the final Workbench Focus checkpoint at frame 162. Positions use metres in Blender world coordinates, with Z up. The heading and inclination spline keeps the horizon level. Repeated endpoints ease the camera to rest. The aim helper specifies the arrival target on the desktop separately from the optical focus distance.

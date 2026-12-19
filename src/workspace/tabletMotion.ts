@@ -2,6 +2,7 @@ import { foregroundFrames, loadForeground } from './foreground';
 import * as T from 'three';
 import track from './tabletTrack.json';
 import beyondTrack from './beyondTrack.json';
+import monitorTrack from './monitorTrack.json';
 import { workbenchFrame } from '../animations/beyondWorkbench';
 import { createTablet, tabletConfig } from './tablet';
 import { createMotionPrints } from './motionPrints';
@@ -58,6 +59,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
   scene.add(key,edge,new T.HemisphereLight(0xfff6ec,0x9c795a,1.2),stand,body,shadow,penumbra);
 
   let last = -1;
+  const galleryFrame = workbenchFrame + beyondTrack.length - 1;
   let prints: ReturnType<typeof createMotionPrints> | undefined;
   let livingCards: ReturnType<typeof mountLivingCards> | undefined;
   const view = new T.Vector3();
@@ -88,7 +90,9 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     }
     if (prints) prints.group.visible = index > workbenchFrame;
     const fraction = frame-index;
-    if (frame > workbenchFrame) {
+    if (index > galleryFrame) {
+      pose(camera, monitorTrack[index - galleryFrame]);
+    } else if (frame > workbenchFrame) {
       // Project the unchanged tablet with the same camera that rendered this frame.
       pose(camera, beyondTrack[index - workbenchFrame]);
     } else {
@@ -125,7 +129,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     penumbra.scale.y = Math.max(.25,normal.z);
     penumbra.material.opacity = .17 * smooth(T.MathUtils.clamp((t-.08)/.38,0,1));
     penumbra.visible = penumbra.material.opacity > 0;
-    livingCards?.setAvailable(index === workbenchFrame + beyondTrack.length - 1);
+    livingCards?.setAvailable(index === galleryFrame);
     renderer.render(scene,camera);
     livingCards?.refresh();
   }

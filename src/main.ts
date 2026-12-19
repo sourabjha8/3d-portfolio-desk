@@ -7,6 +7,7 @@ import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
 import { mountDesignerCanvas } from './workspace/designerCanvas';
 import { appendBeyondWorkbench, beyondFrames, workbenchFrame } from './animations/beyondWorkbench';
+import { appendMonitorShowcase, monitorFrames } from './animations/monitorShowcase';
 
 const params = new URLSearchParams(location.search);
 const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
@@ -31,7 +32,8 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const weightlessnessEndFrame = 144;
   const descentEndFrame = 264;
   const departure = { progress: 0 };
-  const lastFrame = workbenchFrame + beyondFrames;
+  const monitor = { progress: 0 };
+  const lastFrame = workbenchFrame + beyondFrames + monitorFrames;
   const getScroll = enableSmoothScroll();
   let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
   const studies = mountDesignerCanvas(visual, () => tablet?.updateDisplay());
@@ -52,7 +54,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     media: 'all',
     motion: {
       kind: 'video', type: 'video/mp4',
-      src: `${import.meta.env.BASE_URL}workspace/beyond-workbench.mp4`,
+      src: `${import.meta.env.BASE_URL}workspace/monitor-showcase.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
       async onMount(video, signal) {
         const { mountTablet } = await import('./workspace/tabletMotion');
@@ -69,7 +71,8 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
       + dispersal * (weightlessnessEndFrame - fullSizeFrame)
       + descent * (descentEndFrame - weightlessnessEndFrame)
       + focus * (workbenchFrame - descentEndFrame)
-      + departure.progress * beyondFrames;
+      + departure.progress * beyondFrames
+      + monitor.progress * monitorFrames;
     media.seek(position / lastFrame);
     tablet?.seek(position);
     const framingProgress = focus ** 3 * (10 + focus * (-15 + 6 * focus));
@@ -78,6 +81,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   }, 1.08, 1.15, 0.64, timeline => {
     studies.append(timeline);
     appendBeyondWorkbench(timeline, studies.canvas, departure);
+    appendMonitorShowcase(timeline, monitor);
   });
   enableSmoothNavigation(getScroll);
 }
