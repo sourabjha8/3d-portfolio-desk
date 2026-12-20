@@ -12,7 +12,7 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--type-copy);
 }
 
 .living-card-trigger {
@@ -26,7 +26,7 @@
 }
 
 .living-card-trigger:focus-visible {
-  outline: 3px solid #435b40;
+  outline: 3px solid var(--ui-brand);
   outline-offset: -5px;
 }
 
@@ -48,19 +48,30 @@
   position: absolute;
   right: clamp(12px, 3vw, 32px);
   top: clamp(12px, 3vw, 32px);
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--hit-size);
+  min-height: var(--hit-size);
   padding: 8px 17px;
-  border: 1px solid #e2d9c6;
-  border-radius: 3px;
-  background: #f9f7f3;
-  color: #161e15;
-  font: 500 14px/20px 'DM Sans', sans-serif;
+  border: 1px solid var(--ui-divider);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-tool);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font: 500 14px/20px var(--type-copy);
   cursor: pointer;
 }
 
+.living-card-close:hover { background: var(--color-thumb-100); }
+.living-card-close::after {
+  content: '';
+  width: var(--icon-small);
+  height: var(--icon-small);
+  background: currentColor;
+  mask: url('../../design/icons/xmark.svg') center / contain no-repeat;
+}
 .living-card-close:focus-visible {
-  outline: 2px solid #435b40;
+  outline: 2px solid var(--ui-brand);
   outline-offset: 3px;
 }
 

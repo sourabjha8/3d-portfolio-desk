@@ -24,9 +24,9 @@ export const projects: Project[] = [
   {
     id: 'vitto-money',
     name: 'Vitto Money',
+    caseStudyUrl: 'https://sourabjha.framer.website/vitto',
     category: 'Finance',
-    tags: ['Mobile app'],
-    description: 'Track a loan application and calculate monthly instalments.',
+    description: 'Helping borrowers see what they need to apply for a loan.',
     thumbnail: {
       src: images + 'vitto-money.png',
       alt: 'Three Vitto screens showing an application checklist, the launch screen and application status.',
@@ -35,9 +35,9 @@ export const projects: Project[] = [
   {
     id: 'calmify',
     name: 'Calmify',
+    caseStudyUrl: 'https://sourabjha.framer.website/calmify',
     category: 'Mental health',
-    tags: ['Mobile app'],
-    description: 'Connect with a clinic and use AI chat in light or dark mode.',
+    description: 'Keeping patients connected to their clinic between visits.',
     thumbnail: {
       src: images + 'calmify.png',
       alt: 'Calmify onboarding in light mode beside the AI mental health chat in dark mode.',

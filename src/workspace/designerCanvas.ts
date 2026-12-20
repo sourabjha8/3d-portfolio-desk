@@ -1,3 +1,4 @@
+import { primaryLink } from '@/components/ui/primary-link';
 import { projects, type Project } from './projects';
 import '../styles/designerCanvas.css';
 
@@ -28,15 +29,8 @@ function createStudy(project: Project, showExample: boolean) {
     metrics.push({ value: '20%', label: 'Increase in onboarding (demo)' });
   }
 
-  const destination = project.caseStudyUrl ?? project.thumbnail?.src;
-  if (destination) {
-    const link = document.createElement('a');
-    link.href = destination;
-    link.textContent = 'Read';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.setAttribute('aria-label', `Read ${project.name} ${project.caseStudyUrl ? 'case study' : 'preview'} (opens in a new tab)`);
-    footer.append(link);
+  if (project.caseStudyUrl) {
+    footer.append(primaryLink('Read case study', project.caseStudyUrl, project.name));
   }
   for (const metric of metrics) {
     const result = document.createElement('div');
@@ -66,6 +60,8 @@ function createStudy(project: Project, showExample: boolean) {
 export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void) {
   const preview = import.meta.env.DEV && new URLSearchParams(location.search).get('project');
   const canvas = document.createElement('section');
+  canvas.id = 'selected-work';
+  canvas.tabIndex = -1;
   canvas.className = 'designer-canvas';
   canvas.setAttribute('aria-label', 'Selected work');
   const studies = projects
@@ -134,6 +130,9 @@ export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void)
         timeline.fromTo(rows, { autoAlpha: 0, y: -12 },
           { autoAlpha: 1, y: 0, stagger: { amount: .14 }, duration: .23, ease: 'power2.out' }, start + .06);
       }
+      // The pinned canvas intersects the viewport even when GSAP hides a study.
+      timeline.set(study, { '--section-play': 'running' }, start + .29);
+      timeline.set(study, { '--section-play': 'paused' }, start + (study === studies.at(-1) ? .51 : .67));
       timeline.addLabel(study.dataset.project!, start + .5);
       if (study === studies.at(-1)) break;
 

@@ -4,7 +4,7 @@
   inset: 0;
   container: workbench / size;
   color: var(--hero-surface);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--type-copy);
 }
 
 .canvas-visual > .designer-canvas {
@@ -54,19 +54,18 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(9px, 1.25cqw, 28px);
+  gap: clamp(7px, 1.05cqw, 28px);
   max-height: 31cqw;
   overflow: auto;
   scrollbar-width: thin;
-  padding: 5px;
-  text-shadow: 0 1px 3px #161e15;
+  padding: 7px;
+  text-shadow: 0 1px 2px #161e1580;
 }
 
 .study header {
-  font-size: clamp(11px, 1cqw, 22px);
+  font-size: clamp(13px, 1.2cqw, 20px);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .14em;
+  letter-spacing: .015em;
   color: var(--hero-divider);
 }
 
@@ -75,12 +74,12 @@
 }
 
 .study h2 {
-  font: 500 7.25cqw/1.05 'Space Grotesk', sans-serif;
+  font: 500 7.25cqw/1.05 var(--type-title);
   letter-spacing: -.04em;
 }
 
 .study h3 {
-  font: 500 2cqw/1.2 'Space Grotesk', sans-serif;
+  font: 500 2cqw/1.2 var(--type-title);
 }
 
 .study p {
@@ -108,63 +107,29 @@
 
 .study-metric strong {
   display: block;
-  font: 500 clamp(22px, 2.8cqw, 54px)/1.12 'Space Grotesk', sans-serif;
+  font: 500 clamp(22px, 2.8cqw, 54px)/1.12 var(--type-title);
   letter-spacing: -.04em;
 }
 
-.study a {
-  position: relative;
-  display: inline-flex;
-  gap: .4em;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
-  font-size: clamp(17px, 1.8cqw, 36px);
-  font-weight: 500;
-  text-decoration: none;
+.canvas-visual .study { --section-play: paused; }
+.study .ui-action {
+  --shine-rim: var(--color-thumb-300);
+  outline-color: var(--ui-surface);
 }
-
-.study a::before {
-  content: '';
-  position: absolute;
-  inset: auto -3% calc(50% - .96em);
-  height: .28em;
-  background: currentColor;
-  clip-path: polygon(0 50%, 12% 25%, 43% 7%, 77% 12%, 100% 43%, 76% 39%, 92% 65%, 46% 46%, 2% 98%);
+.study .ui-action:focus-visible {
+  outline: 2px solid var(--ui-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ui-surface);
 }
-
-.study a::after {
-  content: '';
-  width: 1.4em;
-  height: 1.4em;
-  background: currentColor;
-  mask: url('../../design/icons/arrow-up-right.svg') center / contain no-repeat;
-}
-
-.study a:hover { color: var(--hero-divider); }
-.study a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .study-surface {
   position: relative;
   padding: .55cqw .65cqw 1.25cqw;
   background: var(--hero-surface);
   box-shadow: 0 .25cqw .4cqw #161e1566, -.6cqw 1.2cqw 2cqw #161e157a;
-  rotate: 2.8deg;
+
 }
 
-.study-surface::before {
-  content: '';
-  position: absolute;
-  width: 29%;
-  height: 10%;
-  top: -4%;
-  left: 34%;
-  rotate: -6deg;
-  background: repeating-linear-gradient(93deg, #85624912 0 1px, transparent 1px 3px), #e2d9c6d9;
-  clip-path: polygon(0 2%, 100% 0, 99% 14%, 100% 26%, 98% 37%, 100% 54%, 99% 66%, 100% 83%, 99% 100%, 0 98%, 1% 80%, 0 68%, 2% 47%, 0 30%, 1% 16%);
-}
-
-.study[data-project='calmify'] .study-surface { rotate: -2deg; }
 .study-surface:empty, .study-interactions:empty { display: none; }
 .study-surface img { display: block; width: 100%; }
 .study-surface:has(img + img) {
@@ -175,19 +140,6 @@
 }
 .study-surface:has(img + img) img:first-child { grid-row: 1 / span 3; }
 .study-interactions { position: absolute; inset: 0; }
-
-/* Registration marks beyond the paper corners. */
-.study-surface::after {
-  content: '';
-  position: absolute;
-  inset: -1.4cqw;
-  background:
-    linear-gradient(currentColor 0 0) left top / 1px 1cqw,
-    linear-gradient(currentColor 0 0) left top / 1cqw 1px,
-    linear-gradient(currentColor 0 0) right bottom / 1px 1cqw,
-    linear-gradient(currentColor 0 0) right bottom / 1cqw 1px;
-  background-repeat: no-repeat;
-}
 
 @container workbench (width < 840px) {
   .study { width: 95cqw; padding-inline: 4cqw; }

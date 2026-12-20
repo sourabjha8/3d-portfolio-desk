@@ -44,20 +44,21 @@ export function mountLivingCards({
   const trigger = document.createElement('button');
   trigger.className = 'living-card-trigger';
   trigger.type = 'button';
-  trigger.setAttribute('aria-label', 'Explore microanimation card 01');
+  trigger.setAttribute('aria-label', 'Open motion study 01');
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.hidden = true;
   const dialog = document.createElement('div');
   dialog.className = 'living-card-dialog';
   dialog.setAttribute('role', 'dialog');
   dialog.setAttribute('aria-modal', 'true');
-  dialog.setAttribute('aria-label', 'Microanimation card 01');
+  dialog.setAttribute('aria-label', 'Motion study 01');
   dialog.tabIndex = -1;
   dialog.hidden = true;
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'living-card-close';
-  close.textContent = 'Close ×';
+  close.textContent = 'Close';
+  close.setAttribute('aria-label', 'Close motion study');
   close.hidden = true;
   // Future HTML animation mounts here. Keep the actual printed artwork visible.
   const surface = document.createElement('div');
