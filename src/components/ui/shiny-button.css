@@ -1,0 +1,106 @@
+@property --shine-angle { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --shine-offset { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --shine-width { syntax: "<percentage>"; initial-value: 5%; inherits: false; }
+@property --shine-peak { syntax: "<color>"; initial-value: white; inherits: false; }
+
+.shiny-button {
+  --base: var(--shine-fill, var(--color-thumb-900));
+  --edge: var(--shine-accent, var(--color-thumb-400));
+  --soft: var(--shine-soft, var(--color-thumb-100));
+  --sweep: var(--shine-duration, var(--cta-sweep));
+  --shine-width: var(--shine-arc);
+  --shine-peak: var(--ui-surface);
+  --shine-angle: 0deg;
+  --shine-offset: 0deg;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--shine-text, var(--ui-surface));
+  background: var(--base);
+  border-color: var(--edge);
+  box-shadow: inset 0 0 0 1px var(--color-thumb-950);
+}
+@supports (background: conic-gradient(red, blue)) {
+  .shiny-button {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--base),var(--base)) padding-box,
+      conic-gradient(from calc(var(--shine-angle) - var(--shine-offset)),
+        var(--shine-rim, var(--base)), var(--edge) var(--shine-width),
+        var(--shine-peak) calc(var(--shine-width)*2),
+        var(--edge) calc(var(--shine-width)*3), var(--shine-rim, var(--base)) calc(var(--shine-width)*4)) border-box;
+  }
+}
+.shiny-button:is(:hover,:focus-visible):not([aria-disabled]) {
+  --shine-offset: 95deg;
+  --shine-width: 20%;
+  --shine-peak: var(--soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shiny-button[data-gleam] {
+    --run: var(--section-play, running);
+    transition-property: --shine-width, --shine-offset, --shine-peak;
+    transition-duration: var(--shine-ease, var(--cta-ease));
+    transition-timing-function: var(--ui-ease);
+    animation: gleam-turn var(--sweep) linear infinite var(--run);
+  }
+  .shiny-button[data-gleam]::before, .shiny-button[data-gleam]::after,
+  .shiny-button[data-gleam] > span:first-child::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .shiny-button[data-gleam]::before {
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    background: radial-gradient(circle, var(--ui-surface) .5px, transparent .7px) 0 0 / 4px 4px;
+    mask-image: conic-gradient(from calc(var(--shine-angle) + 45deg), black, transparent 10% 90%, black);
+    border-radius: inherit;
+    opacity: var(--shine-dots);
+  }
+  .shiny-button[data-gleam]::after {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(-50deg, transparent, var(--edge), transparent);
+    mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+    opacity: var(--shine-sheen);
+    animation: gleam-sheen var(--sweep) linear infinite var(--run);
+  }
+  /* A slower counter-rotation adds drag without restarting the main sweep. */
+  @supports (animation-composition: add) {
+    .shiny-button[data-gleam], .shiny-button[data-gleam]::after {
+      animation-duration: var(--sweep), calc(var(--sweep) * 2.5);
+      animation-direction: normal, reverse;
+      animation-play-state: var(--run), paused;
+      animation-composition: add;
+    }
+    .shiny-button[data-gleam] { animation-name: gleam-turn, gleam-turn; }
+    .shiny-button[data-gleam]::after { animation-name: gleam-sheen, gleam-sheen; }
+    .shiny-button[data-gleam]:is(:hover,:focus-visible),
+    .shiny-button[data-gleam]:is(:hover,:focus-visible)::after {
+      animation-play-state: var(--run), var(--run);
+    }
+  }
+  .shiny-button[data-gleam] > span:first-child::before {
+    width: calc(100% + 1rem);
+    height: calc(100% + 1rem);
+    box-shadow: inset 0 -1ex 2rem 4px var(--edge);
+    opacity: 0;
+    transition: opacity var(--shine-ease, var(--cta-ease)) var(--ui-ease);
+  }
+  .shiny-button[data-gleam]:is(:hover,:focus-visible) > span:first-child::before {
+    opacity: .35;
+    animation: gleam-breathe calc(var(--sweep)*1.5) linear infinite var(--run);
+  }
+}
+@keyframes gleam-turn { from { --shine-angle: 0deg; } to { --shine-angle: 360deg; } }
+@keyframes gleam-sheen { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes gleam-breathe { 50% { scale: 1.2; } }
+@media (forced-colors: active) {
+  .ui-action { border: 1px solid ButtonText; }
+  .ui-action:focus-visible { outline-color: Highlight; }
+}

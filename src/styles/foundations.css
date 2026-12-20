@@ -1,0 +1,114 @@
+/* Portfolio UI 1.1. The diagnostic renderer retains its separate dark palette. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/ui";
+
+@theme static {
+  --color-thumb-950: #161e15;
+  --color-thumb-900: #2d3b2c;
+  --color-thumb-800: #364734;
+  --color-thumb-700: #435b40;
+  --color-thumb-400: #86a682;
+  --color-thumb-300: #b1c7ae;
+  --color-thumb-100: #e9f0e8;
+  --color-wood-200: #e2d9c6;
+  --color-wood-100: #f5f2eb;
+  --color-wood-50: #f9f7f3;
+}
+:root {
+  --ui-ink: var(--color-thumb-950);
+  --ui-brand: var(--color-thumb-700);
+  --ui-paper: var(--color-wood-100);
+  --ui-surface: var(--color-wood-50);
+  --ui-divider: var(--color-wood-200);
+  --type-title: 'Space Grotesk', sans-serif;
+  --type-copy: 'DM Sans', sans-serif;
+  --type-accent: 'Instrument Serif', Georgia, serif;
+  --type-display: clamp(40px, 7.4vw, 112px);
+  --type-body: clamp(16px, 1.32vw, 20px);
+  --type-label: clamp(14px, 1.1vw, 16px);
+  --tracking-display: -.04em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-action: 32px;
+  --radius-tool: 4px;
+  --shadow-window: 0 1cqw 3cqw #10151442, 0 .18cqw .6cqw #1015141f;
+  --icon-small: 16px;
+  --icon-medium: 20px;
+  --hit-size: 44px;
+  --ui-response: 180ms;
+  --ui-ease: cubic-bezier(.25,1,.5,1);
+  --cta-sweep: 4s;
+  --cta-ease: .8s;
+}
+.ui-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: max(var(--hit-size), 3.25em);
+  padding: .78em 1.45em;
+  font: 500 var(--type-label)/1.25 var(--type-copy);
+  border: 1px solid transparent;
+  border-radius: var(--radius-action);
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ui-action[data-size="compact"] { font-size: 14px; min-height: var(--hit-size); padding: .6em 1.2em; }
+.ui-action svg, .ui-link svg { width: 1.05em; height: 1.05em; flex: none; }
+.ui-outline { color: var(--ui-ink); border-color: var(--ui-brand); background: transparent; }
+.ui-outline:hover { background: var(--color-thumb-100); }
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  color: inherit;
+  font: 500 var(--type-label)/1.4 var(--type-copy);
+  text-decoration: none;
+  text-underline-offset: .25em;
+}
+.ui-link:hover { text-decoration: underline; }
+:is(.ui-action,.ui-link):focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--ui-surface);
+}
+.ui-action:is(:disabled,[aria-disabled="true"]) { opacity: .6; cursor: not-allowed; }
+.ui-action[aria-busy="true"] { cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-link svg { transition: transform var(--ui-response) var(--ui-ease); }
+  .ui-link:hover svg { transform: translate(1px,-1px); }
+  .ui-action:active:not(:disabled,[aria-disabled="true"]) { translate: 0 1px; }
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.primary-slot { display: inline-flex; }
+.primary-slot > .ui-action:not(.shiny-button) { background: var(--color-thumb-900); color: var(--ui-surface); }
