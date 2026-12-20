@@ -1,0 +1,30 @@
+{
+  "version": "1.1",
+  "status": "ShinyButton is the signature primary. Measurements are web proposals.",
+  "spacePx": [4, 8, 12, 16, 24],
+  "radiusPx": { "action": 32, "tool": 4 },
+  "iconPx": { "small": 16, "medium": 20 },
+  "minimumActionHeightPx": 44,
+  "shadow": { "editor": "0 1cqw 3cqw #10151442, 0 .18cqw .6cqw #1015141f" },
+  "type": {
+    "display": { "family": "Space Grotesk", "weight": 500, "size": "clamp(40px, 7.4vw, 112px)", "lineHeight": 0.99, "tracking": "-0.04em" },
+    "accent": { "family": "Instrument Serif", "style": "italic", "weight": 400, "size": "1.08em" },
+    "body": { "family": "DM Sans", "weight": 400, "size": "clamp(16px, 1.32vw, 20px)", "lineHeight": 1.45 },
+    "action": { "family": "DM Sans", "weight": 500, "size": "clamp(14px, 1.1vw, 16px)", "lineHeight": 1.25 }
+  },
+  "primary": {
+    "component": "ShinyButton",
+    "fill": "{color.action.primary.default}",
+    "label": "{color.action.primary.foreground}",
+    "gleam": "{Color/Tom Thumb/400}",
+    "soft": "{Color/Tom Thumb/100}",
+    "matRim": "{Color/Tom Thumb/300}",
+    "speckleOpacity": 0.15,
+    "sheenOpacity": 0.16,
+    "compactLabelPx": 14,
+    "states": ["rest", "hover", "focus-visible", "active", "disabled", "loading"]
+  },
+  "secondary": "ui-action ui-outline",
+  "tertiary": "ui-link",
+  "motion": { "responseMs": 180, "sweepMs": 4000, "hoverMs": 800, "ease": "cubic-bezier(.25,1,.5,1)" }
+}

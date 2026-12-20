@@ -1,4 +1,4 @@
-# Sourab Jha · Portfolio Design System v1.0
+# Sourab Jha · Portfolio Design System v1.1
 
 [design.md](../design.md) is the authoritative design source. The foundations are approved for exploration. Semantic applications marked **Test required** need validation in real components, and **Open** decisions need designer review.
 
@@ -7,6 +7,7 @@
 | Colour | [22 primitives, 16 semantic aliases, and contrast checks](tokens/colors.json) |
 | Typography | [25 desktop styles and 14 responsive size entries](tokens/typography.json) |
 | Iconography | [Six sizes, visible stroke, and hit area](tokens/icons.json) · [15 Iconoir source glyphs](icons/README.md) |
+| Actions | [UI guide](UI.md) and [web tokens](tokens/components.json) |
 | Specimens | [Colour, type, icons and visual principles](references/specimens.html) |
 | Exports | [Figma import mapping and page checklist](exports/README.md) |
 | Governance | [Open foundations](explorations/README.md) · [Changelog](CHANGELOG.md) |
@@ -29,4 +30,4 @@ To view the standalone specimens from the repository root, run `python -m http.s
 5. Identify implementation differences, including in older experiments, and record which work is needed to reconcile them.
 6. Update the design-system version and date when appropriate.
 
-The existing portfolio and RND01 use historical styles. DS01 records this difference and leaves application adoption for the implementation phase.
+The web portfolio uses the shared foundations. RND01 and the diagnostic renderer retain historical styles.

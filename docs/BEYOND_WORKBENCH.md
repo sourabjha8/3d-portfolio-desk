@@ -24,9 +24,11 @@ After the gallery holds at frame 492, the camera sweeps left around the floating
 
 ## Motion Studio · proposed
 
-The editorial headline appears over the existing monitor crane shot and moves upward as the camera approaches. At the final decoded frame, the studio surface and six experiment controls reveal in sequence, followed by the preview. [The studio component](../src/workspace/motionStudio.ts) fits accessible HTML controls onto the projected display plane using the measured screen corners and the same media presentation dimensions. Narrow portrait screens provide the same controls beneath the fitted monitor for reliable touch targets. The reduced-motion version presents a stationary, paused studio after the static gallery.
+The editorial headline appears over the existing monitor crane shot and moves upward as the camera approaches. At the final decoded frame, the charcoal composition surface, full-width timeline, light grey toolbar and caption assemble before the first study plays. The neutral chrome and coloured tracks are local to the monitor. [The studio component](../src/workspace/motionStudio.ts) fits accessible HTML controls onto the projected display plane using the measured screen corners and the same media presentation dimensions. Narrow portrait screens provide the same controls beneath the fitted monitor for reliable touch targets. The reduced-motion version presents a stationary, paused studio after the static gallery.
 
-[The experiment registry](../src/workspace/studioExperiments.ts) supports procedural Canvas 2D studies and lazy-loaded Lottie canvas playback. Orbit uses a local, expression-free Lottie sample and the other five studies use procedural motion. Only the selected study plays, and playback pauses when the studio leaves the scroll composition. The gallery, camera movement, and existing case study media remain the source of continuity.
+[The registry](../src/workspace/studioExperiments.ts) presents six stand-ins for Intera launch, Designesto generation, Intera onboarding, Vitto Money launch and empty state, and call reactions. The Vitto splash uses the supplied case study artwork. The other treatments are provisional pending source files. Each entry can provide a component mount function or a Lottie source. Keep each asset’s native aspect ratio.
+
+[The master timeline](../src/workspace/studioTimeline.ts) follows scroll across six equal six-second clips at 30 fps. Dragging, keyboard navigation, playback toolbar steps and the mobile slider seek the same sequence. Layer names and keyframe markers illustrate the placeholders. The Designesto loader seeks actual Lottie frames and holds until Play or Replay. Code studies retain local playback and pointer interaction. Playback pauses outside the studio.
 
 ## Camera authoring
 
@@ -39,3 +41,47 @@ blender -b .artifacts/workbench-focus/final/WorkbenchFocus_Workspace.blend --pyt
 ```
 
 After rendering, run `python blender/pack_beyond.py` with FFmpeg available on PATH or imageio-ffmpeg installed. The packer encodes only the new frames and checks timestamps and decoded frame hashes before publishing the combined movie and matching camera samples. Deploy both together. Earlier movies and Blender files remain unchanged.
+
+## Beyond the Screen · proposed
+
+After Call reactions, the studio minimizes inside the projected screen. A scroll-weighted typing sequence reveals the introduction in `about_me.txt`, pauses for reading and closes before the camera departs. The text remains live HTML. The reduced-motion view places the full introduction and the final photograph composition after the static studio.
+
+[The shot](../blender/beyond_screen.py) starts at the final monitor pose. Its cubic spline travels away from the monitor and rises past the left edge toward the upper birch pegboard. The camera uses the original lens throughout. Only this continuation changes the pegboard dressing. The four placeholder prints share an atlas in `blender/placeholder-prints.png`. Their sizes, rotations, pin placement and photo crops are defined in metres in the shot script. The generated photographs do not depict the designer’s actual memories. The handwritten note uses Bradley Hand ITC on the authoring machine. The original Blender files are never saved.
+
+To reproduce from the repository root, use Blender 5.3 with the final Workbench Focus checkpoint and an installed copy of Bradley Hand ITC at the configured Windows font path. Run with `board` for composition checks, then `render` for delivery.
+
+```powershell
+blender -b .artifacts/workbench-focus/final/WorkbenchFocus_Workspace.blend --python-exit-code 1 -P blender/beyond_screen.py -- render
+python blender/pack_beyond_screen.py
+```
+
+The packer uses FFmpeg or imageio-ffmpeg. It blends two matching passes during the first 32 moving frames, copies the previous movie stream, and checks every decoded frame before publishing `beyond-screen.mp4`, `pegboard.png` and `storyTrack.json`. Deploy all three together.
+
+## The journey so far · proposed
+
+The next 112 frames pull away from the last pegboard sample, passing the hanging plant and turning toward the existing empty wall. No new props or lighting changes are used. The experience list is live HTML. The first two companies use a larger, heavier cut of Space Grotesk. No dedicated logo assets were available in the repository. Narrow portrait layouts shift the film up to leave readable space for the same text beneath it.
+
+After rendering Beyond the Screen and exporting its story track, run the following from the repository root. Use `journey board` for a framing preview.
+
+```powershell
+blender -b .artifacts/workbench-focus/final/WorkbenchFocus_Workspace.blend --python-exit-code 1 -P blender/beyond_screen.py -- journey render
+python blender/pack_beyond_screen.py journey
+```
+
+The combined delivery remains `beyond-screen.mp4`. The packer checks the 757 preceding decoded frames and exports `journeyTrack.json` for the WebGL overlay. Use the journey packing option for the complete site.
+
+## Coming full circle · proposed
+
+The last shot starts with the published wall transform. The camera arcs backwards and settles at a slightly wider, more frontal angle than the opening. The existing wallpaper stays on the monitor after the text editor closes. The six prints leave the stage while the desk is out of view, before the diary returns. The tablet follows a separate path to its stand. The keyboard coverage mask keeps the foreground edges in front of the live tablet.
+
+[Restoration curves](../blender/restoration.py) specify individual release and landing times, bow, lift and rotation for the nine moving roots. The car inside the display case follows its original constraint. [Resting matrices](../blender/resting_poses.json) were sampled in world coordinates at frame 0 from MASTER_Workspace. The Blender file remains untouched.
+
+Run after the journey export, substituting the Blender executable location if needed. The last step validates the original 869 frames and 168 additional frames.
+
+```powershell
+blender -b .artifacts/workbench-focus/final/WorkbenchFocus_Workspace.blend --python-exit-code 1 -P blender/beyond_screen.py -- finale render
+blender -b .artifacts/workbench-focus/final/WorkbenchFocus_Workspace.blend --python-exit-code 1 -P blender/tablet_foreground.py -- finale
+python blender/pack_beyond_screen.py finale
+```
+
+The runtime uses `full-circle.mp4`, `return-mask.bin` and `finaleTrack.json`. The [contact component](../src/workspace/contact.ts) provides the links in both the scroll and reduced-motion layouts. Update the local product-design PDF and its contact links together when changing the résumé.

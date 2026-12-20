@@ -33,23 +33,23 @@
   "semantic": {
     "color.brand.primary": {
       "alias": "{Color/Tom Thumb/700}",
-      "usage": "Brand, primary actions, links",
+      "usage": "Brand, links and focus indicators",
       "status": "APPROVED"
     },
     "color.action.primary.default": {
-      "alias": "{Color/Tom Thumb/700}",
-      "usage": "Primary button",
-      "status": "TEST REQUIRED"
+      "alias": "{Color/Tom Thumb/900}",
+      "usage": "ShinyButton base",
+      "status": "PROPOSED"
     },
     "color.action.primary.hover": {
-      "alias": "{Color/Tom Thumb/800}",
-      "usage": "Hover",
-      "status": "TEST REQUIRED"
+      "alias": "{Color/Tom Thumb/900}",
+      "usage": "ShinyButton with a broader highlight",
+      "status": "PROPOSED"
     },
     "color.action.primary.pressed": {
       "alias": "{Color/Tom Thumb/900}",
-      "usage": "Pressed",
-      "status": "TEST REQUIRED"
+      "usage": "ShinyButton with press feedback",
+      "status": "PROPOSED"
     },
     "color.surface.accent-subtle": {
       "alias": "{Color/Tom Thumb/100}",
@@ -108,7 +108,7 @@
     },
     "color.action.primary.foreground": {
       "alias": "{Color/Spring Wood/50}",
-      "usage": "Proposed text/icon on primary button",
+      "usage": "ShinyButton label and icon",
       "status": "PROPOSED"
     }
   },

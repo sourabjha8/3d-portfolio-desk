@@ -1,8 +1,8 @@
-# Portfolio Design System — v1.0
+# Portfolio Design System — v1.1
 
 **Project:** Sourab Jha — Product Design Portfolio\
 **Status:** Foundation approved; layout and motion design in exploration\
-**Last updated:** 2026-12-17\
+**Last updated:** 2026-12-20\
 **Owner:** Sourab Jha
 **Purpose:** Living source of truth for designers, developers and AI agents working on the portfolio.
 
@@ -74,9 +74,9 @@ The two primitive palettes, brand green and main background are approved. The ad
 
 | Semantic token | Primitive alias | Hex | Intended use |
 | --- | --- | --- | --- |
-| `color.brand.primary` | Tom Thumb/700 | `#435B40` | Brand, primary actions, links |
-| `color.action.primary.default` | Tom Thumb/700 | `#435B40` | Primary button |
-| `color.action.primary.hover` | Tom Thumb/800 | `#364734` | Hover |
+| `color.brand.primary` | Tom Thumb/700 | `#435B40` | Brand, links and focus indicators |
+| `color.action.primary.default` | Tom Thumb/900 | `#2D3B2C` | ShinyButton base |
+| `color.action.primary.hover` | Tom Thumb/900 | `#2D3B2C` | Broader sage highlight |
 | `color.action.primary.pressed` | Tom Thumb/900 | `#2D3B2C` | Pressed |
 | `color.surface.accent-subtle` | Tom Thumb/100 | `#E9F0E8` | Subtle accents |
 | `color.surface.canvas` | Spring Wood/100 | `#F5F2EB` | Main page background |
@@ -89,9 +89,9 @@ The two primitive palettes, brand green and main background are approved. The ad
 | `color.icon.default` | Tom Thumb/950 | `#161E15` | Default outline icons |
 | `color.icon.accent` | Tom Thumb/700 | `#435B40` | Accent outline icons |
 | `color.icon.inverse` | Spring Wood/50 | `#F9F7F3` | Outline icons on dark surfaces |
-| `color.action.primary.foreground` | Spring Wood/50 | `#F9F7F3` | Proposed text/icon on primary button |
+| `color.action.primary.foreground` | Spring Wood/50 | `#F9F7F3` | ShinyButton label and icon |
 
-The two final rows used for button foreground and contextual icon use are semantic conveniences, not a commitment to a final component design. Do not treat an immersive section as a full dark-mode variant of every component.
+Do not treat an immersive section as a full dark-mode variant of every component.
 
 ### 2.4 Contrast checks
 
@@ -222,7 +222,7 @@ Proposed colour progression: warm ivory hero → natural workspace colours durin
 
 ### 5.1 Hero layout in the web preview — PROPOSED
 
-The preview follows the [Designesto hero reference](https://www.figma.com/design/YT7KCaBk6mYmURPQiWGbcB/Designesto?node-id=15929-25561) with a centered navigation bar, a two-line “Designing digital experiences.” headline and an inset workspace. Use Display / LG for the headline (80 px desktop, 64 px tablet, 48 px mobile), Heading / H5 for the wordmark and Label / MD for the navigation link. The Figma frame uses a 92 px headline and a medium-weight wordmark. The preview uses the 40 px mobile Display / MD size in compact viewports, and the headline can wrap to three lines on the narrowest screens.
+The preview keeps the inset workspace from the [Designesto reference](https://www.figma.com/design/YT7KCaBk6mYmURPQiWGbcB/Designesto?node-id=15929-25561). A fine rule separates the full-width navigation from the two-line introduction, “I design and build digital products.” The opening and closing pair Space Grotesk with a single phrase in Instrument Serif italic. The display scale caps at 112 px and respects viewport height and line width. The navigation links to the workspace and the first selected project.
 
 ### 5.2 MOTION02 · Controlled Weightlessness
 
@@ -242,7 +242,7 @@ The camera continues from the Cinematic Descent endpoint and dollies straight to
 
 ### 5.5 The Designer’s Canvas · Sequence 04B
 
-The static study appears on the final Workbench Focus frame. Live typography sits on the dark grid beside a separately mounted project image. A stacked layout fits narrow portrait displays. The preview uses the supplied Vitto Money and Calmify screens and reserves the third slot. The layout is a proposal. [Project data](src/workspace/projects.ts)
+The project title and link sit beside the physical tablet. The screen carries the artwork while live HTML carries the copy. Narrow portraits place the text above the scene. Reduced motion shows each thumbnail inline. The preview uses the supplied Vitto Money and Calmify screens and reserves the third slot. The layout is a proposal. [Project data](src/workspace/projects.ts)
 
 ### 5.6 Beyond the Workbench · Motion Playground
 
@@ -282,7 +282,7 @@ Create native editable Figma colour variables and text styles when supported. Se
 | Border radius, elevation, shadows and component styles | OPEN |
 | Additional decorative accent and feedback/status palettes | OPEN |
 | Final hero heading, copy, layout and graphical decoration | OPEN |
-| Navigation and buttons; hover, focus, disabled and active states | OPEN |
+| Signature primary CTA | ShinyButton selected. Navigation, sizes and state treatments proposed. |
 | Responsive type details not listed in section 3.3 | OPEN |
 | Final icon inventory and icon motion timing | OPEN |
 | Motion language, storyboard details, easing, durations and scroll distances | OPEN |
@@ -290,6 +290,12 @@ Create native editable Figma colour variables and text styles when supported. Se
 | Production media delivery, mobile animation and device/network testing | OPEN |
 
 The 1440 px desktop frame is a typography reference, not a finalized breakpoint or grid. The two palettes and type/icon foundations do not imply that the component system is finished.
+
+### 8.1 Web actions and typography
+
+**ShinyButton is the signature primary CTA.** Use compact “Read case study” on the mat and standard “Get in touch” at the close. Keep one primary visible at a time. View resume uses a quiet outline. Navigation, LinkedIn and the email address use text links. The gallery and studio retain local outline controls.
+
+The [component tokens](design/tokens/components.json) and [implementation guide](design/UI.md) describe the web proposal. The solid label and base pair measures 11.07:1. A fine sage rim separates the action from the mat. Keep the shine out of playback controls and respect reduced motion. Motion Studio retains neutral software colours and the editor retains monospace body copy. Layout and motion remain subject to review.
 
 ## 9. References
 
@@ -322,3 +328,4 @@ Suggested entry format: `YYYY-MM-DD | version | change | rationale | status | af
 | Date | Version | Change | Status |
 | --- | --- | --- | --- |
 | 2026-12-13 | 1.0 | Consolidated approved art direction, palettes, type scale, iconography and current storyboard into a living reference. Added computed solid-colour contrast checks and proposed file organization. | Foundation baseline; remaining decisions explicitly open |
+| 2026-12-20 | 1.1 | Adopt ShinyButton and refine the web typography and action hierarchy. | Signature selected, visual treatments proposed |

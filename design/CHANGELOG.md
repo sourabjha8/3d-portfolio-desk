@@ -12,3 +12,4 @@
 | 2026-12-16 | 1.0 | Dolly closer to the mat and hold the overhead workbench composition. | Sequence 04A preview. | [Workbench Focus](../docs/WORKBENCH_FOCUS.md) |
 | 2026-12-16 | 1.0 | Show one HTML project study on the stationary workbench. | Sequence 04B static proposal. | [The Designer’s Canvas](../src/workspace/designerCanvas.ts) |
 | 2026-12-17 | 1.0 | Record the approved six-print Motion Playground composition and prototype Card 01's reversible focus interaction. | Resting gallery approved. Living Cards choreography and focused framing proposed. | [Beyond the Workbench](../docs/BEYOND_WORKBENCH.md#the-living-cards) |
+| 2026-12-20 | 1.1 | Adopt ShinyButton, local fonts and a quieter hierarchy for the cinematic portfolio. | Signature selected. Web styling proposed. Figma sync pending. | [Web UI](UI.md) · [Components](tokens/components.json) · [Colours](tokens/colors.json) |
