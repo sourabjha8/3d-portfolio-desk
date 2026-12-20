@@ -72,18 +72,37 @@ def raster(buffer, geometry, matrix):
     np.add.at(buffer,(rows,right),-1)
 
 
-s.frame_set(0)
-meshes = {n: geometry(s.objects[n]) for n in names}
-for n in names:
+finale = 'finale' in sys.argv
+if finale:
+    # Only the keyboard travels between the lens and the returning tablet.
+    from restoration import build_restoration
+    s = bpy.context.scene
+    s.frame_set(162)
+    names = ['CTRL_MechanicalKeyboard']
+    width = 1152
+    track = json.loads(Path('.artifacts/finale/track.json').read_text())
+    restore = build_restoration(s)
+else:
     s.frame_set(0)
-    bake_prop(s.objects[n],list(IMPULSES).index(n),IMPULSES[n])
+meshes = {n: geometry(s.objects[n]) for n in names}
+if not finale:
+    for n in names:
+        s.frame_set(0)
+        bake_prop(s.objects[n],list(IMPULSES).index(n),IMPULSES[n])
 
 output = bytearray()
-for i in range(225):
-    if i == 144:
-        bpy.ops.wm.open_mainfile(filepath=str(Path(".artifacts/cinematic-descent/final/CinematicDescent_Workspace.blend").resolve()))
-        s = bpy.context.scene
-    s.frame_set(i//2,subframe=(i%2)/2)
+for i in range(len(track) if finale else 225):
+    if finale:
+        if not .54 < i/(len(track)-1) < .92:
+            output.extend(struct.pack('<H', 0))
+            continue
+        restore(i/(len(track)-1))
+        bpy.context.view_layer.update()
+    else:
+        if i == 144:
+            bpy.ops.wm.open_mainfile(filepath=str(Path(".artifacts/cinematic-descent/final/CinematicDescent_Workspace.blend").resolve()))
+            s = bpy.context.scene
+        s.frame_set(i//2,subframe=(i%2)/2)
     sample = track[i]
     camera = Quaternion((sample[6],*sample[3:6])).to_matrix().to_4x4()
     camera.translation = Vector(sample[:3])
@@ -101,5 +120,5 @@ for i in range(225):
 # Delta coding each column makes straight edges cheap to store.
 samples = np.frombuffer(output,dtype='<u2')
 samples[3:] = samples[3:] - samples[:-3]
-Path('public/workspace/foreground.bin').write_bytes(gzip.compress(output, mtime=0))
+Path('public/workspace/return-mask.bin' if finale else 'public/workspace/foreground.bin').write_bytes(gzip.compress(output, mtime=0))
 
