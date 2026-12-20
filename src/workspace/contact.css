@@ -1,0 +1,77 @@
+/* Frame the restored workspace along the bottom edge like the opening hero.
+   The WebGL layer and the film always use the same alignment. */
+.canvas-visual[data-returning] > :is(video.workspace-media, .tablet-layer) {
+  object-position: 50% calc(50% + 50% * var(--return-pan, 0));
+  transform: translateY(calc(max(0px, 50cqh - 28.125cqw) * var(--return-pan, 0)));
+}
+.closing-contact {
+  background: var(--hero-canvas, #f5f2eb);
+  color: var(--hero-ink, #161e15);
+  font-family: var(--type-copy);
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+.closing-contact:not([hidden]) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 55fr 41fr;
+  gap: 4cqw;
+  padding: 0 4cqw;
+}
+.canvas-visual > .closing-contact {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: max(41cqh, 100cqh - 56.25cqw + 1px);
+  z-index: 4;
+}
+.closing-contact[inert] { --section-play: paused; }
+.closing-contact h2 {
+  font: 500 min(7.6cqw,13cqh)/.97 var(--type-title);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+}
+.closing-details { display: grid; justify-items: start; gap: min(1.55cqw,2.7cqh); }
+.closing-details p {
+  max-width: 32ch;
+  margin: 0;
+  font: 400 var(--type-body)/1.45 var(--type-copy);
+  text-wrap: pretty;
+}
+.closing-actions, .closing-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.closing-links { gap: var(--space-4); }
+.closing-links a { padding-block: .35em; }
+.story-static .closing-contact { margin-top: 4rem; padding: 3rem 0; }
+@container (aspect-ratio < 1/1) {
+  .closing-contact:not([hidden]) {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 3.5cqh;
+    padding-inline: 5cqw;
+  }
+  .closing-contact h2 { font-size: min(15cqw, 9cqh); }
+  .closing-details { gap: 2.6cqh; }
+}
+@container (aspect-ratio >= 1/1) and (max-width: 1080px) {
+  .closing-contact:not([hidden]) { grid-template-columns: 1fr 1.2fr; gap: 2cqw; }
+}
+@container (max-width: 880px) {
+  .closing-actions .ui-action { padding-inline: .85em; }
+}
+@container (max-width: 355px) or ((max-width: 680px) and (aspect-ratio >= 1/1)) {
+  .closing-actions .ui-action { font-size: 13px; padding-inline: .7em; }
+  .closing-links a { font-size: 12px; }
+}
+@container (aspect-ratio >= 1/1) and (max-height: 510px) {
+  .canvas-visual > .closing-contact { height: 47cqh; }
+  .closing-details { gap: 1.6cqh; }
+  .closing-details p { font-size: 13px; }
+}
+@container (max-width: 640px) {
+  .story-static .closing-contact:not([hidden]) { grid-template-columns: 1fr; gap: 1.6rem; }
+  .story-static .closing-contact h2 { font-size: 9cqw; }
+}

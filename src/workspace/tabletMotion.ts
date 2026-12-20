@@ -2,6 +2,9 @@ import { foregroundFrames, loadForeground } from './foreground';
 import * as T from 'three';
 import track from './tabletTrack.json';
 import beyondTrack from './beyondTrack.json';
+import finaleTrack from './finaleTrack.json';
+import journeyTrack from './journeyTrack.json';
+import storyTrack from './storyTrack.json';
 import monitorTrack from './monitorTrack.json';
 import { workbenchFrame } from '../animations/beyondWorkbench';
 import { createTablet, tabletConfig } from './tablet';
@@ -51,6 +54,10 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     new T.Vector3(.015,-.49,.83), end);
   const from = new T.Quaternion().setFromEuler(new T.Euler(incline,0,dockYaw,'ZXY'));
   const to = new T.Quaternion().setFromEuler(new T.Euler(0,0,yaw));
+  // Lift along the front edge of the mat before swinging left into the cradle.
+  const homePath = new T.CubicBezierCurve3(end, new T.Vector3(.06,-.68,1.15),
+    new T.Vector3(-.695,-.475,1.08), dock);
+  let returnMask: Awaited<ReturnType<typeof loadForeground>> | undefined;
   let foreground: Awaited<ReturnType<typeof loadForeground>> | undefined;
   let presented = 0;
   const key = new T.DirectionalLight(0xffe2bd, 2.4);
@@ -89,9 +96,21 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
         render: () => renderer.render(scene, camera),
       });
     }
-    if (prints) prints.group.visible = index > workbenchFrame;
+
     const fraction = frame-index;
-    if (index > galleryFrame) {
+    const monitorFrame = galleryFrame + monitorTrack.length - 1;
+    const boardFrame = monitorFrame + storyTrack.length - 1;
+    const wallFrame = boardFrame + journeyTrack.length - 1;
+    const homeFrame = Math.max(0, index - wallFrame);
+    // Clear the print study while the desk is still entirely outside the shot.
+    if (prints) prints.group.visible = index > workbenchFrame && !homeFrame;
+    if (homeFrame) {
+      pose(camera, finaleTrack[Math.min(homeFrame, finaleTrack.length - 1)]);
+    } else if (index > boardFrame) {
+      pose(camera, journeyTrack[Math.min(index - boardFrame, journeyTrack.length - 1)]);
+    } else if (index > monitorFrame) {
+      pose(camera, storyTrack[index - monitorFrame]);
+    } else if (index > galleryFrame) {
       pose(camera, monitorTrack[index - galleryFrame]);
     } else if (frame > workbenchFrame) {
       // Project the unchanged tablet with the same camera that rendered this frame.
@@ -105,13 +124,22 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
       }
       if (frame > 264) camera.position.z -= .089878168 * smooth((frame-264)/60);
     }
-    tablet.alignDesktop(camera.position);
+    tablet.alignDesktop(camera.position, index <= monitorFrame);
     foreground?.seek(presented);
+    returnMask?.seek(homeFrame);
     // Ease once, letting the tilt lead the translation slightly through touchdown.
     const progress = T.MathUtils.clamp((frame-lift)/(settle-lift),0,1);
     const t = progress*progress*(3-2*progress);
     path.getPoint(t, body.position);
     body.quaternion.slerpQuaternions(from,to,t+.55*t*(1-t));
+    if (homeFrame) {
+      const home = homeFrame / (finaleTrack.length - 1);
+      const lift = smooth(T.MathUtils.clamp((home - .36) / .34, 0, 1));
+      const tip = smooth(T.MathUtils.clamp((home - .38) / .29, 0, 1));
+      homePath.getPoint(lift, body.position);
+      body.quaternion.slerpQuaternions(to, from, tip);
+      work.visible = false;
+    }
     view.subVectors(camera.position, body.position).normalize();
     normal.set(0,0,1).applyQuaternion(body.quaternion);
     const reflection = .042 + .48 * (1 - Math.max(0,view.dot(normal))) ** 3;
@@ -197,6 +225,14 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     draw(last,true);
   }).catch(error => {
     if (!signal.aborted) console.warn('Workspace depth mask unavailable', error);
+  });
+  void loadForeground(signal, 'return-mask.bin', finaleTrack.length).then(mask => {
+    if (signal.aborted) return;
+    returnMask = mask;
+    scene.add(mask.mesh);
+    draw(last, true);
+  }).catch(error => {
+    if (!signal.aborted) console.warn('Return depth mask unavailable', error);
   });
   // Original Night Transit artwork from the workspace's packed laptop display.
   new T.TextureLoader().load(`${import.meta.env.BASE_URL}textures/night-transit.jpg`, texture => {

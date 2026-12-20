@@ -1,0 +1,62 @@
+.demo-phone {
+  height: 92%;
+  aspect-ratio: 390 / 844;
+  container-type: inline-size;
+  background: white;
+  border-radius: 14% / 6.47%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  color: #191925;
+  box-shadow: 0 0 0 .26cqw #101012, 0 0 0 .34cqw #66666a, 0 .55cqw 1.35cqw #0004;
+}
+.demo-phone::before, .demo-phone::after {
+  content: '';
+  position: absolute;
+  background: #111;
+  width: 28%;
+  height: 3.5%;
+  top: 1.5%;
+  border-radius: 5cqw;
+}
+.demo-phone::after { width: 34%; height: .95%; top: 97.5%; background: currentColor; }
+.demo-phone[data-demo="intera"] {
+  background: radial-gradient(ellipse at 95% 108%,#efb5ff,transparent 52%),
+    radial-gradient(ellipse at 0 0,#8d91ff,transparent 50%),#5944eb;
+  color: white;
+}
+.demo-intera { font: 600 18cqw 'Space Grotesk',sans-serif; letter-spacing: -.07em; }
+.demo-phone[data-demo="vitto"] { background: #ed1e4d; color: white; }
+.demo-vitto {
+  width: 64%;
+  aspect-ratio: 3;
+  background: url('/projects/vitto-money.png') 50% 63.7% / 610% auto;
+}
+.demo-confirm { display: grid; justify-items: center; gap: 8cqw; }
+.demo-confirm svg { width: 36cqw; }
+.demo-confirm b, .demo-empty + b { font-size: 8cqw; }
+.demo-empty { width: 64%; margin-bottom: 5cqw; }
+.demo-phone i { position: absolute; width: 2.5cqw; height: 5cqw; top: 44%; }
+.demo-call { display: grid; place-items: center; padding-top: 8cqw; }
+.demo-reactions { display: flex; border-radius: 6cqw; padding: .6cqw; background: white; box-shadow: 0 1cqw 2cqw #0003; }
+.demo-reactions button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: none;
+  border: 0;
+  font-size: 3cqw;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.demo-reactions button:hover { background: #eeeef1; }
+.demo-reactions span { position: absolute; pointer-events: none; }
+@container (max-width: 620px) {
+  .demo-reactions button { width: 10cqw; height: 10cqw; font-size: 5cqw; }
+}

@@ -4,8 +4,8 @@ export const foregroundFrames = 225;
 
 // Frontmost depth spans in the 1920 x 1080 plate. One mesh masks every
 // tablet layer (including the desk repair) without sampling the video on CPU.
-export async function loadForeground(signal: AbortSignal) {
-  const response = await fetch(`${import.meta.env.BASE_URL}workspace/foreground.bin`, { signal });
+export async function loadForeground(signal: AbortSignal, file = 'foreground.bin', count = foregroundFrames) {
+  const response = await fetch(`${import.meta.env.BASE_URL}workspace/${file}`, { signal });
   if (!response.ok || !response.body) throw new Error('Missing workspace foreground track');
   const decoded = response.body.pipeThrough(new DecompressionStream('gzip'));
   const spans = new Uint16Array(await new Response(decoded).arrayBuffer());
@@ -16,7 +16,7 @@ export async function loadForeground(signal: AbortSignal) {
     offsets.push(i);
     capacity = Math.max(capacity, spans[i]);
   }
-  if (offsets.length !== foregroundFrames) throw new Error('Unexpected foreground track length');
+  if (offsets.length !== count) throw new Error('Unexpected foreground track length');
 
   const geometry = new T.BufferGeometry();
   const position = new T.BufferAttribute(new Float32Array(capacity * 4 * 3), 3);

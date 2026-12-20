@@ -221,11 +221,13 @@ export function createTablet(config = tabletConfig, content?: T.Texture) {
   }));
   wall.renderOrder = desk.renderOrder;
   stand.add(wall);
-  function alignDesktop(eye: T.Vector3) {
+  function alignDesktop(eye: T.Vector3, bakedLaptop = true) {
+    // The pegboard continuation was rendered without the original laptop.
+    back.visible = desk.visible = bakedLaptop;
     deskClip.normal.set(0, rearEdge.z - eye.z, eye.y - rearEdge.y).normalize();
     deskClip.constant = -deskClip.normal.dot(rearEdge);
     wallClip.copy(deskClip).negate();
-    wall.visible = eye.z < 1.2;
+    wall.visible = bakedLaptop && eye.z < 1.2;
   }
   const penumbra = new T.Mesh(new T.PlaneGeometry(w*1.65,h*1.8),
     new T.MeshBasicMaterial({transparent:true, depthWrite:false, map:paintedTexture(ctx => {
