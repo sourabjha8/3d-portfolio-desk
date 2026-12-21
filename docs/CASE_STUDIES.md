@@ -8,7 +8,9 @@ The Framer MCP project Portfolio IV identifies two published case study pages. V
 - [Calmify](https://sourabjha.framer.website/calmify) → `public/calmify/index.html`
 - [Portfolio IV project](https://framer.com/projects/Portfolio-IV--8IYU0reVLGWRWrBPSqJL-gMEol)
 
-Framer does not offer a standalone source-code export. The two HTML snapshots contain the published article content, breakpoint styles and initial rendering markup. The original Framer animation and interaction modules, fonts and optimized media still load from Framer's CDN. The pages retain their canonical URLs and source attribution in the markup. The shared stylesheet hides the floating badge on the standalone articles. Availability of the CDN resources is required for the full visual and interactive experience.
+Framer does not offer a standalone source-code export. The two HTML snapshots contain the published article content, breakpoint styles and initial rendering markup. The original Framer animation and interaction modules, fonts and optimized media still load from Framer's CDN. The pages use the standalone portfolio URLs as their canonical and Open Graph URLs and retain source attribution in the markup. The shared stylesheet hides the floating badge on the standalone articles. Availability of the CDN resources is required for the full visual and interactive experience.
+
+Each page has its own server-rendered social preview title, description and 1200 × 627 JPEG in `public/share/`. The case study import script preserves the respective preview metadata when refreshing the snapshots.
 
 The shared local navigation is in `public/case-studies/navigation.css` and `navigation.js`. It sits outside the Framer hydration tree and matches the 3D desktop navigation with the same icons, DM Sans typography, green resume action, active case study state and reading progress indicator. The phone layout uses a compact project switcher at the existing 810 px case-study breakpoint. Project links on the desk and temporary phone screen point to the local articles. The original analytics script is excluded from these copies.
 

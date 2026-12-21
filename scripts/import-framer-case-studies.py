@@ -1,12 +1,14 @@
 """Refresh the two published Portfolio IV article snapshots."""
 
 from pathlib import Path
+from html import escape
 import re
 from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://sourabjha.framer.website"
+PORTFOLIO = "https://sourab-jha-portfolio.vercel.app"
 PAGES = {
     "vitto": ("Vitto Money", "calmify", "Calmify"),
     "calmify": ("Calmify", "vitto", "Vitto"),
@@ -52,6 +54,44 @@ def apply_favicon(html):
     return head + "\n".join(icon.replace("%BASE_URL%", "/") for icon in icons) + "\n</head>" + body
 
 
+def apply_social_metadata(html, slug):
+    titles = {
+        "vitto": "Vitto Money — Simplifying the First Steps of the Loan Experience",
+        "calmify": "Calmify — Designing a Mental Health App",
+    }
+    descriptions = {
+        "vitto": "A product design case study on simplifying loan onboarding and early document submission.",
+        "calmify": "A UX case study on connecting mental health patients and clinics through an accessible app.",
+    }
+    cover_alts = {
+        "vitto": "Vitto Money case study cover featuring a merchant and mobile loan app",
+        "calmify": "Calmify's green cover featuring the mental health app",
+    }
+    url = f"{PORTFOLIO}/{slug}/"
+    image = f"{PORTFOLIO}/share/{slug}.jpg"
+    head, body = html.split("</head>", 1)
+    # Replace the generic Framer social tags so crawlers see only this page's metadata.
+    head = re.sub(r'<meta\b[^>]*(?:property|name)="(?:og:[^"]+|twitter:[^"]+)"[^>]*>', "", head)
+    head = re.sub(r'<link\b[^>]*rel="canonical"[^>]*>', "", head)
+    tags = [
+        f'<link rel="canonical" href="{url}">',
+        '<meta property="og:type" content="article">',
+        '<meta property="og:site_name" content="Sourab Jha — Portfolio">',
+    ]
+    for key, value in {
+        "og:url": url, "og:title": titles[slug], "og:description": descriptions[slug],
+        "og:image": image, "og:image:type": "image/jpeg", "og:image:width": "1200",
+        "og:image:height": "627", "og:image:alt": cover_alts[slug],
+    }.items():
+        tags.append(f'<meta property="{key}" content="{escape(value, quote=True)}">')
+    for key, value in {
+        "twitter:card": "summary_large_image", "twitter:title": titles[slug],
+        "twitter:description": descriptions[slug], "twitter:image": image,
+    }.items():
+        tags.append(f'<meta name="{key}" content="{escape(value, quote=True)}">')
+    return head + "\n    ".join(tags) + "\n</head>" + body
+
+
 def import_page(slug, title, other, other_name):
     request = Request(f"{SOURCE}/{slug}", headers={"User-Agent": "Mozilla/5.0"})
     with urlopen(request, timeout=60) as response:
@@ -78,6 +118,7 @@ def import_page(slug, title, other, other_name):
         1,
     )
     html = apply_favicon(html)
+    html = apply_social_metadata(html, slug)
     html = html.replace(
         "</head>", '<link rel="stylesheet" href="/case-studies/navigation.css">\n</head>', 1
     )
