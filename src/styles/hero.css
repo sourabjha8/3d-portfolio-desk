@@ -128,7 +128,7 @@ body:not(.scene-only) .portfolio-hero {
   color: #f6f5f2;
 }
 .hero-nav .ui-link svg { width: 17px; height: 17px; }
-.hero-nav .ui-link:hover { background: #ffffff17; }
+.hero-nav .ui-link:hover { background: #ffffff17; text-decoration: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-wordmark img { transition: transform .24s var(--ui-ease); }
   .hero-wordmark:is(:hover, :focus-visible) img { transform: translateY(-2px) rotate(12deg) scale(1.08); }
