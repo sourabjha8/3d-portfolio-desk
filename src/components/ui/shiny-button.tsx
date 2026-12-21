@@ -1,5 +1,7 @@
+"use client";
+
 import {
-  useEffect, useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes,
+  useEffect, useId, useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes,
   type CSSProperties, type ReactNode,
 } from 'react';
 import './shiny-button.css';
@@ -32,28 +34,46 @@ export function ShinyButton({
   label = 'Get in touch', icon, size = 'standard', disabled = false, loading = false,
   loadingLabel = 'Loading…', className = '', style, fillColor, labelColor, accentColor,
   accentSoftColor, sweepDuration, easeDuration, arcWidth = 5, cornerRadius,
-  showSpeckle = true, showSheen = true, speckleOpacity = .15, ...props
+  showSpeckle = true, showSheen = true, speckleOpacity = .36, ...props
 }: ShinyButtonProps) {
+  const instanceId = useId();
   const text = useRef<HTMLSpanElement>(null);
   const blocked = disabled || loading;
   useEffect(() => {
     const node = text.current?.parentElement;
-    if (!node || blocked || !window.CSS?.registerProperty || !window.IntersectionObserver) return;
-    let visible = false;
-    const update = () => node.toggleAttribute('data-gleam', visible && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
-    observer.observe(node);
-    document.addEventListener('visibilitychange', update);
+    if (!node || blocked) return;
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function track(event: PointerEvent) {
+      if (event.pointerType === 'touch') return;
+      const button = event.currentTarget as HTMLElement;
+      const bounds = button.getBoundingClientRect();
+      button.style.setProperty('--shine-x', (event.clientX - bounds.left) + 'px');
+      button.style.setProperty('--shine-y', (event.clientY - bounds.top) + 'px');
+      button.toggleAttribute('data-gleam', true);
+    }
+    const clear = () => node.removeAttribute('data-gleam');
+    const sync = () => {
+      node.removeEventListener('pointermove', track);
+      if (!reduced.matches) node.addEventListener('pointermove', track, options);
+    };
+    sync();
+    reduced.addEventListener('change', sync, options);
+    node.addEventListener('pointerenter', track, options);
+    node.addEventListener('pointerleave', clear, options);
+    node.addEventListener('pointercancel', clear, options);
+    window.addEventListener('blur', clear, options);
     return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', update);
-      node.removeAttribute('data-gleam');
+      events.abort();
+      clear();
     };
   }, [blocked, props.href]);
 
   const shared = {
     className: `ui-action shiny-button ${className}`.trim(),
     'data-size': size,
+    'data-gleam-id': instanceId,
     'aria-disabled': blocked || undefined,
     'aria-busy': loading || undefined,
     style: {
@@ -61,11 +81,10 @@ export function ShinyButton({
       '--shine-text': labelColor,
       '--shine-accent': accentColor,
       '--shine-soft': accentSoftColor,
-      '--shine-duration': sweepDuration === undefined ? undefined : `${sweepDuration}s`,
-      '--shine-ease': easeDuration === undefined ? undefined : `${easeDuration}s`,
+      '--shine-ease': (easeDuration ?? sweepDuration ?? .18) + 's',
       '--shine-arc': `${arcWidth}%`,
       '--shine-dots': showSpeckle ? speckleOpacity : 0,
-      '--shine-sheen': showSheen ? .16 : 0,
+      '--shine-sheen': showSheen ? .44 : 0,
       borderRadius: cornerRadius, ...style,
     } as CSSProperties,
   };

@@ -13,8 +13,12 @@ export function primaryLink(label: string, href: string, project?: string, signa
     link.setAttribute('aria-label', label + ' for ' + project + ' (opens in a new tab)');
   }
   slot.append(link);
+  enhancePrimary(slot, link, signal);
+  return slot;
+}
+
+export function enhancePrimary(slot: HTMLElement, link: HTMLAnchorElement, signal?: AbortSignal) {
   void import('./render-primary').then(({ renderPrimary }) => {
     if (!signal?.aborted) renderPrimary(slot, link, signal);
   }).catch(error => console.warn('Using standard action link', error));
-  return slot;
 }
