@@ -6,10 +6,17 @@
   color: var(--hero-ink, #161e15);
 }
 
-.motion-studio-layer [hidden] {
+.motion-studio-layer [hidden], .monitor-surface [hidden] {
   display: none;
 }
 
+.monitor-surface {
+  position: absolute;
+  pointer-events: none;
+}
+.tablet-layer {
+  pointer-events: none;
+}
 .motion-studio-intro {
   position: absolute;
   display: grid;

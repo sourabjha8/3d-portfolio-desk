@@ -2,6 +2,7 @@ import { mountPhotoBoard } from './photoBoard';
 import { genie } from './genie';
 import type { PerspectiveCamera } from 'three';
 import { monitorProjection } from './monitorProjection';
+import { mountMonitorOcclusion } from './monitorOcclusion';
 import { mountDesktop } from './monitorDesktop';
 import { mountPersonalStory, appendStaticStory } from './personalStory';
 import { mountExperience } from './experience';
@@ -304,13 +305,20 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
   const screen = document.createElement('div');
   screen.className = 'motion-studio-screen';
   screen.hidden = true;
+  const monitorSurface = document.createElement('div');
+  monitorSurface.className = 'monitor-surface';
+  monitorSurface.append(screen);
+  const occlusion = mountMonitorOcclusion(monitorSurface, signal,
+    monitorFrame + storyFrames + journeyFrames + finaleFrames + 1);
   const studio = createStudio(signal);
   screen.append(studio.panel);
-  layer.append(intro, screen, studio.companion);
+  layer.append(intro, studio.companion);
   const personal = mountPersonalStory(screen, layer);
   const desktop = mountDesktop(screen, signal);
   const animateStudio = genie(studio.panel, .47);
-  visual.append(layer);
+  // This physical display is below the transparent WebGL tablet canvas.
+  // The editorial overlays stay in their independent upper layer.
+  visual.append(monitorSurface, layer);
   const experience = mountExperience(visual, signal);
   const contact = mountContact(visual, signal);
 
@@ -347,8 +355,12 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
     });
 
     const bottomWidth = width * .811982;
-    Object.assign(screen.style, {
+    Object.assign(monitorSurface.style, {
       left: left + 'px', top: top + 'px',
+      width: width + 'px', height: height + 'px',
+    });
+    Object.assign(screen.style, {
+      left: '0', top: '0',
       width: bottomWidth + 'px', height: height * .601973 + 'px',
       borderRadius: width * .0032 + 'px',
     });
@@ -394,7 +406,7 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
     experience(wall, story.reveal, story.departure, home);
     contact(home, story.contact);
     const pan = Number(visual.style.getPropertyValue('--return-pan'));
-    prints.plane.style.translate = screen.style.translate = pan ? '0 ' + returnOffset * pan + 'px' : '';
+    prints.plane.style.translate = monitorSurface.style.translate = pan ? '0 ' + returnOffset * pan + 'px' : '';
   }
 
   mobileWindows(studio.panel, signal, () => {
@@ -404,13 +416,15 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
   const observer = new ResizeObserver(layout);
   observer.observe(visual);
   observer.observe(video);
-  signal.addEventListener('abort', () => { observer.disconnect(); layer.remove(); }, { once: true });
+  signal.addEventListener('abort', () => { observer.disconnect(); monitorSurface.remove(); layer.remove(); }, { once: true });
   layout();
   return {
+    ready: occlusion.ready,
     update(value: number, amount: number, master: number) { studio.setMaster(master); approach = value; reveal = amount; refresh(); },
     present(frame: number, camera: PerspectiveCamera) {
       presented = frame;
       currentCamera = camera;
+      occlusion.seek(frame);
       projection.present(camera);
       prints.present(camera);
       refresh();

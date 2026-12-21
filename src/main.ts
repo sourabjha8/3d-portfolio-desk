@@ -123,7 +123,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: Wo
         currentStudio.update(monitor.progress, monitor.reveal, monitor.master);
         tablet?.seek(position);
         signal.addEventListener('abort', () => { tablet = undefined; studio = undefined; }, {once: true});
-        await tablet?.ready;
+        await Promise.all([tablet?.ready, currentStudio.ready]);
       },
     },
   }], preloader);

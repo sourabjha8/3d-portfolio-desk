@@ -76,6 +76,33 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
   const nextPosition = new T.Vector3();
   const nextRotation = new T.Quaternion();
   const orientation = new T.Euler(0,0,0,'ZXY');
+  const presentedCamera = camera.clone();
+  const monitorFrame = galleryFrame + monitorTrack.length - 1;
+  const boardFrame = monitorFrame + storyTrack.length - 1;
+  const wallFrame = boardFrame + journeyTrack.length - 1;
+  function setCameraPose(target: T.PerspectiveCamera, frame: number) {
+    const index = Math.floor(frame);
+    const fraction = frame - index;
+    if (index > wallFrame) {
+      pose(target, finaleTrack[Math.min(index - wallFrame, finaleTrack.length - 1)]);
+    } else if (index > boardFrame) {
+      pose(target, journeyTrack[Math.min(index - boardFrame, journeyTrack.length - 1)]);
+    } else if (index > monitorFrame) {
+      pose(target, storyTrack[index - monitorFrame]);
+    } else if (index > galleryFrame) {
+      pose(target, monitorTrack[index - galleryFrame]);
+    } else if (frame > workbenchFrame) {
+      pose(target, beyondTrack[index - workbenchFrame]);
+    } else {
+      pose(target, track.camera[Math.min(index,264)]);
+      if (fraction && index < 264) {
+        const next = track.camera[index+1];
+        target.position.lerp(nextPosition.fromArray(next),fraction);
+        target.quaternion.slerp(nextRotation.fromArray(next,3).normalize(),fraction);
+      }
+      if (frame > 264) target.position.z -= .089878168 * smooth((frame-264)/60);
+    }
+  }
   function draw(frame: number, force = false) {
     if (livingCards?.locked) {
       if (force) {
@@ -98,33 +125,10 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
       });
     }
 
-    const fraction = frame-index;
-    const monitorFrame = galleryFrame + monitorTrack.length - 1;
-    const boardFrame = monitorFrame + storyTrack.length - 1;
-    const wallFrame = boardFrame + journeyTrack.length - 1;
     const homeFrame = Math.max(0, index - wallFrame);
     // Clear the print study while the desk is still entirely outside the shot.
     if (prints) prints.group.visible = index > workbenchFrame && !homeFrame;
-    if (homeFrame) {
-      pose(camera, finaleTrack[Math.min(homeFrame, finaleTrack.length - 1)]);
-    } else if (index > boardFrame) {
-      pose(camera, journeyTrack[Math.min(index - boardFrame, journeyTrack.length - 1)]);
-    } else if (index > monitorFrame) {
-      pose(camera, storyTrack[index - monitorFrame]);
-    } else if (index > galleryFrame) {
-      pose(camera, monitorTrack[index - galleryFrame]);
-    } else if (frame > workbenchFrame) {
-      // Project the unchanged tablet with the same camera that rendered this frame.
-      pose(camera, beyondTrack[index - workbenchFrame]);
-    } else {
-      pose(camera, track.camera[Math.min(index,264)]);
-      if (fraction && index < 264) {
-        const next = track.camera[index+1];
-        camera.position.lerp(nextPosition.fromArray(next),fraction);
-        camera.quaternion.slerp(nextRotation.fromArray(next,3).normalize(),fraction);
-      }
-      if (frame > 264) camera.position.z -= .089878168 * smooth((frame-264)/60);
-    }
+    setCameraPose(camera, frame);
     tablet.alignDesktop(camera.position, index <= monitorFrame);
     foreground?.seek(presented);
     returnMask?.seek(homeFrame);
@@ -179,7 +183,11 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     const departing = Math.max(requested, presented) > workbenchFrame;
     const poseFrame = requested < lift || aligned || departing ? presented : requested;
     draw(poseFrame, previous !== presented && Math.min(previous,presented) < foregroundFrames);
-    if (previous !== presented) onPresented?.(presented, camera);
+    if (previous !== presented && onPresented) {
+      setCameraPose(presentedCamera, presented);
+      presentedCamera.updateMatrixWorld();
+      onPresented(presented, presentedCamera);
+    }
   }
   function seek(frame: number) {
     if (livingCards?.locked) return;

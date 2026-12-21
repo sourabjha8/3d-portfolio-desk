@@ -85,3 +85,13 @@ python blender/pack_beyond_screen.py finale
 ```
 
 The runtime uses `full-circle.mp4`, `return-mask.bin` and `finaleTrack.json`. The [contact component](../src/workspace/contact.ts) provides the links in both the scroll and reduced-motion layouts. Update the local product-design PDF and its contact links together when changing the résumé.
+
+### Monitor foreground compositing
+
+The interactive monitor surface sits below the live tablet canvas. A 1,037-frame compressed foreground track clips the monitor around the nine moving prop groups. The browser uses the decoded video frame for both the monitor projection and its clip, preserving occlusion during forward and reverse scrolling. The preloader also waits for this track.
+
+Regenerate the track alongside any camera or prop animation revisions. The following command reads the approved master and the existing descent and workbench checkpoints without saving changes to them.
+
+```powershell
+blender -b blender/MASTER_Workspace.blend --python-exit-code 1 -P blender/monitor_foreground.py
+```
