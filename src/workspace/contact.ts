@@ -35,7 +35,7 @@ export function contactSection(signal: AbortSignal) {
             rel="noopener" aria-label="${name}" title="${name}">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></a>`).join('')}
         </div>
-        <small>© 2026 Designed by Sourab Jha and my coffee ☕ <span>(Portfolio ver. V)</span></small>
+        <small>© 2026 Designed by Sourab Jha and my coffee ☕ <span>(Portfolio ver. VI)</span></small>
       </div>
     </div>`;
   const resumeSlot = section.querySelector<HTMLElement>('.primary-slot')!;

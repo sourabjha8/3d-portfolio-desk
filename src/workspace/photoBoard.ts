@@ -4,7 +4,7 @@ import storyTrack from './storyTrack.json';
 import { planeProjection } from './monitorProjection';
 import './photoBoard.css';
 
-export const boardDescription = 'Five pinned photos of a café, my coding setup, the gym, anime art and coffee sachets. A note reads “Powered by Coffee” and “Kush Never Sleep”.';
+export const boardDescription = 'Five pinned photos of a café, my coding setup, the gym, anime art and coffee sachets. A note reads “powered by coffee and questionable sleep”.';
 
 // Millimetres in the upper part of the birch board, measured from its top left.
 const prints = [
@@ -38,7 +38,7 @@ export function mountPhotoBoard(host: HTMLElement) {
   }
   const note = pin(166, 140, 93, 83, -4);
   note.className = 'coffee-note';
-  note.innerHTML = '<span>Powered by<br>Coffee</span><span>Kush Never<br>Sleep</span>';
+  note.innerHTML = '<span>powered by<br>coffee and<br>questionable<br>sleep</span>';
   host.prepend(plane);
 
   const projection = planeProjection(plane, new Vector3(-.86, .2176, 1.53),
