@@ -5,6 +5,11 @@
   display: none !important;
 }
 
+/* Suppress the hosted-site badge in the standalone portfolio articles. */
+#__framer-badge-container {
+  display: none !important;
+}
+
 @font-face {
   font-family: "Desk DM Sans";
   src: url("./dm-sans-latin.woff2") format("woff2");
