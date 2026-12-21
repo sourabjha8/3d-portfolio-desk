@@ -26,6 +26,20 @@
 .phone-notice header p { margin-bottom: 0; }
 .phone-notice > div > p { margin-top: 0; }
 .phone-notice .ui-action { font-size: 16px; }
+.phone-case-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.phone-case-links a {
+  padding: 10px 12px;
+  color: var(--ui-brand);
+  font: 500 14px/1.5 var(--type-copy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .phone-art {
   display: grid;
   width: min(98vw, 440px);

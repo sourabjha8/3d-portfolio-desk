@@ -9,6 +9,7 @@
 /.vite/
 /coverage/
 *.tsbuildinfo
+__pycache__/
 
 # Local environment overrides
 .env*

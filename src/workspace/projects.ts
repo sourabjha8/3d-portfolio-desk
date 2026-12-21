@@ -21,7 +21,7 @@ export const projects: Project[] = [
   {
     id: 'vitto-money',
     name: 'Vitto Money',
-    caseStudyUrl: 'https://sourabjha.framer.website/vitto',
+    caseStudyUrl: `${import.meta.env.BASE_URL}vitto/`,
     category: 'Fintech',
     kind: 'Company project',
     headline: 'Simplifying the First Step of Loan Application',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
   {
     id: 'calmify',
     name: 'Calmify',
-    caseStudyUrl: 'https://sourabjha.framer.website/calmify',
+    caseStudyUrl: `${import.meta.env.BASE_URL}calmify/`,
     category: 'Mental Health',
     headline: 'Designing a Mental Health App That Connects Clinics and Patients',
     kind: 'Personal project',

@@ -260,6 +260,12 @@ The Motion Studio preview allocates additional scroll travel to each of its six 
 
 While mobile work is paused, phones skip the cinematic workspace, including the layouts in §5.7. The notice recommends opening the site on a computer and links to [Sourab’s portfolio](https://sourabjha.framer.website/). The illustrated tile grid and phone detection thresholds remain proposals. The preview uses a coarse primary pointer and a viewport up to 600 px wide or up to 959 × 500 px in landscape.
 
+### 5.9 Imported case studies — PROPOSED
+
+The Vitto Money and Calmify articles retain the published Portfolio IV Framer layouts, responsive breakpoints, colours, typefaces, media and motion. The local routes are `/vitto/` and `/calmify/`. Their persistent navigation matches the cinematic portfolio's rounded dark controls, DM Sans, coloured icons, active case study state, green resume action and progress indicator. A compact project switcher appears at phone widths. The phone notice includes direct links to both readable case studies. The cinematic homepage and the articles retain their distinct visual systems.
+
+The imported HTML uses Framer's published client runtime and CDN assets. This preserves the authored experience while keeping the article markup in this repository. It depends on the published Framer resources remaining available. The [case study integration notes](docs/CASE_STUDIES.md) record the source and verification.
+
 ## 6. Rendering and asset context
 
 **Delivery proposal, 2026-12-21.** The browser uses a 1920 × 1080 WebP opening image with the lossless PNG as fallback. The scroll film uses a separate 1280 × 720 H.264 encode at 48 fps with eight-frame keyframe intervals. Both delivery files use lossy compression. Compare fine details against the retained masters before approving the encode.
