@@ -21,3 +21,4 @@
 | 2026-12-21 | 1.1 | Correct monitor foreground occlusion for the moving props and tablet during forward and reverse scrolling. | Implementation correction. | [Monitor compositing](../docs/BEYOND_WORKBENCH.md#monitor-foreground-compositing) |
 | 2026-12-21 | 1.1 | Replace the ShinyButton-style loading meter with large, plain dot-matrix percentage digits. | Requested visual refinement. | [Rendering context](../design.md#6-rendering-and-asset-context) |
 | 2026-12-21 | 1.1 | Remove the preloader's continue link, increase scroll travel through the Motion Studio experiments, and shorten application opening and closing transitions. | Requested interaction refinement. | [Motion timeline](../src/animations/monitorShowcase.ts) |
+| 2026-12-21 | 1.1 | Replace the Motion Studio gesture limit with continuous weighted scrolling and smooth entry and exit. | Requested interaction refinement. | [Scroll implementation](../src/animations/smoothScroll.ts) |

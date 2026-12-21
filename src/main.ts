@@ -2,7 +2,6 @@ import { enhancePrimary } from '@/components/ui/primary-link';
 import { mountFilmEdges } from './workspace/filmEdges';
 import { mountPaper } from './workspace/paper';
 import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames, applicationTiming } from './animations/beyondScreen';
-import { experiments } from './workspace/studioExperiments';
 import { frameMobileCamera } from './animations/mobileCamera';
 import { enableMobileMenu } from './ui/mobileMenu';
 import 'lenis/dist/lenis.css';
@@ -85,7 +84,6 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: Wo
     return {
       start: journey.scrollTrigger.labelToScroll('motion-studio'),
       end: journey.scrollTrigger.labelToScroll('motion-studio-end'),
-      steps: experiments.length,
     };
   });
   if (preloader) {
