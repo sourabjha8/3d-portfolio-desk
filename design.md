@@ -252,6 +252,8 @@ The designer approved the six-print gallery on the wooden desktop, including its
 
 Portrait phones use a taller projected pegboard with five personal photographs arranged across three rows and the existing handwritten note. Landscape phones fit the board below the navigation. The existing desktop camera and print arrangement remain the reference. Experience uses a centered paper sheet, with roles and dates at 14 px or larger in portrait and compact rows in landscape. Both compositions receive longer reading holds within the existing reversible scroll timeline on compact screens.
 
+The Motion Studio preview allocates additional scroll travel to each of its six experiments. A wheel or trackpad gesture and its momentum can advance one experiment before a new gesture is needed. The monitor application opening, window switch and editor closing use shorter scroll intervals. Direct navigation and manual experiment selection remain available.
+
 ### 5.8 Temporary phone screen — PROPOSED
 
 While mobile work is paused, phones skip the cinematic workspace, including the layouts in §5.7. The notice recommends opening the site on a computer and links to [Sourab’s portfolio](https://sourabjha.framer.website/). The illustrated tile grid and phone detection thresholds remain proposals. The preview uses a coarse primary pointer and a viewport up to 600 px wide or up to 959 × 500 px in landscape.
@@ -260,7 +262,7 @@ While mobile work is paused, phones skip the cinematic workspace, including the 
 
 **Delivery proposal, 2026-12-21.** The browser uses a 1920 × 1080 WebP opening image with the lossless PNG as fallback. The scroll film uses a separate 1280 × 720 H.264 encode at 48 fps with eight-frame keyframe intervals. Both delivery files use lossy compression. Compare fine details against the retained masters before approving the encode.
 
-**Loading screen — PROPOSED.** The desktop experience opens on the warm canvas with a large, plain dot-matrix download percentage in the primary ink colour. The screen holds scrolling until the full compressed film, its first decoded frame and initial tablet overlays are ready. The film is then read from a browser-local Blob. Visitors can continue while loading, and the screen releases after 45 seconds or a failed download. The phone fallback, reduced-motion preference and data-saving preference bypass it. The visual treatment and timing remain subject to review.
+**Loading screen — PROPOSED.** The desktop experience opens on the warm canvas with a large, plain dot-matrix download percentage in the primary ink colour. The screen holds scrolling until the full compressed film, its first decoded frame and initial tablet overlays are ready. The film is then read from a browser-local Blob. The screen releases automatically after 45 seconds or a failed download if preparation cannot finish. The phone fallback, reduced-motion preference and data-saving preference bypass it. The visual treatment and timing remain subject to review.
 
 - The full-quality Blender/Cycles master workspace is the visual source. Preserve it and the existing object controllers.
 - The primary cinematic workspace uses offline-authored Blender/Cycles media. The web preview presents the approved full-quality opening still and begins the MOTION02B review clip at the first scroll. Video is the lead motion delivery candidate, with WebP/Canvas 2D available for comparison. Final motion, delivery format, responsive framing and production benchmarks remain open. Three.js is available as an optional experiment.

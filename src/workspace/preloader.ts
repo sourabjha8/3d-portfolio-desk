@@ -53,7 +53,6 @@ export function startWorkspacePreloader(url: string): WorkspacePreloader {
         <span class="preloader-percentage" aria-hidden="true"></span>
       </div>
       <p class="preloader-status" role="status">Loading the workspace…</p>
-      <button type="button" class="preloader-skip">Continue while loading</button>
     </div>`;
   const meter = dialog.querySelector<HTMLElement>('.preloader-meter')!;
   const percentage = dialog.querySelector<HTMLElement>('.preloader-percentage')!;
@@ -80,21 +79,15 @@ export function startWorkspacePreloader(url: string): WorkspacePreloader {
     release();
   }
 
-  function skip() {
-    finish();
-  }
-
   function onMotionChange() {
-    if (reduced.matches) skip();
+    if (reduced.matches) finish();
   }
 
-  dialog.querySelector('button')!.addEventListener('click', skip);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    skip();
   });
   reduced.addEventListener('change', onMotionChange);
-  timer = window.setTimeout(skip, 45000);
+  timer = window.setTimeout(finish, 45000);
 
   function report(value?: number) {
     if (value === undefined) {

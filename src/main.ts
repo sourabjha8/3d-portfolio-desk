@@ -1,7 +1,8 @@
 import { enhancePrimary } from '@/components/ui/primary-link';
 import { mountFilmEdges } from './workspace/filmEdges';
 import { mountPaper } from './workspace/paper';
-import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames } from './animations/beyondScreen';
+import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames, applicationTiming } from './animations/beyondScreen';
+import { experiments } from './workspace/studioExperiments';
 import { frameMobileCamera } from './animations/mobileCamera';
 import { enableMobileMenu } from './ui/mobileMenu';
 import 'lenis/dist/lenis.css';
@@ -77,15 +78,22 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: Wo
   const monitorFrame = galleryFrame + monitorFrames;
   const story = { minimize: 0, typing: 0, close: 0, travel: 0, wall: 0, reveal: 0, departure: 0, home: 0, contact: 0 };
   const lastFrame = monitorFrame + storyFrames + journeyFrames + finaleFrames;
-  const getScroll = enableSmoothScroll();
+  let compact = false;
+  let journey: GSAPTimeline | undefined;
+  const getScroll = enableSmoothScroll(() => {
+    if (compact || !journey?.scrollTrigger) return;
+    return {
+      start: journey.scrollTrigger.labelToScroll('motion-studio'),
+      end: journey.scrollTrigger.labelToScroll('motion-studio-end'),
+      steps: experiments.length,
+    };
+  });
   if (preloader) {
     getScroll()?.stop();
     void preloader.released.then(() => getScroll()?.start());
   }
   let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
   let studio: ReturnType<typeof import('./workspace/motionStudio').mountMotionStudio> | undefined;
-  let compact = false;
-  let journey: GSAPTimeline | undefined;
   const studies = mountDesignerCanvas(visual, () => tablet?.updateDisplay());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let staticGallery: AbortController | undefined;
@@ -154,7 +162,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: Wo
     journey = timeline;
     appendMonitorShowcase(timeline, monitor);
     appendBeyondScreen(timeline, story, compact);
-    if (compact) timeline.addLabel('letter-dock', 'beyond-the-screen+=0.5');
+    if (compact) timeline.addLabel('letter-dock', 'beyond-the-screen+=' + applicationTiming.switchWindows / 2);
     timeline.addLabel('contact-readable', timeline.duration() - .1);
   });
   enableSmoothNavigation(getScroll, id => {

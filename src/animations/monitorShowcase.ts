@@ -1,7 +1,7 @@
 import poses from '../workspace/monitorTrack.json';
 
 export const monitorFrames = poses.length - 1;
-export const monitorTiming = { camera: 1.60, studioReveal: 1.02, master: 1.72, arrivalHold: .12 };
+export const monitorTiming = { camera: 1.60, studioReveal: .68, master: 3.6, arrivalHold: .12 };
 
 export type MonitorShowcaseState = { progress: number; reveal: number; master: number };
 
@@ -16,5 +16,6 @@ export function appendMonitorShowcase(timeline: GSAPTimeline, approach: MonitorS
     .addLabel('monitor-home', 'monitor-arrival+=' + monitorTiming.studioReveal * .22)
     .addLabel('motion-studio')
     .to(approach, { master: 1, duration: monitorTiming.master, ease: 'none' })
+    .addLabel('motion-studio-end')
     .to({}, { duration: monitorTiming.arrivalHold });
 }
