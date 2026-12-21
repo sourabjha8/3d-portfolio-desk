@@ -12,15 +12,15 @@ The camera plate is authored from the same frozen checkpoint using [living_cards
 
 ## Playback
 
-The case studies hold frame 324. The departure starts at the end of their GSAP timeline and fades the HTML while keeping the tablet texture intact. The 168 subsequent camera samples use the same 48 fps media clock as the rest of the workspace. The tablet follows the decoded sample during the glide. The last pose holds for the next section.
+The case studies hold frame 324. The departure starts at the end of their GSAP timeline and fades the HTML while keeping the tablet texture intact. The 168 subsequent camera samples use the same 48 fps media clock as the rest of the workspace. The tablet follows the decoded sample during the glide. The final gallery sample leads directly into the monitor approach. The camera slows naturally near the shared pose.
 
-Edit the scroll span, copy fade and arrival hold in [beyondWorkbench.ts](../src/animations/beyondWorkbench.ts). These timings are exploratory. They do not require a render.
+Edit the scroll span and copy fade in [beyondWorkbench.ts](../src/animations/beyondWorkbench.ts). These timings are exploratory. They do not require a render.
 
 ## Monitor showcase · proposed camera sequence
 
-After the gallery holds at frame 492, the camera sweeps left around the floating display case, rises to the monitor's centre height and dollies forward to a level, centred view. The final screen projection covers approximately 81% of the rendered width. The original bezels, light bar and surrounding room stay visible. The screen retains its existing artwork during this motion review.
+From the shared gallery pose at frame 492, the camera sweeps left around the floating display case, rises to the monitor's centre height and dollies forward to a level, centred view. The final screen projection covers approximately 81% of the rendered width. The original bezels, light bar and surrounding room stay visible. The screen retains its existing artwork during this motion review.
 
-[Monitor camera authoring](../blender/monitor_showcase.py) defines the curved path in Blender world coordinates and samples the existing Workbench Focus checkpoint. Its clearance check uses conservative object bounds at four substeps per frame. [The encoder](../blender/pack_monitor_showcase.py) verifies the first 493 decoded frames against the existing gallery film and appends 120 new samples at 48 fps. [Scroll timing](../src/animations/monitorShowcase.ts) includes a gallery hold and a stable monitor endpoint. Card 01 remains selectable during the gallery hold, including when returning by scrolling backwards.
+[Monitor camera authoring](../blender/monitor_showcase.py) defines the curved path in Blender world coordinates and samples the existing Workbench Focus checkpoint. Its clearance check uses conservative object bounds at four substeps per frame. [The encoder](../blender/pack_monitor_showcase.py) verifies the first 493 decoded frames against the existing gallery film and appends 120 new samples at 48 fps. [Scroll timing](../src/animations/monitorShowcase.ts) joins the two camera spans at the shared frame with a stable monitor endpoint. Card 01 remains selectable within four decoded frames of the gallery pose, including when returning by scrolling backwards.
 
 ## Motion Studio · proposed
 

@@ -159,7 +159,9 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     penumbra.scale.y = Math.max(.25,normal.z);
     penumbra.material.opacity = .17 * smooth(T.MathUtils.clamp((t-.08)/.38,0,1));
     penumbra.visible = penumbra.material.opacity > 0;
-    livingCards?.setAvailable(index === galleryFrame);
+    // The adjacent samples are nearly identical to the authored focus plate.
+    // Allow selection near the gallery pose without a fixed scroll plateau.
+    livingCards?.setAvailable(Math.abs(index - galleryFrame) <= 4);
     renderer.render(scene,camera);
     livingCards?.refresh();
   }

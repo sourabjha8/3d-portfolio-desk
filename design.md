@@ -246,7 +246,7 @@ The project title and link sit beside the physical tablet. The screen carries th
 
 ### 5.6 Beyond the Workbench · Motion Playground
 
-The designer approved the six-print gallery on the wooden desktop, including its three-column, two-row composition, camera perspective, artwork, colours, spacing and physical materials. Use this resting composition as the reference for future gallery interactions. The Living Cards prototype adds a tactile hover and cinematic focus interaction to Card 01, with a reversible return and a reduced-motion static view. The interaction timing and focused framing remain proposals for review. [Implementation](docs/BEYOND_WORKBENCH.md#the-living-cards)
+The designer approved the six-print gallery on the wooden desktop, including its three-column, two-row composition, camera perspective, artwork, colours, spacing and physical materials. Use this resting composition as the reference for future gallery interactions. The Living Cards prototype adds a tactile hover and cinematic focus interaction to Card 01, with a reversible return and a reduced-motion static view. The interaction timing and focused framing remain proposals for review. The gallery flows directly into the monitor approach, with selection available near the shared gallery pose. [Implementation](docs/BEYOND_WORKBENCH.md#the-living-cards)
 
 ### 5.7 Off the Canvas and Experience on mobile — PROPOSED
 
