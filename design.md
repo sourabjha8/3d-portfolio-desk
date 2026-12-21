@@ -2,7 +2,7 @@
 
 **Project:** Sourab Jha — Product Design Portfolio\
 **Status:** Foundation approved; layout and motion design in exploration\
-**Last updated:** 2026-12-20\
+**Last updated:** 2026-12-21\
 **Owner:** Sourab Jha
 **Purpose:** Living source of truth for designers, developers and AI agents working on the portfolio.
 
@@ -251,6 +251,10 @@ The designer approved the six-print gallery on the wooden desktop, including its
 ### 5.7 Off the Canvas and Experience on mobile — PROPOSED
 
 Portrait phones use a taller projected pegboard with five personal photographs arranged across three rows and the existing handwritten note. Landscape phones fit the board below the navigation. The existing desktop camera and print arrangement remain the reference. Experience uses a centered paper sheet, with roles and dates at 14 px or larger in portrait and compact rows in landscape. Both compositions receive longer reading holds within the existing reversible scroll timeline on compact screens.
+
+### 5.8 Temporary phone screen — PROPOSED
+
+While mobile work is paused, phones skip the cinematic workspace, including the layouts in §5.7. The notice recommends opening the site on a computer and links to [Sourab’s portfolio](https://sourabjha.framer.website/). The illustrated tile grid and phone detection thresholds remain proposals. The preview uses a coarse primary pointer and a viewport up to 600 px wide or up to 959 × 500 px in landscape.
 
 ## 6. Rendering and asset context
 

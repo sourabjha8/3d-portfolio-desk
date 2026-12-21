@@ -1,9 +1,7 @@
 import { enhancePrimary } from '@/components/ui/primary-link';
 import { mountFilmEdges } from './workspace/filmEdges';
 import { mountPaper } from './workspace/paper';
-import './styles/main.css';
 import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames } from './animations/beyondScreen';
-import './styles/hero.css';
 import { frameMobileCamera } from './animations/mobileCamera';
 import { enableMobileMenu } from './ui/mobileMenu';
 import 'lenis/dist/lenis.css';

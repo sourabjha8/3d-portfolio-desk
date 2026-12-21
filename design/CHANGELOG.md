@@ -15,3 +15,4 @@
 | 2026-12-20 | 1.1 | Adopt ShinyButton, local fonts and a quieter hierarchy for the cinematic portfolio. | Signature selected. Web styling proposed. Figma sync pending. | [Web UI](UI.md) · [Components](tokens/components.json) · [Colours](tokens/colors.json) |
 | 2026-12-21 | 1.1 | Phase 5 mobile photo-board framing, experience typography and scroll holds. | Responsive proposal. | [Design source](../design.md#57-off-the-canvas-and-experience-on-mobile--proposed) |
 | 2026-12-21 | 1.1 | Join the gallery and monitor camera spans without a stationary scroll hold. | Requested motion refinement. | [Implementation](../docs/BEYOND_WORKBENCH.md#playback) |
+| 2026-12-21 | 1.1 | Temporarily replace the phone experience with a desktop recommendation and Framer portfolio link. | Layout and detection thresholds proposed. | [Design source](../design.md#58-temporary-phone-screen--proposed) |

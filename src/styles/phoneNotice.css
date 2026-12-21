@@ -1,0 +1,69 @@
+.phone-notice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 5svh, 48px);
+  min-height: 100svh;
+  padding: clamp(14px, 3.4svh, 32px) 0;
+  color: var(--ui-ink);
+  font: 400 16px/1.5 var(--type-copy);
+  text-align: center;
+}
+.phone-notice h1 {
+  max-width: min(90vw, 390px);
+  margin: 0 auto;
+  font: 500 clamp(28px, 8.2vw, 36px)/1.12 var(--type-title);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.phone-notice p {
+  max-width: min(85vw, 320px);
+  margin: 14px auto;
+  color: var(--ui-brand);
+  text-wrap: balance;
+}
+.phone-notice header p { margin-bottom: 0; }
+.phone-notice > div > p { margin-top: 0; }
+.phone-notice .ui-action { font-size: 16px; }
+.phone-art {
+  display: grid;
+  width: min(98vw, 440px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  background: radial-gradient(ellipse, var(--ui-surface), transparent 68%);
+}
+.phone-art span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--ui-surface);
+  box-shadow: inset 0 1px 1px white, 0 2px 5px #5943350a;
+}
+.phone-art span:empty { opacity: .65; }
+.phone-art span:nth-child(7n+1):empty,
+.phone-art span:nth-child(7n):empty { opacity: .22; }
+.phone-art img { width: 78%; height: 78%; object-fit: contain; transform: rotate(-9deg); }
+.phone-art span:nth-child(even) img { transform: rotate(9deg); }
+.phone-art span:nth-child(18) {
+  z-index: 1;
+  transform: scale(1.58);
+  background: var(--color-thumb-100);
+  box-shadow: 0 0 0 5px var(--ui-paper), 0 6px 12px #435b4026;
+}
+.phone-art span:nth-child(18) img { width: 100%; height: 100%; transform: none; }
+@media (orientation: landscape) {
+  .phone-notice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 20px 4vw;
+    gap: 18px;
+  }
+  .phone-art { grid-area: 1 / 1 / 3; width: 100%; }
+  .phone-notice h1 { font-size: 26px; }
+  .phone-notice header { align-self: end; }
+  .phone-notice > div:last-child { align-self: start; }
+}

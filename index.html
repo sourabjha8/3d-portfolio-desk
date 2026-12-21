@@ -13,6 +13,54 @@
       .portfolio-hero[data-intro="pending"] .hero-line > span { opacity: 1 !important; }</style></noscript>
   </head>
   <body>
+    <template id="phone-notice">
+      <main class="phone-notice">
+        <header>
+          <h1>This experience isn’t available on phones yet.</h1>
+          <p>Open this site on a laptop or desktop for the full experience.</p>
+        </header>
+        <div class="phone-art" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/safari.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/gnome-music.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/file-manager.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/shotwell.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%stickers/laptop.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/motion.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/internet-mail.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/calendar.svg" alt=""></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span><img src="%BASE_URL%whitesur/preferences-system.svg" alt=""></span>
+          <span></span><span></span>
+        </div>
+        <div>
+          <p>Interested in my work?</p>
+          <span class="primary-slot"><a class="ui-action" href="https://sourabjha.framer.website/">View my portfolio</a></span>
+        </div>
+      </main>
+    </template>
     <div id="app">
       <div class="hero-scroll">
         <div class="hero-viewport">
@@ -61,6 +109,8 @@
                 <div id="canvas-stage" class="canvas-stage">
                   <div class="canvas-visual">
                     <picture id="workspace-poster">
+                      <source id="phone-media" media="(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-width: 959px) and (max-height: 500px)"
+                        srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
                       <img class="workspace-media" src="%BASE_URL%workspace/workspace-master.png"
                         width="1920" height="1080" fetchpriority="high"
                         alt="Golden-hour creative workspace with an ultrawide monitor, purple keyboard and miniature cars">
@@ -107,6 +157,6 @@
       <aside id="debug-panel-root" class="debug-root hidden" aria-label="Development debug controls"></aside>
     </div>
 
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/entry.ts"></script>
   </body>
 </html>
