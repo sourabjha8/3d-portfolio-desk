@@ -1,0 +1,13 @@
+WhiteSur icon theme by vinceliuice and contributors
+https://github.com/vinceliuice/WhiteSur-icon-theme
+GPL-3.0. See COPYING. These are the original SVG sources, renamed without changes.
+motion.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/alternative/apps/scalable/org.gnome.Totem.svg
+about.svg   https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/text-editor.svg
+calendar.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/calendar.svg
+file-manager.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/file-manager.svg
+gnome-music.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/gnome-music.svg
+internet-mail.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/internet-mail.svg
+preferences-system.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/preferences-system.svg
+safari.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/safari.svg
+shotwell.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/apps/scalable/shotwell.svg
+user-trash.svg  https://github.com/vinceliuice/WhiteSur-icon-theme/blob/master/src/places/scalable/user-trash.svg
