@@ -40,6 +40,18 @@ def navigation(other, other_name):
     return NAVIGATION.format(other=other, other_name=other_name, **icons)
 
 
+def apply_favicon(html):
+    """Keep the imported pages' browser icons aligned with the homepage."""
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    icon_pattern = r'<link\b[^>]*\brel="(?:icon|apple-touch-icon)"[^>]*>'
+    icons = re.findall(icon_pattern, homepage)
+    if not icons:
+        raise ValueError("Homepage favicon links missing")
+    head, body = html.split("</head>", 1)
+    head = re.sub(icon_pattern, "", head)
+    return head + "\n".join(icon.replace("%BASE_URL%", "/") for icon in icons) + "\n</head>" + body
+
+
 def import_page(slug, title, other, other_name):
     request = Request(f"{SOURCE}/{slug}", headers={"User-Agent": "Mozilla/5.0"})
     with urlopen(request, timeout=60) as response:
@@ -65,6 +77,7 @@ def import_page(slug, title, other, other_name):
         f'content="{title} product design case study by Sourab Jha."',
         1,
     )
+    html = apply_favicon(html)
     html = html.replace(
         "</head>", '<link rel="stylesheet" href="/case-studies/navigation.css">\n</head>', 1
     )

@@ -180,6 +180,8 @@ Exact responsive line heights, tracking adjustments, breakpoint widths, the othe
 
 ## 4. Iconography — APPROVED V1
 
+The portfolio browser icon uses the existing cheering avatar sticker from the navigation. Transparent PNG exports at 32, 64 and 180 pixels support browser tabs and mobile home-screen shortcuts.
+
 ### 4.1 Visual language
 
 - Primary library: Iconoir (thin, refined outline icons).
