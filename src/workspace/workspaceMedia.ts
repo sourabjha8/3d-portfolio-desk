@@ -1,8 +1,10 @@
 import { FrameCache } from '../../experiments/rnd01/frame-cache.mjs';
+import type { WorkspacePreloader } from './preloader';
 
 export type WorkspaceMotion =
   | { kind: 'video'; src: string; type: string; frames?: { count: number; rate: number };
-      onMount?: (video: HTMLVideoElement, signal: AbortSignal) => void }
+      preloader?: WorkspacePreloader;
+      onMount?: (video: HTMLVideoElement, signal: AbortSignal) => void | Promise<void> }
   | { kind: 'sequence'; directory: string; width: number; height: number; count: number };
 
 export interface WorkspaceMediaVariant {
@@ -24,17 +26,23 @@ function addLayer<T extends HTMLVideoElement | HTMLCanvasElement>(visual: HTMLEl
 
 function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind: 'video' }>): Playback | undefined {
   const video = document.createElement('video');
-  if (!video.canPlayType(source.type)) return;
+  if (!video.canPlayType(source.type)) {
+    source.preloader?.finish();
+    return;
+  }
   const events = new AbortController();
   const options = { signal: events.signal };
   video.muted = true;
   video.playsInline = true;
   video.preload = source.frames ? 'auto' : 'metadata';
   addLayer(visual, video);
-  source.onMount?.(video, events.signal);
+  const overlays = Promise.resolve().then(() => {
+    if (!events.signal.aborted) return source.onMount?.(video, events.signal);
+  }).catch(error => console.warn('Workspace overlays unavailable', error));
   let progress = 0;
   let bufferRetry = 0;
   let bufferedEnd = 0;
+  let localMovie: string | undefined;
 
   // A nearby forward seek outside the buffer can cancel an almost-complete
   // range request. Follow the download briefly, but let navigation jumps and
@@ -72,7 +80,7 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
     if (progress > 0 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       video.classList.remove('hidden');
     }
-    const next = frames && !force && target > video.currentTime
+    const next = frames && !localMovie && !force && target > video.currentTime
       ? bufferedTarget(target, frames.rate) : target;
     if (next === target && bufferRetry) {
       clearTimeout(bufferRetry);
@@ -87,11 +95,18 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
     video.removeAttribute('src');
     video.load();
     video.remove();
+    if (localMovie) URL.revokeObjectURL(localMovie);
+    source.preloader?.finish();
   }
 
   // Let every overlay consume the completed frame before starting the next seek.
   // Only the latest scroll target survives while the decoder is busy.
-  video.addEventListener('loadeddata', () => sync(), options);
+  video.addEventListener('loadeddata', () => {
+    sync();
+    void overlays.then(() => {
+      if (!events.signal.aborted) source.preloader?.finish();
+    });
+  }, options);
   video.addEventListener('progress', () => {
     if (bufferRetry) sync();
   }, options);
@@ -101,7 +116,15 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
     });
   }, options);
   video.addEventListener('error', close, { ...options, once: true });
-  video.src = source.src;
+  if (source.preloader) {
+    void source.preloader.movie.then(blob => {
+      if (events.signal.aborted) return;
+      if (blob) localMovie = URL.createObjectURL(blob);
+      video.src = localMovie ?? source.src;
+    });
+  } else {
+    video.src = source.src;
+  }
   return {
     seek(next) {
       if (events.signal.aborted || next === progress) return;
@@ -173,6 +196,7 @@ export function mountWorkspaceMedia(
   visual: HTMLElement,
   hero: HTMLElement,
   variants: readonly WorkspaceMediaVariant[] = [],
+  preloader?: WorkspacePreloader,
 ): Pick<Playback, 'seek'> {
   const poster = visual.querySelector<HTMLImageElement>('#workspace-poster img');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -187,6 +211,7 @@ export function mountWorkspaceMedia(
     const selected = !reduced.matches && !connection?.saveData && posterSettled
       ? queries.find(({ query }) => query.matches)?.motion
       : undefined;
+    if (posterSettled && !selected) preloader?.finish();
     if (selected === motion) return;
     playback?.close();
     motion = selected;
@@ -212,8 +237,9 @@ export function mountWorkspaceMedia(
       // Keep the title available when the image fails to decode.
     }
     posterSettled = true;
-    if (hero.dataset.intro === 'pending') hero.dataset.intro = poster?.naturalWidth ? 'ready' : 'complete';
     pickSource();
+    await preloader?.released;
+    if (hero.dataset.intro === 'pending') hero.dataset.intro = poster?.naturalWidth ? 'ready' : 'complete';
   }
   void settlePoster();
 

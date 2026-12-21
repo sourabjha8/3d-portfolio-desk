@@ -10,35 +10,40 @@ import { enableSmoothNavigation } from './ui/smoothNavigation';
 import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
 import scrubMovie from './media/full-circle.mp4?url';
+import type { WorkspacePreloader } from './workspace/preloader';
 import { mountDesignerCanvas } from './workspace/designerCanvas';
 import { appendBeyondWorkbench, beyondFrames, workbenchFrame } from './animations/beyondWorkbench';
 import { appendMonitorShowcase, monitorFrames } from './animations/monitorShowcase';
 
-const params = new URLSearchParams(location.search);
-const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
-const visual = document.querySelector<HTMLElement>('.canvas-visual');
-const hero = document.getElementById('top');
-if (visual && hero) {
-  if (!sceneOnly) {
-    enableMobileMenu();
-    mountPaper(hero.querySelector<HTMLElement>('.hero-copy')!, 'hero');
-    const resume = document.querySelector<HTMLElement>('.nav-resume')!;
-    enhancePrimary(resume, resume.querySelector('a')!);
-  }
-  if (sceneOnly || params.get('workspace') === 'webgl') {
-    // Explicit opt-in keeps the scene diagnostics and the live hero experiment recoverable.
-    void import('./workspace/webglExperiment').then(({ startWebglExperiment }) => {
-      startWebglExperiment(visual, sceneOnly);
-    }).catch(error => {
-      console.error('Unable to load the WebGL experiment', error);
-      startOfflineHero(visual, hero);
-    });
+export function startPortfolio(preloader?: WorkspacePreloader) {
+  const params = new URLSearchParams(location.search);
+  const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
+  const visual = document.querySelector<HTMLElement>('.canvas-visual');
+  const hero = document.getElementById('top');
+  if (visual && hero) {
+    if (!sceneOnly) {
+      enableMobileMenu();
+      mountPaper(hero.querySelector<HTMLElement>('.hero-copy')!, 'hero');
+      const resume = document.querySelector<HTMLElement>('.nav-resume')!;
+      enhancePrimary(resume, resume.querySelector('a')!);
+    }
+    if (sceneOnly || params.get('workspace') === 'webgl') {
+      // Explicit opt-in keeps the scene diagnostics and the live hero experiment recoverable.
+      void import('./workspace/webglExperiment').then(({ startWebglExperiment }) => {
+        startWebglExperiment(visual, sceneOnly);
+      }).catch(error => {
+        console.error('Unable to load the WebGL experiment', error);
+        startOfflineHero(visual, hero);
+      });
+    } else {
+      startOfflineHero(visual, hero, preloader);
+    }
   } else {
-    startOfflineHero(visual, hero);
+    preloader?.finish();
   }
 }
 
-function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
+function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: WorkspacePreloader): void {
   const progress = document.querySelector<HTMLElement>('.nav-progress')!;
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.hero-links a'));
   const sections = [
@@ -73,6 +78,10 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const story = { minimize: 0, typing: 0, close: 0, travel: 0, wall: 0, reveal: 0, departure: 0, home: 0, contact: 0 };
   const lastFrame = monitorFrame + storyFrames + journeyFrames + finaleFrames;
   const getScroll = enableSmoothScroll();
+  if (preloader) {
+    getScroll()?.stop();
+    void preloader.released.then(() => getScroll()?.start());
+  }
   let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
   let studio: ReturnType<typeof import('./workspace/motionStudio').mountMotionStudio> | undefined;
   let compact = false;
@@ -100,6 +109,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     motion: {
       kind: 'video', type: 'video/mp4',
       src: scrubMovie,
+      preloader,
       frames: { count: lastFrame + 1, rate: 48 },
       async onMount(video, signal) {
         mountFilmEdges(video, signal);
@@ -113,9 +123,10 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
         currentStudio.update(monitor.progress, monitor.reveal, monitor.master);
         tablet?.seek(position);
         signal.addEventListener('abort', () => { tablet = undefined; studio = undefined; }, {once: true});
+        await tablet?.ready;
       },
     },
-  }]);
+  }], preloader);
   enableHeroExpansion((_expansion, dispersal, entryProgress, descent, focus) => {
     if (journey) updateNavigation(journey);
     if (tablet?.interactionLocked) return;

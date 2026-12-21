@@ -229,7 +229,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     layer.remove();
   }, {once:true});
   sync(Math.floor(video.currentTime*48));
-  void loadForeground(signal).then(track => {
+  const foregroundReady = loadForeground(signal).then(track => {
     if (signal.aborted) return;
     foreground = track;
     scene.add(track.mesh);
@@ -237,7 +237,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
   }).catch(error => {
     if (!signal.aborted) console.warn('Workspace depth mask unavailable', error);
   });
-  void loadForeground(signal, 'return-mask.bin', finaleTrack.length).then(mask => {
+  const returnMaskReady = loadForeground(signal, 'return-mask.bin', finaleTrack.length).then(mask => {
     if (signal.aborted) return;
     returnMask = mask;
     scene.add(mask.mesh);
@@ -246,7 +246,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     if (!signal.aborted) console.warn('Return depth mask unavailable', error);
   });
   // Original Night Transit artwork from the workspace's packed laptop display.
-  new T.TextureLoader().load(`${import.meta.env.BASE_URL}textures/night-transit.jpg`, texture => {
+  const screenReady = new T.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}textures/night-transit.jpg`).then(texture => {
     if (signal.aborted || tablet.screen.material.map) {
       texture.dispose();
       return;
@@ -259,12 +259,15 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     tablet.setScreen(texture);
     tablet.screen.material.color.set(0xb7aea7);
     draw(last,true);
+  }).catch(error => {
+    if (!signal.aborted) console.warn('Workspace tablet image unavailable', error);
   });
   function updateDisplay() {
     displayMap.needsUpdate = true;
     if (last >= workbenchFrame) draw(last,true);
   }
-  return { seek, updateDisplay, screen: tablet.screen, camera, get interactionLocked() { return livingCards?.locked ?? false; }, setScreen(texture: T.Texture) {
+  return { seek, updateDisplay, ready: Promise.all([foregroundReady, returnMaskReady, screenReady]),
+    screen: tablet.screen, camera, get interactionLocked() { return livingCards?.locked ?? false; }, setScreen(texture: T.Texture) {
     tablet.setScreen(texture);
     draw(last,true);
   }};

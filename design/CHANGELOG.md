@@ -17,3 +17,4 @@
 | 2026-12-21 | 1.1 | Join the gallery and monitor camera spans without a stationary scroll hold. | Requested motion refinement. | [Implementation](../docs/BEYOND_WORKBENCH.md#playback) |
 | 2026-12-21 | 1.1 | Temporarily replace the phone experience with a desktop recommendation and Framer portfolio link. | Layout and detection thresholds proposed. | [Design source](../design.md#58-temporary-phone-screen--proposed) |
 | 2026-12-21 | 1.1 | Reduce the opening image and scroll film transfer sizes and adapt seeks to buffered frames. | Delivery proposal for testing. | [Rendering context](../design.md#6-rendering-and-asset-context) |
+| 2026-12-21 | 1.1 | Add a desktop loading screen with the ShinyButton lighting treatment and download the scroll film before opening the experience. | Proposed visual treatment and timing. | [Rendering context](../design.md#6-rendering-and-asset-context) |

@@ -260,6 +260,8 @@ While mobile work is paused, phones skip the cinematic workspace, including the 
 
 **Delivery proposal, 2026-12-21.** The browser uses a 1920 × 1080 WebP opening image with the lossless PNG as fallback. The scroll film uses a separate 1280 × 720 H.264 encode at 48 fps with eight-frame keyframe intervals. Both delivery files use lossy compression. Compare fine details against the retained masters before approving the encode.
 
+**Loading screen — PROPOSED.** The desktop experience opens on the warm canvas with a download percentage and the signature ShinyButton sage highlight and speckle effect. The screen holds scrolling until the full compressed film, its first decoded frame and initial tablet overlays are ready. The film is then read from a browser-local Blob. Visitors can continue while loading, and the screen releases after 45 seconds or a failed download. The phone fallback, reduced-motion preference and data-saving preference bypass it. The visual treatment and timing remain subject to review.
+
 - The full-quality Blender/Cycles master workspace is the visual source. Preserve it and the existing object controllers.
 - The primary cinematic workspace uses offline-authored Blender/Cycles media. The web preview presents the approved full-quality opening still and begins the MOTION02B review clip at the first scroll. Video is the lead motion delivery candidate, with WebP/Canvas 2D available for comparison. Final motion, delivery format, responsive framing and production benchmarks remain open. Three.js is available as an optional experiment.
 - Keep navigation, typography and case study content accessible and interactive, independent of rendered media wherever appropriate.
