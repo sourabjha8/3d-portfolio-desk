@@ -1,6 +1,16 @@
 import type Lenis from 'lenis';
 
-export function enableSmoothNavigation(getScroll: () => Lenis | undefined, workPosition?: () => number | undefined): void {
+export function enableSmoothNavigation(getScroll: () => Lenis | undefined, sectionPosition?: (id: string) => number | undefined): void {
+  // Resolve shared links against the scroll timeline once its labels exist.
+  function restoreSection() {
+    const id = location.hash.slice(1);
+    const position = id === 'app' ? 0 : sectionPosition?.(id);
+    if (position !== undefined) getScroll()?.scrollTo(position, { immediate: true });
+  }
+  if (document.readyState === 'complete') requestAnimationFrame(restoreSection);
+  else window.addEventListener('load', () => requestAnimationFrame(restoreSection), { once: true });
+  window.addEventListener('hashchange', restoreSection);
+
   document.addEventListener('click', event => {
     const lenis = getScroll();
     if (event.defaultPrevented || event.button !== 0 || event.altKey ||
@@ -9,25 +19,27 @@ export function enableSmoothNavigation(getScroll: () => Lenis | undefined, workP
 
     const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-    const target = document.getElementById(link.hash.slice(1));
+    const id = link.hash.slice(1);
+    const target = document.getElementById(id);
+    const position = sectionPosition?.(id);
     const scroller = document.scrollingElement;
-    if (!target || !scroller) return;
+    if ((!target && position === undefined) || !scroller) return;
 
     const y = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight,
-      (target.id === 'selected-work' ? workPosition?.() : undefined) ??
-      target.getBoundingClientRect().top + window.scrollY));
+      position ??
+      target!.getBoundingClientRect().top + window.scrollY));
 
     event.preventDefault();
     if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
-    // The pinned study is visibility:hidden until the scroll reaches its label.
-    if (target.id === 'selected-work') {
+    // Pinned content becomes visible only after the timeline reaches its label.
+    if (position !== undefined) {
       lenis.scrollTo(y, {
         onComplete: () => {
-          if (document.activeElement === link) target.focus({ preventScroll: true });
+          if (document.activeElement === link) document.getElementById(id)?.focus({ preventScroll: true });
         },
       });
     } else {
-      target.focus({ preventScroll: true });
+      target!.focus({ preventScroll: true });
       lenis.scrollTo(y);
     }
   });

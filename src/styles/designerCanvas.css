@@ -78,37 +78,12 @@
   letter-spacing: -.04em;
 }
 
-.study h3 {
-  font: 500 2cqw/1.2 var(--type-title);
-}
-
-.study p {
-  max-width: 32ch;
-  font-size: clamp(14px, 1.65cqw, 34px);
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
 .study footer {
   display: flex;
   align-items: center;
   gap: 2.4cqw;
   min-height: max(44px, 5cqw);
   margin-top: .65cqw;
-}
-
-.study-metric {
-  max-width: 14em;
-  border-left: 1px dashed var(--hero-divider);
-  padding-left: 1.8cqw;
-  font-size: clamp(11px, 1.03cqw, 21px);
-  line-height: 1.25;
-}
-
-.study-metric strong {
-  display: block;
-  font: 500 clamp(22px, 2.8cqw, 54px)/1.12 var(--type-title);
-  letter-spacing: -.04em;
 }
 
 .canvas-visual .study { --section-play: paused; }
@@ -130,7 +105,7 @@
 
 }
 
-.study-surface:empty, .study-interactions:empty { display: none; }
+.study-surface:empty { display: none; }
 .study-surface img { display: block; width: 100%; }
 .study-surface:has(img + img) {
   display: grid;
@@ -139,7 +114,7 @@
   align-items: center;
 }
 .study-surface:has(img + img) img:first-child { grid-row: 1 / span 3; }
-.study-interactions { position: absolute; inset: 0; }
+
 
 @container workbench (width < 840px) {
   .study { width: 95cqw; padding-inline: 4cqw; }
@@ -165,9 +140,8 @@
     max-height: 26cqh;
   }
   .study footer { gap: 4cqw; margin-top: 0; }
-  .study-metric { padding-left: 4cqw; max-width: 12em; }
+
   .study h2 { font-size: min(12cqw, 5cqh); }
-  .study p { font-size: clamp(13px, 1.8cqh, 18px); }
   .study-surface { width: min(84cqw, 34cqh); padding: 1.5cqw; }
 }
 
@@ -175,11 +149,15 @@
    document and retain the printed layout for static and non-WebGL playback. */
 .canvas-visual:has(> .tablet-layer) .study-surface {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 5% 6% 5% 45%;
   padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(3deg);
+}
+.canvas-visual:has(> .tablet-layer) .study-surface img {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .canvas-visual:has(> .tablet-layer) .study {
@@ -214,5 +192,59 @@
   }
   .canvas-visual:has(> .tablet-layer) .study header { color: var(--hero-brand); }
   .canvas-visual:has(> .tablet-layer) .study h2 { font-size: 10cqw; }
-  .canvas-visual:has(> .tablet-layer) .study p { max-width: 38ch; }
+}
+
+.study-surface[href] { pointer-events: auto; cursor: pointer; overflow: hidden; }
+.study-copy header, .study-metric { display: flex; align-items: center; }
+.study-copy header {
+  flex-wrap: wrap;
+  gap: .3em .7em;
+  font-size: clamp(12px, 1.18cqw, 18px);
+}
+.study-copy header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  font-weight: 650;
+  color: var(--hero-surface);
+}
+.study-copy header > :last-child { border-left: 1px solid currentColor; padding-left: .7em; }
+.study-metric { gap: 1em; max-width: 34em; font-size: clamp(12px, 1.21cqw, 20px); line-height: 1.3; }
+.study-metric strong {
+  white-space: nowrap;
+  font: 500 clamp(21px, 2.65cqw, 48px)/1 var(--type-title);
+  letter-spacing: -.04em;
+  color: #c8efa5;
+}
+.study .ui-action {
+  --shine-fill: #c8efa5;
+  --shine-text: var(--ui-ink);
+  --shine-rim: #b1c7ae;
+  font-weight: 600;
+}
+@container workbench (width >= 900px) {
+  .study-copy { gap: clamp(6px, .9cqw, 18px); max-height: 35cqw; }
+  .study-copy footer { gap: 1.6cqw; min-height: 44px; margin-top: .35cqw; }
+  .study-copy .study-metric { max-width: 29em; }
+  .study .study-copy h2, .canvas-visual:has(> .tablet-layer) .study .study-copy h2 { font-size: 5.7cqw; }
+}
+@container workbench (width < 900px) {
+  .study-metric { display: none; }
+
+}
+@container workbench (width < 760px) and (aspect-ratio < 1.2) {
+  .canvas-visual:has(> .tablet-layer) .study-surface { inset: 100% 7% auto 45%; height: 31cqw; translate: 0 12cqw; }
+}
+
+.study[data-project="calmify"] { --study-title-size: 2.32cqw; }
+
+.study .study-copy h2.study-headline,
+.canvas-visual:has(> .tablet-layer) .study .study-copy h2.study-headline {
+  font-size: var(--study-title-size, 3.25cqw);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+@container workbench (width < 760px) and (aspect-ratio < 1.2) {
+  .canvas-visual:has(> .tablet-layer) .study-copy header strong { color: var(--hero-ink); }
+  .canvas-visual:has(> .tablet-layer) .study .study-copy h2.study-headline { font-size: 7.4cqw; }
 }

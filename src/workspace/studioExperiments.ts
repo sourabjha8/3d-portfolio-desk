@@ -1,44 +1,41 @@
-import { mountPlaceholder } from './studioPlaceholders';
-
-type LottieExperiment = { kind: 'lottie'; src: string };
-type CodeExperiment = { kind: 'code'; mount: (container: HTMLElement) => ExperimentPlayer };
-export type Experiment = {
+export interface Experiment {
   id: string;
   name: string;
+  status: string;
   description: string;
-  layers: [string, string, string];
-} & (CodeExperiment | LottieExperiment);
+  label: string;
+}
 
 export const experiments: readonly Experiment[] = [
   {
-    id: 'intera-open', name: 'Intera', description: 'App launch',
-    layers: ['Intera', 'Wordmark', 'Splash screen'],
-    kind: 'code', mount: el => mountPlaceholder(el, 'intera'),
+    id: 'intera-open', name: 'Intera', status: 'Personal project',
+    description: 'A spark becomes the dot on the “i” as the Intera logo appears on launch.',
+    label: 'Intera launch',
   },
   {
-    id: 'designesto', name: 'Designesto', description: 'Image generation loader',
-    layers: ['Designesto', 'Light sweep', 'Image reveal'],
-    kind: 'lottie', src: `${import.meta.env.BASE_URL}motion-studio/generation.json`,
+    id: 'designesto', name: 'Designesto', status: 'Shipped',
+    description: 'A scanner cycles through everyday objects while Designesto generates your image.',
+    label: 'AI loader',
   },
   {
-    id: 'intera-celebrate', name: 'Intera', description: 'Onboarding celebration',
-    layers: ['Intera', 'Confetti', 'Confirmation'],
-    kind: 'code', mount: el => mountPlaceholder(el, 'celebration'),
+    id: 'intera-celebrate', name: 'Intera', status: 'Personal project',
+    description: 'A paper plane takes off to celebrate the end of onboarding and welcome you into the app.',
+    label: 'Welcome',
   },
   {
-    id: 'vitto-open', name: 'Vitto Money', description: 'App launch',
-    layers: ['Vitto Money', 'Logo reveal', 'Splash screen'],
-    kind: 'code', mount: el => mountPlaceholder(el, 'vitto'),
+    id: 'vitto-open', name: 'Vitto Money', status: 'Shipped',
+    description: 'A quick logo reveal introduces Vitto Money each time the app opens.',
+    label: 'Vitto launch',
   },
   {
-    id: 'vitto-empty', name: 'Vitto Money', description: 'Empty activity state',
-    layers: ['Vitto Money', 'Illustration', 'Empty state'],
-    kind: 'code', mount: el => mountPlaceholder(el, 'empty'),
+    id: 'vitto-empty', name: 'Vitto Money', status: 'Concept',
+    description: 'A little ghost peeks out of an empty wallet to show there’s no activity yet.',
+    label: 'Empty wallet',
   },
   {
-    id: 'call', name: 'Call reactions', description: 'Choose a reaction to try it',
-    layers: ['Call reactions', 'Emoji burst', 'Reaction bar'],
-    kind: 'code', mount: el => mountPlaceholder(el, 'call'),
+    id: 'call', name: 'Call reactions', status: 'Figma prototype',
+    description: 'I explored how people could send a burst of emoji during a call without interrupting the conversation.',
+    label: 'Reactions',
   },
 ];
 
@@ -50,31 +47,37 @@ export interface ExperimentPlayer {
   destroy(): void;
 }
 
-async function mountLottie(container: HTMLElement, experiment: LottieExperiment): Promise<ExperimentPlayer> {
-  // Load the Lottie player only when a visitor selects a Lottie study.
-  const { default: lottie } = await import('lottie-web/build/player/lottie_light_canvas');
-  const response = await fetch(experiment.src);
-  if (!response.ok) throw new Error('Unable to load the motion experiment');
-  const animationData = await response.json();
-  const animation = lottie.loadAnimation({
-    container, renderer: 'canvas', loop: true, autoplay: false, animationData,
-    rendererSettings: { preserveAspectRatio: 'xMidYMid meet', clearCanvas: true },
-  });
-  const observer = new ResizeObserver(() => animation.resize());
-  observer.observe(container);
-  return {
-    play: () => animation.play(),
-    pause: () => animation.pause(),
-    seek(fraction) {
-      const frame = Math.min(animation.totalFrames - 1, Math.floor(fraction * animation.totalFrames));
-      animation.goToAndStop(frame, true);
-    },
-    replay: () => animation.goToAndStop(0, true),
-    destroy() { observer.disconnect(); animation.destroy(); },
-  };
-}
+export function mountExperiment(container: HTMLElement, experiment: Experiment): ExperimentPlayer {
+  const video = document.createElement('video');
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.setAttribute('aria-label', experiment.description);
+  video.src = import.meta.env.BASE_URL + 'motion-studio/' + experiment.id + '.mp4';
+  container.append(video);
 
-export function mountExperiment(container: HTMLElement, experiment: Experiment): Promise<ExperimentPlayer> {
-  if (experiment.kind === 'lottie') return mountLottie(container, experiment);
-  return Promise.resolve(experiment.mount(container));
+  let position = 0;
+  function applyPosition() {
+    if (Number.isFinite(video.duration)) {
+      video.currentTime = position * Math.max(0, video.duration - 1 / 25);
+    }
+  }
+  video.addEventListener('loadedmetadata', applyPosition, { once: true });
+  return {
+    play() {
+      void video.play().catch(error => {
+        if (error.name !== 'AbortError') console.warn('Motion Studio playback failed', error);
+      });
+    },
+    pause: () => video.pause(),
+    replay() { position = 0; applyPosition(); },
+    seek(fraction) { position = fraction; applyPosition(); },
+    destroy() {
+      video.removeEventListener('loadedmetadata', applyPosition);
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+    },
+  };
 }

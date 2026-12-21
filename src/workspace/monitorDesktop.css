@@ -1,0 +1,156 @@
+.monitor-home {
+  position: absolute;
+  inset: 0;
+  color: white;
+  font: 500 1.13cqw/1.25 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #070b12 url('/workspace/goku.jpg') center 56% / cover no-repeat;
+  pointer-events: auto;
+}
+.mac-menu {
+  height: 6.7%;
+  display: flex;
+  align-items: center;
+  gap: 1.44cqw;
+  padding-inline: 1.35cqw;
+  background: #ffffff13;
+  backdrop-filter: blur(14px);
+  text-shadow: 0 1px 2px #0005;
+}
+.mac-menu svg:first-child { width: 1.23cqw; }
+.mac-menu svg:last-of-type { margin-left: auto; width: 9.1cqw; }
+.mac-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 1.65%;
+  translate: -50%;
+  display: flex;
+  padding: .28cqw .5cqw .5cqw;
+  background: #53545e69;
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid #ffffff42;
+  border-radius: 1.35cqw;
+  box-shadow: inset 0 1px #ffffff14, 0 .3cqw 1cqw #0005;
+}
+.mac-dock > * {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: calc(4.85cqw + 2.35cqw * var(--lift));
+  height: 4.6cqw;
+}
+.mac-dock :is(img, .dock-calendar) {
+  width: calc(4.55cqw + 2.35cqw * var(--lift));
+  flex: none;
+  max-width: none;
+  filter: drop-shadow(0 .15cqw .22cqw #0005);
+  pointer-events: none;
+}
+.mac-dock > *, .mac-dock :is(img, .dock-calendar) { transition: width 145ms cubic-bezier(.2,.7,.25,1); }
+.mac-dock > :last-child { margin-left: 1.15cqw; }
+.mac-dock > :last-child::before {
+  content: '';
+  position: absolute;
+  left: -.62cqw;
+  height: 90%;
+  border-left: 1px solid #ffffff54;
+}
+.mac-dock a, .mac-dock > :first-child { color: white; text-decoration: none; }
+.mac-dock a::after, .mac-dock > :first-child::after {
+  content: '';
+  position: absolute;
+  bottom: -.3cqw;
+  width: .3cqw;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 50%;
+}
+.mac-dock a:focus-visible { outline: 2px solid white; border-radius: 1cqw; }
+.mac-dock a span {
+  position: absolute;
+  bottom: calc(100% + 2.35cqw * var(--lift) + .55cqw);
+  background: #27282ce8;
+  white-space: nowrap;
+  padding: .4cqw .78cqw;
+  border-radius: .45cqw;
+  border: 1px solid #ffffff42;
+  font-size: 1.18cqw;
+  opacity: 0;
+  pointer-events: none;
+}
+.mac-dock a:is(:hover,:focus-visible) span { opacity: 1; }
+.mac-dock:not(:hover) a:first-of-type span { opacity: var(--motion-label, 0); }
+.mac-dock:not(:hover) a:last-of-type span { opacity: var(--about-label, 0); }
+.motion-studio-screen:has(.mac-dock:hover) .mac-cursor { visibility: hidden; }
+.mac-cursor { position: absolute; width: 2.55cqw; z-index: 4; pointer-events: none; transform-origin: top left; filter: drop-shadow(0 2px 2px #0006); }
+.mac-cursor::before { content: ''; position: absolute; inset: -60% auto auto -80%; width: 180%; aspect-ratio: 1; border: .21cqw solid white; border-radius: 50%; opacity: var(--press); }
+.motion-studio-screen .studio-panel {
+  position: absolute;
+  inset: 1.5% .75%;
+  width: auto;
+  height: auto;
+  border-radius: 1cqw;
+  box-shadow: 0 .8cqw 2cqw #00102d66;
+}
+.motion-studio-screen .studio-bar h3::before {
+  content: '';
+  width: .95cqw;
+  height: .95cqw;
+  border-radius: 50%;
+  background: #ff605c;
+  box-shadow: 1.5cqw 0 #ffbd44, 3cqw 0 #00ca4e;
+  margin-right: 3.6cqw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mac-cursor { display: none; }
+  .mac-dock > *, .mac-dock :is(img, .dock-calendar) { transition: none; --lift: 0 !important; }
+}
+
+.mac-minimize {
+  position: absolute;
+  left: 3.32cqw;
+  top: 50%;
+  translate: -50% -50%;
+  width: 1.48cqw;
+  height: 1.48cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.mac-minimize:is(:hover,:focus-visible)::after {
+  content: '';
+  width: .58cqw;
+  height: 1.5px;
+  background: #704000;
+}
+.mac-minimize { pointer-events: auto; }
+
+.dock-calendar {
+  aspect-ratio: 1;
+  container-type: inline-size;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.dock-calendar::before, .dock-calendar::after {
+  width: 88cqw;
+  font-family: Arial, sans-serif;
+}
+.dock-calendar::before {
+  content: var(--calendar-month);
+  border-radius: 20cqw 20cqw 0 0;
+  color: white;
+  background: #f44747;
+  font-size: 20cqw;
+  line-height: 28cqw;
+  font-weight: 700;
+}
+.dock-calendar::after {
+  content: var(--calendar-day);
+  border-radius: 0 0 20cqw 20cqw;
+  background: white;
+  color: #151515;
+  font-size: 52cqw;
+  line-height: 60cqw;
+}

@@ -30,7 +30,7 @@
   letter-spacing: var(--tracking-display);
   margin: 0;
 }
-.closing-details { display: grid; justify-items: start; gap: min(1.55cqw,2.7cqh); }
+.closing-details { display: grid; justify-items: start; gap: min(1.2cqw, 2cqh); }
 .closing-details p {
   max-width: 32ch;
   margin: 0;
@@ -43,8 +43,39 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.closing-links { gap: var(--space-4); }
-.closing-links a { padding-block: .35em; }
+.closing-links { flex-direction: column; align-items: start; gap: .35rem; }
+.closing-profiles { display: flex; margin-left: -10px; gap: 4px; }
+.closing-profiles .ui-link {
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  font-size: 21px;
+  border-radius: 50%;
+}
+.closing-profiles a:hover { background: rgb(44 73 38 / 9%); }
+.closing-links small { font-size: clamp(12px, .95cqw, 15px); opacity: .78; }
+.closing-links small span { white-space: nowrap; }
+.closing-actions .copy-email { min-width: 11em; }
+.manual-email {
+  width: 26ch;
+  padding: .8em;
+  font: 500 14px var(--type-copy);
+  background: var(--ui-surface);
+  border-radius: var(--radius-action);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy-email[data-copied]::before,
+  .copy-email[data-copied] > span:first-child::before {
+    animation: copy-flash .7s ease-out;
+  }
+  .copy-email[data-copied] svg { animation: copy-check .32s var(--ui-ease); }
+}
+@keyframes copy-flash {
+  25% { opacity: .62; }
+}
+@keyframes copy-check {
+  from { opacity: 0; transform: translateY(60%); }
+}
 .story-static .closing-contact { margin-top: 4rem; padding: 3rem 0; }
 @container (aspect-ratio < 1/1) {
   .closing-contact:not([hidden]) {

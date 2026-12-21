@@ -1,10 +1,16 @@
+import { mountPhotoBoard } from './photoBoard';
+import { genie } from './genie';
+import type { PerspectiveCamera } from 'three';
+import { monitorProjection } from './monitorProjection';
+import { mountDesktop } from './monitorDesktop';
 import { mountPersonalStory, appendStaticStory } from './personalStory';
 import { mountExperience } from './experience';
 import { mountContact } from './contact';
 import { finaleFrames, journeyFrames, storyFrames, type StoryState } from '../animations/beyondScreen';
-import { createTimeline } from './studioTimeline';
+import { createGallery } from './studioTimeline';
 import { experiments, mountExperiment, type ExperimentPlayer } from './studioExperiments';
 import './motionStudio.css';
+import { mobileWindows } from './mobileWindows';
 
 const smooth = (value: number, start: number, end: number) => {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -12,7 +18,7 @@ const smooth = (value: number, start: number, end: number) => {
 };
 
 const paths = {
-  studio: 'M3 6h18v12H3z M7 3v3m5-3v3m5-3v3M7 18v3m5-3v3m5-3v3',
+  expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
   replay: 'M3 11a9 9 0 1 1 2 7M3 4v7h7',
   play: 'M7 4l12 8-12 8z',
   pause: 'M8 5v14M16 5v14',
@@ -22,7 +28,7 @@ const paths = {
 const icon = (key: keyof typeof paths) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 
-function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
+function createStudio(signal: AbortSignal, reduced = false) {
   const panel = document.createElement('section');
   panel.className = 'studio-panel';
   panel.setAttribute('aria-label', 'Motion Studio');
@@ -30,33 +36,31 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   companion.className = 'studio-companion';
   companion.hidden = true;
   companion.setAttribute('aria-label', 'Motion Studio controls');
-  const reduced = !seek;
+
   panel.innerHTML = `
-    <header class="studio-bar">
-      <h3>${icon('studio')}Motion Studio</h3>
-      <div class="studio-playback"></div>
-      <time></time>
-    </header>
+    <header class="studio-bar"><h3>Motion Studio</h3></header>
     <div class="studio-stage" role="group" aria-label="Motion experiment preview">
-      <div class="studio-caption"><small></small><h4></h4><p></p></div>
+      <div class="studio-caption"><small></small><h4></h4><p></p><div class="studio-playback"></div></div>
     </div>
-    <div class="studio-timeline"></div>`;
+    <div class="studio-index"><h4>Animations</h4>
+      <div class="studio-gallery" role="group" aria-label="Choose an animation"></div>
+    </div>
+    <button class="studio-expand" type="button" aria-label="Expand animation" title="Expand animation">${icon('expand')}</button>`;
   companion.innerHTML = `
     <header class="studio-companion-header">
       <strong></strong>
       <div class="studio-playback"></div>
     </header>
-    <p></p>
-    <input type="range" min="0" aria-label="Master timeline">`;
+    <p></p>`;
   const stage = panel.querySelector<HTMLElement>('.studio-stage')!;
   const name = panel.querySelector('h4')!;
   const description = panel.querySelector('p')!;
   const counter = panel.querySelector('small')!;
-  const timeline = panel.querySelector<HTMLElement>('.studio-timeline')!;
-  const updateTimeline = createTimeline(panel, companion, signal, seek ?? setMaster);
+  const gallery = panel.querySelector<HTMLElement>('.studio-gallery')!;
+  const markSelected = createGallery(gallery, signal, choose);
   const playback = [panel, companion].map(root => root.querySelector<HTMLElement>('.studio-playback')!);
-  let fraction = 0, lastMaster = -1;
-  let scrubbing = false;
+  let scrollIndex = 0;
+
   const playButtons: HTMLButtonElement[] = [];
   const replayButtons: HTMLButtonElement[] = [];
   let selected = 0;
@@ -64,7 +68,7 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   let active = false;
   let player: ExperimentPlayer | undefined;
   let slot: HTMLElement | undefined;
-  let generation = 0;
+
   let compactControls = false;
   let revealed = false;
   let failed = false;
@@ -72,15 +76,46 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   let lastReveal = -1, lastMinimize = -1;
   const retiring = new Set<{ player?: ExperimentPlayer; slot: HTMLElement; timer: number }>();
 
+  const expand = panel.querySelector<HTMLButtonElement>('.studio-expand')!;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'studio-viewer';
+  viewer.setAttribute('data-lenis-prevent', '');
+  viewer.innerHTML = '<button type="button" aria-label="Close expanded animation">×</button>';
+  document.body.append(viewer);
+  function dismiss() {
+    const video = viewer.querySelector('video');
+    if (!video) return;
+    wantsPlayback = !video.paused;
+    video.controls = false;
+    slot?.append(video);
+    viewer.close();
+    syncPlayback();
+  }
+  expand.addEventListener('click', () => {
+    const video = slot?.querySelector('video');
+    if (!video) return;
+    viewer.setAttribute('aria-label', experiments[selected].name + ' animation');
+    viewer.prepend(video);
+    video.controls = true;
+    viewer.showModal();
+    syncPlayback();
+  }, { signal });
+  viewer.addEventListener('cancel', dismiss, { signal });
+  viewer.querySelector('button')!.addEventListener('click', dismiss, { signal });
+  viewer.addEventListener('wheel', event => event.preventDefault(), { passive: false, signal });
+  signal.addEventListener('abort', () => viewer.remove(), { once: true });
+
   function syncControls() {
+    expand.disabled = !player;
     const experiment = experiments[selected];
+    markSelected(selected);
     name.textContent = experiment.name;
     description.textContent = experiment.description;
-    counter.textContent = `0${selected + 1} / 0${experiments.length}`;
-    companion.querySelector('strong')!.textContent = experiment.name;
+    counter.textContent = `0${selected + 1} / 0${experiments.length} · ${experiment.status}`;
+    companion.querySelector('strong')!.textContent = experiment.name + ' · ' + experiment.status;
     companion.querySelector('p')!.textContent = experiment.description;
     stage.setAttribute('aria-label', experiment.name + ' - ' + experiment.description);
-    const playing = wantsPlayback && !scrubbing;
+    const playing = wantsPlayback;
     playButtons.forEach(button => {
       button.innerHTML = icon(playing ? 'pause' : 'play');
       button.title = playing ? 'Pause' : 'Play';
@@ -91,7 +126,7 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   }
 
   function syncPlayback() {
-    if (active && !scrubbing && wantsPlayback && !document.hidden) player?.play();
+    if (active && revealed && wantsPlayback && !document.hidden) player?.play();
     else player?.pause();
     syncControls();
   }
@@ -112,8 +147,8 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
     slot = undefined;
   }
 
-  async function loadSelected() {
-    const token = ++generation;
+  function loadSelected() {
+    dismiss();
     retireCurrent();
     const incoming = document.createElement('div');
     incoming.className = 'studio-preview';
@@ -122,45 +157,45 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
     failed = false;
     panel.dataset.experiment = experiments[selected].id;
     syncControls();
-    try {
-      const next = await mountExperiment(incoming, experiments[selected]);
-      if (disposed || token !== generation) {
-        next.destroy();
-        incoming.remove();
-        return;
-      }
-      player = next;
-      if (scrubbing) player.seek?.(fraction);
-      else if (wantsPlayback) player.replay();
-      requestAnimationFrame(() => {
-        if (token === generation && !disposed) incoming.classList.add('studio-preview--visible');
-      });
-      syncPlayback();
-    } catch (error) {
-      if (token !== generation || disposed) return;
+    incoming.addEventListener('error', () => {
+      if (disposed || slot !== incoming || failed) return;
+      failed = true;
+      player?.destroy();
+      player = undefined;
       incoming.textContent = 'Animation unavailable. Select another experiment or try again.';
       incoming.classList.add('studio-preview--visible', 'studio-preview--error');
-      failed = true;
-      console.error(error);
-    }
+      syncControls();
+    }, { capture: true, once: true });
+    player = mountExperiment(incoming, experiments[selected]);
+
+    requestAnimationFrame(() => {
+      if (!disposed && slot === incoming) incoming.classList.add('studio-preview--visible');
+    });
+    syncPlayback();
   }
 
-  function setMaster(progress: number) {
-    if (lastMaster === progress) return;
-    lastMaster = progress;
-    const next = updateTimeline(progress);
-    fraction = next.fraction;
-    const changed = selected !== next.index;
-    selected = next.index;
-    const wasScrubbing = scrubbing;
-    scrubbing = experiments[selected].kind === 'lottie';
-    if (changed || failed) {
-      syncControls();
-      if (active) void loadSelected();
-    } else if (scrubbing) {
-      player?.seek?.(fraction);
-      if (!wasScrubbing) syncPlayback();
+  function choose(index: number) {
+    wantsPlayback = true;
+    if (index === selected && player) {
+      player.replay();
+      syncPlayback();
+      return;
     }
+    selected = index;
+    if (active) loadSelected();
+    else syncControls();
+  }
+
+  // Manual selection stays put until scrolling crosses into another clip.
+  function setMaster(progress: number) {
+    if (panel.classList.contains('phone-player')) return;
+    const index = Math.min(experiments.length - 1, Math.floor(progress * experiments.length));
+    if (index === scrollIndex) return;
+    scrollIndex = index;
+    if (selected === index && !failed) return;
+    selected = index;
+    if (active) loadSelected();
+    else syncControls();
   }
 
   playback.forEach(controls => {
@@ -170,7 +205,6 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
     replay.title = 'Replay';
     replay.setAttribute('aria-label', 'Replay animation');
     replay.addEventListener('click', () => {
-      scrubbing = false;
       player?.replay();
       wantsPlayback = true;
       syncPlayback();
@@ -178,8 +212,7 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
     const play = document.createElement('button');
     play.type = 'button';
     play.addEventListener('click', () => {
-      wantsPlayback = scrubbing || !wantsPlayback;
-      scrubbing = false;
+      wantsPlayback = !wantsPlayback;
       syncPlayback();
     }, { signal });
     const step = (direction: -1 | 1) => {
@@ -190,7 +223,7 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
       button.setAttribute('aria-label', button.title);
       button.addEventListener('click', () => {
         const index = (selected + direction + experiments.length) % experiments.length;
-        (seek ?? setMaster)((index + .5) / experiments.length);
+        choose(index);
       }, { signal });
       return button;
     };
@@ -203,21 +236,20 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   function setActive(next: boolean) {
     if (next === active) return;
     active = next;
-    if (active && !slot) void loadSelected();
+    if (active && (!slot || panel.dataset.experiment !== experiments[selected].id)) loadSelected();
     else syncPlayback();
   }
 
   function syncAccess() {
     const desktop = revealed && !compactControls;
-    for (const element of [timeline, playback[0]]) {
-      element.inert = !desktop;
-    }
+    playback[0].inert = !desktop;
     companion.hidden = !compactControls || !revealed;
     companion.inert = companion.hidden;
     panel.inert = !revealed;
   }
 
   function setCompactControls(show: boolean) {
+    if (panel.classList.contains('phone-player')) show = false;
     if (show === compactControls) return;
     compactControls = show;
     syncAccess();
@@ -227,24 +259,19 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
     if (progress === lastReveal && minimize === lastMinimize) return;
     lastReveal = progress;
     lastMinimize = minimize;
-    const shrink = smooth(minimize, 0, .68);
-    panel.style.transformOrigin = '50% 100%';
-    panel.style.transform = minimize ? `scale(${1 - shrink * .96})` : '';
-    panel.style.opacity = String(smooth(progress, 0, .21) * (1 - smooth(minimize, .31, .68)));
     companion.style.opacity = String(1 - smooth(minimize, 0, .3));
-    const expand = smooth(progress, .18, .57);
-    timeline.style.clipPath = `inset(${100 * (1 - expand)}% 0 0)`;
-    panel.style.setProperty('--assembly', String(smooth(progress, .34, .68)));
-    panel.style.setProperty('--caption', String(smooth(progress, .46, .78)));
-    stage.style.setProperty('--artwork', String(smooth(progress, .68, .99)));
-    revealed = progress >= .92 && !minimize;
+    const wasRevealed = revealed;
+    revealed = progress === 1 && !minimize;
+    if (!revealed && viewer.open) dismiss();
     syncAccess();
-    setActive(progress > .60 && minimize < .68);
+    const wasActive = active;
+    setActive(progress > 0 && minimize < 1);
+    if (wasActive && active && revealed !== wasRevealed) syncPlayback();
   }
 
   signal.addEventListener('abort', () => {
     disposed = true;
-    generation++;
+
     player?.destroy();
     for (const former of retiring) {
       clearTimeout(former.timer);
@@ -261,20 +288,15 @@ function createStudio(signal: AbortSignal, seek?: (progress: number) => void) {
   return { panel, companion, setMaster, setReveal, setCompactControls };
 }
 
-// The visible material of the monitor was projected from the final Blender
-// camera. The top is slightly narrower because the physical panel tilts.
-const face = {
-  topLeft: .102183, topRight: .897818,
-  bottomLeft: .094709, bottomRight: .905291,
-  top: .202584, bottom: .802557,
-};
-
 export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, signal: AbortSignal,
-  galleryFrame: number, monitorFrame: number, seek: (progress: number) => void, story: StoryState) {
+  galleryFrame: number, monitorFrame: number, story: StoryState) {
   const layer = document.createElement('div');
   layer.className = 'motion-studio-layer';
+  layer.id = 'motion-studio';
+  layer.tabIndex = -1;
   const intro = document.createElement('div');
   intro.className = 'motion-studio-intro';
+  intro.style.zIndex = '1';
   intro.hidden = true;
   const headline = document.createElement('h2');
   headline.textContent = 'A playground for motion.';
@@ -282,19 +304,26 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
   const screen = document.createElement('div');
   screen.className = 'motion-studio-screen';
   screen.hidden = true;
-  const studio = createStudio(signal, seek);
+  const studio = createStudio(signal);
   screen.append(studio.panel);
   layer.append(intro, screen, studio.companion);
   const personal = mountPersonalStory(screen, layer);
+  const desktop = mountDesktop(screen, signal);
+  const animateStudio = genie(studio.panel, .47);
   visual.append(layer);
   const experience = mountExperience(visual, signal);
   const contact = mountContact(visual, signal);
 
+  const projection = monitorProjection(screen);
+  const prints = mountPhotoBoard(layer);
+  let returnOffset = 0;
+  let currentCamera: PerspectiveCamera | undefined;
   let approach = 0, reveal = 0, presented = 0;
   function layout() {
-    const box = video.getBoundingClientRect();
+    const surface = video.classList.contains('hidden') ? visual.querySelector('img.workspace-media') ?? video : video;
+    const box = surface.getBoundingClientRect();
     const origin = layer.getBoundingClientRect();
-    if (!video.clientWidth || !video.clientHeight || !layer.clientWidth || !layer.clientHeight) return;
+    if (!surface.clientWidth || !surface.clientHeight || !layer.clientWidth || !layer.clientHeight) return;
     // The hero's opening transform can scale the whole surface without a
     // ResizeObserver notification. Convert viewport coordinates to local CSS
     // coordinates and remeasure whenever the introduction or studio enters.
@@ -303,33 +332,29 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
     const boxWidth = scaleX > 0 ? box.width / scaleX : video.clientWidth;
     const boxHeight = scaleY > 0 ? box.height / scaleY : video.clientHeight;
     const boxLeft = scaleX > 0 ? (box.left - origin.left) / scaleX : video.offsetLeft;
-    const boxTop = scaleY > 0 ? (box.top - origin.top) / scaleY : video.offsetTop;
+    // Use the unpanned position. The footer pan is applied separately below.
+    const boxTop = surface instanceof HTMLElement ? surface.offsetTop : 0;
     const width = Math.max(boxWidth, boxHeight * 16 / 9);
     const height = width * 9 / 16;
     const left = boxLeft + (boxWidth - width) / 2;
     const top = boxTop + (boxHeight - height) / 2;
+    // Match the film's footer translation and its bottom-aligned object crop.
+    returnOffset = Math.max(0, (layer.clientHeight - layer.clientWidth * 9 / 16) / 2)
+      + (boxHeight - height) / 2;
     Object.assign(intro.style, {
       left: `${boxLeft}px`, top: `${boxTop}px`,
       width: `${boxWidth}px`, height: `${boxHeight}px`,
     });
 
-    // Extend by a fraction of a rendered pixel to cover the antialiased blue
-    // wallpaper fringe at the active panel boundary, within the black bezel.
-    const insetX = -.0007, insetY = -.001;
-    const bottomWidth = (face.bottomRight - face.bottomLeft - 2 * insetX) * width;
-    const topWidth = (face.topRight - face.topLeft - 2 * insetX) * width;
-    const screenHeight = (face.bottom - face.top - 2 * insetY) * height;
-    const ratio = topWidth / bottomWidth;
-    const offset = (bottomWidth - topWidth) / 2;
+    const bottomWidth = width * .811982;
     Object.assign(screen.style, {
-      left: `${left + (face.bottomLeft + insetX) * width}px`,
-      top: `${top + (face.top + insetY) * height}px`,
-      width: `${bottomWidth}px`, height: `${screenHeight}px`,
-      borderRadius: `${width * .0032}px`,
-      // A planar homography maps the rectangle onto the stationary screen.
-      // CSS transforms preserve real HTML hit-testing and keyboard focus.
-      transform: `matrix3d(${ratio},0,0,0,${-offset / screenHeight},${ratio},0,${(ratio - 1) / screenHeight},0,0,1,0,${offset},0,0,1)`,
+      left: left + 'px', top: top + 'px',
+      width: bottomWidth + 'px', height: height * .601973 + 'px',
+      borderRadius: width * .0032 + 'px',
     });
+    projection.resize(width, height);
+    prints.resize(width, height, left, top);
+    if (currentCamera) { projection.present(currentCamera); prints.present(currentCamera); }
     const companionTop = boxTop + boxHeight + 12;
     const room = layer.clientHeight - companionTop;
     personal.layout(companionTop, room, bottomWidth);
@@ -357,15 +382,25 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
       const rise = intro.clientHeight / 2 + height;
       headline.style.transform = `translateY(${(1 - entrance) * height * .22 - exit * rise}px)`;
     }
-    if (screen.hidden !== (progress <= 0)) screen.hidden = progress <= 0;
-    studio.setReveal(progress, story.minimize);
+    screen.hidden = !currentCamera;
+    screen.inert = presented !== monitorFrame;
+
+    const { opening, shrinking } = desktop(progress, presented < monitorFrame ? 0 : story.minimize, story.close);
+    studio.setReveal(progress > 0 ? opening : 0, shrinking);
+    animateStudio(progress > 0 ? opening * (1 - shrinking) : 0);
     const wall = Math.max(0, (presented - monitorFrame - storyFrames) / journeyFrames);
     personal.update(story, presented === monitorFrame, travel >= .98 && wall < .1);
     const home = Math.max(0, (presented - monitorFrame - storyFrames - journeyFrames) / finaleFrames);
     experience(wall, story.reveal, story.departure, home);
     contact(home, story.contact);
+    const pan = Number(visual.style.getPropertyValue('--return-pan'));
+    prints.plane.style.translate = screen.style.translate = pan ? '0 ' + returnOffset * pan + 'px' : '';
   }
 
+  mobileWindows(studio.panel, signal, () => {
+    layout();
+    refresh();
+  }, screen, layer);
   const observer = new ResizeObserver(layout);
   observer.observe(visual);
   observer.observe(video);
@@ -373,19 +408,29 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
   layout();
   return {
     update(value: number, amount: number, master: number) { studio.setMaster(master); approach = value; reveal = amount; refresh(); },
-    present(frame: number) { presented = frame; refresh(); },
+    present(frame: number, camera: PerspectiveCamera) {
+      presented = frame;
+      currentCamera = camera;
+      projection.present(camera);
+      prints.present(camera);
+      refresh();
+    },
   };
 }
 
 export function mountStaticMotionStudio(after: HTMLElement, signal: AbortSignal) {
   const section = document.createElement('section');
   section.className = 'motion-studio-static';
-  const studio = createStudio(signal);
+  section.id = 'motion-studio';
+  section.tabIndex = -1;
+  const studio = createStudio(signal, true);
   section.append(studio.panel, studio.companion);
   after.after(section);
   appendStaticStory(section, signal);
   studio.setReveal(1);
-  const observer = new ResizeObserver(() => studio.setCompactControls(section.clientWidth < 620));
+  const resize = () => studio.setCompactControls(section.clientWidth < 620);
+  mobileWindows(studio.panel, signal, resize);
+  const observer = new ResizeObserver(resize);
   observer.observe(section);
   signal.addEventListener('abort', () => { observer.disconnect(); section.remove(); }, { once: true });
 }

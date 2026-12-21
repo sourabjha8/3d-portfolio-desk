@@ -10,9 +10,10 @@ export type StoryState = { minimize: number; typing: number; close: number; trav
 export function appendBeyondScreen(timeline: GSAPTimeline, story: StoryState) {
   Object.assign(story, { minimize: 0, typing: 0, close: 0, travel: 0, wall: 0, reveal: 0, departure: 0, home: 0, contact: 0 });
   timeline.addLabel('beyond-the-screen')
-    .to(story, { minimize: 1, duration: .42, ease: 'none' })
+    .to(story, { minimize: 1, duration: 1, ease: 'none' })
     .addLabel('about-me')
     .to(story, { typing: 1, duration: 1.55, ease: 'none' })
+    .addLabel('about-readable', '+=0.26')
     .to({}, { duration: .52 })
     .to(story, { close: 1, duration: .26, ease: 'power2.inOut' })
     .addLabel('off-the-canvas')
@@ -22,6 +23,7 @@ export function appendBeyondScreen(timeline: GSAPTimeline, story: StoryState) {
     .addLabel('journey')
     .to(story, { wall: 1, duration: 1.45, ease: 'none' })
     .to(story, { reveal: 1, duration: .96, ease: 'none' }, 'journey+=1.06')
+    .addLabel('experience-readable', '+=0.12')
     .to({}, { duration: .24 })
     .addLabel('full-circle')
     .to(story, { departure: 1, duration: .32, ease: 'sine.inOut' })

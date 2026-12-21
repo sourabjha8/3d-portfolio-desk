@@ -1,6 +1,11 @@
+import { enhancePrimary } from '@/components/ui/primary-link';
+import { mountFilmEdges } from './workspace/filmEdges';
+import { mountPaper } from './workspace/paper';
 import './styles/main.css';
 import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames } from './animations/beyondScreen';
 import './styles/hero.css';
+import { frameMobileCamera } from './animations/mobileCamera';
+import { enableMobileMenu } from './ui/mobileMenu';
 import 'lenis/dist/lenis.css';
 import { enableHeroExpansion } from './animations/heroExpansion';
 import { enableSmoothNavigation } from './ui/smoothNavigation';
@@ -8,13 +13,19 @@ import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
 import { mountDesignerCanvas } from './workspace/designerCanvas';
 import { appendBeyondWorkbench, beyondFrames, workbenchFrame } from './animations/beyondWorkbench';
-import { appendMonitorShowcase, monitorFrames, monitorTiming } from './animations/monitorShowcase';
+import { appendMonitorShowcase, monitorFrames } from './animations/monitorShowcase';
 
 const params = new URLSearchParams(location.search);
 const sceneOnly = params.get('view') === 'scene' || params.get('aspect') === '16x9';
 const visual = document.querySelector<HTMLElement>('.canvas-visual');
 const hero = document.getElementById('top');
 if (visual && hero) {
+  if (!sceneOnly) {
+    enableMobileMenu();
+    mountPaper(hero.querySelector<HTMLElement>('.hero-copy')!, 'hero');
+    const resume = document.querySelector<HTMLElement>('.nav-resume')!;
+    enhancePrimary(resume, resume.querySelector('a')!);
+  }
   if (sceneOnly || params.get('workspace') === 'webgl') {
     // Explicit opt-in keeps the scene diagnostics and the live hero experiment recoverable.
     void import('./workspace/webglExperiment').then(({ startWebglExperiment }) => {
@@ -29,6 +40,30 @@ if (visual && hero) {
 }
 
 function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
+  const progress = document.querySelector<HTMLElement>('.nav-progress')!;
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.hero-links a'));
+  const sections = [
+    ['selected-work', 'vitto-money', -.4],
+    ['motion-studio', 'monitor-arrival', 0],
+    ['about-me', 'about-me', 0],
+    ['experience', 'journey', 1.06],
+    ['contact', 'contact', 0],
+  ] as const;
+  let active = '';
+  function updateNavigation(timeline: GSAPTimeline) {
+    progress.style.setProperty('--progress', String(timeline.progress()));
+    let current = '';
+    for (const [id, label, offset] of sections) {
+      if (timeline.time() >= timeline.labels[label] + offset) current = id;
+    }
+    if (active === current) return;
+    active = current;
+    for (const link of links) {
+      if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
   const fullSizeFrame = 48;
   const weightlessnessEndFrame = 144;
   const descentEndFrame = 264;
@@ -41,16 +76,8 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
   const getScroll = enableSmoothScroll();
   let tablet: ReturnType<typeof import('./workspace/tabletMotion').mountTablet>;
   let studio: ReturnType<typeof import('./workspace/motionStudio').mountMotionStudio> | undefined;
+  let compact = false;
   let journey: GSAPTimeline | undefined;
-  function seekStudio(progress: number) {
-    const trigger = journey?.scrollTrigger;
-    if (!journey || !trigger) return;
-    const time = journey.labels['motion-studio'] + progress * monitorTiming.master;
-    const y = trigger.start + (trigger.end - trigger.start) * time / journey.duration();
-    const scroll = getScroll();
-    if (scroll) scroll.scrollTo(y, { immediate: true });
-    else window.scrollTo(0, y);
-  }
   const studies = mountDesignerCanvas(visual, () => tablet?.updateDisplay());
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let staticGallery: AbortController | undefined;
@@ -76,11 +103,12 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
       src: `${import.meta.env.BASE_URL}workspace/full-circle.mp4`,
       frames: { count: lastFrame + 1, rate: 48 },
       async onMount(video, signal) {
+        mountFilmEdges(video, signal);
         const [{ mountTablet }, { mountMotionStudio }] = await Promise.all([
           import('./workspace/tabletMotion'), import('./workspace/motionStudio'),
         ]);
         if (signal.aborted) return;
-        const currentStudio = mountMotionStudio(visual, video, signal, galleryFrame, monitorFrame, seekStudio, story);
+        const currentStudio = mountMotionStudio(visual, video, signal, galleryFrame, monitorFrame, story);
         studio = currentStudio;
         tablet = mountTablet(visual, video, signal, studies.display, getScroll, currentStudio.present);
         currentStudio.update(monitor.progress, monitor.reveal, monitor.master);
@@ -90,6 +118,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     },
   }]);
   enableHeroExpansion((_expansion, dispersal, entryProgress, descent, focus) => {
+    if (journey) updateNavigation(journey);
     if (tablet?.interactionLocked) return;
     position = entryProgress * fullSizeFrame
       + dispersal * (weightlessnessEndFrame - fullSizeFrame)
@@ -104,14 +133,31 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     tablet?.seek(position);
     studio?.update(monitor.progress, monitor.reveal, monitor.master);
     const framingProgress = focus ** 3 * (10 + focus * (-15 + 6 * focus));
+    visual.style.setProperty('--film-departure', String(departure.progress));
     visual.toggleAttribute('data-workbench-focus', focus > 0);
     visual.style.setProperty('--workbench-framing', String(framingProgress));
-  }, 1.08, 1.15, 0.64, timeline => {
-    studies.append(timeline);
+    if (compact) frameMobileCamera(visual, framingProgress, departure.progress, monitor.progress, story);
+  }, 1.08, 1.15, 0.64, (timeline, mobile) => {
+    compact = mobile;
+    studies.append(timeline, compact);
     appendBeyondWorkbench(timeline, studies.canvas, departure);
     journey = timeline;
     appendMonitorShowcase(timeline, monitor);
     appendBeyondScreen(timeline, story);
+    if (compact) timeline.addLabel('letter-dock', 'beyond-the-screen+=0.5');
+    timeline.addLabel('contact-readable', timeline.duration() - .1);
   });
-  enableSmoothNavigation(getScroll, () => journey?.scrollTrigger?.labelToScroll('vitto-money'));
+  enableSmoothNavigation(getScroll, id => {
+    // The desk appears twice. Minimize the phone letter into the dock
+    // between the windows, without rewinding through the whole player.
+    if (compact && id === 'monitor-home' && journey && journey.time() >= journey.labels['about-me']) {
+      return journey.scrollTrigger?.labelToScroll('letter-dock');
+    }
+    if (id === 'workspace' || id === 'monitor-home' || id === 'motion-studio') return journey?.scrollTrigger?.labelToScroll(id);
+    if (id === 'contact') return journey?.scrollTrigger?.labelToScroll('contact-readable');
+    if (id === 'about-me') return journey?.scrollTrigger?.labelToScroll('about-readable');
+    if (id === 'experience') return journey?.scrollTrigger?.labelToScroll('experience-readable');
+    if (id === 'vitto-money' || id === 'calmify') return journey?.scrollTrigger?.labelToScroll(id);
+    if (id === 'selected-work') return journey?.scrollTrigger?.labelToScroll('vitto-money');
+  });
 }

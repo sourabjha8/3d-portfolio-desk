@@ -18,9 +18,34 @@
         <div class="hero-viewport">
           <header class="hero-header">
             <nav class="hero-nav" aria-label="Primary">
-              <a class="hero-wordmark" href="#app">Sourab Jha</a>
-              <a class="ui-link" href="#workspace">Workspace</a>
-              <a class="ui-link" href="#selected-work">Selected work <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M5 16h11V5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+              <a class="hero-wordmark" href="#app" aria-label="Sourab Jha, home">
+                <img src="%BASE_URL%stickers/cheer.svg" width="34" height="34" alt="" />
+              </a>
+              <div class="hero-links">
+                <a class="ui-link" href="#selected-work">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="#b8a0ee">
+                    <rect width="9" height="9" rx="2.5"/><rect x="11" width="9" height="9" rx="2.5" fill="#e2d6ff"/>
+                    <rect y="11" width="9" height="9" rx="2.5" fill="#e2d6ff"/><rect x="11" y="11" width="9" height="9" rx="2.5"/>
+                  </svg>Case Study
+                </a>
+                <a class="ui-link" href="#experience">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="#9ecbf9">
+                    <rect x="1" y="5" width="18" height="14" rx="3"/>
+                    <path d="M7 6V3Q7 2 8 2H12Q13 2 13 3V6" fill="none" stroke="#9ecbf9" stroke-width="2"/>
+                    <path d="M1 11H19M10 10V13" stroke="#2a4665" stroke-width="1.5"/>
+                  </svg>Experience
+                </a>
+                <a class="ui-link" href="#about-me">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="#ffb482">
+                    <circle cx="10" cy="5.4" r="4.4"/><path d="M1.5 17Q2 11 10 11T18.5 17Q18.5 19 16 19H4Q1.5 19 1.5 17"/>
+                  </svg>About Me
+                </a>
+                <span class="nav-progress" aria-hidden="true"></span>
+              </div>
+              <span class="primary-slot nav-resume">
+                <a class="ui-action" data-size="compact" href="%BASE_URL%sourab-jha-product-design.pdf"
+                  target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume</a>
+              </span>
             </nav>
           </header>
           <main id="top" class="portfolio-hero" data-intro="pending">
@@ -29,6 +54,7 @@
                 <span class="hero-line hero-line--lead"><span>I design and build</span></span>
                 <span class="hero-line hero-line--last"><span>digital <em>products.</em></span></span>
               </h1>
+              <p class="hero-role">Product Designer at <strong>Square Yards</strong>, building AI tools for interior designers.</p>
             </div>
             <section id="workspace" class="hero-workspace" aria-label="Creative workspace" tabindex="-1">
               <div id="viewport-shell" class="viewport-shell">
@@ -42,6 +68,10 @@
                   </div>
                 </div>
               </div>
+              <a class="explore-cue" href="#workspace">
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg>
+                Scroll to explore
+              </a>
             </section>
           </main>
         </div>

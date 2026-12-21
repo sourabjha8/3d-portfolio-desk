@@ -1,0 +1,112 @@
+/* Keep the paper in the copy's own scrolling / clipping context. */
+:is(.hero-copy, .closing-contact):has(> .portfolio-paper) {
+  isolation: isolate;
+}
+.hero-copy:has(> .portfolio-paper),
+.story-static .closing-contact:has(> .portfolio-paper) {
+  position: relative;
+}
+.portfolio-paper {
+  --pitch: clamp(48px, 4vw, 64px);
+  --line: color-mix(in srgb, var(--hero-brand) 4.5%, transparent);
+  --fade: radial-gradient(ellipse 46% 78% at center, transparent 25%, #000 88%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  container: paper / size;
+}
+.portfolio-paper::before, .portfolio-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.portfolio-paper::before {
+  background:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-position: center;
+  background-size: var(--pitch) var(--pitch);
+  mask-image: var(--fade);
+}
+.paper-contact {
+  --fade: linear-gradient(90deg, black, #0003 14% 30%, black 48%, #0003 64% 80%, black);
+}
+.portfolio-paper::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  opacity: .055;
+}
+
+/* A light double pencil stroke follows the italic word, including its reveal. */
+:where(.hero-copy, .closing-contact):has(> .portfolio-paper) em {
+  position: relative;
+}
+:where(.hero-copy, .closing-contact):has(> .portfolio-paper) em::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 18%;
+  width: 80%;
+  height: .13em;
+  bottom: -.045em;
+  background: currentColor;
+  opacity: .47;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 14' preserveAspectRatio='none'%3E%3Cpath d='M1 11Q105 -2 258 4Q127 1 1 13Z'/%3E%3Cpath opacity='.65' d='M37 12Q129 2 229 7Q119 4 37 13Z'/%3E%3C/svg%3E") center / 100% 100%;
+}
+.portfolio-paper > img[data-art] {
+  position: absolute;
+  display: none;
+  left: var(--x); top: var(--y); width: var(--size); height: var(--size);
+  object-fit: contain;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1px 1px #161e1529) drop-shadow(1px 3px 3px #161e1514);
+}
+@container paper (width >= 740px) and (height >= 150px) {
+  .paper-hero > img[data-art] { display: block; max-height: 39cqh; }
+  .paper-hero img[data-art="sparkle"] { max-height: 16cqh; }
+}
+@container paper (width >= 1081px) and (aspect-ratio >= 2.3) {
+  .paper-contact > img[data-art] { display: block; max-height: 31cqh; }
+  .paper-contact img[data-art="sparkle"] { max-height: 16cqh; }
+}
+/* Keep only a corner accent on compact screens. */
+@container paper (width < 740px) and (height >= 145px) {
+  .paper-hero img[data-art="sparkle"] {
+    display: block;
+    inset: 12% auto auto 89%;
+    width: 20px;
+    height: 20px;
+  }
+}
+@container paper (width < 600px) and (height >= 280px) {
+  .paper-contact img[data-art="cheer"] {
+    display: block;
+    inset: 24% auto auto 85%;
+    width: 14cqw;
+    height: 14cqw;
+  }
+}
+@container paper (600px <= width < 1081px) and (aspect-ratio < 1.6) and (height >= 420px) {
+  .canvas-visual .paper-contact img[data-art='cheer'] {
+    display: block;
+    inset: 28% auto auto 84%;
+    width: 11cqw;
+    height: 11cqw;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-paper > img[data-art] {
+    translate: calc(-50% + var(--dx, 0px) * var(--depth)) calc(-50% + var(--dy, 0px) * var(--depth));
+    transition: translate 320ms ease-out;
+  }
+}
+
+
+
+
+@container paper (width >= 960px) {
+  .paper-hero img[data-art="music"] { left: 13%; top: 35%; max-height: min(6.2cqw, 92px); }
+  .paper-hero img[data-art="laptop"] { left: 86%; top: 60%; max-height: min(6.7cqw, 98px); }
+  .paper-hero img[data-art="sparkle"] { left: 90%; top: 27%; max-height: min(2.4cqw, 34px); }
+}

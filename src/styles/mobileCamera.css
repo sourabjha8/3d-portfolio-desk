@@ -1,0 +1,205 @@
+@media (max-width: 740px), (max-width: 959px) and (pointer: coarse) {
+  @media (aspect-ratio < 9/10) {
+    .hero-scroll--active .canvas-visual[data-workbench-focus]:has(> .tablet-layer) {
+      --desk-height: min(100cqw, 66cqh);
+      --desk-top: calc(55cqh - var(--desk-height) / 2);
+      --film-height: calc(100cqh
+        - (100cqh - var(--desk-height)) * var(--phone-desk)
+        - (100cqh - min(100cqh, 108cqw)) * var(--phone-gallery)
+        - (100cqh - 65cqw) * var(--phone-screen)
+        - (100cqh - min(100cqh, 83cqw)) * var(--phone-board)
+        - (100cqh - 56.25cqw) * var(--phone-home));
+    }
+    /* One crop for the film and transparent WebGL surface. The monitor and
+       photo projections already measure the video rectangle on resize. */
+    .hero-scroll--active .canvas-visual[data-workbench-focus]:has(> .tablet-layer) > :is(video.workspace-media, .tablet-layer) {
+      height: var(--film-height);
+      inset-block-start: calc((100cqh - var(--film-height)) / 2
+        + (var(--desk-top) + var(--desk-height) / 2 - 50cqh) * var(--phone-desk));
+      object-position: calc(50% + 46% * var(--phone-desk)) 50%;
+      translate: none;
+    }
+    .canvas-visual[data-workbench-focus] > .film-edges:has(+ video:not(.hidden)) {
+      opacity: calc(.14 + .72 * var(--phone-gallery) + .72 * var(--phone-board)
+        + .35 * var(--phone-screen) + .64 * var(--phone-home));
+    }
+    .canvas-visual[data-workbench-focus] > .motion-studio-layer {
+      opacity: calc(1 - var(--phone-desk));
+    }
+    .canvas-visual[data-workbench-focus] .story-transcript.has-room {
+      background: var(--hero-canvas);
+      padding: 12px 14px;
+      border-radius: 14px;
+      overflow-y: auto;
+      pointer-events: auto;
+    }
+    .canvas-visual[data-workbench-focus] > .career {
+      top: 50%;
+    }
+
+    /* One shared opening in the paper keeps the moving tablet visible
+       while the two project titles crossfade. */
+    .canvas-visual > .designer-canvas, .hero-scroll + .designer-canvas .study-page {
+      --art-size: min(100cqw, 66cqh);
+      --art-edge: min(19cqh, calc(.36 * var(--art-size)));
+      --art-top: calc(55cqh - var(--art-edge));
+      --art-bottom: calc(55cqh + var(--art-edge));
+      --study-safe: calc(72px + env(safe-area-inset-top));
+      --paper-rule: color-mix(in srgb, var(--hero-brand) 4%, transparent);
+      --paper-grid: linear-gradient(90deg, var(--paper-rule) 1px, transparent 1px) center / 52px 52px,
+                    linear-gradient(var(--paper-rule) 1px, transparent 1px) center / 52px 52px;
+    }
+    .canvas-visual > .designer-canvas::before,
+    .canvas-visual > .designer-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--art-top);
+      background: var(--paper-grid), var(--hero-canvas);
+      box-shadow: 0 2px 8px #2017081f;
+      pointer-events: none;
+    }
+    .canvas-visual > .designer-canvas::after {
+      inset: var(--art-bottom) 0 0;
+      height: auto;
+      box-shadow: 0 -2px 8px #2017081f;
+    }
+
+    .canvas-visual .designer-canvas .study-page .study,
+    .hero-scroll + .designer-canvas .study-page .study {
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      display: block;
+      aspect-ratio: auto;
+      color: var(--hero-ink);
+    }
+    .designer-canvas .study-page .study .study-copy {
+      position: static;
+      width: 100%;
+      height: var(--art-top);
+      max-height: none;
+      overflow: visible;
+      padding: var(--study-safe) 5cqw 0;
+      gap: clamp(8px, 1.55cqh, 16px);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      text-shadow: none;
+    }
+    .designer-canvas .study-page .study-copy header {
+      color: var(--hero-brand);
+      font-size: clamp(13px, 3.6cqw, 17px);
+      letter-spacing: 0;
+      gap: .85em;
+    }
+    .designer-canvas .study-page .study-copy header strong { color: var(--hero-ink); }
+    .designer-canvas .study-page .study-copy header span {
+      padding-left: .85em;
+      border-color: #435b4066;
+    }
+    .canvas-visual .designer-canvas .study-page .study .study-copy h2.study-headline,
+    .hero-scroll + .designer-canvas .study-page .study .study-copy h2.study-headline {
+      font-size: min(7.25cqw, 4.05cqh, 44px);
+      letter-spacing: -.046em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .designer-canvas .study-page .study-copy footer {
+      position: absolute;
+      inset: var(--art-bottom) 0 0;
+      margin: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      justify-content: center;
+    }
+    .designer-canvas .study-page .study-copy footer .ui-action {
+      min-height: 50px;
+      gap: .85em;
+      padding-inline: 1.6em;
+      font-size: 16px;
+      box-shadow: inset 0 1px #ffffff99, 0 2px 5px #20311a12;
+    }
+    .canvas-visual .designer-canvas .study-page .study .study-surface,
+    .hero-scroll + .designer-canvas .study-page .study .study-surface {
+      position: absolute;
+      inset: var(--art-top) 0 auto;
+      width: 100%;
+      height: calc(2 * var(--art-edge));
+      translate: none;
+      transform: none;
+      padding: 0;
+      box-shadow: none;
+      background: transparent;
+      display: grid;
+      place-items: center;
+    }
+    .hero-scroll + .designer-canvas#selected-work .study-page,
+    .canvas-visual:not(:has(> .tablet-layer)) > .designer-canvas {
+      background: var(--paper-grid), var(--hero-canvas);
+    }
+    .hero-scroll + .designer-canvas .study-page .study-surface img,
+    .canvas-visual:not(:has(> .tablet-layer)) .study-surface img {
+      width: 96%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+  }
+  @media (aspect-ratio >= 9/10) {
+    .canvas-visual[data-workbench-focus] > .motion-studio-layer {
+      opacity: calc(1 - var(--phone-desk));
+    }
+    /* On wide phones the nav occupies the top of the scene. Use the
+       original artwork beside the headline once the camera arrives. */
+    #selected-work.designer-canvas .study-page .study {
+      display: grid;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      padding: calc(68px + env(safe-area-inset-top)) 4cqw 3cqh;
+      aspect-ratio: auto;
+      grid-template-columns: 43fr 57fr;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 3cqw;
+      align-items: center;
+      justify-items: stretch;
+      color: var(--hero-ink);
+      background: var(--hero-canvas);
+    }
+    #selected-work .study-page .study .study-copy {
+      text-align: left;
+      align-items: start;
+      max-height: 100%;
+      padding: 4px;
+      gap: clamp(6px, 2cqh, 16px);
+      text-shadow: none;
+    }
+    #selected-work .study .study-copy header,
+    #selected-work .study .study-copy header strong { color: var(--hero-brand); }
+    #selected-work .study .study-copy h2.study-headline {
+      font-size: min(3.35cqw, 6.6cqh, 35px);
+      text-wrap: balance;
+    }
+    #selected-work .study-page .study .study-surface {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      padding: 0;
+      transform: none;
+      translate: none;
+      border-radius: 14px;
+      background: transparent;
+      box-shadow: none;
+    }
+    #selected-work .study-surface img {
+      opacity: 1;
+      object-fit: contain;
+      max-height: 66cqh;
+      border-radius: 14px;
+    }
+  }
+}

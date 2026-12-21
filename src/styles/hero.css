@@ -9,7 +9,8 @@ body:not(.scene-only) {
   --hero-gutter: clamp(16px, 3vw, 56px);
   --workspace-rest-side: clamp(16px, 1.5625vw, 24px);
   --workspace-rest-bottom: clamp(12px, 1.2vw, 18px);
-  --hero-expanded-inset: 16px;
+  /* Keep the opening margins, then expand the clip and render surface to all four edges. */
+  --hero-expanded-inset: 0px;
   --hero-scale-time: 840ms;
   --hero-ease-out: cubic-bezier(.25, .46, .45, .94);
   height: auto;
@@ -54,7 +55,6 @@ body:not(.scene-only) .hero-viewport {
   top: 0;
 }
 
-.hero-scroll--active .hero-header,
 .hero-scroll--active .hero-copy {
   translate: 0 var(--hero-text-scroll, 0px);
 }
@@ -67,43 +67,75 @@ body:not(.scene-only) .portfolio-hero {
 }
 
 .hero-header {
+  position: relative;
+  z-index: 10;
   flex: none;
-  padding: 16px var(--hero-gutter) 0;
-  font: 500 var(--type-label)/1.4 var(--type-copy);
+  height: calc(69px + env(safe-area-inset-top));
+  padding-top: calc(16px + env(safe-area-inset-top));
+  pointer-events: none;
 }
-
-.hero-nav {
+.hero-scroll--active .hero-header {
+  /* Let the navbar recede more slowly than the intact heading. */
+  translate: 0 max(-105%, calc(var(--hero-text-scroll, 0px) * .7));
+}
+.hero-scroll--active :is(.hero-header:has(:focus-visible), .hero-header[data-pinned]) {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-header[data-pinned] { transition: translate 360ms cubic-bezier(.22,1,.36,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.scene-only) .hero-header { position: fixed; inset: 0 0 auto; }
+  body:not(.scene-only) .hero-viewport { padding-top: calc(69px + env(safe-area-inset-top)); }
+}
+.hero-nav, .hero-links, .hero-nav a {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.5vw, 40px);
-  color: var(--ui-ink);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--ui-divider);
 }
-
+.hero-nav {
+  width: max-content;
+  margin-inline: auto;
+  gap: 6px;
+  white-space: nowrap;
+  color: #fff;
+}
+.hero-wordmark, .hero-links {
+  pointer-events: auto;
+  border-radius: 100px;
+  background: linear-gradient(#ffffff0d, transparent), rgb(26 27 26 / 84%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: inset 0 1px 0 #ffffff30, inset 0 0 0 1px #ffffff14, 0 2px 6px #161e151c;
+}
 .hero-nav a {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
+  border-radius: 100px;
   text-decoration: none;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-nav .ui-link:hover svg { transform: translate(1px, 1px); }
-}
-
-.hero-nav a:focus-visible,
-.hero-workspace:focus-visible {
-  outline: 2px solid var(--hero-brand);
-  outline-offset: 4px;
-}
-
 .hero-wordmark {
-  color: var(--hero-ink);
-  margin-right: auto;
-  font: 600 20px/1.3 var(--type-title);
-  letter-spacing: -0.005em;
+  width: 44px;
+  justify-content: center;
 }
+.hero-wordmark img { width: 34px; height: 34px; object-fit: contain; rotate: -6deg; }
+.hero-links { padding-inline: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#selected-work, #about-me, #experience) { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
+}
+.hero-nav .ui-link {
+  padding-inline: 13px;
+  gap: 8px;
+  font-size: 14px;
+  color: #f6f5f2;
+}
+.hero-nav .ui-link svg { width: 17px; height: 17px; }
+.hero-nav .ui-link:hover { background: #ffffff17; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wordmark img { transition: transform .24s var(--ui-ease); }
+  .hero-wordmark:is(:hover, :focus-visible) img { transform: translateY(-2px) rotate(12deg) scale(1.08); }
+  .hero-wordmark:active img { transform: scale(.93); }
+}
+.hero-nav a:focus-visible { outline: 2px solid white; outline-offset: -4px; box-shadow: none; }
+.hero-workspace:focus-visible { outline: 2px solid var(--hero-brand); outline-offset: 4px; }
 
 body:not(:has(#selected-work)) .hero-nav a[href="#selected-work"] { display: none; }
 .hero-copy {
@@ -290,17 +322,6 @@ body:not(.scene-only) #workspace-fallback {
 }
 
 @media (max-width: 620px) {
-  body:not(.scene-only) {
-    --hero-expanded-inset: 10px;
-  }
-
-  .hero-nav { gap: 12px; }
-  .hero-nav .ui-link { font-size: 13px; }
-
-  .hero-wordmark {
-    font-size: 18px;
-  }
-
   body:not(.scene-only) .overlay--error {
     padding: 8px;
   }
@@ -316,11 +337,7 @@ body:not(.scene-only) #workspace-fallback {
   }
 }
 
-@media (max-width: 370px) {
-  .hero-nav { gap: 9px; }
-  .hero-nav svg { display: none; }
-  .hero-wordmark { font-size: 16px; }
-}
+
 
 @media (prefers-reduced-motion: no-preference) {
   body:not(.scene-only) [data-intro='pending'] .canvas-visual {
@@ -360,4 +377,158 @@ body:not(.scene-only) #workspace-fallback {
 @keyframes hero-reveal {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
+}
+
+/* The film stays fitted to the interactive overlays. Only its backdrop bleeds. */
+.film-edges {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(2px);
+  scale: 1.01;
+}
+.canvas-visual[data-workbench-focus] > .film-edges:has(+ video:not(.hidden)) {
+  display: block;
+}
+@container (aspect-ratio < 1.04) or (aspect-ratio > 3) {
+  .canvas-visual > .film-edges {
+    filter: blur(24px);
+    scale: 1.25;
+  }
+}
+@container (aspect-ratio < 1.04) {
+  .canvas-visual > .film-edges {
+    opacity: calc(.16 + .78 * var(--film-departure, 0) * (1 - var(--career-rise, 0)));
+  }
+}
+
+.hero-nav .nav-resume {
+  pointer-events: auto;
+  --shine-fill: #c8efa5;
+  --shine-text: var(--color-thumb-950);
+  --shine-rim: #638455;
+  --shine-accent: #75bd48;
+  --shine-soft: #fff;
+  border-radius: 100px;
+  box-shadow: 0 2px 6px #161e1524;
+}
+.hero-nav .nav-resume a {
+  min-width: 112px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff99;
+}
+.nav-resume .shiny-button[data-gleam]::before { opacity: .56; }
+.nav-resume .shiny-button > span:first-child::before {
+  background: conic-gradient(from 90deg at 3px 3px, white 25%, transparent 0) center / 5px 5px;
+}
+.nav-resume .shiny-button[data-gleam] > span:first-child::before { opacity: .52; }
+.hero-nav .nav-resume a:not(.shiny-button) { background: var(--shine-fill); color: var(--shine-text); }
+.hero-nav .nav-resume a:focus-visible { outline-color: var(--ui-ink); }
+@media (max-width: 720px) {
+  .hero-nav { gap: 4px; }
+  .hero-nav .ui-link { padding-inline: 9px; font-size: 13px; }
+  .hero-nav .ui-link svg { display: none; }
+  .hero-nav .nav-resume a { min-width: 90px; padding-inline: 10px; font-size: 13px; gap: 5px; }
+}
+@media (max-width: 570px) {
+  .hero-nav .ui-link { padding-inline: 6px; font-size: 12px; }
+  .hero-nav .nav-resume a { min-width: 78px; padding-inline: 8px; font-size: 12px; }
+}
+@media (max-width: 410px) {
+  .hero-links { padding-inline: 2px; }
+  .hero-nav .ui-link { padding-inline: 5px; font-size: 11.5px; }
+  .hero-nav .nav-resume a { min-width: 0; padding-inline: 9px; }
+  .hero-nav .nav-resume svg { display: none; }
+}
+@media (max-width: 355px) {
+  .hero-nav { gap: 2px; }
+  .hero-wordmark { width: 36px; }
+  .hero-wordmark img { width: 30px; }
+  .hero-nav .ui-link, .hero-nav .nav-resume a { font-size: 10.5px; padding-inline: 4px; }
+  .hero-nav .nav-resume a { padding-inline: 7px; }
+}
+
+.closing-actions .primary-slot > .ui-outline:not(.shiny-button) { background: transparent; color: var(--ui-ink); }
+
+/* Keep the handheld layout independent of the desktop navigation. */
+.hero-role, .explore-cue, .nav-progress { display: none; }
+@media (min-width: 960px) {
+  .hero-nav .ui-link { padding-inline: 11px; gap: 7px; position: relative; isolation: isolate; }
+  .hero-links { position: relative; }
+  .hero-nav .ui-link:hover { background: transparent; }
+  .hero-links .ui-link::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0;
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .hero-links .ui-link:hover::before { background: #ffffff17; }
+  .hero-links a[aria-current="location"] { color: #fff; }
+  .hero-links a[aria-current="location"]::before {
+    background: #ffffff20;
+    box-shadow: inset 0 0 0 1px #ffffff14;
+  }
+  .nav-progress {
+    display: block;
+    position: absolute;
+    inset: auto 20px 0;
+    height: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+    background: #c8efa5;
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+  .hero-copy { padding-block: clamp(14px, 3dvh, 48px) clamp(18px, 3.5dvh, 54px); }
+  .hero-role {
+    display: block;
+    margin: clamp(30px, 4.4dvh, 46px) auto 0;
+    color: var(--hero-brand);
+    font: 400 clamp(15px, 1.2vw, 19px)/1.45 var(--type-copy);
+    letter-spacing: -.015em;
+  }
+  .hero-role strong { color: var(--hero-ink); font-weight: 600; }
+  .hero-scroll--active .explore-cue {
+    position: absolute;
+    bottom: calc(var(--workspace-rest-bottom) + clamp(15px, 3dvh, 36px));
+    left: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 17px;
+    min-height: 42px;
+    border-radius: 30px;
+    border: 1px solid #ffffff40;
+    background: #151c16c2;
+    backdrop-filter: blur(14px);
+    font: 500 14px/1 var(--type-copy);
+    color: white;
+    text-decoration: none;
+    transition: opacity 180ms, visibility 180ms, background 180ms;
+  }
+  .explore-cue svg { color: #c8efa5; }
+  .explore-cue:hover { background: var(--hero-ink); }
+  .explore-cue:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .hero-workspace[data-explored] .explore-cue { opacity: 0; visibility: hidden; pointer-events: none; }
+  :is(#motion-studio, #contact) { scroll-margin-top: 76px; }
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  [data-intro="pending"] :is(.hero-role, .explore-cue) { visibility: hidden; }
+  [data-intro="ready"] .hero-role { animation: hero-reveal 420ms var(--hero-ease-out) 1120ms both; }
+}
+@media (min-width: 960px) and (max-height: 480px) {
+  .hero-scroll--active .explore-cue { display: none; }
+}
+
+/* Reserve clearance for the sticky navigation above the final destination. */
+@media (min-width: 960px) {
+  .canvas-visual > .closing-contact:not([hidden]) {
+    padding-top: 68px;
+    min-height: max(276px, 31cqh + 100px);
+  }
 }

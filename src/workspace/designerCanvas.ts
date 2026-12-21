@@ -2,46 +2,60 @@ import { primaryLink } from '@/components/ui/primary-link';
 import { projects, type Project } from './projects';
 import '../styles/designerCanvas.css';
 
-function createStudy(project: Project, showExample: boolean) {
+function createStudy(project: Project) {
   const article = document.createElement('article');
   article.className = 'study';
-  article.dataset.project = project.id;
+  article.id = article.dataset.project = project.id;
+  article.tabIndex = -1;
   if (!project.name) return article;
 
   const copy = document.createElement('div');
   copy.className = 'study-copy';
-  const addText = (tag: string, content?: string) => {
-    if (!content) return;
-    const element = document.createElement(tag);
-    element.textContent = content;
-    copy.append(element);
-  };
   const label = document.createElement('header');
-  label.textContent = [project.category, ...(project.tags ?? [])].filter(Boolean).join(' / ');
-  if (label.textContent) copy.append(label);
-  addText('h2', project.name);
-  addText('h3', project.headline);
-  addText('p', project.description);
-  addText('p', [project.role, project.contribution].filter(Boolean).join(' · '));
-  const footer = document.createElement('footer');
-  const metrics = project.metrics?.slice(0, 2) ?? [];
-  if (import.meta.env.DEV && showExample && !metrics.length) {
-    metrics.push({ value: '20%', label: 'Increase in onboarding (demo)' });
+  if (project.kind) {
+    const personal = project.kind === 'Personal project';
+    const description = personal ? 'Personal project' : 'Professional work';
+    const icon = personal
+      ? '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/>'
+      : `<rect x="2" y="7" width="20" height="14" rx="2"/>
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v4"/>`;
+    const identity = document.createElement('strong');
+    identity.innerHTML = `<svg role="img" aria-label="${description}" viewBox="0 0 24 24"
+      width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <title>${description}</title>
+      ${icon}
+    </svg>`;
+    identity.append(project.name);
+    label.append(identity);
   }
-
-  if (project.caseStudyUrl) {
-    footer.append(primaryLink('Read case study', project.caseStudyUrl, project.name));
-  }
-  for (const metric of metrics) {
+  const category = document.createElement('span');
+  category.textContent = project.category ?? '';
+  label.append(category);
+  const title = document.createElement('h2');
+  title.textContent = project.headline ?? project.name;
+  if (project.headline) title.className = 'study-headline';
+  copy.append(label, title);
+  for (const metric of project.metrics ?? []) {
     const result = document.createElement('div');
     result.className = 'study-metric';
     const value = document.createElement('strong');
     value.textContent = metric.value;
     result.append(value, metric.label);
-    footer.append(result);
+    copy.append(result);
   }
-  if (footer.childElementCount) copy.append(footer);
-  const surface = document.createElement('div');
+  const footer = document.createElement('footer');
+  if (project.caseStudyUrl) {
+    footer.append(primaryLink('Read case study', project.caseStudyUrl, project.name));
+  }
+  copy.append(footer);
+  const surface = document.createElement('a');
+  if (project.caseStudyUrl) {
+    surface.href = project.caseStudyUrl;
+    surface.target = '_blank';
+    surface.rel = 'noopener';
+    surface.tabIndex = -1;
+    surface.setAttribute('aria-label', 'Open ' + project.name + ' case study in a new tab');
+  }
   surface.className = 'study-surface';
   for (const visual of [project.thumbnail, ...(project.supporting ?? [])]) {
     if (!visual) continue;
@@ -51,9 +65,7 @@ function createStudy(project: Project, showExample: boolean) {
     image.decoding = 'async';
     surface.append(image);
   }
-  const interactions = document.createElement('div');
-  interactions.className = 'study-interactions';
-  article.append(copy, surface, interactions);
+  article.append(copy, surface);
   return article;
 }
 
@@ -66,7 +78,7 @@ export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void)
   canvas.setAttribute('aria-label', 'Selected work');
   const studies = projects
     .filter(project => project.name || project.id === preview)
-    .map(project => createStudy(project, preview === project.id && preview === 'vitto-money'));
+    .map(createStudy);
   const pages = studies.map(study => {
     const page = document.createElement('div');
     page.className = 'study-page';
@@ -115,7 +127,8 @@ export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void)
   }
   for (const image of images) image?.addEventListener('load', () => paint(true), {once:true});
 
-  function append(timeline: GSAPTimeline) {
+  function append(timeline: GSAPTimeline, compact = false) {
+    const hold = compact ? .52 : 0;
     let start = timeline.duration();
     slide.position = 0;
     paint();
@@ -133,10 +146,10 @@ export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void)
       // The pinned canvas intersects the viewport even when GSAP hides a study.
       timeline.set(study, { '--section-play': 'running' }, start + .29);
       timeline.set(study, { '--section-play': 'paused' }, start + (study === studies.at(-1) ? .51 : .67));
-      timeline.addLabel(study.dataset.project!, start + .5);
+      timeline.addLabel(study.dataset.project!, start + .5 + hold / 2);
       if (study === studies.at(-1)) break;
 
-      const exit = start + .61;
+      const exit = start + .61 + hold;
       if (rows.length) {
         timeline.to(rows, { autoAlpha: 0, stagger: { amount: .1 }, duration: .14, ease: 'power1.out' }, exit);
       }
@@ -144,7 +157,7 @@ export function mountDesignerCanvas(visual: HTMLElement, invalidate: () => void)
       start = exit + .08;
     }
     // Leave a short settled endpoint even when scroll positions round down.
-    timeline.to({}, { duration: .06 }, start + .45);
+    timeline.to({}, { duration: .06 + hold }, start + .45);
 
     if (import.meta.env.DEV && preview && preview in timeline.labels) {
       window.addEventListener('load', () => requestAnimationFrame(() => {

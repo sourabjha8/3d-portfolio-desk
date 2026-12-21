@@ -1,18 +1,24 @@
 import './experience.css';
 
 const jobs = [
-  ['Square Yards', 'Product Designer', 'November 2025 – Present'],
-  ['Vitto Money', 'UI/UX Designer', 'March 2025 – November 2025'],
-  ['SparxIT Solutions', 'UX/UI Intern', 'May 2024 – July 2024'],
-  ['India Archive', 'Creative & UX Intern', 'February 2024 – April 2024'],
+  ['Square Yards', 'Product Designer', 'Nov 2025', 'Present', 'square-yards.png'],
+  ['Vitto Money', 'UI/UX Designer', 'Mar 2025', 'Nov 2025', 'vitto-money.avif'],
+  ['SparxIT Solutions', 'UX/UI Intern', 'May 2024', 'Jul 2024', 'sparx-it.avif'],
+  ['India Archive', 'Creative & UX Intern', 'Feb 2024', 'Apr 2024', 'india-archive.avif'],
 ];
 
 export function experienceSection() {
   const section = document.createElement('section');
   section.className = 'career';
+  section.id = 'experience';
+  section.tabIndex = -1;
   section.innerHTML = `<h2>Experience</h2>
-    <ol>${jobs.map(([company, role, dates]) =>
-      `<li><div><h3>${company}</h3><p>${role}</p></div><span>${dates.replaceAll(' 20', '&nbsp;20')}</span></li>`
+    <ol>${jobs.map(([company, role, start, end, logo]) =>
+      `<li>
+        <div class="career-logo"><img alt="" src="${import.meta.env.BASE_URL}experience/${logo}" width="96" height="96"></div>
+        <div><h3>${company}</h3><p>${role}</p></div>
+        <span class="career-dates">${start} – ${end === 'Present' ? '<span class="career-now">Present</span>' : end}</span>
+      </li>`
     ).join('')}</ol>`;
   return section;
 }
@@ -43,8 +49,8 @@ export function mountExperience(visual: HTMLElement, signal: AbortSignal) {
     const progress = Math.min(reveal, smooth((travel - .70) / .30));
     if (progress === last && exit === previousExit) return;
     previousExit = exit;
-    section.style.opacity = String(1 - exit);
-    section.style.translate = `0 ${-22 * exit}px`;
+    section.style.opacity = String(smooth(progress / .28) * (1 - exit));
+    section.style.translate = `0 ${12 * (1 - progress) - 22 * exit}px`;
     last = progress;
     section.hidden = progress === 0 || exit === 1;
     lines.forEach((line, index) => {

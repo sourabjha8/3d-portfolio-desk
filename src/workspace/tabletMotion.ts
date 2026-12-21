@@ -1,3 +1,4 @@
+import { compactQuery } from '../animations/mobileCamera';
 import { foregroundFrames, loadForeground } from './foreground';
 import * as T from 'three';
 import track from './tabletTrack.json';
@@ -20,7 +21,7 @@ function pose(object: T.Object3D, sample: number[]) {
 const smooth = (x: number) => x ** 3 * (10 + x * (-15 + 6 * x));
 
 export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal: AbortSignal,
-  display: HTMLCanvasElement, getScroll: () => Lenis | undefined, onPresented?: (frame: number) => void) {
+  display: HTMLCanvasElement, getScroll: () => Lenis | undefined, onPresented?: (frame: number, camera: T.PerspectiveCamera) => void) {
   const layer = document.createElement('canvas');
   layer.className = 'workspace-media tablet-layer';
   layer.setAttribute('aria-hidden', 'true');
@@ -59,7 +60,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     new T.Vector3(-.695,-.475,1.08), dock);
   let returnMask: Awaited<ReturnType<typeof loadForeground>> | undefined;
   let foreground: Awaited<ReturnType<typeof loadForeground>> | undefined;
-  let presented = 0;
+  let presented = -1;
   const key = new T.DirectionalLight(0xffe2bd, 2.4);
   key.position.set(2,-1,3);
   const edge = new T.DirectionalLight(0xfff9ec, 1.8);
@@ -176,7 +177,7 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     const departing = Math.max(requested, presented) > workbenchFrame;
     const poseFrame = requested < lift || aligned || departing ? presented : requested;
     draw(poseFrame, previous !== presented && Math.min(previous,presented) < foregroundFrames);
-    if (previous !== presented) onPresented?.(presented);
+    if (previous !== presented) onPresented?.(presented, camera);
   }
   function seek(frame: number) {
     if (livingCards?.locked) return;
@@ -184,16 +185,24 @@ export function mountTablet(visual: HTMLElement, video: HTMLVideoElement, signal
     if (Math.max(frame,presented) > workbenchFrame) return;
     if (frame >= lift && (Math.min(frame,presented) >= foregroundFrames || Math.abs(frame-presented) <= 1)) draw(frame);
   }
+  const compact = matchMedia(compactQuery);
   const observer = new ResizeObserver(() => {
     const width = Math.max(visual.clientWidth,visual.clientHeight*16/9);
-    const scale = Math.min(devicePixelRatio,2);
+    // A tall phone at 3x can otherwise allocate a 3000px wide transparent
+    // buffer over a 1280px film. Keep some headroom for antialiased edges.
+    const scale = Math.min(devicePixelRatio, 2, compact.matches ? 1600 / width : Infinity);
     renderer.setSize(Math.round(width*scale),Math.round(width*scale*9/16),false);
     draw(Math.max(last,0),true);
   });
   observer.observe(visual);
   let callback = 0;
   const onFrame: VideoFrameRequestCallback = (_, metadata) => {
-    sync(Math.round(metadata.mediaTime*48));
+    const frame = Math.round(metadata.mediaTime * 48);
+    // A delayed callback for the poster can arrive after a direct mobile
+    // jump has already settled on the tablet. Keep the completed seek.
+    const settledDesk = compact.matches && requested === workbenchFrame
+      && !video.seeking && Math.floor(video.currentTime * 48) === workbenchFrame;
+    sync(settledDesk ? workbenchFrame : frame);
     callback = video.requestVideoFrameCallback(onFrame);
   };
   if (video.requestVideoFrameCallback) callback = video.requestVideoFrameCallback(onFrame);
