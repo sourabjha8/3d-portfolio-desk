@@ -33,9 +33,36 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
   addLayer(visual, video);
   source.onMount?.(video, events.signal);
   let progress = 0;
-  let scheduledSeek = 0;
+  let bufferRetry = 0;
+  let bufferedEnd = 0;
 
-  function sync() {
+  // A nearby forward seek outside the buffer can cancel an almost-complete
+  // range request. Follow the download briefly, but let navigation jumps and
+  // stalled downloads seek directly.
+  function bufferedTarget(target: number, rate: number) {
+    const ranges = video.buffered;
+    for (let i = 0; i < ranges.length; i++) {
+      if (target >= ranges.start(i) && target < ranges.end(i)) return target;
+    }
+    for (let i = 0; i < ranges.length; i++) {
+      const end = ranges.end(i);
+      if (video.currentTime < ranges.start(i) || video.currentTime > end) continue;
+      if (target <= end || target - end > 2) break;
+      if (!bufferRetry || end > bufferedEnd) {
+        bufferedEnd = end;
+        clearTimeout(bufferRetry);
+        bufferRetry = window.setTimeout(() => {
+          bufferRetry = 0;
+          sync(true);
+        }, 450);
+      }
+      const lastFrame = Math.floor(end * rate) - 1;
+      return Math.max(video.currentTime, (lastFrame + .5) / rate);
+    }
+    return target;
+  }
+
+  function sync(force = false) {
     if (!Number.isFinite(video.duration) || video.duration <= 0 || video.seeking) return;
     const { frames } = source;
     // Seek each distinct rendered frame once, including when Lenis produces subpixel updates.
@@ -45,27 +72,34 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
     if (progress > 0 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       video.classList.remove('hidden');
     }
-    if (Math.abs(video.currentTime - target) > .001) video.currentTime = target;
-  }
-
-  function scheduleSeek() {
-    if (scheduledSeek || events.signal.aborted) return;
-    scheduledSeek = requestAnimationFrame(() => {
-      scheduledSeek = 0;
-      sync();
-    });
+    const next = frames && !force && target > video.currentTime
+      ? bufferedTarget(target, frames.rate) : target;
+    if (next === target && bufferRetry) {
+      clearTimeout(bufferRetry);
+      bufferRetry = 0;
+    }
+    if (Math.abs(video.currentTime - next) > .001) video.currentTime = next;
   }
 
   function close() {
     events.abort();
-    cancelAnimationFrame(scheduledSeek);
+    clearTimeout(bufferRetry);
     video.removeAttribute('src');
     video.load();
     video.remove();
   }
 
-  // Coalesce scroll and decoder notifications into the next display tick.
-  for (const name of ['loadedmetadata', 'loadeddata', 'seeked']) video.addEventListener(name, scheduleSeek, options);
+  // Let every overlay consume the completed frame before starting the next seek.
+  // Only the latest scroll target survives while the decoder is busy.
+  video.addEventListener('loadeddata', () => sync(), options);
+  video.addEventListener('progress', () => {
+    if (bufferRetry) sync();
+  }, options);
+  video.addEventListener('seeked', () => {
+    requestAnimationFrame(() => {
+      if (!events.signal.aborted) sync();
+    });
+  }, options);
   video.addEventListener('error', close, { ...options, once: true });
   video.src = source.src;
   return {
@@ -73,7 +107,8 @@ function mountVideo(visual: HTMLElement, source: Extract<WorkspaceMotion, { kind
       if (events.signal.aborted || next === progress) return;
       progress = next;
       if (progress === 0) video.classList.add('hidden');
-      scheduleSeek();
+      // GSAP already runs on the display clock.
+      sync();
     },
     close,
   };

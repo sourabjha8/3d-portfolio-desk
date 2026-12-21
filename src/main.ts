@@ -9,6 +9,7 @@ import { enableHeroExpansion } from './animations/heroExpansion';
 import { enableSmoothNavigation } from './ui/smoothNavigation';
 import { enableSmoothScroll } from './animations/smoothScroll';
 import { mountWorkspaceMedia } from './workspace/workspaceMedia';
+import scrubMovie from './media/full-circle.mp4?url';
 import { mountDesignerCanvas } from './workspace/designerCanvas';
 import { appendBeyondWorkbench, beyondFrames, workbenchFrame } from './animations/beyondWorkbench';
 import { appendMonitorShowcase, monitorFrames } from './animations/monitorShowcase';
@@ -98,7 +99,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     media: 'all',
     motion: {
       kind: 'video', type: 'video/mp4',
-      src: `${import.meta.env.BASE_URL}workspace/full-circle.mp4`,
+      src: scrubMovie,
       frames: { count: lastFrame + 1, rate: 48 },
       async onMount(video, signal) {
         mountFilmEdges(video, signal);
