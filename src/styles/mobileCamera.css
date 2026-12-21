@@ -7,7 +7,7 @@
         - (100cqh - var(--desk-height)) * var(--phone-desk)
         - (100cqh - min(100cqh, 108cqw)) * var(--phone-gallery)
         - (100cqh - 65cqw) * var(--phone-screen)
-        - (100cqh - min(100cqh, 83cqw)) * var(--phone-board)
+        - (100cqh - min(100cqh - 80px, 144cqw)) * var(--phone-board)
         - (100cqh - 56.25cqw) * var(--phone-home));
     }
     /* One crop for the film and transparent WebGL surface. The monitor and
@@ -33,9 +33,7 @@
       overflow-y: auto;
       pointer-events: auto;
     }
-    .canvas-visual[data-workbench-focus] > .career {
-      top: 50%;
-    }
+
 
     /* One shared opening in the paper keeps the moving tablet visible
        while the two project titles crossfade. */
@@ -149,8 +147,24 @@
     }
   }
   @media (aspect-ratio >= 9/10) {
+    /* A landscape phone needs room above the photo composition for its nav. */
+    .hero-scroll--active .canvas-visual[data-phone-board]:has(> .tablet-layer) > :is(video.workspace-media, .tablet-layer) {
+      --board-inset: calc(70px + env(safe-area-inset-top));
+      --board-width: min(100cqw, (100cqh - var(--board-inset)) * 1.98);
+      --initial-height: min(100cqh, 56.25cqw);
+      --initial-top: calc((100cqh - var(--initial-height)) / 2);
+      --board-height: min(100cqh - var(--board-inset), 56.25cqw);
+      width: calc(100cqw - (100cqw - var(--board-width)) * var(--phone-board));
+      height: calc(var(--initial-height) + (var(--board-height) - var(--initial-height)) * var(--phone-board));
+      inset-inline-start: calc((100cqw - var(--board-width)) * var(--phone-board) / 2);
+      inset-block-start: calc(var(--initial-top) + (var(--board-inset) - var(--initial-top)) * var(--phone-board));
+    }
+
     .canvas-visual[data-workbench-focus] > .motion-studio-layer {
       opacity: calc(1 - var(--phone-desk));
+    }
+    .canvas-visual[data-phone-board] > .film-edges:has(+ video:not(.hidden)) {
+      opacity: calc(.16 + .78 * var(--film-departure, 0) * (1 - var(--phone-board)));
     }
     /* On wide phones the nav occupies the top of the scene. Use the
        original artwork beside the headline once the camera arrives. */

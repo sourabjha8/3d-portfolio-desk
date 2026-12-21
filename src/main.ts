@@ -143,7 +143,7 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement): void {
     appendBeyondWorkbench(timeline, studies.canvas, departure);
     journey = timeline;
     appendMonitorShowcase(timeline, monitor);
-    appendBeyondScreen(timeline, story);
+    appendBeyondScreen(timeline, story, compact);
     if (compact) timeline.addLabel('letter-dock', 'beyond-the-screen+=0.5');
     timeline.addLabel('contact-readable', timeline.duration() - .1);
   });

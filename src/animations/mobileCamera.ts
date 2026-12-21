@@ -22,5 +22,6 @@ export function frameMobileCamera(visual: HTMLElement, focus: number, departure:
   visual.style.setProperty('--phone-gallery', String(gallery));
   visual.style.setProperty('--phone-screen', String(monitor));
   visual.style.setProperty('--phone-board', String(board));
+  visual.toggleAttribute('data-phone-board', board > 0);
   visual.style.setProperty('--phone-home', String(home));
 }

@@ -1,4 +1,5 @@
 import { PerspectiveCamera, Vector3 } from 'three';
+import { compactQuery } from '../animations/mobileCamera';
 import storyTrack from './storyTrack.json';
 import { planeProjection } from './monitorProjection';
 import './photoBoard.css';
@@ -22,8 +23,8 @@ export function mountPhotoBoard(host: HTMLElement) {
   const pin = (x: number, y: number, w: number, h: number, angle: number) => {
     const card = document.createElement('div');
     Object.assign(card.style, {
-      left: (x - w / 2) * 4 + 'px', top: (y - h / 2) * 4 + 'px',
-      width: w * 4 + 'px', height: h * 4 + 'px', rotate: angle + 'deg',
+      left: 'var(--pin-x, ' + (x - w / 2) * 4 + 'px)', top: 'var(--pin-y, ' + (y - h / 2) * 4 + 'px)',
+      width: 'var(--print-w, ' + w * 4 + 'px)', height: 'var(--print-h, ' + h * 4 + 'px)', rotate: angle + 'deg',
     });
     plane.append(card);
     return card;
@@ -69,7 +70,9 @@ export function staticBoard(signal: AbortSignal) {
   camera.quaternion.fromArray(pose, 3).normalize();
   camera.updateMatrixWorld();
   const observer = new ResizeObserver(() => {
-    board.resize(host.clientWidth, host.clientHeight, 0, 0);
+    const portrait = matchMedia(compactQuery).matches && matchMedia('(aspect-ratio < 9/10)').matches;
+    const width = portrait ? Math.max(host.clientWidth, host.clientHeight * 16 / 9) : host.clientWidth;
+    board.resize(width, host.clientHeight, (host.clientWidth - width) / 2, 0);
     board.present(camera);
   });
   observer.observe(host);

@@ -248,6 +248,10 @@ The project title and link sit beside the physical tablet. The screen carries th
 
 The designer approved the six-print gallery on the wooden desktop, including its three-column, two-row composition, camera perspective, artwork, colours, spacing and physical materials. Use this resting composition as the reference for future gallery interactions. The Living Cards prototype adds a tactile hover and cinematic focus interaction to Card 01, with a reversible return and a reduced-motion static view. The interaction timing and focused framing remain proposals for review. [Implementation](docs/BEYOND_WORKBENCH.md#the-living-cards)
 
+### 5.7 Off the Canvas and Experience on mobile — PROPOSED
+
+Portrait phones use a taller projected pegboard with five personal photographs arranged across three rows and the existing handwritten note. Landscape phones fit the board below the navigation. The existing desktop camera and print arrangement remain the reference. Experience uses a centered paper sheet, with roles and dates at 14 px or larger in portrait and compact rows in landscape. Both compositions receive longer reading holds within the existing reversible scroll timeline on compact screens.
+
 ## 6. Rendering and asset context
 
 - The full-quality Blender/Cycles master workspace is the visual source. Preserve it and the existing object controllers.

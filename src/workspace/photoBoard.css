@@ -48,3 +48,32 @@
   font: 48px/1.16 'Bradley Hand ITC', 'Segoe Print', cursive;
   -webkit-text-stroke: .8px;
 }
+/* The portrait crop sees the middle of the same 1000 x 800 projected plane.
+   Cover the prints baked into the film before spacing the live prints apart. */
+@media (max-width: 740px), (max-width: 959px) and (pointer: coarse) {
+  @media (aspect-ratio < 9/10) {
+    .photo-board-static { aspect-ratio: 1 / 1.44; background-position: center; }
+    .photo-board::before {
+      content: '';
+      position: absolute;
+      inset: 0 -8px 18px 0;
+      background:
+        radial-gradient(circle, #382113 3px, #543b2c 5px, #bf9f80 6px, transparent 7px) 0 0 / 72px 72px,
+        linear-gradient(118deg, #ad937a, #907760 70%, #79614e);
+    }
+    .photo-board > div {
+      padding: 9px 9px 21px;
+    }
+    .photo-board > :nth-child(1) { --pin-x: 206px; --pin-y: 41px; --print-w: 296px; --print-h: 222px; }
+    .photo-board > :nth-child(2) { --pin-x: 515px; --pin-y: 25px; --print-w: 224px; --print-h: 268px; }
+    .photo-board > :nth-child(3) { --pin-x: 497px; --pin-y: 298px; --print-w: 253px; --print-h: 254px; }
+    .photo-board > :nth-child(4) { --pin-x: 228px; --pin-y: 265px; --print-w: 255px; --print-h: 270px; }
+    .photo-board > :nth-child(5) { --pin-x: 242px; --pin-y: 541px; --print-w: 223px; --print-h: 210px; }
+    .photo-board .coffee-note {
+      --pin-x: 478px; --pin-y: 558px; --print-w: 260px; --print-h: 190px;
+      padding: 15px 0 0;
+      font-size: 32px;
+      gap: 5px;
+    }
+  }
+}
