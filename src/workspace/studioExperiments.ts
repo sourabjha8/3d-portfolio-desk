@@ -47,13 +47,18 @@ export interface ExperimentPlayer {
   destroy(): void;
 }
 
-export function mountExperiment(container: HTMLElement, experiment: Experiment): ExperimentPlayer {
+export function mountExperiment(container: HTMLElement, experiment: Experiment): ExperimentPlayer & { ready: Promise<void> } {
   const video = document.createElement('video');
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
   video.preload = 'auto';
   video.setAttribute('aria-label', experiment.description);
+  video.poster = import.meta.env.BASE_URL + 'motion-studio/' + experiment.id + '.webp';
+  let resolveReady!: () => void;
+  const ready = new Promise<void>(resolve => { resolveReady = resolve; });
+  video.addEventListener('loadeddata', resolveReady, { once: true });
+  video.addEventListener('error', resolveReady, { once: true });
   video.src = import.meta.env.BASE_URL + 'motion-studio/' + experiment.id + '.mp4';
   container.append(video);
 
@@ -65,6 +70,7 @@ export function mountExperiment(container: HTMLElement, experiment: Experiment):
   }
   video.addEventListener('loadedmetadata', applyPosition, { once: true });
   return {
+    ready,
     play() {
       void video.play().catch(error => {
         if (error.name !== 'AbortError') console.warn('Motion Studio playback failed', error);
@@ -74,6 +80,9 @@ export function mountExperiment(container: HTMLElement, experiment: Experiment):
     replay() { position = 0; applyPosition(); },
     seek(fraction) { position = fraction; applyPosition(); },
     destroy() {
+      resolveReady();
+      video.removeEventListener('loadeddata', resolveReady);
+      video.removeEventListener('error', resolveReady);
       video.removeEventListener('loadedmetadata', applyPosition);
       video.removeAttribute('src');
       video.load();

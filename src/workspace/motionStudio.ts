@@ -75,7 +75,14 @@ function createStudio(signal: AbortSignal, reduced = false) {
   let failed = false;
   let disposed = false;
   let lastReveal = -1, lastMinimize = -1;
-  const retiring = new Set<{ player?: ExperimentPlayer; slot: HTMLElement; timer: number }>();
+  interface Preview {
+    slot: HTMLElement;
+    player: ReturnType<typeof mountExperiment> | undefined;
+    ready: Promise<void>;
+    failed: boolean;
+    timer: number;
+  }
+  const previews = new Map<number, Preview>();
 
   const expand = panel.querySelector<HTMLButtonElement>('.studio-expand')!;
   const viewer = document.createElement('dialog');
@@ -128,49 +135,71 @@ function createStudio(signal: AbortSignal, reduced = false) {
 
   function syncPlayback() {
     if (active && revealed && wantsPlayback && !document.hidden) player?.play();
-    else player?.pause();
+    else for (const preview of previews.values()) preview.player?.pause();
     syncControls();
   }
 
-  function retireCurrent() {
-    if (!slot) return;
-    player?.pause();
-    const former = { player, slot, timer: 0 };
-    former.slot.inert = true;
-    former.slot.classList.remove('studio-preview--visible');
-    former.timer = window.setTimeout(() => {
-      former.player?.destroy();
-      former.slot.remove();
-      retiring.delete(former);
+  function prepare(index: number): Preview {
+    const cached = previews.get(index);
+    if (cached) return cached;
+    const incoming = document.createElement('div');
+    incoming.className = 'studio-preview';
+    const preview: Preview = { slot: incoming, player: undefined, ready: Promise.resolve(), failed: false, timer: 0 };
+    previews.set(index, preview);
+    incoming.addEventListener('error', () => {
+      if (disposed || preview.failed) return;
+      preview.failed = true;
+      preview.player?.destroy();
+      preview.player = undefined;
+      incoming.textContent = 'Animation unavailable. Select another experiment or try again.';
+      incoming.classList.add('studio-preview--error');
+      if (slot === incoming) {
+        failed = true;
+        player = undefined;
+        syncControls();
+      }
+    }, { capture: true, once: true });
+    preview.player = mountExperiment(incoming, experiments[index]);
+    preview.ready = preview.player.ready;
+    return preview;
+  }
+
+  function retire(preview: Preview) {
+    if (!preview.slot.isConnected || preview.timer) return;
+    preview.player?.pause();
+    preview.slot.inert = true;
+    preview.slot.classList.remove('studio-preview--visible');
+    preview.timer = window.setTimeout(() => {
+      preview.timer = 0;
+      preview.slot.remove();
+      // Reset offscreen so a reverse scroll also has a decoded opening frame.
+      preview.player?.replay();
     }, reduced ? 0 : 190);
-    retiring.add(former);
-    player = undefined;
-    slot = undefined;
   }
 
   function loadSelected() {
     dismiss();
-    retireCurrent();
-    const incoming = document.createElement('div');
-    incoming.className = 'studio-preview';
+    const preview = prepare(selected);
+    const incoming = preview.slot;
+    clearTimeout(preview.timer);
+    preview.timer = 0;
+    incoming.inert = false;
     stage.append(incoming);
     slot = incoming;
-    failed = false;
+    failed = preview.failed;
+    player = preview.player;
     panel.dataset.experiment = experiments[selected].id;
-    syncControls();
-    incoming.addEventListener('error', () => {
-      if (disposed || slot !== incoming || failed) return;
-      failed = true;
-      player?.destroy();
-      player = undefined;
-      incoming.textContent = 'Animation unavailable. Select another experiment or try again.';
-      incoming.classList.add('studio-preview--visible', 'studio-preview--error');
-      syncControls();
-    }, { capture: true, once: true });
-    player = mountExperiment(incoming, experiments[selected]);
 
-    requestAnimationFrame(() => {
-      if (!disposed && slot === incoming) incoming.classList.add('studio-preview--visible');
+    // Do not uncover the stage while a cold clip is still decoding.
+    void preview.ready.then(() => {
+      if (disposed || slot !== incoming) return;
+      requestAnimationFrame(() => {
+        if (disposed || slot !== incoming) return;
+        incoming.classList.add('studio-preview--visible');
+        for (const former of previews.values()) {
+          if (former !== preview) retire(former);
+        }
+      });
     });
     syncPlayback();
   }
@@ -181,6 +210,13 @@ function createStudio(signal: AbortSignal, reduced = false) {
       player.replay();
       syncPlayback();
       return;
+    }
+    // A manual retry may recover from a transient download failure.
+    if (previews.get(index)?.failed) {
+      const preview = previews.get(index)!;
+      clearTimeout(preview.timer);
+      preview.slot.remove();
+      previews.delete(index);
     }
     selected = index;
     if (active) loadSelected();
@@ -273,20 +309,20 @@ function createStudio(signal: AbortSignal, reduced = false) {
   signal.addEventListener('abort', () => {
     disposed = true;
 
-    player?.destroy();
-    for (const former of retiring) {
-      clearTimeout(former.timer);
-      former.player?.destroy();
-      former.slot.remove();
+    for (const preview of previews.values()) {
+      clearTimeout(preview.timer);
+      preview.player?.destroy();
+      preview.slot.remove();
     }
-    retiring.clear();
+    previews.clear();
     panel.remove();
     companion.remove();
   }, { once: true });
   syncControls();
   setMaster(0);
   setReveal(0);
-  return { panel, companion, setMaster, setReveal, setCompactControls };
+  const ready = reduced ? Promise.resolve() : Promise.all(experiments.map((_, index) => prepare(index).ready));
+  return { panel, companion, setMaster, setReveal, setCompactControls, ready };
 }
 
 export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, signal: AbortSignal,
@@ -419,7 +455,7 @@ export function mountMotionStudio(visual: HTMLElement, video: HTMLVideoElement, 
   signal.addEventListener('abort', () => { observer.disconnect(); monitorSurface.remove(); layer.remove(); }, { once: true });
   layout();
   return {
-    ready: occlusion.ready,
+    ready: Promise.all([occlusion.ready, studio.ready]),
     update(value: number, amount: number, master: number) { studio.setMaster(master); approach = value; reveal = amount; refresh(); },
     present(frame: number, camera: PerspectiveCamera) {
       presented = frame;

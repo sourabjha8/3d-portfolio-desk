@@ -252,7 +252,7 @@ The designer approved the six-print gallery on the wooden desktop, including its
 
 Portrait phones use a taller projected pegboard with five personal photographs arranged across three rows and the existing handwritten note. Landscape phones fit the board below the navigation. The existing desktop camera and print arrangement remain the reference. Experience uses a centered paper sheet, with roles and dates at 14 px or larger in portrait and compact rows in landscape. Both compositions receive longer reading holds within the existing reversible scroll timeline on compact screens.
 
-The Motion Studio preview allocates additional scroll travel to each of its six experiments. Wheel and trackpad input use continuous weighting through this section, with progressively stronger damping for large impulses and a gradual return to normal sensitivity at its boundaries. The monitor application opening, window switch and editor closing use shorter scroll intervals. Direct navigation and manual experiment selection remain available.
+The Motion Studio preview allocates additional scroll travel to each of its six experiments. Wheel and trackpad input use continuous weighting through this section, with progressively stronger damping for large impulses and a gradual return to normal sensitivity at its boundaries. The six clips are prepared during startup and their video elements are reused, with the outgoing preview remaining visible until the incoming preview has decoded. The monitor application opening, window switch and editor closing use shorter scroll intervals. Direct navigation and manual experiment selection remain available.
 
 ### 5.8 Temporary phone screen — PROPOSED
 

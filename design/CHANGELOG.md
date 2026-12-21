@@ -22,3 +22,4 @@
 | 2026-12-21 | 1.1 | Replace the ShinyButton-style loading meter with large, plain dot-matrix percentage digits. | Requested visual refinement. | [Rendering context](../design.md#6-rendering-and-asset-context) |
 | 2026-12-21 | 1.1 | Remove the preloader's continue link, increase scroll travel through the Motion Studio experiments, and shorten application opening and closing transitions. | Requested interaction refinement. | [Motion timeline](../src/animations/monitorShowcase.ts) |
 | 2026-12-21 | 1.1 | Replace the Motion Studio gesture limit with continuous weighted scrolling and smooth entry and exit. | Requested interaction refinement. | [Scroll implementation](../src/animations/smoothScroll.ts) |
+| 2026-12-21 | 1.1 | Preload and reuse Motion Studio video previews so their first frames are ready at scroll-driven handoffs. | Playback correction. | [Studio implementation](../src/workspace/motionStudio.ts) |
