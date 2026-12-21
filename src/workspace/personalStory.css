@@ -24,11 +24,15 @@
 }
 .story-editor header {
   position: relative;
-  font-size: 1.66cqw;
-  font-weight: 650;
+  justify-content: center;
+  font-size: 1.4cqw;
+  font-weight: 600;
   letter-spacing: -.025em;
 }
+.story-file-name { font-weight: inherit; }
 .story-editor header span {
+  position: absolute;
+  left: calc(var(--gutter) + 1.55 * var(--dot));
   width: var(--dot);
   height: var(--dot);
   margin-right: calc(1.55 * var(--dot));
@@ -37,7 +41,7 @@
   box-shadow: calc(-1.55 * var(--dot)) 0 #fc5954, calc(1.55 * var(--dot)) 0 #55e36a;
 }
 .story-editor .mac-minimize {
-  left: calc(100% - var(--gutter) - 2.05 * var(--dot));
+  left: calc(var(--gutter) + 2.05 * var(--dot));
   width: calc(1.5 * var(--dot));
   height: calc(1.5 * var(--dot));
   z-index: 1;

@@ -28,7 +28,7 @@ function editor() {
   element.id = 'about-me';
   element.tabIndex = -1;
   element.innerHTML = `
-    <header>about_me.txt<span aria-hidden="true"></span></header>
+    <header><span aria-hidden="true"></span><strong class="story-file-name">about_me.txt</strong></header>
     <p></p>
     <footer><span>${introduction.split(/\s+/).length} words</span><span>Modified: <time datetime="2026-10">Oct 2026</time></span></footer>`;
   return element;

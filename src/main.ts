@@ -1,7 +1,7 @@
 import { enhancePrimary } from '@/components/ui/primary-link';
 import { mountFilmEdges } from './workspace/filmEdges';
 import { mountPaper } from './workspace/paper';
-import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames, applicationTiming } from './animations/beyondScreen';
+import { appendBeyondScreen, storyFrames, journeyFrames, finaleFrames } from './animations/beyondScreen';
 import { frameMobileCamera } from './animations/mobileCamera';
 import { enableMobileMenu } from './ui/mobileMenu';
 import 'lenis/dist/lenis.css';
@@ -160,14 +160,12 @@ function startOfflineHero(visual: HTMLElement, hero: HTMLElement, preloader?: Wo
     journey = timeline;
     appendMonitorShowcase(timeline, monitor);
     appendBeyondScreen(timeline, story, compact);
-    if (compact) timeline.addLabel('letter-dock', 'beyond-the-screen+=' + applicationTiming.switchWindows / 2);
     timeline.addLabel('contact-readable', timeline.duration() - .1);
   });
   enableSmoothNavigation(getScroll, id => {
-    // The desk appears twice. Minimize the phone letter into the dock
-    // between the windows, without rewinding through the whole player.
-    if (compact && id === 'monitor-home' && journey && journey.time() >= journey.labels['about-me']) {
-      return journey.scrollTrigger?.labelToScroll('letter-dock');
+    // Return the letter to the desktop between apps without rewinding the studio.
+    if (id === 'monitor-home' && journey && journey.time() >= journey.labels['about-me']) {
+      return journey.scrollTrigger?.labelToScroll('desktop-between-apps');
     }
     if (id === 'workspace' || id === 'monitor-home' || id === 'motion-studio') return journey?.scrollTrigger?.labelToScroll(id);
     if (id === 'contact') return journey?.scrollTrigger?.labelToScroll('contact-readable');

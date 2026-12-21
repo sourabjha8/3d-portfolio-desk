@@ -5,13 +5,16 @@ import track from '../workspace/storyTrack.json';
 export const storyFrames = track.length - 1;
 export const journeyFrames = journey.length - 1;
 export const finaleFrames = finale.length - 1;
-export const applicationTiming = { switchWindows: .68, closeEditor: .18 };
+export const applicationTiming = { switchWindows: .68, desktopHold: .36, closeEditor: .18 };
 export type StoryState = { minimize: number; typing: number; close: number; travel: number; wall: number; reveal: number; departure: number; home: number; contact: number };
 
 export function appendBeyondScreen(timeline: GSAPTimeline, story: StoryState, compact = false) {
   Object.assign(story, { minimize: 0, typing: 0, close: 0, travel: 0, wall: 0, reveal: 0, departure: 0, home: 0, contact: 0 });
   timeline.addLabel('beyond-the-screen')
-    .to(story, { minimize: 1, duration: applicationTiming.switchWindows, ease: 'none' })
+    .to(story, { minimize: .5, duration: applicationTiming.switchWindows / 2, ease: 'none' })
+    .addLabel('desktop-between-apps', '+=' + applicationTiming.desktopHold / 2)
+    .to({}, { duration: applicationTiming.desktopHold }, 'beyond-the-screen+=' + applicationTiming.switchWindows / 2)
+    .to(story, { minimize: 1, duration: applicationTiming.switchWindows / 2, ease: 'none' })
     .addLabel('about-me')
     .to(story, { typing: 1, duration: 1.55, ease: 'none' })
     .addLabel('about-readable', '+=0.26')
