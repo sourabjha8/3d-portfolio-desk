@@ -73,13 +73,34 @@
 .portrait #about p {padding:16px 23px 38px;font-size:12px;line-height:1.55}
 .portrait #about small {display:block;border-top:1px solid #ddd;padding:15px 23px;color:#696969}
 .portrait #about img {position:absolute;width:25%;right:-10px;bottom:10px}
-.portrait .board {background:radial-gradient(#593a24 1.4px, transparent 2.4px) center/22px 22px,#c4a78b;box-shadow:inset 0 0 100px #6e422977}
-.portrait .board h2 {background:var(--ui-paper);font-size:9cqw;padding:10px 15px;transform:rotate(-3deg);box-shadow:0 5px 7px #46281455}
-.portrait .pins {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;max-width:390px;width:94%}
-.portrait .pins img {min-width:0}
-.portrait .pins>* {display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--ui-paper);padding:7px 7px 19px;box-shadow:2px 5px 10px #30190966;transform:rotate(-5deg)}
-.portrait .pins>:nth-child(even) {transform:rotate(6deg) translateY(9px)}
-.portrait .pins p {display:grid;place-items:center;text-align:center;font:italic 6cqw/1 var(--type-accent);background:#ffe492}
+/* Tap targets follow the five physical prints at frame 404. */
+.portrait .print-map {
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+}
+.portrait .print-map[inert] {visibility:hidden}
+.portrait .print-map button {
+  position:absolute;left:8%;top:23%;width:42%;height:17%;
+  pointer-events:auto;touch-action:manipulation;
+}
+.portrait .print-map :is([data-print=code],[data-print=coffee]) {left:50%}
+.portrait .print-map [data-print=gym] {top:40%}
+.portrait .print-map :is([data-print=anime],[data-print=coffee]) {top:57%}
+.portrait .print-map span {
+  position:absolute;top:calc(75% + 14px);left:50%;translate:-50% 0;
+  white-space:nowrap;background:#191612cc;color:white;padding:7px 14px;
+  font:500 12px/16px var(--type-copy);border:1px solid #fff4;border-radius:20px;
+}
+html:has(.print-preview[open]) {overflow:hidden}
+.portrait .print-preview {
+  margin:auto;padding:9px 9px 24px;border:none;background:var(--ui-paper);
+  box-shadow:0 20px 60px #0006;overflow:visible;
+}
+.portrait .print-preview::backdrop {background:#191612b8;backdrop-filter:blur(5px)}
+.portrait .print-preview img {display:block;max-width:82vw;max-height:74svh;width:auto;height:auto}
+.portrait .print-preview button {
+  position:absolute;right:-12px;top:-12px;border-radius:50%;width:44px;
+  background:#191612;color:white;font:26px/1 var(--type-copy);
+}
 .portrait #experience {background:linear-gradient(#53362544,#53362566),center/cover url('./wall.webp')}
 .portrait #experience article {background:var(--ui-surface);padding:38px 22px 24px;transform:rotate(-1deg)}
 .portrait #experience article:before {content:'';position:absolute;left:50%;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(at 35% 30%,#ffcd87,#783513);box-shadow:0 3px 4px #0005}
@@ -105,5 +126,5 @@
   .portrait .intro {width:48%}
   .portrait #motion {flex-direction:row;gap:20px}
   .portrait .studio {max-width:45%}
-  .portrait .pins p {font-size:26px}
+  .portrait.cinematic .print-map span {font-size:22px;line-height:30px;padding:12px 24px;border-radius:36px}
 }

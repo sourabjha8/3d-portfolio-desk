@@ -37,6 +37,8 @@ export function startJourney(page: HTMLElement, reduced: MediaQueryList, setStud
   find('main').prepend(stage);
   const film = find('.film'), glass = find('.glass');
   const guide = find('.phone-guide');
+  const printMap = find('.print-map');
+  const board = find('.board');
   const studio = find('.studio'), article = find('#about article'), dock = find('.dock');
   // Reserve the final line breaks while the letters appear.
   const paragraph = find('#about p');
@@ -60,6 +62,8 @@ export function startJourney(page: HTMLElement, reduced: MediaQueryList, setStud
   let bounds: {node:HTMLElement; start:number; end:number}[] = [];
   glass.append(dock,article);
   film.append(studio);
+  printMap.inert = true;
+  film.append(printMap);
   guide.inert = true;
   stage.append(guide);
   page.classList.add('cinematic');
@@ -80,6 +84,8 @@ export function startJourney(page: HTMLElement, reduced: MediaQueryList, setStud
           guide.inert = false;
           guide.removeAttribute('style');
           desktop.append(dock);
+          board.append(printMap);
+          printMap.inert = false;
           paragraph.textContent = introduction;
           about.append(article);
           sections.forEach(node=>node.style.removeProperty('pointer-events'));
@@ -138,10 +144,11 @@ export function startJourney(page: HTMLElement, reduced: MediaQueryList, setStud
     // Replace the moving frame only once the camera is at the matching pose.
     const detail = decoded===260 && frame===260 ? 'phone' :
       decoded===336 && frame===336 ? 'monitor' :
-      decoded===404 && frame===404 ? 'prints' :
+      decoded===404 && Math.round(frame)===404 ? 'prints' :
       decoded===460 && frame===460 ? 'career' :
       decoded===636 && frame===636 ? 'home' : '';
     if (film.dataset.detail!==detail) film.dataset.detail = detail;
+    printMap.inert = detail !== 'prints';
     film.style.setProperty('--wall-view',String(smooth((frame-352)/50)*(1-smooth((frame-460)/60))));
     film.style.setProperty('--center-view',String(smooth((frame-171)/50)*(1-smooth((frame-483)/72))));
     film.style.setProperty('--phone-view',String(smooth((frame-191)/50)*(1-smooth((frame-279)/48))));

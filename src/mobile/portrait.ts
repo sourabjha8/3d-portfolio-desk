@@ -5,7 +5,8 @@ import './portrait.css';
 import { startJourney } from './journey';
 
 const resume = '<a class="pill" href="/sourab-jha-product-design.pdf" target="_blank" rel="noopener">Resume ↗</a>';
-const links = [['work','Selected work'],['motion','Motion Studio'],['about','About me'],['experience','Experience'],['contact','Contact']];
+const links = [['work','Selected work'],['motion','Motion Studio'],['about','About me'],['beyond','Beyond the screen'],['experience','Experience'],['contact','Contact']];
+const prints = [['cafe','Café'],['code','My coding setup'],['gym','At the gym'],['anime','Anime art'],['coffee','Coffee sachets']];
 const introduction = 'I’m Sourab. I turn blank pages into products. At Square Yards, I design AI tools for interior designers.';
 const lights = '<span class="lights" aria-hidden="true"></span>';
 const chevron = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
@@ -54,8 +55,12 @@ export function showPortrait() {
           <p>${introduction}</p><small>${introduction.split(/\s+/).length} words</small>
           <img loading="lazy" src="/stickers/laptop.svg" alt=""></article></section>
       </div>
-      <section class="board"><h2>Beyond <em>the screen.</em></h2>
-        <div class="pins">${['cafe','code','gym','note','anime','coffee'].map(name=>name==='note'?'<p>powered by coffee and questionable sleep</p>':`<img loading="lazy" src="/workspace/prints/${name}.jpg" alt="${name}">`).join('')}</div>
+      <section class="board" id="beyond"><h2>Beyond <em>the screen.</em></h2>
+        <p>Powered by coffee &amp; questionable sleep.</p>
+        <div class="print-map" role="group" aria-label="Beyond the screen">
+          ${prints.map(([name,label])=>`<button aria-label="Enlarge photo — ${label}" aria-haspopup="dialog" data-print="${name}"></button>`).join('')}
+          <span>Tap a photo to enlarge</span>
+        </div>
       </section>
       <section id="experience"><article><h2>Experience</h2>
         ${jobs.map(([company,role,start,end,logo])=>`<div class="job"><img loading="lazy" src="/experience/${logo}" alt=""><div><strong>${company}</strong><br>${role}<br><small>${start} – ${end}</small></div></div>`).join('')}
@@ -65,7 +70,10 @@ export function showPortrait() {
         <a class="pill" href="mailto:sourabjha805@gmail.com">Email me ↗</a>
         <a class="pill" href="https://www.linkedin.com/in/sourabjha/">LinkedIn ↗</a>
       </div><a class="explore" href="#home">Back to top ↑</a></section>
-    </main>`;
+    </main>
+    <dialog class="print-preview" aria-label="Photo preview">
+      <img alt=""><button aria-label="Close photo" autofocus>×</button>
+    </dialog>`;
   document.getElementById('app')!.replaceWith(page);
   const menu = page.querySelector('nav')!;
   const toggle = page.querySelector<HTMLButtonElement>('.toggle')!;
@@ -81,9 +89,44 @@ export function showPortrait() {
     if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) setMenu(false);
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  setupPrints(page, reduced);
   const setStudioVisible = setupStudio(page, reduced);
   startJourney(page, reduced, setStudioVisible);
   if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+function setupPrints(page: HTMLElement, reduced: MediaQueryList) {
+  const dialog = page.querySelector<HTMLDialogElement>('.print-preview')!;
+  const image = dialog.querySelector('img')!;
+  let source: HTMLElement;
+  function animatePrint(closing: boolean) {
+    if (reduced.matches) return;
+    const from = source.getBoundingClientRect();
+    const to = dialog.getBoundingClientRect();
+    const x = from.left + from.width/2 - to.left - to.width/2;
+    const y = from.top + from.height/2 - to.top - to.height/2;
+    return dialog.animate([
+      {transform:`translate(${x}px,${y}px) scale(${from.width/to.width})`, opacity:0},
+      {transform:'none', opacity:1},
+    ], {duration:closing ? 160 : 260, direction:closing ? 'reverse' : 'normal', easing:'ease-out'});
+  }
+  page.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((button,i)=>{
+    button.onclick = async () => {
+      const [name,label] = prints[i];
+      image.src = '/workspace/prints/'+name+'.jpg';
+      image.alt = label;
+      try { await image.decode(); } catch { return; }
+      if (button.closest('[inert]') || dialog.open) return;
+      source = button;
+      dialog.showModal();
+      animatePrint(false);
+    };
+  });
+  dialog.onclick = async () => {
+    if (!dialog.open) return;
+    await animatePrint(true)?.finished;
+    dialog.close();
+  };
 }
 
 function setupStudio(page: HTMLElement, reduced: MediaQueryList) {

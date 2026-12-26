@@ -125,8 +125,8 @@
 .portrait.cinematic :is(#motion,.mac,.desktop,#about,.board,#experience) {
   pointer-events:none;position:relative;background:none;opacity:1;padding:0;
 }
-.portrait.cinematic :is(#motion,.board,#experience)>*,
-.portrait:not(.cinematic) .board>* {
+.portrait.cinematic :is(#motion,#experience)>*,
+.portrait .board>:not(.print-map) {
   position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
 }
 .portrait.cinematic #motion {margin-top:130svh;height:190svh}
@@ -149,8 +149,11 @@
 .portrait:not(.cinematic) .desktop {display:none}
 .portrait:not(.cinematic) .mac {background:var(--ui-paper)}
 .portrait:not(.cinematic) .board {
-  background:#30251d center/auto max(100%, 160cqw) no-repeat url('./prints.webp');
-  box-shadow:none;
+  background:#30251d;overflow:hidden;padding:0;
+}
+.portrait:not(.cinematic) .board .print-map {
+  width:min(100%,52svh);height:auto;aspect-ratio:432/936;
+  inset:auto;position:relative;background:center/cover url('./prints.webp');
 }
 .portrait:not(.cinematic) #experience {background:var(--ui-paper)}
 .portrait:not(.cinematic) #motion .studio {
