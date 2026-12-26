@@ -16,7 +16,7 @@ const glyphs: Record<string, readonly string[]> = {
   '-': ['00000','00000','00000','01110','00000','00000','00000'],
 };
 
-function renderPercentage(element: HTMLElement, label: string) {
+export function renderPercentage(element: HTMLElement, label: string) {
   if (element.dataset.value === label) return;
   element.dataset.value = label;
   const digits = [...label].map(character => {

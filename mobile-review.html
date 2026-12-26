@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourab Jha · Mobile review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#161e15;background:#f5f2eb;font:15px system-ui;display:flex;align-items:center;justify-content:center;min-height:100svh;gap:6vw;padding:24px}
+aside{max-width:310px}
+h1{font:500 36px/1.05 system-ui;letter-spacing:-.05em;margin:12px 0 24px}
+small{color:#435b40;letter-spacing:.1em}
+button,select{color:inherit;background:transparent;border:1px solid #cfcabd;border-radius:12px;font:inherit;padding:10px;cursor:pointer}
+select{width:100%;margin-bottom:12px}
+button[aria-pressed=true]{background:#2d3b2c;color:white}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+figure{position:relative;margin:0;border-radius:28px;box-shadow:0 0 0 6px #161e15,0 16px 44px #23160730;overflow:hidden;background:#eee}
+iframe,figure img{border:0;position:absolute;inset:0;transform-origin:top left;object-fit:cover}
+@media(max-width:850px){body{flex-direction:column}aside{max-width:100%}h1{font-size:24px;margin:5px 0 12px}nav{grid-template-columns:repeat(3,1fr)}button{font-size:13px;padding:6px}}
+</style>
+<aside><small>M02 / M03 &nbsp; · &nbsp; LOCAL STUDY</small><h1>Portrait workspace</h1>
+<select aria-label="Viewport"><option>390 × 844</option><option>320 × 568</option><option>430 × 932</option><option>844 × 390</option></select>
+<nav aria-label="Review"></nav>
+<p>Scroll inside the preview to explore the page. Select a camera to inspect the original framing.</p></aside>
+<figure><iframe title="Mobile portfolio" src="/?mobile=1"></iframe><img hidden alt="Portrait camera study"></figure>
+<script type="module">
+import './src/styles/foundations.css';
+import {renderPercentage} from './src/workspace/preloader.ts';
+const figure=document.querySelector('figure'), selector=document.querySelector('select');
+const frame=document.querySelector('iframe'), picture=document.querySelector('img');
+const loading=document.createElement('div');
+loading.style.cssText='position:absolute;inset:0;transform-origin:top left;background:var(--ui-paper);place-items:center';
+loading.innerHTML='<div class="preloader-content"><div class="preloader-meter"><div class="preloader-percentage"></div></div><p class="preloader-status">Setting up my desk</p></div>';
+loading.hidden=true;
+figure.append(loading);
+renderPercentage(loading.querySelector('.preloader-percentage'),'084%');
+function resize(){
+  const [w,h]=selector.value.split(' × ').map(Number);
+  const wide=innerWidth>850;
+  const k=Math.min(1,(innerWidth-(wide?400:60))/w,(innerHeight-70)/h);
+  figure.style.width=w*k+'px';figure.style.height=h*k+'px';
+  loading.style.width=w+'px';loading.style.height=h+'px';loading.style.transform='scale('+k+')';
+  const meter=loading.querySelector('.preloader-meter');
+  meter.style.setProperty('--dot-size',Math.min(12,w*.021)+'px');
+  meter.style.setProperty('--dot-gap',Math.min(6,w*.011)+'px');
+  for(const el of [frame,picture]){
+    el.width=w;el.height=h;el.style.transform='scale('+k+')';
+  }
+}
+for(const [name,shot] of Object.entries({'Mobile site':'','Opening':'desk','Levitation':'float','Desk mat':'overhead','Monitor':'screen','Pegboard':'wall','Closing':'angle','Loader':'loader'})){
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.setAttribute('aria-pressed',String(!shot));
+ button.onclick=()=>{
+   for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b===button));
+   loading.style.display=shot==='loader'?'grid':'none';
+   loading.hidden=shot!=='loader';
+   picture.hidden=!shot||shot==='loader';frame.hidden=!!shot;
+   if(!picture.hidden)picture.src='/src/mobile/'+shot+'.webp';
+ };
+ document.querySelector('nav').append(button);
+}
+selector.onchange=resize;window.onresize=resize;resize();
+</script>
+</html>

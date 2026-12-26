@@ -1,0 +1,194 @@
+/* The camera stays in one stacking context for the entire scroll.
+   Sections retain their intrinsic heights and native anchor destinations. */
+.portrait .camera { display:none }
+.portrait.cinematic main { isolation:isolate; position:relative }
+.portrait.cinematic .camera {
+  display:block; position:sticky; top:0; height:100lvh; margin-bottom:-100lvh;
+  background:#30251d; pointer-events:none;
+  overflow:hidden; z-index:0;
+}
+
+.portrait.cinematic .camera video.hidden { visibility:hidden }
+.portrait.cinematic .camera:after {
+  content:""; position:absolute; inset:0; background:#0a140d; opacity:var(--shade,0);
+}
+.portrait.cinematic #home {height:265svh}
+.portrait.cinematic :is(.room,.over,.project,#motion,.board,#experience,#contact) {
+  background:none; border:0; box-shadow:none;
+}
+.portrait.cinematic .room:before {display:none}
+.portrait.cinematic .room {position:sticky}
+
+.portrait.cinematic section:not(.room) {opacity:var(--opacity,0)}
+.portrait.cinematic section:not(.room) > * {
+  translate:0 var(--offset,0px);
+  scale:var(--scale,1);
+}
+.portrait.cinematic .over {min-height:100svh;justify-content:center;text-shadow:0 2px 16px #0009}
+.portrait.cinematic .project {text-shadow:0 1px 5px #0009}
+.portrait.cinematic .pill {text-shadow:none}
+.portrait.cinematic .tablet {
+  translate:calc((var(--enter) - var(--exit))*20%) 0;
+  rotate:calc((var(--enter) - var(--exit))*12deg);
+}
+
+/* The film and its live glass share one box. Coordinates are the four
+   measured inner edges of the physical screen in the 432 × 936 render. */
+.portrait.cinematic .film {
+  position:absolute; top:calc(50% + var(--phone-offset,0px)*var(--phone-view,0)); left:50%; translate:-50% -50%;
+  --monitor-scale:calc(1 + .24 * var(--monitor-zoom,0));
+  scale:calc(var(--monitor-scale) - var(--phone-fit,0) * var(--phone-view,0));
+  transform-origin:50% 51%;
+  width:100%; height:max(100%,216.667cqw);
+  background:center/100% 100% url('./home.webp') no-repeat;
+}
+.portrait.cinematic .film > video {display:block;object-fit:fill}
+.portrait.cinematic .film:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:center/100% 100% no-repeat;
+}
+.portrait.cinematic .film[data-detail=monitor]:after {background-image:url('./monitor.webp')}
+.portrait.cinematic .film[data-detail=phone]:after {background-image:url('./phone.webp')}
+.portrait.cinematic .film[data-detail=prints]:after {background-image:url('./prints.webp')}
+.portrait.cinematic .film[data-detail=career]:after {background-image:url('./career.webp')}
+.portrait.cinematic .film[data-detail=home]:after {background-image:url('./home.webp')}
+.portrait.cinematic .glass {
+  position:absolute; left:4.65%; top:42%; width:90.75%; height:17.52%;
+  z-index:1; overflow:hidden; container-type:size; opacity:0;
+  clip-path:polygon(.8% 0,99.2% 0,100% 100%,0 100%);
+  color:white; background:#101315 center/cover url('/workspace/goku.jpg');
+}
+.portrait.cinematic .glass:not([inert]) {pointer-events:auto}
+.portrait.cinematic .menu-strip {
+  display:flex;align-items:center;gap:2cqw; height:9%;padding:0 8%;
+  background:#1b1c1edb;font:500 2.1cqw system-ui;white-space:nowrap;
+}
+.portrait.cinematic .menu-strip span {margin-left:auto}
+.portrait.cinematic .dock {
+  position:absolute;bottom:2%;left:50%;translate:-50% 0;
+  gap:1cqw;padding:.8cqw;border-radius:2cqw;background:#45474ccc;
+}
+.portrait.cinematic .dock img {width:6.3cqw}
+.portrait.cinematic .glass article {
+  position:absolute;width:55%;max-width:none;
+  left:50%;top:54%;translate:-50% -50%;
+  color:#161e15;background:#fff;border-radius:2cqw;
+  /* The fourth dock icon sits half an icon pitch right of center. */
+  --closed:calc(1 - var(--open,0));
+  transform:translate(calc(3.65cqw * var(--closed)),calc(34cqh * var(--closed)))
+    scale(calc(.1 + .9 * var(--open,0)));
+  opacity:var(--open,0);
+}
+.portrait.cinematic .glass [inert] {pointer-events:none}
+.portrait.cinematic .glass .bar {
+  font:600 2.9cqw/6cqw var(--type-copy);
+  height:6cqw;grid-column:1/-1;grid-row:1;
+  position:relative;z-index:1;border-bottom:1px solid #8883;
+}
+.portrait.cinematic .glass .lights {
+  width:2.1cqw;height:2.1cqw;top:1.85cqw;left:2.4cqw;
+  box-shadow:3.1cqw 0 #ffbf38,6.2cqw 0 #28c940;
+}
+.portrait.cinematic .film > .studio {
+  position:absolute;left:0;top:0;z-index:2;transform-origin:0 0;
+  width:320px;height:697px;max-width:none;opacity:0;
+  border:0;border-radius:42px;box-shadow:none;background:#090909;
+  pointer-events:none;will-change:transform;
+}
+.portrait.cinematic .film > .studio:not([inert]) {pointer-events:auto}
+.portrait.cinematic .studio .bar {display:none}
+.portrait.cinematic .studio .player {
+  aspect-ratio:auto;height:100%;min-height:0;
+}
+.portrait.cinematic .studio:after {
+  content:"";position:absolute;pointer-events:none;top:10px;left:50%;translate:-50%;
+  width:78px;height:21px;border-radius:16px;
+  background:radial-gradient(circle at 87% 50%,#273141 1px,#0e1218 3px,#050505 5px);
+}
+.portrait.cinematic .glass article p {
+  font:400 calc(12px / var(--monitor-scale))/1.42 var(--type-copy);
+  padding:2.6cqw 3cqw 3.2cqw;
+  text-wrap:pretty;
+}
+.portrait.cinematic .glass article p span {opacity:0}
+.portrait.cinematic .glass article.typing p span {
+  opacity:1;transition:opacity 0s var(--delay);
+}
+.portrait.cinematic .glass article small {display:none}
+.portrait.cinematic .glass article img {
+  position:absolute;width:12cqw;right:-8cqw;bottom:-1cqw;
+  filter:drop-shadow(0 .4cqw .6cqw #0003);
+}
+
+/* These anchors only allocate scroll travel. The photos and paper are
+   rendered in the room itself. Keep their text accessible to screen readers. */
+.portrait.cinematic :is(#motion,.mac,.desktop,#about,.board,#experience) {
+  pointer-events:none;position:relative;background:none;opacity:1;padding:0;
+}
+.portrait.cinematic :is(#motion,.board,#experience)>*,
+.portrait:not(.cinematic) .board>* {
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+}
+.portrait.cinematic #motion {margin-top:130svh;height:190svh}
+.portrait.cinematic .desktop {margin-top:80svh;height:92svh}
+.portrait.cinematic #about {height:148svh}
+.portrait.cinematic .board {margin-top:110svh;height:155svh}
+.portrait.cinematic #experience {margin-top:34svh;height:180svh}
+.portrait.cinematic #contact {margin-top:200svh;min-height:100lvh}
+.portrait.cinematic #contact:after {opacity:var(--opacity)}
+@media(orientation:landscape) and (max-height:500px) {
+  .portrait.cinematic .film {
+    width:min(50%,110lvh);height:min(108.33cqw,238.333lvh);
+    left:calc(75% - 25% * var(--center-view,0));
+    top:calc(50% + 6% * var(--wall-view,0));
+    transform:scale(calc(1 - .52 * var(--wall-view,0)));
+  }
+  .portrait.cinematic .project > div {padding:18px;background:#14241bef;border-radius:20px}
+}
+.portrait:not(.cinematic) #home {height:auto}
+.portrait:not(.cinematic) .desktop {display:none}
+.portrait:not(.cinematic) .mac {background:var(--ui-paper)}
+.portrait:not(.cinematic) .board {
+  background:#30251d center/auto max(100%, 160cqw) no-repeat url('./prints.webp');
+  box-shadow:none;
+}
+.portrait:not(.cinematic) #experience {background:var(--ui-paper)}
+.portrait:not(.cinematic) #motion .studio {
+  width:min(72%,30svh);border:6px solid #171615;border-radius:12% / 6%;
+}
+.portrait:not(.cinematic) #motion .bar {display:none}
+.portrait:not(.cinematic) #motion .player {aspect-ratio:320/697}
+.portrait.cinematic #experience .pill {display:none}
+
+/* Siblings of the film so the tap areas don't shrink with the phone. */
+.portrait .phone-guide {
+  display:flex;justify-content:space-between;align-items:center;
+  position:absolute;left:50%;translate:-50% -50%;pointer-events:none;
+  color:var(--ui-surface);z-index:3;
+}
+.portrait.cinematic .phone-guide {opacity:0}
+.portrait .phone-guide button {
+  width:44px;height:44px;display:grid;place-items:center;
+  border-radius:50%;touch-action:manipulation;
+}
+.portrait .phone-guide:not([inert]) button {pointer-events:auto}
+.portrait .phone-guide button:before,.portrait .phone-guide span {
+  background:rgba(25,22,18,.72);backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px #ffffff40,0 2px 6px #0001;
+}
+.portrait .phone-guide button:before {
+  content:"";width:34px;height:34px;grid-area:1/1;border-radius:50%;
+}
+.portrait .phone-guide button:active:before {background:var(--ui-brand)}
+.portrait .phone-guide svg {grid-area:1/1;position:relative}
+.portrait .phone-guide button:first-child svg {rotate:180deg}
+.portrait .phone-guide span {
+  position:absolute;left:50%;translate:-50% 0;top:calc(50% + var(--hint-offset));
+  padding:7px 14px;border-radius:20px;white-space:nowrap;
+  font:500 12px/16px var(--type-copy);
+}
+.portrait:not(.cinematic) #motion {padding-bottom:80px}
+.portrait:not(.cinematic) .phone-guide {
+  width:min(100%,calc(30svh + 108px));top:calc(50% + 64px);
+  --hint-offset:calc(33svh + 12px);
+}

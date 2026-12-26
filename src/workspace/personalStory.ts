@@ -5,7 +5,7 @@ import { experienceSection } from './experience';
 import type { StoryState } from '../animations/beyondScreen';
 import './personalStory.css';
 
-const introduction = 'I enjoy turning blank pages into real products. From finding the right problem to designing, building, and shipping the solution directly, I work across the entire 0→1 journey. At Square Yards, I’m creating AI-powered workflows for interior designers, using AI not just as a feature, but as a tool to rethink how products are designed and brought to life.';
+import { introduction } from './profile';
 
 // A deterministic typing rhythm allows an exact reverse seek, including the
 // slightly longer pauses between thoughts. No timers continue past the editor.

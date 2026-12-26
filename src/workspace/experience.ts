@@ -1,11 +1,6 @@
 import './experience.css';
 
-const jobs = [
-  ['Square Yards', 'Product Designer', 'Nov 2025', 'Present', 'square-yards.png'],
-  ['Vitto Money', 'UI/UX Designer', 'Mar 2025', 'Nov 2025', 'vitto-money.avif'],
-  ['SparxIT Solutions', 'UX/UI Intern', 'May 2024', 'Jul 2024', 'sparx-it.avif'],
-  ['India Archive', 'Creative & UX Intern', 'Feb 2024', 'Apr 2024', 'india-archive.avif'],
-];
+import { jobs } from './profile';
 
 export function experienceSection() {
   const section = document.createElement('section');

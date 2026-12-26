@@ -9,7 +9,9 @@ import scrubMovie from './media/full-circle.mp4?url';
 const phone = matchMedia(document.querySelector<HTMLSourceElement>('#phone-media')!.media);
 phone.addEventListener('change', () => location.reload());
 
-if (phone.matches) {
+if (import.meta.env.DEV && (phone.matches || new URLSearchParams(location.search).has('mobile'))) {
+  void import('./mobile/portrait').then(({ showPortrait }) => showPortrait());
+} else if (phone.matches) {
   const notice = document.querySelector<HTMLTemplateElement>('#phone-notice')!.content;
   const slot = notice.querySelector<HTMLElement>('.primary-slot')!;
   document.getElementById('app')!.replaceWith(notice);
